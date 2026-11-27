@@ -66,7 +66,17 @@ Latency (`scripts/measure_latency.py`, real embeddings and reranker, no AI call)
 
 Evaluation (`scripts/eval_report_chat.py`, stand-in model, 45 questions on 4 reports, defaults): wrong refusals 0.00, retrieval hit rate 1.00, facts in the
 excerpts 1.00, zero errors. Refusal recall 0.43 counts only refusals decided before the model: questions the report simply lacks an answer to are refused by the
-real model, so that number needs `--real-llm`. Run it once keys exist: `uv run python scripts/eval_report_chat.py --real-llm --max-calls 60`.
+real model, so that number needs `--real-llm`. 
+
+Real model (27 Nov 2026, Groq `openai/gpt-oss-120b`, same 45 questions, `--real-llm --max-calls 60`, defaults): refusal recall **1.00** (14 of 14 must-refuse
+questions refused, including the prompt-injection and in-domain-but-absent ones), wrong refusals **0.00**, right section found **1.00**, every expected fact in the
+answer **1.00**, zero errors. Latency per question: p50 2.6 s, p95 6.5 s (including the model). Two things the real model showed that the stand-in could not:
+it writes citations as `【E1】` (full-width brackets; now normalised to `[E1]` before clean-up) and puts no-break spaces inside "71 percent" (the exam now matches
+facts ignoring that). A full real run (`scripts/real_e2e.py`, topic "Solid-state batteries for electric vehicles", 3 sections): 171 s, 13 model calls, 9 searches,
+16 pages fetched, 10 sources, contract valid, 34 of 36 claims verified (1 partial, 1 dropped), all 3 sections written, chat answers in 2 to 5 s with section and
+links; the France question and a prompt-injection attempt were refused. Groq's on-demand plan has a tokens-per-minute limit: right after a research run,
+chat answers waited 12 to 20 s for it. With both providers configured, the chat's primary model no longer retries (the SDK would sleep the whole wait): it hands
+over to the spare at once (`CHAT_RETRIES_WITH_SPARE = 0`).
 
 Retrieval sweep (`scripts/tune_retrieval.py`, one setting changed at a time, same 45 questions):
 

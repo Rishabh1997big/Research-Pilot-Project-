@@ -58,7 +58,7 @@ How the two halves were combined (27 Nov 2026), what was decided, what was fixed
 
 1. **Two knowledge bases exist.** Deepanshu's `app/kb/` (T09: Chroma collection per report, fastembed) is untouched and still tested; chat and
    delivery use `app/chatbot/`. Decide with him whether to retire `app/kb/` or keep it as a second index; until then do not point anything new at it.
-2. **First real run.** Nothing here has used a real AI key: create `.env` from `.env.example` (keys only you have), then run one real topic and chat.
+2. **First real run: done (27 Nov 2026).** One real topic end to end and the 45-question exam with the real model both pass (`docs/REPORT_CHAT.md`, "Real model"). Repeat `scripts/real_e2e.py` after big changes. Still to do: more real topics (at least 5) for the final tuning (T17).
 3. **Chatbot tasks:** T9 to T16 and T18 are done (`docs/REPORT_CHAT.md`: flow, endpoints, error codes, settings, numbers). T17 (tune on real reports
    with the real model) waits for the AI key and at least 5 real reports; the offline sweep is in `docs/REPORT_CHAT.md`.
 4. **Tune the refusal floor** (`RERANK_MIN_SCORE`) on real reports (T17): 0.005 to 0.02 refuses more unanswerable questions before the model at the price of rare

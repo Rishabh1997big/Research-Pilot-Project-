@@ -16,15 +16,20 @@ from langchain_core.language_models import BaseChatModel
 from app.llm.provider import PROVIDERS, get_chat_model, is_configured
 from app.llm.provider import settings as team_settings
 
+CHAT_RETRIES_WITH_SPARE = 0  # a rate limit says "wait 15 s"; the SDK sleeps that long per retry, so hand over at once
+
 
 def get_llm() -> BaseChatModel:
-    """The primary provider's chat model from the team settings (LLM_PROVIDER, GROQ_*/GEMINI_* in .env)."""
+    """The primary provider's chat model from the team settings (LLM_PROVIDER, GROQ_*/GEMINI_* in .env).
+    With a spare provider configured it does not retry (any failure moves straight to the spare); alone it keeps the
+    full retries."""
     provider = team_settings.llm_provider
     if not is_configured(provider):
         # Same message style as the provider layer: say exactly which .env values are missing.
         prefix = provider.upper()
         raise ValueError(f"LLM_PROVIDER is {provider}, but {prefix}_API_KEY or {prefix}_MODEL is empty in .env")
-    return get_chat_model(provider, temperature=0.0)
+    retries = CHAT_RETRIES_WITH_SPARE if get_fallback_llm() is not None else None
+    return get_chat_model(provider, temperature=0.0, max_retries=retries)
 
 
 def get_fallback_llm() -> BaseChatModel | None:

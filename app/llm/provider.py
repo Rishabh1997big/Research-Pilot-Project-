@@ -45,8 +45,12 @@ def is_configured(provider: Provider, cfg: Settings = settings) -> bool:
     return bool(key and model)
 
 
-def get_chat_model(provider: Provider, temperature: float = 0.0, cfg: Settings = settings) -> BaseChatModel:
-    """One provider's chat model, with its own retry and timeout. No fallback."""
+def get_chat_model(
+    provider: Provider, temperature: float = 0.0, cfg: Settings = settings, max_retries: int | None = None
+) -> BaseChatModel:
+    """One provider's chat model, with its own retry and timeout. No fallback.
+    `max_retries` overrides MAX_RETRIES (the chat uses fewer when a spare provider can take over)."""
+    retries = MAX_RETRIES if max_retries is None else max_retries
     key, model = _key_and_model(provider, cfg)
     if not key or not model:
         prefix = provider.upper()
@@ -55,14 +59,12 @@ def get_chat_model(provider: Provider, temperature: float = 0.0, cfg: Settings =
     if provider == "groq":
         from langchain_groq import ChatGroq
 
-        return ChatGroq(
-            model=model, api_key=key, temperature=temperature, max_retries=MAX_RETRIES, timeout=TIMEOUT_SECONDS
-        )
+        return ChatGroq(model=model, api_key=key, temperature=temperature, max_retries=retries, timeout=TIMEOUT_SECONDS)
 
     from langchain_google_genai import ChatGoogleGenerativeAI
 
     return ChatGoogleGenerativeAI(
-        model=model, api_key=key, temperature=temperature, max_retries=MAX_RETRIES, timeout=TIMEOUT_SECONDS
+        model=model, api_key=key, temperature=temperature, max_retries=retries, timeout=TIMEOUT_SECONDS
     )
 
 
