@@ -43,7 +43,7 @@ How the two halves were combined (27 Nov 2026), what was decided, what was fixed
 
 ## Checks
 
-- `uv run pytest`: 1480 passed (the research agent's, the chatbot's, 10 integration tests, hardening, evaluation-runner and settings tests), 13 live tests deselected (they need API keys).
+- `uv run pytest`: 1479 passed (the research agent's, the chatbot's, 10 integration tests, hardening, evaluation-runner and settings tests), 13 live tests deselected (they need API keys).
 - `uv run python scripts/eval_report_chat.py` (45 questions, 4 reports) and `scripts/soak_report_chat.py` (135 asks, 4 threads, a report re-saved meanwhile): no errors, no leaks between reports.
 - `uv run ruff check .`: clean.
 - `uv run python scripts/integration_smoke.py`: real embeddings, Chroma, hybrid search and reranker (stand-in AI model, no cost) on the 4 sample
