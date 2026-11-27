@@ -88,4 +88,5 @@ GET  /api/reports                                                  saved reports
 
 A question the report cannot answer gets the fixed reply "This is not in the report." (needs `GRAPH_ROUTER=true`).
 Real-services check without any AI calls: `uv run python scripts/integration_smoke.py`.
-Where this came from and every decision: `docs/INTEGRATION.md`. Task lists: `docs/tasks/`.
+How the chat works, endpoints, error codes, settings, tuning and latency numbers: `docs/REPORT_CHAT.md`.
+Evaluate it: `uv run python scripts/eval_report_chat.py` (add `--real-llm` once keys are in `.env`). Where this came from and every decision: `docs/INTEGRATION.md`. Task lists: `docs/tasks/`.

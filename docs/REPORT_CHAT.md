@@ -1,0 +1,105 @@
+# Report chat: how it works, how to run it, how it was tuned
+
+The chatbot half of ResearchPilot (`app/chatbot/`). It answers questions about ONE saved research report, names the section and source link
+for every answer, says "not in the report" instead of guessing, and never shows a raw error. Task history: `docs/tasks/RAGBOT_TASKS.md`.
+
+## Flow
+
+```text
+research agent --PUT /api/reports/{id} (or bridge.ingest_research_report)--> checks the report -> chunks it (per section) -> embeddings -> vector store
+                                                                              + saved copy in the report registry
+user question --> input checks (private data, injection, out of scope, blank = 422)
+              --> follow-up rewritten into a standalone question (uses the chat history)
+              --> search ONLY this report: meaning search + exact-word search merged, then the cross-encoder reranker
+              --> best chunk below the relevance floor? -> fixed reply "This is not in the report."  (no AI call)
+              --> excerpts [E1]..[En] + rules -> the AI model -> answer with [E#] markers
+              --> checks: unknown [E#] removed, numbers/words must appear in the excerpts (GUARDRAIL),
+                  optional sentence-by-sentence claim check (REPORT_CLAIM_CHECK)
+              --> answer + sources (section, title, links); both messages saved in the session
+```
+
+Every failure on that path becomes a friendly message: `<plain English> (code E_..., ref xxxxxxxx)`. The details (never shown) are in the log under the same ref.
+
+## Endpoints
+
+| Route | What it does |
+| --- | --- |
+| `PUT /api/reports/{id}` | Save or replace a whole report (the exported report JSON). Limits: 30 sections, 200 sources, 60,000 characters per section, 400,000 per report |
+| `PUT /api/reports/{id}/sections/{section_id}` | Replace or add one section (`{"section": {...}, "sources": [full list]}`); only that section is re-embedded. After a change that renumbers citations, save the whole report instead |
+| `GET /api/reports`, `GET /api/reports/{id}` | Saved reports and their status (sections, chunks, times) |
+| `DELETE /api/reports/{id}` | Remove its chunks and its copy (fine if it does not exist) |
+| `POST /api/sessions` | `{"report_id": "..."}` creates a chat about that report (404 `E_REPORT_NOT_FOUND` if unknown) |
+| `POST /api/sessions/{id}/messages` | Ask (1 to 8000 characters, not blank). 409 `E_REPORT_NOT_INGESTED` if the report was deleted |
+| `POST /api/sessions/{id}/messages/stream` | The same, as a stream (`token`, `reset`, `done` events) |
+
+Errors are always `{"detail": {"code": "E_...", "message": "..."}}`.
+
+| Code | Meaning |
+| --- | --- |
+| `E_INVALID_INPUT` | The request or the report breaks the contract (422), or is too big (413) |
+| `E_REPORT_NOT_FOUND` / `E_REPORT_NOT_INGESTED` | Unknown report (404) / report no longer in the knowledge base (409) |
+| `E_UNAUTHORIZED` / `E_RATE_LIMITED` | Missing or wrong `X-API-Key` (401) / too many requests, with `Retry-After` (429) |
+| `E_LLM_RATE_LIMIT`, `E_LLM_TIMEOUT`, `E_LLM_AUTH`, `E_LLM_UNAVAILABLE` | The AI service says slow down / took too long / key problem / is down |
+| `E_RETRIEVAL`, `E_STORE`, `E_INTERNAL` | Searching the report failed / the knowledge base is unavailable / anything else |
+
+## Settings (`.env`, all optional; template: `.env.example`)
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `GRAPH_ROUTER` | `true` | Needed for the guaranteed "not in the report" reply. The start-up log warns when it is off |
+| `GUARDRAIL` | `warn` | `off`, `warn` (add a note) or `block` for answers whose numbers or words are not in the excerpts |
+| `REPORT_CLAIM_CHECK` | `off` | `warn`, `strip` or `block`: one extra AI call per answer checks each sentence against the excerpts |
+| `QUERY_REWRITE` | `true` | Rewrite follow-ups ("and its cost?") into standalone questions (report chats always do) |
+| `HYBRID_SEARCH`, `RERANK_MODEL`, `RERANK_KEEP`, `RERANK_MIN_SCORE` | `true`, MiniLM cross-encoder, `3`, `0.0005` | Search mix, reranker (empty = off), excerpts sent, relevance floor |
+| `REPORT_CHUNK_STRATEGY/SIZE/OVERLAP` | `recursive`, `800`, `100` | How a report is split (invalid values stop start-up with a message naming the setting) |
+| `CHATBOT_WARMUP` | `true` | Load the models in the background at start-up |
+| `API_KEY`, `RATE_LIMIT_PER_MINUTE` | empty, `0` | Protect the chatbot routes (off when empty / 0) |
+| `CHATBOT_DATA_DIR` | `data/chatbot` | Sessions, vectors, saved reports |
+
+The chat model comes from the team's single provider layer (`LLM_PROVIDER`, `GROQ_*`, `GEMINI_*`). When both providers are configured, the other one is used as the
+fallback if the first fails.
+
+## Numbers
+
+Latency (`scripts/measure_latency.py`, real embeddings and reranker, no AI call): first search after start-up 2281 ms cold, 77 ms after warm-up; afterwards p50 about
+45 ms, p95 about 64 ms. The AI call comes on top.
+
+Evaluation (`scripts/eval_report_chat.py`, stand-in model, 45 questions on 4 reports, defaults): wrong refusals 0.00, retrieval hit rate 1.00, facts in the
+excerpts 1.00, zero errors. Refusal recall 0.50 counts only refusals decided before the model: questions the report simply lacks an answer to are refused by the
+real model, so that number needs `--real-llm`. Run it once keys exist: `uv run python scripts/eval_report_chat.py --real-llm --max-calls 60`.
+
+Retrieval sweep (`scripts/tune_retrieval.py`, one setting changed at a time, same 45 questions):
+
+| Setting | Values tried | Result |
+| --- | --- | --- |
+| `REPORT_CHUNK_SIZE` | 500 / **800** / 1200 | 500 refuses less (0.43 vs 0.50); 1200 loses a fact in the answer (0.94). Keep 800 |
+| `REPORT_CHUNK_OVERLAP` | 50 / **100** / 200 | No difference on these reports. Keep 100 |
+| `RERANK_KEEP` | 2 / **3** / 4 / 5 | No difference in hits (all 1.00). Keep 3: fewest tokens |
+| `RERANK_MODEL` | reranker / off | Off: refusal recall drops from 0.50 to 0.29 for 13 ms less. Keep it on |
+| `HYBRID_SEARCH` | on / off | No difference on these small reports. Keep on (exact numbers and names help on long reports) |
+| `RERANK_MIN_SCORE` | 0 / **0.0005** / 0.005 / 0.02 / 0.05 | Refusal recall 0.29 / 0.50 / 0.79 / 0.79 / 0.86; the first wrongly refused question appears at 0.005 (one deliberately tricky two-number question), hit rate 0.97 |
+
+Decision: defaults stay. A higher floor (0.005 to 0.02) would refuse more unanswerable questions before the model, at the price of rare wrong refusals; with one
+real report so far that is not safe to pick. Re-run the sweep with `--real-llm` on at least 5 real reports (RAGBOT T17), then set `RERANK_MIN_SCORE`.
+
+Soak (`scripts/soak_report_chat.py`): 45 questions x 3 rounds, 4 threads, a background thread re-saving a report 41 times meanwhile: 0 errors, no source from another
+report, identical refusal decisions in every round; p50 227 ms and p95 320 ms under that load.
+
+## Known limits
+
+- Run `uvicorn` with ONE worker: sessions, the rate limiter and the vector store files are not safe to share between processes.
+- The claim check, the guardrail and the "not in the report" decision cannot be fully judged without the real model: the offline evaluation uses a stand-in.
+- Report chats only clean up invented `[E#]` markers when a post-answer check is on (`GUARDRAIL` warn/block or the claim check). The default `.env` has them on.
+- A section the research agent could not write says "No reliable information found for this section."; a question about it retrieves only weakly related text.
+- Whitespace-only messages are rejected (422); nothing else about a question's content is limited beyond the checks above.
+
+## Checks to run
+
+```text
+uv run pytest                          # everything offline (1400+ tests)
+uv run pytest -m contract              # the chatbot's public contract
+uv run ruff check .
+uv run python scripts/integration_smoke.py        # real search stack on the sample reports
+uv run python scripts/eval_report_chat.py         # question fixtures, deterministic metrics
+uv run python scripts/soak_report_chat.py         # load and isolation
+```

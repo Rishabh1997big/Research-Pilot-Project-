@@ -2,9 +2,8 @@
 > the ragbot is the package `app/chatbot/`: read `app/X` as `app/chatbot/X` (for example `app/chat/engine.py` is
 > `app/chatbot/chat/engine.py`, `app/vectordb/store.py` is `app/chatbot/vectordb/store.py`, `app/kb/` is `app/chatbot/kb/`),
 > and `tests/X` as `tests/chatbot/X`. The LLM is not configured by T12-style provider code any more: it uses `app/llm/provider.py`.
-> **Done:** T0 to T8, T15 step 1 (`answer_question`, `retrieve_only`) and the first part of T11 (`/api/reports`: save, list, read,
-> delete). **Open:** T9, T10, the rest of T11 (section replace over HTTP, API key, rate limit), T12 to T14, the rest of T15,
-> T16 to T18.
+> **Done:** T0 to T16 and T18 (see `docs/REPORT_CHAT.md`). **Open:** T17, the final tuning on real reports with the real model (the
+> offline sweep is done: `scripts/tune_retrieval.py`).
 
 # RAGBOT_TASKS.md — turn this RAG chatbot into the ResearchPilot report chatbot
 

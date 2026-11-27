@@ -42,8 +42,8 @@ uv run streamlit run ui/streamlit_app.py     # the UI
 
 ## Status (27 Nov 2026)
 
-Done: research agent RA1 to RA19 (his audit: `docs/RESEARCH_AGENT_AUDIT.md`); chatbot T0 to T8, `answer_question`, `/api/reports`; the hand-off between them;
-1235 offline tests. Open work and known issues: `docs/INTEGRATION.md` ("Open"). Change history of the chatbot work (every task, every decision):
+Done: research agent RA1 to RA19 (his audit: `docs/RESEARCH_AGENT_AUDIT.md`); chatbot T0 to T16 and T18 (how it works: `docs/REPORT_CHAT.md`); the hand-off
+between them; 1430+ offline tests. Waiting for the AI key and real reports: chatbot T17 (final tuning). Open work and known issues: `docs/INTEGRATION.md` ("Open"). Change history of the chatbot work (every task, every decision):
 the "Ragbot Change Log" document (shared by the user).
 
 ## Handing a task to an assistant
