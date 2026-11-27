@@ -24,3 +24,5 @@ data/chatbot/*
 .idea/
 .DS_Store
 Thumbs.db
+eval/results/*
+!eval/results/.gitkeep

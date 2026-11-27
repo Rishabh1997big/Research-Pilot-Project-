@@ -74,8 +74,10 @@ def main() -> int:
     if args.warm:
         warm_ms, _ = timed(lambda: warm_up(components))
     first_ms, _ = timed(lambda: retrieve_only(QUESTIONS[0], report_id, components=components))
-    runs = [timed(lambda q=q: retrieve_only(q, report_id, components=components))[0]
-            for q in (QUESTIONS * (args.runs // len(QUESTIONS) + 1))[: args.runs]]
+    runs = [
+        timed(lambda q=q: retrieve_only(q, report_id, components=components))[0]
+        for q in (QUESTIONS * (args.runs // len(QUESTIONS) + 1))[: args.runs]
+    ]
     reranker = _find_reranker(components.retriever)
     print(f"Search latency on {len(samples)} sample reports ({'warmed up' if args.warm else 'not warmed up'})\n")
     print("| Step | ms |\n| --- | --- |")
