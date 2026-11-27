@@ -88,9 +88,10 @@ def deliver_to_kb(
 
 
 def _default_ingest() -> Callable[[Any], Any]:
-    from app.kb.ingest import ingest_report
+    """The chatbot's knowledge base (app/chatbot/bridge.py): checks the report, saves it with its sections and links."""
+    from app.chatbot.bridge import ingest_research_report
 
-    return ingest_report
+    return ingest_research_report
 
 
 def sections_for_analysis(report: dict[str, Any]) -> list[dict[str, Any]]:

@@ -1,5 +1,5 @@
-"""FastAPI app. The research routes (RA15) are mounted under /api/research; T24 (Deepanshu) adds the analysis, ingest
-and chat routes here.
+"""FastAPI app. The research routes (RA15) are mounted under /api/research. The chatbot (sessions, chat, documents,
+reports) is mounted by app.chatbot.main.mount_chatbot; T24 adds the analysis routes here.
 
 Run:  uv run uvicorn app.api.main:app --reload
 
@@ -22,12 +22,14 @@ from app.agents.research.errors import (
     public_message,
 )
 from app.api.research import router as research_router
+from app.chatbot.main import mount_chatbot
 from app.config import settings
 
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="ResearchPilot API", version="0.1.0")
 app.include_router(research_router)
+mount_chatbot(app)  # chat sessions, report chat, company documents and /api/reports (the report knowledge base)
 
 
 @app.get("/health")
@@ -38,7 +40,9 @@ def health() -> dict[str, str]:
 @app.exception_handler(RequestValidationError)
 def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
     path = request.url.path
-    if path.endswith("/outline"):
+    if path.startswith(("/api/sessions", "/api/reports", "/api/documents")):  # the chatbot's routes
+        code = "E_INVALID_INPUT"
+    elif path.endswith("/outline"):
         code = E_OUTLINE_INVALID
     elif path.endswith("/changes") or path.endswith("/confirm"):
         code = E_CHANGE_UNCLEAR

@@ -1,0 +1,51 @@
+{
+  "report_id": "synthetic-ev-2w",
+  "title": "Electric two-wheelers in Examplestan (SYNTHETIC)",
+  "topic": "SYNTHETIC test report: state of electric two-wheelers in the fictional country of Examplestan",
+  "version": 1,
+  "status": "completed",
+  "updated_at": "2026-11-27T10:00:00+00:00",
+  "sections": [
+    {
+      "section_id": "s1",
+      "index": 1,
+      "title": "Market size and growth",
+      "text": "Examplestan sold 1,240,000 electric two-wheelers in 2025, up from 860,000 in 2024 [1]. That is growth of about 44 percent in one year [1].\n\nElectric models made up 6.1 percent of all two-wheeler sales in 2025 [2]. The national target is 30 percent by 2030 [2, 3]."
+    },
+    {
+      "section_id": "s2",
+      "index": 2,
+      "title": "Key players",
+      "text": "Voltra Motors led the market with a 27 percent share in 2025 [1]. Kestrel EV was second with 19 percent [1][4].\n\nKestrel EV opened its second factory in Riverton on 14 March 2025 [4]."
+    },
+    {
+      "section_id": "s3",
+      "index": 3,
+      "title": "Government policy",
+      "text": "The Clean Ride subsidy pays 15,000 rupees per vehicle until 31 March 2027 [3]. The subsidy covers only models with a removable battery [3].\n\nA 5 percent goods tax applies to electric two-wheelers, compared with 28 percent for petrol models [2]."
+    },
+    {
+      "section_id": "s4",
+      "index": 4,
+      "title": "Charging and batteries",
+      "text": "Examplestan had 9,800 public charging points at the end of 2025 [5]. Battery packs cost about 11,500 rupees per kilowatt hour in 2025 [5].\n\nBattery swapping stations grew from 1,100 to 2,600 during 2025 [4][5]."
+    },
+    {
+      "section_id": "s5",
+      "index": 5,
+      "title": "Outlook and risks",
+      "text": "Analysts expect sales of 2.1 million units in 2026 if the subsidy continues [2]. The main risks named are battery supply and the end of the subsidy in 2027 [3][5]."
+    }
+  ],
+  "sources": [
+    {"id": 1, "url": "https://example.com/ev/market-2025", "title": "Examplestan EV market review 2025", "domain": "example.com", "accessed_at": "2026-11-27", "status": "verified"},
+    {"id": 2, "url": "https://example.org/stats/two-wheeler-sales", "title": "Two-wheeler sales statistics", "domain": "example.org", "accessed_at": "2026-11-27", "status": "verified"},
+    {"id": 3, "url": "https://gov.example.net/clean-ride-subsidy", "title": "Clean Ride subsidy notice", "domain": "gov.example.net", "accessed_at": "2026-11-27", "status": "verified"},
+    {"id": 4, "url": "https://news.example.com/kestrel-second-factory", "title": "Kestrel EV opens second factory", "domain": "news.example.com", "accessed_at": "2026-11-27", "status": "unverified"},
+    {"id": 5, "url": "https://example.com/research/charging-and-batteries", "title": "Charging and battery cost tracker", "domain": "example.com", "accessed_at": "2026-11-27", "status": "verified"}
+  ],
+  "removed_sources": [
+    {"url": "https://example.com/dead-link-2024", "reason": "broken_link"}
+  ],
+  "warnings": []
+}

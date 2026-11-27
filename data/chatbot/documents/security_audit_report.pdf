@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 7 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 761 >>
+stream
+BT /F1 11 Tf 14 TL 50 780 Td (Annual Security Audit Report 2025) Tj T* () Tj T* (The audit was carried out by an independent firm between 3 and 21 November 2025.) Tj T* (It covered 42 production systems, the corporate network and the cloud accounts.) Tj T* (The auditors found no critical issues. They raised 3 high severity findings,) Tj T* (11 medium findings and 26 low findings. All high severity findings were fixed) Tj T* (within 30 days of the report, which meets our policy.) Tj T* () Tj T* (The most important high severity finding was an exposed test database. It was) Tj T* (reachable from the internet for about 9 days before it was found by the auditors.) Tj T* (No customer data was stored in it. The database was deleted on 24 November.) Tj T* ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 6 0 R /Resources << /Font << /F1 7 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 575 >>
+stream
+BT /F1 11 Tf 14 TL 50 780 Td (Access control was rated strong. Multi-factor authentication is enforced for) Tj T* (100 percent of employee accounts. Privileged access is reviewed every quarter and) Tj T* (unused accounts are disabled after 60 days.) Tj T* () Tj T* (Backups were tested by restoring 5 randomly chosen systems. All 5 restored) Tj T* (successfully, and the longest restore took 3 hours and 40 minutes.) Tj T* () Tj T* (The auditors recommend moving the log retention period from 90 days to 365 days) Tj T* (and running the next audit in November 2026.) Tj T* ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000001059 00000 n 
+0000001185 00000 n 
+0000001811 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1881
+%%EOF

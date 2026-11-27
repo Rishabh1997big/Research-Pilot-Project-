@@ -53,5 +53,32 @@ def test_check_2_the_chatbot_ingests_it_with_section_and_url_metadata(path):
 
 
 @pytest.mark.parametrize("path", SAMPLES, ids=lambda p: p.name)
-def test_check_3_the_chatbot_answers_from_the_report(path):
-    pytest.skip("needs the chatbot's answer_question (tracker T14 and T19), not built yet")
+def test_check_3_the_chatbot_answers_from_the_report(path, tmp_path):
+    """The chatbot (app/chatbot) answers a question about the sample with sources from the right report and refuses an
+    off-topic question with the fixed "not in the report" reply. Fakes only: stand-in AI model and embedder."""
+    from app.chatbot import deps
+    from app.chatbot.chat import routing
+    from app.chatbot.chat.engine import LangGraphEngine
+    from app.chatbot.kb.answer import answer_question
+    from app.chatbot.kb.ingest import ingest_report as chatbot_ingest
+    from app.chatbot.kb.schema import parse_report
+    from app.chatbot.vectordb.retriever import get_retriever
+    from app.chatbot.vectordb.store import JsonVectorStore
+    from tests.chatbot.fakes import FakeChatModel, HashEmbedder, StaticRetriever
+
+    report = parse_report(load(path))
+    store = JsonVectorStore(tmp_path / "store")
+    chatbot_ingest(report, embedder=HashEmbedder(), store=store)
+    retriever = get_retriever(store=store, embedder=HashEmbedder(), k=4)
+    engine = LangGraphEngine(FakeChatModel(reply="From the report [E1]."), retriever, [], router=True)
+    comps = deps.Components(engine=engine, retriever=retriever, store=store)
+
+    answered = answer_question(report.sections[-1].title, report.report_id, components=comps)
+    assert answered.answer == "From the report [E1]."
+    assert answered.sources
+    assert all(x.chunk_id.startswith(f"{report.report_id}:") and x.section for x in answered.sources)
+
+    refuse = deps.Components(engine=LangGraphEngine(FakeChatModel(), StaticRetriever([]), [], router=True))
+    assert answer_question("What is the capital of France?", report.report_id, components=refuse).answer == (
+        routing.REPORT_NOT_FOUND_ANSWER
+    )

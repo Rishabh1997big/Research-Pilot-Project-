@@ -1,0 +1,9 @@
+name,department,role,location,email,start_date
+Priya Nair,Product,Product Manager,Bengaluru,priya.nair@acmecloud.example,2021-03-15
+Marcus Lee,Platform,Staff Engineer,Singapore,marcus.lee@acmecloud.example,2019-08-01
+Elena Rossi,Design,Design Lead,Milan,elena.rossi@acmecloud.example,2020-01-20
+Tom Becker,Platform,Site Reliability Engineer,Berlin,tom.becker@acmecloud.example,2022-06-06
+Dana Whitfield,Support,Support Manager,Austin,dana.whitfield@acmecloud.example,2018-11-12
+Ravi Menon,Finance,Financial Controller,Bengaluru,ravi.menon@acmecloud.example,2017-04-03
+Sofia Alvarez,Security,Head of Security,Madrid,sofia.alvarez@acmecloud.example,2020-09-14
+Chen Wei,Data,Data Scientist,Shanghai,chen.wei@acmecloud.example,2023-02-27

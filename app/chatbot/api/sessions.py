@@ -1,0 +1,67 @@
+"""JSON API for chat sessions: /api/sessions ..."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from pydantic import BaseModel
+
+from app.chatbot.deps import get_registry, get_store
+from app.chatbot.kb.registry import ReportRegistry
+from app.chatbot.models import Session, SessionSummary
+from app.chatbot.services import forget_chat_data
+from app.chatbot.storage.json_store import SessionNotFoundError, SessionStore
+
+router = APIRouter(prefix="/api/sessions", tags=["sessions"])
+
+
+class CreateSession(BaseModel):
+    title: str | None = None
+    # T6: tie the chat to one research report (report mode). Must be a stored report.
+    report_id: str | None = None
+
+
+class RenameSession(BaseModel):
+    title: str
+
+
+def _get_or_404(store: SessionStore, session_id: str) -> Session:
+    try:
+        return store.get(session_id)
+    except SessionNotFoundError:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found") from None
+
+
+@router.get("", response_model=list[SessionSummary])
+def list_sessions(store: SessionStore = Depends(get_store)) -> list[SessionSummary]:
+    return store.list()
+
+
+@router.post("", response_model=Session, status_code=status.HTTP_201_CREATED)
+def create_session(
+    body: CreateSession | None = None,
+    store: SessionStore = Depends(get_store),
+    registry: ReportRegistry = Depends(get_registry),
+) -> Session:
+    report_id = body.report_id if body else None
+    if report_id is not None and not registry.exists(report_id):
+        detail = {"code": "E_REPORT_NOT_FOUND", "message": "That report does not exist. Save the report first."}
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail)
+    return store.create(body.title if body else None, report_id=report_id)
+
+
+@router.get("/{session_id}", response_model=Session)
+def get_session(session_id: str, store: SessionStore = Depends(get_store)) -> Session:
+    return _get_or_404(store, session_id)
+
+
+@router.patch("/{session_id}", response_model=Session)
+def rename_session(session_id: str, body: RenameSession, store: SessionStore = Depends(get_store)) -> Session:
+    _get_or_404(store, session_id)
+    return store.rename(session_id, body.title)
+
+
+@router.delete("/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_session(session_id: str, request: Request, store: SessionStore = Depends(get_store)) -> None:
+    _get_or_404(store, session_id)
+    store.delete(session_id)
+    forget_chat_data(request.app.state, session_id)

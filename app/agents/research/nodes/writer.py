@@ -152,7 +152,8 @@ def _check_sentence(
     seen: set[str],
     stats: WriteStats,
 ) -> str | None:
-    text = " ".join(MARKER.sub("", sentence.text).split())
+    # Models copy non-breaking hyphens (U+2011) from web pages; plain hyphens keep search and number checks consistent.
+    text = " ".join(MARKER.sub("", sentence.text).replace("\u2011", "-").split())
     if not text:
         stats.drop("empty")
         return None
@@ -207,9 +208,12 @@ def _copied(sentence_words: list[str], words_by_passage: list[list[str]]) -> boo
 
 
 def apply_text(section: SectionState, paragraphs: list[list[str]], stats: WriteStats, run_id: str) -> SectionState:
-    warnings = [w for w in section.warnings if not w.startswith(("dropped_claims:", "writer_failed"))]
+    warnings = [w for w in section.warnings if not w.startswith(("dropped_claims:", "drop_reasons:", "writer_failed"))]
     if stats.dropped_total:
         warnings.append(f"dropped_claims:{stats.dropped_total}")
+        # Why: a section that fails with "dropped_claims:12" would otherwise say nothing about the cause.
+        reasons = ",".join(f"{reason}={count}" for reason, count in sorted(stats.dropped.items()))
+        warnings.append(f"drop_reasons:{reasons}")
     if stats.trimmed:
         warnings.append("long_quote_trimmed")
     raw_text = "\n\n".join(" ".join(sentences) for sentences in paragraphs)

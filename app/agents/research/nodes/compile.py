@@ -70,7 +70,7 @@ def compile_report(state: dict[str, Any], config: ResearchConfig, now: str | Non
                 text, status = FAILED_TEXT, "failed"
         for warning in section_warnings:
             code = warning.split(":", 1)[0]
-            if code != "dropped_claims":
+            if code not in ("dropped_claims", "drop_reasons"):
                 warnings.append(f"section {section_id}: {WARNING_TEXT.get(code, code.replace('_', ' '))}")
         report_sections.append(
             {

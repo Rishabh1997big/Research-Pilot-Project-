@@ -54,7 +54,8 @@ uv run ruff check .                           # lint
 | `app/agents/research/` | Research graph: state, planner, sources, writer, compiler, verifier, change requests | T03, T06, T07, T11, T12, T16, T17, T21 |
 | `app/agents/analysis/` | Sentiment and recommendations | T18, T23 |
 | `app/tools/` | Web search and page reader | T04, T08 |
-| `app/kb/` | Chunking, embeddings, Chroma, RAG chatbot | T09, T14, T19, T20 |
+| `app/kb/` | The first knowledge base (chunking, embeddings, Chroma; T09). Chat runs on `app/chatbot/` below | T09 |
+| `app/chatbot/` | The report chatbot: chats tied to one report, section and source on every answer, refuses what the report does not say, guardrails, `/api/reports` | T14, T19, T20 |
 | `app/api/` | FastAPI routes | T24 |
 | `ui/` | Streamlit screens | T10, T15, T25 |
 | `eval/` | Test topics, Q&A set, metrics, evaluation runs | T05, T22, T26, T29 |
@@ -72,3 +73,19 @@ Each placeholder file names its task ID and owner. The full task list is in the 
 - Assign the reviewer listed for that task in the tracker sheet. After the merge, update the task's status in the sheet.
 - Run `uv run pytest` and `uv run ruff check .` before opening a pull request.
 - Never commit `.env` or API keys.
+
+## 6. Chatting with a report
+
+A finished report is saved into the chatbot's knowledge base automatically (`RA_KB_MODE=inprocess` in `.env`), or by hand:
+`PUT /api/reports/{report_id}` with the exported report JSON. Then:
+
+```text
+POST /api/sessions                      {"report_id": "<id>"}      create a chat about that report
+POST /api/sessions/{id}/messages        {"content": "..."}         ask; the answer lists its sources (section and links)
+POST /api/sessions/{id}/messages/stream                           the same, streamed
+GET  /api/reports                                                  saved reports and their status
+```
+
+A question the report cannot answer gets the fixed reply "This is not in the report." (needs `GRAPH_ROUTER=true`).
+Real-services check without any AI calls: `uv run python scripts/integration_smoke.py`.
+Where this came from and every decision: `docs/INTEGRATION.md`. Task lists: `docs/tasks/`.

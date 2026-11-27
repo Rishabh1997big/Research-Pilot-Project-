@@ -120,7 +120,7 @@ class SectionState(BaseModel):
     content_hash: str = ""  # sha256(raw_text)
     cited_source_ids: list[str] = []
     claim_checks: list[ClaimCheck] = []
-    warnings: list[str] = []  # e.g. "single_source", "weak_support", "dropped_claims:3"
+    warnings: list[str] = []  # "single_source", "weak_support", "dropped_claims:3", "drop_reasons:no_source=1,..."
     version: int = 0  # bumped each time the section is (re)written
     search_rounds: int = 0
     instructions: str = ""  # extra instructions from a change request

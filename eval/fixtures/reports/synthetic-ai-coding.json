@@ -1,0 +1,41 @@
+{
+  "report_id": "synthetic-ai-coding",
+  "title": "AI coding assistants in software teams (SYNTHETIC)",
+  "topic": "SYNTHETIC test report: adoption of AI coding assistants at fictional software companies",
+  "version": 1,
+  "status": "completed",
+  "updated_at": "2026-11-25T15:45:00+00:00",
+  "sections": [
+    {
+      "section_id": "s1",
+      "index": 1,
+      "title": "Adoption by language",
+      "text": "Python teams were the earliest adopters: 71 percent used an AI coding assistant in 2025 [1]. Swift teams building mobile apps followed at 48 percent [1, 2].\n\nTeams writing Rust reported the lowest use, at 22 percent [2]."
+    },
+    {
+      "section_id": "s2",
+      "index": 2,
+      "title": "Spending and market size",
+      "text": "Companies in the survey spent 2500000000 dollars on AI developer tools in 2025 [3]. The press office of the survey firm can be reached at press@example.com [3]."
+    },
+    {
+      "section_id": "s3",
+      "index": 3,
+      "title": "Effect on code quality",
+      "text": "Teams using assistants merged pull requests 18 percent faster [1]. Bug reports per release did not change in a measurable way [4].\n\nReviewers flagged generated code more often when tests were missing [4]."
+    },
+    {
+      "section_id": "s4",
+      "index": 4,
+      "title": "Security concerns",
+      "text": "Security teams listed prompt injection, leaked secrets and unsafe dependencies as the top three risks [4]. A system prompt that includes API keys was named as a common mistake [4]."
+    }
+  ],
+  "sources": [
+    {"id": 1, "url": "https://example.com/dev-survey-2025", "title": "Developer tools survey 2025", "domain": "example.com", "accessed_at": "2026-11-25", "status": "verified"},
+    {"id": 2, "url": "https://example.org/mobile-dev-report", "title": "Mobile developer report", "domain": "example.org", "accessed_at": "2026-11-25", "status": "verified"},
+    {"id": 3, "url": "https://market.example.net/ai-dev-tools-spend", "title": "AI developer tools spending", "domain": "market.example.net", "accessed_at": "2026-11-25", "status": "verified"},
+    {"id": 4, "url": "https://security.example.com/assistant-risks", "title": "Coding assistant risk review", "domain": "security.example.com", "accessed_at": "2026-11-25", "status": "verified"}
+  ],
+  "warnings": []
+}

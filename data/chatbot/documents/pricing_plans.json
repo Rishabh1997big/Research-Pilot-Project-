@@ -1,0 +1,37 @@
+{
+  "plans": [
+    {
+      "name": "Free",
+      "price_usd_per_month": 0,
+      "storage_gb": 5,
+      "support": "community forum",
+      "features": [
+        "1 user",
+        "basic reports"
+      ]
+    },
+    {
+      "name": "Pro",
+      "price_usd_per_month": 29,
+      "storage_gb": 500,
+      "support": "email within 1 business day",
+      "features": [
+        "10 users",
+        "advanced reports",
+        "API access"
+      ]
+    },
+    {
+      "name": "Enterprise",
+      "price_usd_per_month": 199,
+      "storage_gb": 10000,
+      "support": "24/7 phone with a 1 hour response time",
+      "features": [
+        "unlimited users",
+        "single sign-on",
+        "audit logs",
+        "dedicated account manager"
+      ]
+    }
+  ]
+}
