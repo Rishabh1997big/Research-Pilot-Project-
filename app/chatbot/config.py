@@ -42,6 +42,18 @@ def _env_int(name: str, default: int) -> int:
     return int(value) if value else default
 
 
+def _check_report_chunks(strategy: str, size: int, overlap: int) -> None:
+    """Fail at start-up, naming the variable, instead of on the first ingest of a report."""
+    if size <= 0:
+        raise ValueError(f"REPORT_CHUNK_SIZE must be greater than 0, got {size}")
+    if overlap < 0:
+        raise ValueError(f"REPORT_CHUNK_OVERLAP must be 0 or more, got {overlap}")
+    if overlap >= size:
+        raise ValueError(f"REPORT_CHUNK_OVERLAP ({overlap}) must be smaller than REPORT_CHUNK_SIZE ({size})")
+    if not strategy:
+        raise ValueError("REPORT_CHUNK_STRATEGY must not be empty")
+
+
 def _claim_check_mode(value: str) -> str:
     """off, warn, strip or block; anything else is "off" (and says so in the log), never a crash."""
     mode = value.strip().lower()
@@ -136,7 +148,7 @@ def load_settings() -> Settings:
     """Build a fresh Settings object from the current environment."""
     # The chatbot keeps its files apart from the research agent's (data/chroma, data/page_cache, ...): data/chatbot.
     data_dir = _env_path("CHATBOT_DATA_DIR", PROJECT_ROOT / "data" / "chatbot")
-    return Settings(
+    settings = Settings(
         data_dir=data_dir,
         sessions_dir=_env_path("SESSIONS_DIR", data_dir / "sessions"),
         documents_dir=_env_path("DOCUMENTS_DIR", data_dir / "documents"),
@@ -177,6 +189,8 @@ def load_settings() -> Settings:
         report_chunk_size=_env_int("REPORT_CHUNK_SIZE", 800),
         report_chunk_overlap=_env_int("REPORT_CHUNK_OVERLAP", 100),
     )
+    _check_report_chunks(settings.report_chunk_strategy, settings.report_chunk_size, settings.report_chunk_overlap)
+    return settings
 
 
 @lru_cache(maxsize=1)

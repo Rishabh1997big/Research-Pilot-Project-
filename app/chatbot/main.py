@@ -26,6 +26,19 @@ from app.chatbot.storage.json_store import SessionStore
 logger = logging.getLogger(__name__)
 
 
+def _log_effective_settings(settings: Settings) -> None:
+    """One line with the switches that decide how report chats behave, so a wrong .env is visible in the log."""
+    logger.info(
+        "Chatbot settings: router=%s guardrail=%s claim_check=%s query_rewrite=%s hybrid=%s rerank=%s warmup=%s "
+        "vector_store=%s data=%s",
+        settings.graph_router, settings.guardrail, settings.report_claim_check, settings.query_rewrite,
+        settings.hybrid_search, bool(settings.rerank_model.strip()), settings.warmup, settings.vector_store,
+        settings.data_dir,
+    )  # fmt: skip
+    if not settings.graph_router:
+        logger.warning("GRAPH_ROUTER is off: report chats cannot give the guaranteed 'not in the report' reply")
+
+
 def mount_chatbot(app: FastAPI, settings: Settings | None = None, *, share_components: bool = True) -> FastAPI:
     """Attach the chatbot to `app`: state first, then the routers. Returns `app`."""
     settings = settings or get_settings()
@@ -37,6 +50,7 @@ def mount_chatbot(app: FastAPI, settings: Settings | None = None, *, share_compo
     app.state.components = None  # built lazily by app.chatbot.deps.get_components
     app.state.share_components = share_components  # True in the real app: one set of components for the whole process
     app.state.tracing_enabled = configure_tracing()
+    _log_effective_settings(settings)
     for router in (sessions.router, chat.router, documents.router, reports.router):
         app.include_router(router, dependencies=[Depends(require_api_key)])
     return app
