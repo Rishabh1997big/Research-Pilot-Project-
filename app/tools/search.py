@@ -1,0 +1,329 @@
+"""RA3 (tracker T04): web search providers, canonical URLs, filtering and per-run search budgets.
+
+    from app.tools.search import default_search_provider, search_many
+
+    provider = default_search_provider()       # SEARCH_PROVIDER first, the other one as fallback when configured
+    hits = search_many(provider, queries, config, counters, budget=budget, cache=cache, recent=False)
+
+Providers follow the SearchProvider protocol (spec 3.5): search(query, max_results, recent) returns SearchHit
+objects, [] for "no results", and raises SearchUnavailable only after its own retries (3 attempts, waits of 1, 2 and
+4 seconds with 20% jitter). FallbackSearch tries the next provider on SearchUnavailable.
+
+What we learnt in testing (T04): DuckDuckGo alone returned nothing (HTTP 202), other engines answered 403 or timed
+out, and one ddgs query took 10 to 50 seconds; Tavily answered in about 3 seconds. So ddgs uses its "auto" backend
+and sends one request at a time with a gap, also when parallel sections search at once.
+
+search_many() runs a section's queries one after another, counts each real search against max_total_searches
+(cache hits are free), keeps results in the disk cache keyed by (provider, query, recent), and merges the hits with
+filter_hits(): one hit per canonical URL, http(s) only, no social media or non-text files, at most
+max_urls_per_domain_section hits per site, best ranked first.
+"""
+
+from __future__ import annotations
+
+import logging
+import random
+import re
+import threading
+import time
+from collections import Counter
+from collections.abc import Callable, Iterable, Iterator, MutableMapping
+from contextlib import contextmanager
+from typing import Any, Protocol
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+import httpx
+
+from app.agents.research.budgets import RunBudget
+from app.agents.research.config import ResearchConfig
+from app.agents.research.errors import SearchUnavailable
+from app.agents.research.schemas import SearchHit
+from app.config import Settings, settings
+from app.tools.cache import DiskCache
+
+logger = logging.getLogger(__name__)
+
+TIMEOUT_SECONDS = 10
+RETRY_WAITS = (1.0, 2.0, 4.0)
+JITTER = 0.2
+DDGS_GAP_SECONDS = 1.0
+TAVILY_URL = "https://api.tavily.com/search"
+
+# Not citable evidence: social media, video, and the search provider's own pages (in testing Tavily returned its
+# company-database page for an unrelated firm). An entry with a "/" blocks only that path prefix.
+BLOCKED_DOMAINS = (
+    "facebook.com",
+    "instagram.com",
+    "x.com",
+    "twitter.com",
+    "pinterest.com",
+    "tiktok.com",
+    "linkedin.com",
+    "youtube.com",
+    "youtu.be",
+    "reddit.com/login",
+    "tavily.com",
+)
+BLOCKED_EXTENSIONS = (".jpg", ".jpeg", ".png", ".gif", ".zip", ".mp4", ".mp3", ".exe")
+TRACKING_PARAMS = {"gclid", "fbclid", "ref", "ref_src", "igshid", "msclkid"}  # plus utm_* and mc_*
+WORD = re.compile(r"[a-z0-9]+")
+
+
+class SearchProvider(Protocol):
+    name: str
+
+    def search(self, query: str, max_results: int, recent: bool = False) -> list[SearchHit]: ...
+
+
+# ---- URLs ----
+
+
+def canonical_url(url: str) -> str:
+    """One spelling per page: lower-case scheme and host, no "www.", no fragment, no tracking parameters, sorted
+    parameters, no trailing slash except on the root."""
+    parts = urlsplit(url.strip())
+    scheme = parts.scheme.lower()
+    host = (parts.hostname or "").lower().removeprefix("www.")
+    default_port = {"http": 80, "https": 443}.get(scheme)
+    port = f":{parts.port}" if parts.port and parts.port != default_port else ""
+    params = sorted(
+        (name, value)
+        for name, value in parse_qsl(parts.query, keep_blank_values=True)
+        if not _is_tracking(name.lower())
+    )
+    path = parts.path or "/"
+    if path != "/":
+        path = path.rstrip("/") or "/"
+    return urlunsplit((scheme, f"{host}{port}", path, urlencode(params), ""))
+
+
+def domain_of(url: str) -> str:
+    return (urlsplit(url.strip()).hostname or "").lower().removeprefix("www.")
+
+
+def _is_tracking(name: str) -> bool:
+    return name.startswith(("utm_", "mc_")) or name in TRACKING_PARAMS
+
+
+def is_blocked(url: str) -> bool:
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower().removeprefix("www.")
+    path = parts.path.lower()
+    for entry in BLOCKED_DOMAINS:
+        domain, _, prefix = entry.partition("/")
+        if host == domain or host.endswith(f".{domain}"):
+            if not prefix or path.startswith(f"/{prefix}"):
+                return True
+    return path.endswith(BLOCKED_EXTENSIONS)
+
+
+def filter_hits(hits: Iterable[SearchHit], config: ResearchConfig, query: str = "") -> list[SearchHit]:
+    """Deduplicated, allowed hits, best first: by original rank, then by how many query words the title and snippet
+    share; at most max_urls_per_domain_section per site."""
+    query_words = set(WORD.findall(query.lower()))
+    candidates: dict[str, SearchHit] = {}
+    for hit in hits:
+        url = hit.url.strip()
+        if urlsplit(url).scheme.lower() not in ("http", "https") or is_blocked(url):
+            continue
+        key = canonical_url(url)
+        if key not in candidates or hit.rank < candidates[key].rank:
+            candidates[key] = hit
+
+    def overlap(hit: SearchHit) -> int:
+        return len(query_words & set(WORD.findall(f"{hit.title} {hit.snippet}".lower())))
+
+    ranked = sorted(candidates.values(), key=lambda h: (h.rank, -overlap(h)))
+    per_domain: Counter[str] = Counter()
+    kept: list[SearchHit] = []
+    for hit in ranked:
+        domain = domain_of(hit.url)
+        if per_domain[domain] < config.max_urls_per_domain_section:
+            per_domain[domain] += 1
+            kept.append(hit)
+    return kept
+
+
+# ---- running a section's queries ----
+
+
+def search_many(
+    provider: SearchProvider,
+    queries: Iterable[str],
+    config: ResearchConfig,
+    counters: MutableMapping[str, float] | None = None,
+    *,
+    budget: RunBudget | None = None,
+    cache: DiskCache | None = None,
+    recent: bool = False,
+) -> list[SearchHit]:
+    """Search the queries one after another and merge the hits with filter_hits().
+
+    A query the provider cannot answer is skipped; SearchUnavailable is raised only when every query failed.
+    BudgetExceeded is raised before a search that would pass max_total_searches."""
+    counters = counters if counters is not None else {}
+    unique = list(dict.fromkeys(q.strip() for q in queries if q.strip()))
+    found: list[SearchHit] = []
+    failed = 0
+    for query in unique:
+        key = f"search|{provider.name}|{int(recent)}|{config.results_per_query}|{query.lower()}"
+        cached = cache.get(key) if cache is not None else None
+        if cached is not None:
+            found += [SearchHit.model_validate(h) for h in cached]
+            continue
+        if budget is not None:
+            budget.spend("searches")
+        counters["searches"] = counters.get("searches", 0) + 1
+        try:
+            hits = provider.search(query, config.results_per_query, recent=recent)
+        except SearchUnavailable:
+            logger.warning("Search failed for %r on %s", query, provider.name)
+            failed += 1
+            continue
+        if cache is not None and hits:
+            cache.put(key, [h.model_dump() for h in hits])
+        found += hits
+    if unique and failed == len(unique):
+        raise SearchUnavailable()
+    return filter_hits(found, config, " ".join(unique))
+
+
+# ---- providers ----
+
+
+class _RetryingProvider:
+    """Retries rate limits, timeouts and transient errors, then raises SearchUnavailable."""
+
+    name = "base"
+
+    def __init__(self, sleep: Callable[[float], None] = time.sleep, rng: Callable[[], float] = random.random) -> None:
+        self._sleep = sleep
+        self._rng = rng
+
+    def search(self, query: str, max_results: int, recent: bool = False) -> list[SearchHit]:
+        query = " ".join(query.split())
+        if not query:
+            return []
+        error: Exception | None = None
+        for attempt, wait in enumerate(RETRY_WAITS):
+            try:
+                return self._search_once(query, max_results, recent)
+            except SearchUnavailable:
+                raise
+            except Exception as exc:  # rate limits, timeouts, HTTP and transport errors
+                error = exc
+                if attempt < len(RETRY_WAITS) - 1:
+                    self._sleep(wait * (1 + JITTER * (2 * self._rng() - 1)))
+        logger.warning("%s failed %d times on %r (%s)", self.name, len(RETRY_WAITS), query, type(error).__name__)
+        raise SearchUnavailable() from error
+
+    def _search_once(self, query: str, max_results: int, recent: bool) -> list[SearchHit]:
+        raise NotImplementedError
+
+
+class DdgsSearch(_RetryingProvider):
+    """DuckDuckGo search through the ddgs package (free, no key)."""
+
+    name = "ddgs"
+
+    def __init__(self, client_factory: Callable[[], Any] | None = None, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._client_factory = client_factory
+
+    def _client(self) -> Any:
+        if self._client_factory is not None:
+            return self._client_factory()
+        from ddgs import DDGS
+
+        return DDGS(timeout=TIMEOUT_SECONDS)
+
+    def _search_once(self, query: str, max_results: int, recent: bool) -> list[SearchHit]:
+        try:
+            with _one_ddgs_request_at_a_time():
+                raw = self._client().text(
+                    query, max_results=max_results, timelimit="y" if recent else None, backend="auto"
+                )
+        except Exception as exc:
+            if "no results" in str(exc).lower():
+                return []  # zero results is an answer, not an error
+            raise
+        return [
+            SearchHit(url=item["href"], title=item.get("title") or "", snippet=item.get("body") or "", rank=rank)
+            for rank, item in enumerate((i for i in raw or [] if i.get("href")), start=1)
+        ]
+
+
+class TavilySearch(_RetryingProvider):
+    """Tavily's search API (needs TAVILY_API_KEY)."""
+
+    name = "tavily"
+
+    def __init__(self, api_key: str, client: httpx.Client | None = None, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._api_key = api_key
+        self._client = client
+
+    def _search_once(self, query: str, max_results: int, recent: bool) -> list[SearchHit]:
+        payload: dict[str, Any] = {"query": query, "max_results": max_results, "search_depth": "basic"}
+        if recent:
+            payload["time_range"] = "year"
+        headers = {"Authorization": f"Bearer {self._api_key}"}
+        if self._client is not None:
+            response = self._client.post(TAVILY_URL, headers=headers, json=payload, timeout=TIMEOUT_SECONDS)
+        else:
+            response = httpx.post(TAVILY_URL, headers=headers, json=payload, timeout=TIMEOUT_SECONDS)
+        response.raise_for_status()
+        items = [i for i in response.json().get("results") or [] if i.get("url")]
+        return [
+            SearchHit(url=i["url"], title=i.get("title") or "", snippet=i.get("content") or "", rank=rank)
+            for rank, i in enumerate(items, start=1)
+        ]
+
+
+class FallbackSearch:
+    """Tries the providers in order; the next one is used only when one raises SearchUnavailable."""
+
+    def __init__(self, providers: list[SearchProvider]) -> None:
+        if not providers:
+            raise ValueError("FallbackSearch needs at least one provider")
+        self.providers = providers
+        self.name = "+".join(p.name for p in providers)
+
+    def search(self, query: str, max_results: int, recent: bool = False) -> list[SearchHit]:
+        for position, provider in enumerate(self.providers):
+            try:
+                return provider.search(query, max_results, recent=recent)
+            except SearchUnavailable:
+                if position + 1 < len(self.providers):
+                    logger.warning("%s unavailable; using %s", provider.name, self.providers[position + 1].name)
+        raise SearchUnavailable()
+
+
+def default_search_provider(cfg: Settings | None = None) -> SearchProvider:
+    """SEARCH_PROVIDER first; the other provider as fallback when it can be used (Tavily needs TAVILY_API_KEY)."""
+    cfg = cfg or settings
+    key = cfg.tavily_api_key.strip()
+    ddgs: SearchProvider = DdgsSearch()
+    tavily: SearchProvider | None = TavilySearch(key) if key else None
+    if cfg.search_provider == "tavily":
+        if tavily is None:
+            raise ValueError("SEARCH_PROVIDER is tavily, but TAVILY_API_KEY is empty in .env")
+        return FallbackSearch([tavily, ddgs])
+    return FallbackSearch([ddgs, tavily]) if tavily else FallbackSearch([ddgs])
+
+
+_ddgs_lock = threading.Lock()
+_ddgs_last_at = 0.0
+
+
+@contextmanager
+def _one_ddgs_request_at_a_time() -> Iterator[None]:
+    global _ddgs_last_at
+    with _ddgs_lock:
+        wait = _ddgs_last_at + DDGS_GAP_SECONDS - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            yield
+        finally:
+            _ddgs_last_at = time.monotonic()
