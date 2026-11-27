@@ -65,22 +65,27 @@ Latency (`scripts/measure_latency.py`, real embeddings and reranker, no AI call)
 45 ms, p95 about 64 ms. The AI call comes on top.
 
 Evaluation (`scripts/eval_report_chat.py`, stand-in model, 45 questions on 4 reports, defaults): wrong refusals 0.00, retrieval hit rate 1.00, facts in the
-excerpts 1.00, zero errors. Refusal recall 0.50 counts only refusals decided before the model: questions the report simply lacks an answer to are refused by the
+excerpts 1.00, zero errors. Refusal recall 0.43 counts only refusals decided before the model: questions the report simply lacks an answer to are refused by the
 real model, so that number needs `--real-llm`. Run it once keys exist: `uv run python scripts/eval_report_chat.py --real-llm --max-calls 60`.
 
 Retrieval sweep (`scripts/tune_retrieval.py`, one setting changed at a time, same 45 questions):
 
 | Setting | Values tried | Result |
 | --- | --- | --- |
-| `REPORT_CHUNK_SIZE` | 500 / **800** / 1200 | 500 refuses less (0.43 vs 0.50); 1200 loses a fact in the answer (0.94). Keep 800 |
+| `REPORT_CHUNK_SIZE` | 500 / **800** / 1200 | 1200 loses a fact in the answer (0.94); 500 is no better than 800 and slower (p50 39 ms vs 28 ms). Keep 800 |
 | `REPORT_CHUNK_OVERLAP` | 50 / **100** / 200 | No difference on these reports. Keep 100 |
 | `RERANK_KEEP` | 2 / **3** / 4 / 5 | No difference in hits (all 1.00). Keep 3: fewest tokens |
-| `RERANK_MODEL` | reranker / off | Off: refusal recall drops from 0.50 to 0.29 for 13 ms less. Keep it on |
+| `RERANK_MODEL` | reranker / off | Off: refusal recall drops from 0.43 to 0.29 for 13 ms less. Keep it on |
 | `HYBRID_SEARCH` | on / off | No difference on these small reports. Keep on (exact numbers and names help on long reports) |
-| `RERANK_MIN_SCORE` | 0 / **0.0005** / 0.005 / 0.02 / 0.05 | Refusal recall 0.29 / 0.50 / 0.79 / 0.79 / 0.86; the first wrongly refused question appears at 0.005 (one deliberately tricky two-number question), hit rate 0.97 |
+| `RERANK_MIN_SCORE` | 0 / **0.0005** / 0.005 / 0.02 / 0.05 | Refusal recall 0.29 / 0.43 / 0.64 / 0.71 / 0.71. No wrong refusals up to 0.02; at 0.05 one answerable question is refused (hit rate 0.97) |
 
-Decision: defaults stay. A higher floor (0.005 to 0.02) would refuse more unanswerable questions before the model, at the price of rare wrong refusals; with one
-real report so far that is not safe to pick. Re-run the sweep with `--real-llm` on at least 5 real reports (RAGBOT T17), then set `RERANK_MIN_SCORE`.
+One change came out of the tuning work itself: the reranker now reads a report chunk with its section title in front, like the embedder
+(`rerank_text` in `vectordb/reranker.py`). Without it, questions that match a section by topic but not by its exact words scored below the floor and were
+refused wrongly (5 failures in the real-stack smoke test on two invented samples, all fixed), and a floor of 0.005 cost one wrong refusal; with it 0.005 and
+0.02 cost none.
+
+Decision: defaults stay for now. A floor of 0.005 is the recommended candidate (refusal recall 0.43 to 0.64 with no wrong refusals, and 10 times below the value
+that starts to hurt), but only one real report exists so far. Re-run the sweep with `--real-llm` on at least 5 real reports (RAGBOT T17), then set `RERANK_MIN_SCORE`.
 
 Soak (`scripts/soak_report_chat.py`): 45 questions x 3 rounds, 4 threads, a background thread re-saving a report 41 times meanwhile: 0 errors, no source from another
 report, identical refusal decisions in every round; p50 227 ms and p95 320 ms under that load.

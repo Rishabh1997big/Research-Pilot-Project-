@@ -61,6 +61,15 @@ class CrossEncoderReranker:
         return [float(s) for s in scores]
 
 
+def rerank_text(chunk: Any) -> str:
+    """What the reranker reads for a chunk. A report chunk is read with its section title in front, exactly as the
+    embedder saw it ("Market size: ..."): the title often carries the topic the body only implies, and without it
+    a question about that topic can score below the relevance floor and be refused wrongly.
+    Other chunks: just the text."""
+    title = (getattr(chunk, "metadata", None) or {}).get("section_title")
+    return f"{title}: {chunk.text}" if isinstance(title, str) and title.strip() else str(chunk.text)
+
+
 class RerankingRetriever:
     """Wraps a retriever: asks it for `candidates` chunks, reranks them and returns the best `keep`.
 
@@ -92,7 +101,7 @@ class RerankingRetriever:
         run = get_current_run_tree()
         if run is not None:
             run.add_metadata({"ls_model_name": getattr(self.reranker, "model_name", type(self.reranker).__name__)})
-        scores = self.reranker.score(question, [hit.chunk.text for hit in hits])
+        scores = self.reranker.score(question, [rerank_text(hit.chunk) for hit in hits])
         ranked = sorted(zip(scores, hits, strict=True), key=lambda pair: pair[0], reverse=True)
         chosen = [RetrievedChunk(chunk=hit.chunk, score=score) for score, hit in ranked]
         if chosen[0].score < self.min_score:

@@ -14,14 +14,15 @@ not checked by a person.
 | `samples/research_normal.json` | research agent | a verified report: 3 sections, 9 cited sources |
 | `samples/research_no_info_section.json` | research agent | a section with no evidence: the fixed no-info text, no citations |
 | `samples/research_broken_source.json` | research agent | a cited page that died before verification: removed from the citations, listed in `removed_sources` |
-| (to add) 1 source only, 25 sources | ragbot | edge cases the chatbot must ingest |
+| `samples/edge_one_source.json` | ragbot | one source cited by every section (invented, made by `scripts/make_edge_samples.py`) |
+| `samples/edge_25_sources.json` | ragbot | 25 sources, 5 each per section: the citation numbers run to 25 (same script) |
 
 Every file here is checked by `tests/test_contract_research_to_kb.py`:
 1. `validate_report_json(sample) == []` (the research agent's contract checker).
 2. The sample validates as the chatbot's `Report` model and `ingest_report` stores chunks with the right section and
    URL metadata.
 3. A question about a section is answered from that section, and a must-refuse question gets "not in the report"
-   (skipped until the chatbot, T14 and T19, exists).
+   (now runs against the chatbot for every sample).
 
 The research samples are generated from deterministic fake runs:
 
