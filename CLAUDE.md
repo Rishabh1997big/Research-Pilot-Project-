@@ -1,7 +1,7 @@
 # ResearchPilot: guide for Claude Code and new developers
 
 A multi-agent research assistant: topic -> outline (human approves) -> cited report -> analysis -> chat with the report -> evaluation.
-Read `README.md` for setup and `docs/INTEGRATION.md` for how the two halves were combined and what is still open.
+Read `README.md` for setup (and `docs/EASY_GUIDE.md` for the whole flow in plain words) and `docs/INTEGRATION.md` for how the two halves were combined and what is still open.
 
 ## Layout
 
