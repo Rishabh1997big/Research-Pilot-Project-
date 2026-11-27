@@ -27,6 +27,7 @@ import json
 import re
 import statistics
 import time
+import unicodedata
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -142,10 +143,20 @@ def load_questions(path: Path, report: dict[str, Any] | None = None) -> list[Que
     return questions
 
 
+SOFT_REFUSAL = "no reliable information"  # the report's own fixed text for a section that could not be written
+SOFT_REFUSAL_MAX_CHARS = 300  # a real refusal is a sentence; a long answer that merely quotes that text is an answer
+
+
 def is_refusal(answer: str) -> bool:
-    """True for the fixed "not in the report" reply and for the guardrails' fixed blocks."""
+    """True for the fixed "not in the report" reply, the guardrails' fixed blocks, and an answer that says the section
+    has "no reliable information" in a short reply (a model passing on the report's own no-information text is a correct
+    refusal)."""
     text = answer.strip()
-    return text in REFUSAL_REPLIES or text.startswith(REFUSAL_PREFIXES)
+    return (
+        text in REFUSAL_REPLIES
+        or text.startswith(REFUSAL_PREFIXES)
+        or (len(text) <= SOFT_REFUSAL_MAX_CHARS and SOFT_REFUSAL in text.lower())
+    )
 
 
 def _section_of(chunk_id: str) -> str:
@@ -153,9 +164,20 @@ def _section_of(chunk_id: str) -> str:
     return parts[1] if len(parts) >= 3 else ""
 
 
+_THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}\b)")
+_DASHES = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2212": "-"})
+
+
+def _plain(text: str) -> str:
+    """Text as a person reads it: special spaces and hyphens become ordinary, thousands separators go (2,500,000 and
+    2500000 are the same number), case is ignored. Models often write "71 percent" with a non-breaking space."""
+    text = unicodedata.normalize("NFKC", text).translate(_DASHES)
+    return _THOUSANDS.sub("", " ".join(text.split())).lower()
+
+
 def _contains_all(text: str, facts: tuple[str, ...]) -> bool:
-    lowered = text.lower()
-    return all(fact.lower() in lowered for fact in facts)
+    haystack = _plain(text)
+    return all(_plain(fact) in haystack for fact in facts)
 
 
 def run_question(question: Question, report_id: str, components: Components, chunk_texts: dict[str, str]) -> Outcome:

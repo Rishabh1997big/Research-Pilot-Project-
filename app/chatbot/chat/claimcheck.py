@@ -53,9 +53,25 @@ def strip_markers(text: str) -> str:
     return _ANY_MARKER.sub("", text)
 
 
+_FULLWIDTH = str.maketrans({"【": "[", "】": "]", "［": "[", "］": "]", "〔": "[", "〕": "]"})
+_MARKER_GROUP = re.compile(r"\[E(\d+(?:\s*[,;]\s*E?\d+)+)\]")
+
+
+def normalize_markers(text: str) -> str:
+    """Models sometimes write citations in other shapes: 【E1】 or ［E1］ (full-width brackets) or [E1, E2]. Turn them
+    into the shape the rest of the code understands ([E1] and [E1][E2]); text without such markers is unchanged."""
+    text = text.translate(_FULLWIDTH)
+    return _MARKER_GROUP.sub(
+        lambda m: "".join(f"[E{n}]" for n in re.findall(r"\d+", m.group(1))),
+        text,
+    )
+
+
 def strip_invalid_citations(answer: str, excerpt_count: int) -> tuple[str, list[str]]:
     """Remove [E<n>] markers that point to an excerpt that was not sent (n is 0 or above `excerpt_count`).
+    Marker variants (full-width brackets, [E1, E2]) are normalised first.
     Returns the cleaned answer and the markers that were removed."""
+    answer = normalize_markers(answer)
     removed: list[str] = []
 
     def drop(match: re.Match[str]) -> str:

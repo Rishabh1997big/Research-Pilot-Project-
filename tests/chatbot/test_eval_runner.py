@@ -164,6 +164,9 @@ def test_empty_groups_give_none_never_a_made_up_number() -> None:
         (guardrails.SENSITIVE_BLOCKED_ANSWER.format(what="a card number"), True),
         ("The share was 38 percent [E1].", False),
         ("This is not in the report, but the survey found 38 percent.", False),
+        ("There is no reliable information for that section [E1].", True),
+        ("NO RELIABLE INFORMATION was found.", True),
+        ("Staff reported 38 percent. " + "More detail. " * 30 + "No reliable information found here.", False),
         ("", False),
     ],
 )
@@ -274,3 +277,24 @@ def test_an_unknown_report_is_an_error_outcome_not_a_crash(components: Component
         Question(id="q", type="answerable", question="x", expected_facts=("y",)), "../bad", components, {}
     )
     assert outcome.error is not None
+
+
+@pytest.mark.parametrize(
+    ("answer", "facts", "expected"),
+    [
+        ("71\u202fpercent of teams", ("71 percent",), True),  # narrow no-break space
+        ("71\u00a0percent of teams", ("71 percent",), True),
+        ("spent 2,500,000,000 dollars", ("2500000000",), True),
+        ("spent 2500000000 dollars", ("2,500,000,000",), True),
+        ("two\u2011wheelers", ("two-wheelers",), True),
+        ("VOLTRA Motors led", ("voltra",), True),
+        ("15,000 rupees", ("15,000",), True),
+        ("12,5 percent", ("125 percent",), False),  # a comma that is not a thousands separator is not removed
+        ("71 percent", ("72 percent",), False),
+        ("only one fact: 38 percent", ("38 percent", "4 percent"), False),
+    ],
+)
+def test_fact_matching_ignores_formatting_not_numbers(answer: str, facts: tuple[str, ...], expected: bool) -> None:
+    from eval.chatbot_runner import _contains_all
+
+    assert _contains_all(answer, facts) is expected
