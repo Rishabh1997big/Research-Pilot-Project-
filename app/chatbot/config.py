@@ -6,6 +6,7 @@ evaluator can point the app at temporary folders without touching your data.
 
 from __future__ import annotations
 
+import logging
 import os
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -39,6 +40,15 @@ def _env_bool(name: str, default: bool) -> bool:
 def _env_int(name: str, default: int) -> int:
     value = os.getenv(name)
     return int(value) if value else default
+
+
+def _claim_check_mode(value: str) -> str:
+    """off, warn, strip or block; anything else is "off" (and says so in the log), never a crash."""
+    mode = value.strip().lower()
+    if mode in ("off", "warn", "strip", "block"):
+        return mode
+    logging.getLogger(__name__).warning("REPORT_CLAIM_CHECK=%r is not off, warn, strip or block; using off", value)
+    return "off"
 
 
 @dataclass(frozen=True)
@@ -104,6 +114,8 @@ class Settings:
     reports_dir: Path | None = None
     # Load the models in the background at start-up (T13). CHATBOT_WARMUP=false switches it off (tests do).
     warmup: bool = True
+    # Report chats: ask the AI to check each answer sentence against its excerpts (T9): off, warn, strip or block.
+    report_claim_check: str = "off"
     # How report sections are cut (T5). "recursive" cuts at paragraph, then line, then SENTENCE, then word, so a fact
     # stays with its [n] marker ("paragraph" would cut long paragraphs mid-sentence). Recursive ignores the overlap.
     report_chunk_strategy: str = "recursive"
@@ -160,6 +172,7 @@ def load_settings() -> Settings:
         vector_store=os.getenv("VECTOR_STORE", "chroma"),
         reports_dir=_env_path("REPORTS_DIR", data_dir / "reports") if os.getenv("REPORTS_DIR") else None,
         warmup=_env_bool("CHATBOT_WARMUP", True),
+        report_claim_check=_claim_check_mode(os.getenv("REPORT_CLAIM_CHECK", "off")),
         report_chunk_strategy=os.getenv("REPORT_CHUNK_STRATEGY", "recursive").strip().lower(),
         report_chunk_size=_env_int("REPORT_CHUNK_SIZE", 800),
         report_chunk_overlap=_env_int("REPORT_CHUNK_OVERLAP", 100),

@@ -113,6 +113,8 @@ def build_components() -> Components:
         keep_snapshots=settings.checkpoint_keep == "all",
         # [Guardrails] Check document answers against the documents (GUARDRAIL in .env: off, warn or block).
         guardrail=settings.guardrail,
+        # [Claim check] Ask the AI if each sentence of a report answer is supported by its excerpts (off by default).
+        claim_check=settings.report_claim_check,
     )
     return Components(
         engine=engine or PlaceholderEngine(),

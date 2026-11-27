@@ -70,7 +70,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.store.base import BaseStore
 from langgraph.types import Command
 
-from app.chatbot.chat import approvals, guardrails, routing
+from app.chatbot.chat import approvals, claimcheck, guardrails, routing
 from app.chatbot.chat.checkpoints import forget, new_thread_id
 from app.chatbot.chat.llm import get_fallback_llm, get_llm
 from app.chatbot.chat.memory import ChatMemory, fold_into_memory, load_memory, render_memory, save_memory
@@ -348,6 +348,7 @@ class LangGraphEngine:
         keep_snapshots: bool = False,
         guardrail: str = "off",
         fallback_llm: BaseChatModel | None = None,
+        claim_check: str = "off",
     ) -> None:
         self.llm = llm
         self.retriever = retriever
@@ -362,7 +363,9 @@ class LangGraphEngine:
         self.checkpointer = checkpointer
         self.keep_snapshots = keep_snapshots
         self.guardrail = guardrail if guardrail in guardrails.MODES else "off"
-        self.guardrail_enabled = self.guardrail != "off"
+        self.claim_check = claim_check if claim_check in claimcheck.CLAIM_CHECK_MODES else "off"
+        # The step after the answer exists when either the word-and-number guardrail or the claim check is on.
+        self.guardrail_enabled = self.guardrail != "off" or self.claim_check != "off"
         self.store = store
         self.memory_summary = memory_summary
         self.memory_facts = memory_facts
@@ -422,40 +425,82 @@ class LangGraphEngine:
             builder.add_edge("generate", finish)
 
     def _guardrail_step(self, state: State) -> dict[str, Any]:
-        """Leave a supported answer alone; add a note to (warn) or replace (block) one the documents do not support."""
+        """After the answer is written: clean its citations and (optionally) check its claims (report chats), then apply
+        the word-and-number guardrail. Leaves a good answer alone; never raises."""
         try:
-            messages = state["messages"]
-            answer = messages[-1]
-            question_text = next((m.text for m in reversed(messages) if isinstance(m, HumanMessage)), "")
-            report_mode = bool(state.get("report_id"))  # report chats use the narrower T1 rules here too
-            refusal = guardrails.scope_violation(question_text, answer.text, state["context"], report_mode=report_mode)
-            if not refusal and (
-                guardrails.looks_like_injection(answer.text, report_mode=report_mode)
-                or (state["context"] and guardrails.is_generic_llm_reply(answer.text))
-            ):
-                refusal = guardrails.NOT_RELATED_ANSWER
-            if refusal:
-                logger.info("Guardrail: answer replaced, outside the documents and this chat")
-                return {"messages": [AIMessage(content=refusal, id=answer.id)], "sources": []}
-            if not state["context"]:
-                return {}
-            question_at = max((i for i, m in enumerate(messages) if isinstance(m, HumanMessage)), default=0)
-            if any(isinstance(m, ToolMessage) for m in messages[question_at:]):
-                return {}
-            material = [*state["context"], state.get("memory", "")]
-            material += [m.text for m in messages[:-1] if isinstance(m, HumanMessage | AIMessage)]
-            verdict = guardrails.check(answer.text, material)
-            if verdict.ok:
-                return {}
-            logger.info("Guardrail (%s): %s %s", self.guardrail, verdict.reason, verdict.numbers or verdict.sentences)
-            if self.guardrail == "block":
-                blocked = routing.not_found_answer(report_mode)
-                return {"messages": [AIMessage(content=blocked, id=answer.id)], "sources": []}
-            note = guardrails.warn_text(verdict)
-            return {"messages": [AIMessage(content=answer.text + note, id=answer.id)]}
+            answer = state["messages"][-1]
+            text, drop_sources = self._check_report_answer(state, answer.text)
+            update: dict[str, Any] = {}
+            if self.guardrail != "off":
+                update = self._cheap_guardrail(state, text)
+            if update:
+                return update  # a refusal, a block, or the answer with a warning note (built on the cleaned text)
+            if text != answer.text:
+                changed: dict[str, Any] = {"messages": [AIMessage(content=text, id=answer.id)]}
+                if drop_sources:
+                    changed["sources"] = []
+                return changed
+            return {}
         except Exception:
             logger.exception("Guardrail check failed; showing the answer unchanged")
             return {}
+
+    def _check_report_answer(self, state: State, text: str) -> tuple[str, bool]:
+        """Report chats only: remove citations of excerpts that were never sent, then run the claim check if it is on.
+        Returns the new answer text and whether its sources must be dropped (the answer became "not in the report")."""
+        report_mode = bool(state.get("report_id"))
+        context = state["context"]
+        if not report_mode or not context:
+            return text, False
+        text, removed = claimcheck.strip_invalid_citations(text, len(context))
+        if removed:
+            logger.info("Removed citations of excerpts that were not sent: %s", ", ".join(removed))
+        messages = state["messages"]
+        question_at = max((i for i, m in enumerate(messages) if isinstance(m, HumanMessage)), default=0)
+        used_a_tool = any(isinstance(m, ToolMessage) for m in messages[question_at:])
+        if (
+            self.claim_check == "off"
+            or used_a_tool
+            or len(text) < claimcheck.MIN_ANSWER_CHARS
+            or text == routing.REPORT_NOT_FOUND_ANSWER
+        ):
+            return text, False
+        unsupported = claimcheck.check_claims(self.llm, text, context)
+        checked = claimcheck.apply_claim_check(self.claim_check, text, unsupported, routing.REPORT_NOT_FOUND_ANSWER)
+        if unsupported:
+            logger.info("Claim check (%s): %d unsupported sentence(s)", self.claim_check, len(unsupported))
+        return checked, checked == routing.REPORT_NOT_FOUND_ANSWER
+
+    def _cheap_guardrail(self, state: State, text: str) -> dict[str, Any]:
+        """The free checks (no AI call): scope, injection, and numbers/words that are not in the passages. Returns the
+        replacement update, or {} when the answer is fine."""
+        messages = state["messages"]
+        answer = messages[-1]
+        question_text = next((m.text for m in reversed(messages) if isinstance(m, HumanMessage)), "")
+        report_mode = bool(state.get("report_id"))  # report chats use the narrower T1 rules here too
+        refusal = guardrails.scope_violation(question_text, text, state["context"], report_mode=report_mode)
+        if not refusal and (
+            guardrails.looks_like_injection(text, report_mode=report_mode)
+            or (state["context"] and guardrails.is_generic_llm_reply(text))
+        ):
+            refusal = guardrails.NOT_RELATED_ANSWER
+        if refusal:
+            logger.info("Guardrail: answer replaced, outside the documents and this chat")
+            return {"messages": [AIMessage(content=refusal, id=answer.id)], "sources": []}
+        if not state["context"]:
+            return {}
+        question_at = max((i for i, m in enumerate(messages) if isinstance(m, HumanMessage)), default=0)
+        if any(isinstance(m, ToolMessage) for m in messages[question_at:]):
+            return {}
+        material = [*state["context"], state.get("memory", "")]
+        material += [m.text for m in messages[:-1] if isinstance(m, HumanMessage | AIMessage)]
+        verdict = guardrails.check(claimcheck.strip_markers(text) if report_mode else text, material)
+        if verdict.ok:
+            return {}
+        logger.info("Guardrail (%s): %s %s", self.guardrail, verdict.reason, verdict.numbers or verdict.sentences)
+        if self.guardrail == "block":
+            return {"messages": [AIMessage(content=routing.not_found_answer(report_mode), id=answer.id)], "sources": []}
+        return {"messages": [AIMessage(content=text + guardrails.warn_text(verdict), id=answer.id)]}
 
     def _wire_entry(self, builder: Any, retrieve: Any) -> None:
         after_search = "memory" if self.memory_enabled else "generate"
@@ -659,6 +704,7 @@ def get_engine(
     keep_snapshots: bool = False,
     guardrail: str = "off",
     fallback_llm: BaseChatModel | None = None,
+    claim_check: str = "off",
 ) -> ChatEngine:
     """Build the chat engine.
 
@@ -709,4 +755,5 @@ def get_engine(
         keep_snapshots=keep_snapshots,
         guardrail=guardrail,
         fallback_llm=fallback_llm,
+        claim_check=claim_check,
     )
