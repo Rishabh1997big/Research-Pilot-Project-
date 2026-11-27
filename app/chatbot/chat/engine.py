@@ -52,6 +52,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 from collections.abc import Iterator
 from typing import Annotated, Any, Protocol, TypedDict, cast
 
@@ -73,6 +74,7 @@ from app.chatbot.chat.checkpoints import forget, new_thread_id
 from app.chatbot.chat.llm import get_llm
 from app.chatbot.chat.memory import ChatMemory, fold_into_memory, load_memory, render_memory, save_memory
 from app.chatbot.config import get_settings
+from app.chatbot.errors import RetrievalError
 from app.chatbot.models import EngineResult, Message, PendingApproval, RetrievedChunk, Source
 from app.chatbot.vectordb.retriever import Retriever
 
@@ -118,6 +120,20 @@ def _report_excerpt(number: int, chunk: Any) -> str:
     urls = chunk.metadata.get("source_urls") or []
     cited = "; ".join(f"{title} ({url})" for title, url in zip(titles, urls, strict=False)) or "none"
     return f"[E{number}] {chunk.source} | Sources: {cited}\n{_REPORT_MARKER.sub('', chunk.text)}"
+
+
+def _search(retriever: Retriever, query: str, report_id: str) -> list[RetrievedChunk]:
+    """The search step. A report chat searches ONLY its report (T7); the filter is passed only when there is one (rule
+    R2). Any failure (embedding model, vector store, reranker) becomes a RetrievalError: a friendly E_RETRIEVAL."""
+    started = time.perf_counter()
+    try:
+        hits = (
+            retriever.retrieve(query, filters={"report_id": report_id}) if report_id else retriever.retrieve(query)
+        )
+    except Exception as exc:
+        raise RetrievalError(f"{type(exc).__name__} while searching") from exc
+    logger.info("search: %d ms, %d chunks", (time.perf_counter() - started) * 1000, len(hits))
+    return hits
 
 
 def _report_context(hits: list[RetrievedChunk]) -> dict[str, Any]:
@@ -442,10 +458,7 @@ class LangGraphEngine:
                 query = _rewrite_query(self.llm, state["messages"])
             else:
                 query = state["messages"][-1].text
-            if report_id:  # T7: search ONLY the chat's report; the filter is passed only when there is one (R2)
-                hits = self.retriever.retrieve(query, filters={"report_id": report_id})
-            else:
-                hits = self.retriever.retrieve(query)
+            hits = _search(self.retriever, query, report_id)
             hits = _filter_hits(hits, self.min_score, self.score_margin)
             if report_id:
                 return _report_context(hits)
@@ -472,7 +485,9 @@ class LangGraphEngine:
             if messages and isinstance(messages[0], SystemMessage):
                 messages[0] = SystemMessage(content=_with_context(str(messages[0].content), state))
             messages = messages[:1] + _trim_history(messages[1:], self.history_max_tokens)
+            started = time.perf_counter()
             reply = self.model.invoke(messages)
+            logger.info("answer: %d ms", (time.perf_counter() - started) * 1000)
             return {"messages": [reply]}
 
         builder = StateGraph(State)

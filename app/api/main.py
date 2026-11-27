@@ -23,11 +23,12 @@ from app.agents.research.errors import (
 )
 from app.api.research import router as research_router
 from app.chatbot.main import mount_chatbot
+from app.chatbot.warmup import chatbot_lifespan
 from app.config import settings
 
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="ResearchPilot API", version="0.1.0")
+app = FastAPI(title="ResearchPilot API", version="0.1.0", lifespan=chatbot_lifespan)
 app.include_router(research_router)
 mount_chatbot(app)  # chat sessions, report chat, company documents and /api/reports (the report knowledge base)
 

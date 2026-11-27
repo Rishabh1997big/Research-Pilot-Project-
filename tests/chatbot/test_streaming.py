@@ -76,7 +76,9 @@ def test_engine_error_becomes_a_saved_error_message(client: TestClient) -> None:
     _use_engine(client, Broken())
     sid = _new_session(client)
     events = _events(client.post(f"/api/sessions/{sid}/messages/stream", json={"content": "hi"}).text)
-    assert events[-1]["type"] == "done" and "Engine error: RuntimeError: boom" in events[-1]["message"]["content"]
+    content = events[-1]["message"]["content"]
+    assert events[-1]["type"] == "done" and "code E_INTERNAL" in content and "ref " in content
+    assert "RuntimeError" not in content and "boom" not in content, "no exception name or text reaches the chat"
     assert len(client.get(f"/api/sessions/{sid}").json()["messages"]) == 2
 
 

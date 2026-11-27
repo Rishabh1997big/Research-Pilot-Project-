@@ -331,11 +331,10 @@ def test_api_if_the_final_answer_fails_nothing_is_saved_and_the_user_is_told_to_
     sid = _session(client)
     approval_id = client.post(f"/api/sessions/{sid}/messages", json={"content": ASK}).json()["pending"]["approval_id"]
     failed = client.post(f"/api/sessions/{sid}/approvals/{approval_id}", json={"approved": True})
-    assert (
-        failed.status_code == 502
-        and "down" in failed.json()["detail"]
-        and "ask the question again" in failed.json()["detail"]
-    )
+    detail = failed.json()["detail"]  # T10: a code and a plain message, never the error text ("down")
+    assert failed.status_code == 502 and detail["code"].startswith("E_")
+    assert "ask the question again" in detail["message"] and "ref " in detail["message"]
+    assert "down" not in detail["message"].replace("download", "")
     assert _messages(client, sid) == []  # nothing saved
     assert client.get(f"/api/sessions/{sid}/approvals").json() == []  # the decision is used up
     assert client.post(f"/api/sessions/{sid}/approvals/{approval_id}", json={"approved": True}).status_code == 404

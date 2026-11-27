@@ -102,6 +102,8 @@ class Settings:
     allowed_upload_suffixes: tuple[str, ...] = field(default=SUPPORTED_SUFFIXES)
     # --- ResearchPilot reports (RAGBOT_TASKS.md T2). None = <data_dir>/reports, so a temp data_dir isolates tests.
     reports_dir: Path | None = None
+    # Load the models in the background at start-up (T13). CHATBOT_WARMUP=false switches it off (tests do).
+    warmup: bool = True
     # How report sections are cut (T5). "recursive" cuts at paragraph, then line, then SENTENCE, then word, so a fact
     # stays with its [n] marker ("paragraph" would cut long paragraphs mid-sentence). Recursive ignores the overlap.
     report_chunk_strategy: str = "recursive"
@@ -157,6 +159,7 @@ def load_settings() -> Settings:
         embedding_model=os.getenv("EMBEDDING_MODEL", ""),
         vector_store=os.getenv("VECTOR_STORE", "chroma"),
         reports_dir=_env_path("REPORTS_DIR", data_dir / "reports") if os.getenv("REPORTS_DIR") else None,
+        warmup=_env_bool("CHATBOT_WARMUP", True),
         report_chunk_strategy=os.getenv("REPORT_CHUNK_STRATEGY", "recursive").strip().lower(),
         report_chunk_size=_env_int("REPORT_CHUNK_SIZE", 800),
         report_chunk_overlap=_env_int("REPORT_CHUNK_OVERLAP", 100),

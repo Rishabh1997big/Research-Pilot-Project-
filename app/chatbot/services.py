@@ -16,6 +16,7 @@ from app.chatbot.chat.engine import ChatEngine
 from app.chatbot.chat.memory import forget_memory
 from app.chatbot.config import Settings
 from app.chatbot.deps import Components
+from app.chatbot.errors import friendly_message, new_ref
 from app.chatbot.ingest.pipeline import ingest_file, load_document
 from app.chatbot.models import Message, PendingApproval
 from app.chatbot.storage.json_store import SessionStore
@@ -81,8 +82,9 @@ def run_chat_turn_outcome(store: SessionStore, engine: ChatEngine, session_id: s
         assistant_message = Message(role="assistant", content=result.answer, sources=result.sources)
         pending = getattr(result, "pending", None)
     except Exception as exc:
-        logger.exception("Engine failed for session %s", session_id)
-        assistant_message = Message(role="assistant", content=f"Engine error: {type(exc).__name__}: {exc}")
+        ref = new_ref()
+        logger.exception("Engine failed for session %s (ref %s)", session_id, ref)
+        assistant_message = Message(role="assistant", content=friendly_message(exc, ref))
     if pending is None:  # a paused answer is saved when it is decided, together with the question
         store.append_messages(session_id, user_message, assistant_message)
     return TurnOutcome(user_message, assistant_message, pending)
@@ -186,7 +188,9 @@ def _stream_turn(
                     yield event
         except Exception as exc:
             logger.exception("Engine failed for session %s", session_id)
-            assistant_message = Message(role="assistant", content=f"Engine error: {type(exc).__name__}: {exc}")
+            ref = new_ref()
+            logger.error("Engine failed for session %s (ref %s)", session_id, ref, exc_info=exc)
+            assistant_message = Message(role="assistant", content=friendly_message(exc, ref))
             yield {"type": "reset"}
         saved = True
         if pending is not None:

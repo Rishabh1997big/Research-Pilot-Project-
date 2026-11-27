@@ -9,7 +9,7 @@ os.environ["LANGSMITH_TRACING"] = "false"
 # switch an extra on themselves, with temporary folders (see tests/chatbot/conftest.py).
 for _name, _value in {
     "LANGCHAIN_TRACING_V2": "false", "CHECKPOINTING": "off", "MEMORY_SUMMARY": "false", "MEMORY_FACTS": "false",
-    "GRAPH_ROUTER": "false", "TOOL_APPROVAL": "", "GUARDRAIL": "off",
+    "GRAPH_ROUTER": "false", "TOOL_APPROVAL": "", "GUARDRAIL": "off", "CHATBOT_WARMUP": "false",
 }.items():
     os.environ[_name] = _value
 

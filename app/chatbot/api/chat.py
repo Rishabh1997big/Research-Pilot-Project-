@@ -12,6 +12,7 @@ Events on the stream:
 from __future__ import annotations
 
 import json
+import logging
 from collections.abc import Iterator
 from typing import Any
 
@@ -20,6 +21,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from app.chatbot.deps import Components, get_components, get_store
+from app.chatbot.errors import classify_exception, new_ref
 from app.chatbot.models import Message, PendingApproval
 from app.chatbot.services import (
     ApprovalNotFoundError,
@@ -31,6 +33,7 @@ from app.chatbot.services import (
 )
 from app.chatbot.storage.json_store import SessionNotFoundError, SessionStore
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/sessions", tags=["chat"])
 
 
@@ -111,7 +114,16 @@ def decide_approval(
             status.HTTP_404_NOT_FOUND, "Approval not found (it may already have been decided)"
         ) from None
     except Exception as exc:
-        detail = f"The answer could not be completed: {exc}. The decision was applied; please ask the question again."
+        ref = new_ref()
+        logger.exception("Approval %s of session %s could not be completed (ref %s)", approval_id, session_id, ref)
+        code, message = classify_exception(exc)
+        detail = {
+            "code": code,
+            "message": (
+                f"The answer could not be completed. {message} "
+                f"The decision was applied: please ask the question again (ref {ref})."
+            ),
+        }
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, detail) from None
     return ChatTurn(
         user_message=outcome.user_message, assistant_message=outcome.assistant_message, pending=outcome.pending
