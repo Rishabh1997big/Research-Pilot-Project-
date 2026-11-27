@@ -18,7 +18,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.chatbot.deps import Components, get_components, get_store
 from app.chatbot.errors import classify_exception, new_ref
@@ -40,6 +40,14 @@ router = APIRouter(prefix="/api/sessions", tags=["chat"])
 
 class SendMessage(BaseModel):
     content: str = Field(min_length=1, max_length=8000)
+
+    @field_validator("content")
+    @classmethod
+    def _not_blank(cls, value: str) -> str:
+        """A message of only spaces or line breaks is an empty message: refuse it (422) instead of saving it."""
+        if not value.strip():
+            raise ValueError("The message must not be empty")
+        return value
 
 
 class ChatTurn(BaseModel):
