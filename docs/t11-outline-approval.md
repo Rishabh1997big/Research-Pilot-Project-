@@ -1,5 +1,10 @@
 # T11: Outline approval (pause and resume the graph)
 
+> **Superseded (27 Nov 2026).** This is the first design note. The node is now `app/agents/research/nodes/outline_gate.py` and the graph is
+> `triage -> planner -> outline_gate -> dispatch -> section_worker -> compile ...`; the decision format is `{"action": "approve" | "revise" | "cancel", ...}`.
+> The module docstring of `outline_gate.py` and `docs/architecture.md` are current.
+
+
 **Goal (from the tracker):** pause the graph with `interrupt()` after planning, SQLite checkpointer, resume with the
 approved or edited outline. Reviewer Deepanshu, depends on T06 (done), start 30-11-26.
 

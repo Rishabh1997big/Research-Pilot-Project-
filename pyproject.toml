@@ -56,5 +56,14 @@ ignore = ["B008"]  # FastAPI uses Depends() in defaults by design
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
 ]
+
+[tool.coverage.run]
+source = ["app", "ui", "eval"]
+omit = ["app/chatbot/ingest/__main__.py"]  # a command-line wrapper; its logic is tested through the pipeline
+
+[tool.coverage.report]
+fail_under = 90  # run: uv run pytest --cov --cov-fail-under=90   (96% on 27 Nov 2026)
+show_missing = false
