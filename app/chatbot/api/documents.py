@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from app.chatbot.config import Settings
 from app.chatbot.deps import Components, get_components
+from app.chatbot.security import rate_limit
 from app.chatbot.services import UploadError, save_and_index_upload
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
@@ -30,7 +31,7 @@ def list_documents(settings: Settings = Depends(_settings)) -> list[str]:
     return sorted(p.name for p in settings.documents_dir.glob("*") if p.suffix.lower() in suffixes)
 
 
-@router.post("", response_model=UploadResponse, status_code=status.HTTP_201_CREATED)
+@router.post("", response_model=UploadResponse, status_code=status.HTTP_201_CREATED, dependencies=[Depends(rate_limit)])
 async def upload_document(
     file: UploadFile,
     settings: Settings = Depends(_settings),

@@ -13,13 +13,14 @@ from __future__ import annotations
 
 import logging
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 
 from app.chatbot.api import chat, documents, reports, sessions
 from app.chatbot.bridge import shared_registry
 from app.chatbot.config import Settings, get_settings
 from app.chatbot.kb.registry import ReportRegistry
 from app.chatbot.observability import configure_tracing
+from app.chatbot.security import require_api_key
 from app.chatbot.storage.json_store import SessionStore
 
 logger = logging.getLogger(__name__)
@@ -37,7 +38,7 @@ def mount_chatbot(app: FastAPI, settings: Settings | None = None, *, share_compo
     app.state.share_components = share_components  # True in the real app: one set of components for the whole process
     app.state.tracing_enabled = configure_tracing()
     for router in (sessions.router, chat.router, documents.router, reports.router):
-        app.include_router(router)
+        app.include_router(router, dependencies=[Depends(require_api_key)])
     return app
 
 

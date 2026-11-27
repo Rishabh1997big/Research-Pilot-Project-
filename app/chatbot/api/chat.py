@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 from app.chatbot.deps import Components, get_components, get_store
 from app.chatbot.errors import classify_exception, new_ref
 from app.chatbot.models import Message, PendingApproval
+from app.chatbot.security import rate_limit
 from app.chatbot.services import (
     ApprovalNotFoundError,
     list_approvals,
@@ -65,7 +66,7 @@ def _require_ready_report(store: SessionStore, components: Components, session_i
         raise HTTPException(status.HTTP_409_CONFLICT, detail)
 
 
-@router.post("/{session_id}/messages", response_model=ChatTurn)
+@router.post("/{session_id}/messages", response_model=ChatTurn, dependencies=[Depends(rate_limit)])
 def send_message(
     session_id: str,
     body: SendMessage,
@@ -135,7 +136,7 @@ def _sse(events: Iterator[dict[str, Any]]) -> Iterator[str]:
         yield f"data: {json.dumps(event)}\n\n"
 
 
-@router.post("/{session_id}/messages/stream")
+@router.post("/{session_id}/messages/stream", dependencies=[Depends(rate_limit)])
 def stream_message(
     session_id: str,
     body: SendMessage,

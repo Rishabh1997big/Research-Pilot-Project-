@@ -56,6 +56,7 @@ import time
 from collections.abc import Iterator
 from typing import Annotated, Any, Protocol, TypedDict, cast
 
+from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.messages.utils import count_tokens_approximately, trim_messages
@@ -71,7 +72,7 @@ from langgraph.types import Command
 
 from app.chatbot.chat import approvals, guardrails, routing
 from app.chatbot.chat.checkpoints import forget, new_thread_id
-from app.chatbot.chat.llm import get_llm
+from app.chatbot.chat.llm import get_fallback_llm, get_llm
 from app.chatbot.chat.memory import ChatMemory, fold_into_memory, load_memory, render_memory, save_memory
 from app.chatbot.config import get_settings
 from app.chatbot.errors import RetrievalError
@@ -120,6 +121,25 @@ def _report_excerpt(number: int, chunk: Any) -> str:
     urls = chunk.metadata.get("source_urls") or []
     cited = "; ".join(f"{title} ({url})" for title, url in zip(titles, urls, strict=False)) or "none"
     return f"[E{number}] {chunk.source} | Sources: {cited}\n{_REPORT_MARKER.sub('', chunk.text)}"
+
+
+def _with_fallback(llm: BaseChatModel, fallback_llm: BaseChatModel | None, tools: list[BaseTool]) -> Any:
+    """The model that writes answers: `llm` with the tools bound, and, if there is one, `fallback_llm` behind it.
+
+    The fallback is tried only when the primary call fails (after its own timeout and retries); each use is logged.
+    Tools are bound to both models separately, because a fallback wrapper cannot bind tools afterwards."""
+    primary = llm.bind_tools(tools) if tools else llm
+    if fallback_llm is None:
+        return primary
+    backup = fallback_llm.bind_tools(tools) if tools else fallback_llm
+    return primary.with_config(callbacks=[_FallbackNotice()]).with_fallbacks([backup])
+
+
+class _FallbackNotice(BaseCallbackHandler):
+    """Logs that the primary AI service failed, just before the fallback takes over."""
+
+    def on_llm_error(self, error: BaseException, **kwargs: Any) -> None:
+        logger.warning("The AI service failed (%s); answering with the fallback model", type(error).__name__)
 
 
 def _search(retriever: Retriever, query: str, report_id: str) -> list[RetrievedChunk]:
@@ -327,6 +347,7 @@ class LangGraphEngine:
         tool_approval: tuple[str, ...] = (),
         keep_snapshots: bool = False,
         guardrail: str = "off",
+        fallback_llm: BaseChatModel | None = None,
     ) -> None:
         self.llm = llm
         self.retriever = retriever
@@ -348,7 +369,7 @@ class LangGraphEngine:
         self.memory_enabled = store is not None and (memory_summary or memory_facts)
         self.router_enabled = router and retriever is not None
         self._warned_report_setup = False
-        self.model: Any = llm.bind_tools(tools) if tools else llm
+        self.model: Any = _with_fallback(llm, fallback_llm, tools)
         self.graph = self._build_graph()
 
     def _memory_step(self, state: State, config: RunnableConfig) -> dict[str, Any]:
@@ -637,10 +658,12 @@ def get_engine(
     tool_approval: tuple[str, ...] = (),
     keep_snapshots: bool = False,
     guardrail: str = "off",
+    fallback_llm: BaseChatModel | None = None,
 ) -> ChatEngine:
     """Build the chat engine.
 
-    IN:  llm       None -> app.chat.llm.get_llm()
+    IN:  llm       None -> app.chat.llm.get_llm(), and the second provider of the team LLM layer as the fallback
+                           model when it is configured (`fallback_llm` overrides that)
          retriever None -> app.vectordb.retriever.get_retriever() (if that still raises
                            NotImplementedError, run without retrieval)
          tools     None -> app.tools.get_tools() (same fallback: no tools)
@@ -650,7 +673,9 @@ def get_engine(
     memory, routing, approvals, snapshots, guardrail) are passed in by app/deps.py and never read from the environment
     here; the cost-control settings are read from `.env`.
     """
-    llm = llm or get_llm()
+    if llm is None:
+        llm = get_llm()
+        fallback_llm = fallback_llm or get_fallback_llm()
     if retriever is None:
         try:
             from app.chatbot.vectordb.retriever import get_retriever
@@ -683,4 +708,5 @@ def get_engine(
         tool_approval=tool_approval,
         keep_snapshots=keep_snapshots,
         guardrail=guardrail,
+        fallback_llm=fallback_llm,
     )
