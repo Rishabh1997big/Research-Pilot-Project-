@@ -43,12 +43,13 @@ How the two halves were combined (27 Nov 2026), what was decided, what was fixed
 
 ## Checks
 
-- `uv run pytest`: 1430+ passed (the research agent's, the chatbot's, 10 integration tests, hardening, evaluation-runner and settings tests), 13 live tests deselected (they need API keys).
+- `uv run pytest`: 1480 passed (the research agent's, the chatbot's, 10 integration tests, hardening, evaluation-runner and settings tests), 13 live tests deselected (they need API keys).
 - `uv run python scripts/eval_report_chat.py` (45 questions, 4 reports) and `scripts/soak_report_chat.py` (135 asks, 4 threads, a report re-saved meanwhile): no errors, no leaks between reports.
 - `uv run ruff check .`: clean.
 - `uv run python scripts/integration_smoke.py`: real embeddings, Chroma, hybrid search and reranker (stand-in AI model, no cost) on the 4 sample
   reports in `contracts/samples/`: every report saved with a source on every fact-bearing chunk, every written section found by its title,
   off-topic questions refused without a model call, reports deleted cleanly.
+- `uv run pytest --cov` : 96% (gate 90%). The UI is tested in mock mode (`tests/test_ui_flow.py`) and against the real API with stand-ins (`tests/integration/test_ui_real_api.py`).
 - `tests/integration/`: a whole research run with the scripted fake web, delivered to the chatbot, then chat, refusal, a change request
   (re-delivery leaves exactly the final report: no stale or duplicate chunks), two reports never mixing, a broken knowledge base never failing
   the research run, and the one-app API.
@@ -65,5 +66,6 @@ How the two halves were combined (27 Nov 2026), what was decided, what was fixed
 5. **Writer quality (for Rishabh):** repeated facts across sections, method text ("interviews were conducted") cited as a market fact, and the
    cause of the failed section 1 once `drop_reasons` is visible.
 6. **First-question latency:** fixed by the start-up warm-up (2281 ms cold to 77 ms warmed).
-7. **Streamlit UI** has no chat tab yet; it can use the endpoints above.
+7. **Streamlit UI** now talks to the real API: topic, outline (with goals and checks the API also enforces), progress, report, and a chat screen with sources
+   (`ui/api_client.py`; `UI_USE_MOCK=1` for fake data). Not built yet: change requests ("shorten section 2") and the analysis screen.
 8. **Analysis agent** (`app/agents/analysis/`) is stubs; its task list is `docs/tasks/ANALYSIS_AND_EVAL_TASKS.md`.

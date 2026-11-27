@@ -92,7 +92,10 @@ RAG_INSTRUCTIONS = (
     "Context:\n"
 )
 SNIPPET_CHARS = 200
-PLACEHOLDER_ANSWER = "Engine not implemented yet — see app/chat/engine.py"
+PLACEHOLDER_ANSWER = (
+    "The AI service is not set up yet: no API key was found. Add the key for your provider to .env "
+    "(see .env.example), restart the app and ask again. (code E_LLM_AUTH)"
+)  # used when the chat engine could not be built, e.g. before the first .env has been filled in
 
 # --- Report mode (ResearchPilot, RAGBOT_TASKS.md T6/T7): the chat is about ONE research report ----------------------
 REPORT_SYSTEM_PROMPT = (

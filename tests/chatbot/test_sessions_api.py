@@ -25,8 +25,11 @@ def test_send_message_uses_placeholder_until_engine_exists(client: TestClient) -
     assert [m["role"] for m in messages] == ["user", "assistant"]
 
 
-def test_placeholder_text_is_exported() -> None:
-    assert "app/chat/engine.py" in PLACEHOLDER_ANSWER
+def test_placeholder_text_is_friendly_and_has_a_code() -> None:
+    """Shown when the chat engine could not be built (no API key yet): plain words, a code, no file paths."""
+    assert "code E_LLM_AUTH" in PLACEHOLDER_ANSWER and ".env" in PLACEHOLDER_ANSWER
+    for forbidden in ("not implemented", "engine.py", "Traceback", "app/"):
+        assert forbidden not in PLACEHOLDER_ANSWER
 
 
 def test_unknown_session_is_404(client: TestClient) -> None:
