@@ -40,7 +40,7 @@ Then fill in `.env`:
 
 ```powershell
 uv run uvicorn app.api.main:app --reload      # API at http://localhost:8000 (docs at /docs)
-uv run streamlit run ui/streamlit_app.py      # UI at http://localhost:8501
+uv run streamlit run ui/streamlit_app.py      # UI at http://localhost:8501 (UI_USE_MOCK=1 = fake data, no API)
 uv run pytest                                 # tests
 uv run ruff check .                           # lint
 ```
