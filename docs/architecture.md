@@ -55,7 +55,7 @@ graph TD
 
 | Node | What it does |
 | --- | --- |
-| `triage` | Rejects unsafe, empty or too vague topics before anything costs money (a cheap check first, then one model call) |
+| `triage` | Rejects empty, too short or too long topics, links and repeated characters without a model call (`precheck`), then asks one model call about vague or unsafe topics |
 | `planner` | Topic to an outline of 3 to 8 sections, each with a goal and subtopics |
 | `outline_gate` | Human-in-the-loop pause (`interrupt`): approve (optionally edited), revise with a note, or cancel. A bad decision comes back with reasons |
 | `dispatch` | Fans out one `section_worker` per section to run |
@@ -101,9 +101,9 @@ without information. Extra fields are allowed and ignored. A contract test runs 
 
 | What | Where |
 | --- | --- |
-| Runs and events | `data/runs.sqlite` (research runner) |
-| Graph checkpoints (resume after restart) | `CHECKPOINT_DB` (default `data/checkpoints.sqlite`) |
-| Web page cache | `RA_CACHE_DIR` |
+| Runs and events | `data/research_runs.sqlite` (research runner) |
+| Graph checkpoints (resume after restart) | `data/research_checkpoints.sqlite` |
+| Web page cache | `data/research_cache/` |
 | Chatbot sessions, vectors, saved reports, sample documents | `data/chatbot/` (`CHATBOT_DATA_DIR`) |
 
 ## Safety and errors
