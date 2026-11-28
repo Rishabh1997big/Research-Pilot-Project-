@@ -9,8 +9,15 @@ for every answer, says "not in the report" instead of guessing, and never shows 
 research agent --PUT /api/reports/{id} (or bridge.ingest_research_report)--> checks the report -> chunks it (per section) -> embeddings -> vector store
                                                                               + saved copy in the report registry
 user question --> input checks (private data, injection, out of scope, blank = 422)
-              --> follow-up rewritten into a standalone question (uses the chat history)
-              --> search ONLY this report: meaning search + exact-word search merged, then the cross-encoder reranker
+              --> follow-up rewritten into a standalone question (uses the chat history; never adds the report's topic)
+              --> search ONLY this report: meaning search + exact-word search merged, then the cross-encoder reranker;
+                  with chat history the question is searched AS TYPED and AS REWRITTEN and the results merged, so a bad
+                  rewrite can never hide the section that answers (exact-word search also reads section titles)
+              --> a WHOLE-REPORT question (compare, conflicts, disagree, summarise, key findings, overview...) skips
+                  the search and gets the whole report in reading order (max 16 chunks): no single passage answers it,
+                  so the reranker would score every passage below its floor (routing.is_report_wide, _whole_report);
+                  the AI also gets REPORT_WIDE_INSTRUCTIONS: compare figures side by side, explain differences in
+                  period or scope, and say "nothing conflicts" instead of the not-found reply
               --> best chunk below the relevance floor? -> fixed reply "This is not in the report."  (no AI call)
               --> excerpts [E1]..[En] + rules -> the AI model -> answer with [E#] markers
               --> checks: unknown [E#] removed, numbers/words must appear in the excerpts (GUARDRAIL),

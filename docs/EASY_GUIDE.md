@@ -94,7 +94,7 @@ Picture a **librarian with a strict rulebook**:
 | Step | Librarian picture | What really happens |
 | --- | --- | --- |
 | 1. Front-door check | The guard at the door | Blocks private data (cards, phone numbers), tricks like "ignore your instructions", and requests to write code or imitate people. A blank message is rejected |
-| 2. Understand the follow-up | You say "and what about its cost?". The librarian works out "its" means the scooter market | The AI rewrites follow-ups into a complete question using the chat so far |
+| 2. Understand the follow-up | You say "and what about its cost?". The librarian works out "its" means the scooter market | The AI rewrites follow-ups into a complete question using the chat so far. The search then looks for **both** your words and the rewrite, so a clumsy rewrite (one that adds the report's topic to everything) can never hide the right section |
 | 3. Look in this report only | Walk to the right shelf, not the whole library | Search only the cards of the chosen report, two ways at once: by **meaning** and by **exact words** (good for numbers and names). Results are merged |
 | 4. Second opinion | A senior librarian re-reads the top candidates and ranks them | The **reranker** (a more careful model) re-scores the candidates. It reads each card **with its section title**, because the title often says what the paragraph is about |
 | 5. The "is it even here?" gate | "I can't find anything relevant. It's not in this report." | If even the best card scores below a **relevance floor**, the librarian answers the fixed sentence *"This is not in the report"* **without calling the AI at all**. Fast, free, and cannot make things up |

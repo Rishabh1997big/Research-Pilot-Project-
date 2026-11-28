@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from app.chatbot.chat import routing
-from app.chatbot.chat.engine import REWRITE_INSTRUCTIONS, LangGraphEngine
+from app.chatbot.chat.engine import REPORT_REWRITE_INSTRUCTIONS, LangGraphEngine
 from app.chatbot.models import Chunk, Message
 from tests.chatbot.fakes import FakeChatModel, StaticRetriever
 
@@ -101,11 +101,12 @@ HISTORY = [
 ]
 
 
-def test_a_follow_up_in_a_report_chat_is_rewritten_before_searching() -> None:
+def test_a_follow_up_in_a_report_chat_is_searched_as_typed_and_as_rewritten() -> None:
     engine, llm, static = _engine([_chunk()], reply="Clean Ride subsidy cost per vehicle")
     engine.invoke("and what about its cost?", HISTORY, "s1", report_id=REPORT)
-    assert static.queries == ["Clean Ride subsidy cost per vehicle"]
-    assert REWRITE_INSTRUCTIONS in str(llm.calls[0][0].content)
+    assert static.queries == ["and what about its cost?", "Clean Ride subsidy cost per vehicle"]
+    assert static.filters == [{"report_id": REPORT}] * 2  # both searches stay inside the report
+    assert REPORT_REWRITE_INSTRUCTIONS in str(llm.calls[0][0].content)
     assert "What does section 3 say about subsidies?" in str(llm.calls[0][1].content)
 
 

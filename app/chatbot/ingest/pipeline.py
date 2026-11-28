@@ -231,7 +231,9 @@ def prune_directory(directory: Path, *, store: VectorStore) -> int:
         if directory.is_dir()
         else set()
     )
-    stale = {c.doc_id for c in all_chunks()} - on_disk
+    # Report chunks (saved by the research agent, not from a file in `directory`) share the collection: never prune
+    # them, or one prune wipes every report from the knowledge base.
+    stale = {c.doc_id for c in all_chunks() if (c.metadata or {}).get("kind") != "report"} - on_disk
     for doc_id in sorted(stale):
         store.delete_document(doc_id)
     return len(stale)

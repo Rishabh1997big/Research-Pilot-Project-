@@ -90,13 +90,18 @@ def test_messages_are_limited_and_get_retry_after(api: TestClient, monkeypatch: 
     assert api.put(f"/api/reports/{RID}", json=SAMPLE).status_code == 429
 
 
-def test_different_api_keys_have_separate_allowances(api: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_made_up_api_key_header_does_not_reset_the_allowance(
+    api: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # API_KEY is not set, so the header proves nothing: every request counts against the caller's address
+    # (before the audit fix a new random header gave a fresh allowance every time: no limit at all)
+    monkeypatch.delenv("API_KEY", raising=False)
     monkeypatch.setenv("RATE_LIMIT_PER_MINUTE", "1")
     sid = api.post("/api/sessions", json={"title": "t"}).json()["id"]
     url = f"/api/sessions/{sid}/messages"
     assert api.post(url, json={"content": "a"}, headers={"X-API-Key": "one"}).status_code == 200
-    assert api.post(url, json={"content": "a"}, headers={"X-API-Key": "one"}).status_code == 429
-    assert api.post(url, json={"content": "a"}, headers={"X-API-Key": "two"}).status_code == 200
+    assert api.post(url, json={"content": "a"}, headers={"X-API-Key": "two"}).status_code == 429
+    assert api.post(url, json={"content": "a"}, headers={"X-API-Key": "three"}).status_code == 429
 
 
 @pytest.mark.parametrize("value", ["", "0", "-5", "abc"])

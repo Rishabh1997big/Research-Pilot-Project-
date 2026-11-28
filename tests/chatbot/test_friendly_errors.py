@@ -64,7 +64,7 @@ class HttpFailure(Exception):
         (type("OperationalError", (Exception,), {})(SECRET), errors.E_STORE),
         (RuntimeError(SECRET), errors.E_INTERNAL),
         (ValueError(SECRET), errors.E_INTERNAL),
-        (HttpFailure(500), errors.E_INTERNAL),
+        (HttpFailure(500), errors.E_LLM_UNAVAILABLE),  # a provider-side server error (Gemini answers 500 when it fails)
     ],
 )
 def test_classification_and_a_message_with_nothing_from_the_exception(exc: Exception, code: str) -> None:

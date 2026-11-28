@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.chatbot.deps import get_registry, get_store
 from app.chatbot.kb.registry import ReportRegistry
@@ -15,13 +15,13 @@ router = APIRouter(prefix="/api/sessions", tags=["sessions"])
 
 
 class CreateSession(BaseModel):
-    title: str | None = None
+    title: str | None = Field(default=None, max_length=200)
     # T6: tie the chat to one research report (report mode). Must be a stored report.
     report_id: str | None = None
 
 
 class RenameSession(BaseModel):
-    title: str
+    title: str = Field(max_length=200)
 
 
 def _get_or_404(store: SessionStore, session_id: str) -> Session:

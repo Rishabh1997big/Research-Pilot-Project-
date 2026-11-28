@@ -32,3 +32,16 @@ def test_prune_does_nothing_when_all_files_exist(tmp_path: Path) -> None:
     before = store.count()
     assert prune_directory(docs, store=store) == 0
     assert store.count() == before
+
+
+def test_prune_never_removes_report_chunks(tmp_path: Path) -> None:
+    from app.chatbot.models import Chunk
+
+    docs, store = _setup(tmp_path)
+    report = Chunk(id="r1:s1:0", doc_id="r1:s1", text="Sales rose [1].", source="report", position=0,
+                   metadata={"kind": "report", "report_id": "r1"})  # fmt: skip
+    store.add([report], HashEmbedder().embed_documents([report.text]))
+    (docs / "gone.md").unlink()
+
+    assert prune_directory(docs, store=store) == 1  # only the deleted file
+    assert any(c.doc_id == "r1:s1" for c in store.all_chunks())

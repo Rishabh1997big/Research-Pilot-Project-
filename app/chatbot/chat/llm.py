@@ -23,7 +23,7 @@ def get_llm() -> BaseChatModel:
     """The primary provider's chat model from the team settings (LLM_PROVIDER, GROQ_*/GEMINI_* in .env).
     With a spare provider configured it does not retry (any failure moves straight to the spare); alone it keeps the
     full retries."""
-    provider = team_settings.llm_provider
+    provider = _active_provider()
     if not is_configured(provider):
         # Same message style as the provider layer: say exactly which .env values are missing.
         prefix = provider.upper()
@@ -36,8 +36,18 @@ def get_fallback_llm() -> BaseChatModel | None:
     """The other provider's chat model when both providers are configured in .env, else None. Never raises: a broken
     fallback must not stop the chat from starting."""
     try:
-        primary = team_settings.llm_provider
+        primary = _active_provider()
         other = next(p for p in PROVIDERS if p != primary)
         return get_chat_model(other, temperature=0.0) if is_configured(other) else None
     except Exception:
         return None
+
+
+def _active_provider() -> str:
+    """LLM_PROVIDER when configured, else the other provider when only that one is (app.llm.provider.active_provider,
+    through this module's is_configured)."""
+    chosen = team_settings.llm_provider
+    if is_configured(chosen):
+        return chosen
+    other = next(p for p in PROVIDERS if p != chosen)
+    return other if is_configured(other) else chosen

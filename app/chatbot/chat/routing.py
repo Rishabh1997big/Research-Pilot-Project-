@@ -31,6 +31,23 @@ REPORT_NOT_FOUND_ANSWER = (
 )
 
 
+# Report chats: a question about the report AS A WHOLE ("give me conflicts between different reports", "summarise the
+# report", "do the estimates disagree?"). No single passage answers it, so the reranker scores every passage near 0,
+# below its floor, and the chat used to reply "This is not in the report" although the figures were all there.
+_REPORT_WIDE = re.compile(
+    r"\b(conflict\w*|contradict\w*|disagree\w*|inconsisten\w*|discrepanc\w*|compar\w*|differences?|differ|"
+    r"agree|consensus|vary|varies|summar[iy]\w*|overview|tl;?dr|gist|recap|"
+    r"(key|main|major) (points?|takeaways?|findings?|messages?|insights?|themes?)|"
+    r"(all|every|each|the different|different) (sections?|sources?|reports?|estimates?|figures?|forecasts?)|"
+    r"(whole|entire|full) report|what does (the|this) report (say|cover|conclude))\b"
+)
+
+
+def is_report_wide(text: str) -> bool:
+    """True for a question about the whole report: compare, conflicts, summary, key findings, all sources..."""
+    return bool(_REPORT_WIDE.search(_normal(text)))
+
+
 def not_found_answer(report_mode: bool) -> str:
     """The fixed "not found" reply for an ordinary chat or a report chat."""
     return REPORT_NOT_FOUND_ANSWER if report_mode else NOT_FOUND_ANSWER
@@ -47,9 +64,17 @@ _SMALLTALK_FILLER = {
     "appreciate", "understood", "makes", "sense", "that's", "it's", "right", "thank", "assistant", "bot", "mate",
     "buddy", "one", "then", "helps", "helped", "well", "done", "up", "oh", "ah", "um", "uh",
 }  # fmt: skip
+_BOT_PHRASE = (
+    r"(?:(?:who|what) are you|what can you (?:do|help with)|what do you do|how can you help(?: me)?|"
+    r"how are you(?: doing| today)?|(?:can|could) you help(?: me)?|help|what is your name|what's your name|"
+    r"what are you called|introduce yourself|tell me about yourself)"
+)
+# The WHOLE message must be about the bot (a greeting in front and two such phrases are fine). It used to match
+# anywhere, so "Can you help me understand the market size in the report?" was small talk: no search, and the
+# answer was "This is not in the report".
 _ABOUT_THE_BOT = re.compile(
-    r"(who|what) are you|what can you (do|help)|what do you do|how can you help|how are you( doing| today)?|"
-    r"(can|could) you help( me)?|^help$|what is your name|what are you called|introduce yourself"
+    r"(?:(?:hi|hey|hello|hiya|heya|yo),? )?" + _BOT_PHRASE + r"(?:(?:,| and| or|\?) ?" + _BOT_PHRASE + r")?"
+    r"(?: bot| mate| please| there)?"
 )
 _GREETING_QUESTION = re.compile(
     r"^((hi|hey|hello|hiya|heya|yo),? )?(how'?s it going|how is it going|how are things|how'?s your day|what'?s up|"
@@ -129,7 +154,7 @@ def _words(text: str) -> list[str]:
 def is_small_talk(text: str) -> bool:
     """Greetings, thanks, goodbyes and questions about the bot itself ("who are you?")."""
     plain = _normal(text).strip(" .!?,")
-    if _ABOUT_THE_BOT.search(plain) or _PRAISE_OR_GOODBYE.fullmatch(plain) or _GREETING_QUESTION.fullmatch(plain):
+    if _ABOUT_THE_BOT.fullmatch(plain) or _PRAISE_OR_GOODBYE.fullmatch(plain) or _GREETING_QUESTION.fullmatch(plain):
         return True
     words = _words(plain)
     return (

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import logging
+import unicodedata
 from collections.abc import Iterator
 from typing import Any
 
@@ -45,6 +46,8 @@ class SendMessage(BaseModel):
     @classmethod
     def _not_blank(cls, value: str) -> str:
         """A message of only spaces or line breaks is an empty message: refuse it (422) instead of saving it."""
+        # control characters (NUL, escape codes) are removed; line breaks and tabs stay
+        value = "".join(ch for ch in value if ch in "\n\t" or unicodedata.category(ch) != "Cc")
         if not value.strip():
             raise ValueError("The message must not be empty")
         return value

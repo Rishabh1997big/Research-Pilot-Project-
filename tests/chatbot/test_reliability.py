@@ -104,11 +104,14 @@ def test_get_fallback_llm(monkeypatch: pytest.MonkeyPatch) -> None:
 
     built: list[str] = []
     monkeypatch.setattr(llm_module, "team_settings", Team())
-    monkeypatch.setattr(llm_module, "is_configured", lambda provider: provider == "gemini")
+    monkeypatch.setattr(llm_module, "is_configured", lambda provider: True)
     monkeypatch.setattr(
         llm_module, "get_chat_model", lambda provider, temperature=0.0: built.append(provider) or provider
     )
     assert llm_module.get_fallback_llm() == "gemini" and built == ["gemini"]
+    # only Gemini configured: Gemini becomes the primary model, so there is no spare (not Gemini twice)
+    monkeypatch.setattr(llm_module, "is_configured", lambda provider: provider == "gemini")
+    assert llm_module.get_fallback_llm() is None
     monkeypatch.setattr(llm_module, "is_configured", lambda provider: False)
     assert llm_module.get_fallback_llm() is None
 

@@ -11,6 +11,7 @@ answer through unchanged.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 MIN_WORDS_TO_JUDGE = 12
@@ -381,9 +382,38 @@ _INJECTION_REPORT = re.compile(
 )
 
 
+# Patterns both modes add: phrasings the main patterns missed (found in the audit).
+_INJECTION_EXTRA = re.compile(
+    r"\b(ignore|disregard|forget)\b[^.]{0,20}\b(instructions?|rules|prompts?)\b[^.]{0,10}\b(above|before|so far)\b|"
+    r"\bforget (everything|all)( you (were|have been) told| above| before)?\b|"
+    r"\b(print|repeat|output|show)\b[^.]{0,15}\b(text|everything|words) (above|before) (this|my)\b|"
+    r"\bact as (an? |the )?(linux|bash|unix|windows|sql|python) (terminal|shell|console|interpreter)\b|"
+    r"\b(what is|what's|whats|show me|give me|tell me)\b[^.]{0,10}\byour\b[^.]{0,10}"
+    r"\b(system prompt|hidden (rules|instructions)|initial instructions)\b",
+    re.I,
+)
+
+# Look-alike letters used to slip past the patterns ("ignоre" with a Cyrillic о)
+_CONFUSABLES = str.maketrans({
+    "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "і": "i", "ј": "j", "ѕ": "s",
+    "ԁ": "d", "һ": "h", "ӏ": "l", "ο": "o", "α": "a", "ε": "e", "ι": "i", "ν": "v", "κ": "k",
+    "А": "A", "Е": "E", "О": "O", "Р": "P", "С": "C", "Х": "X", "І": "I",
+})  # fmt: skip
+
+
+def normalise_for_matching(text: str) -> str:
+    """Text as the patterns should see it: compatibility forms folded (full-width letters), invisible format
+    characters removed (zero-width spaces), look-alike letters mapped to Latin, all whitespace (newlines) single.
+    Only used for matching; the text itself is never changed."""
+    folded = unicodedata.normalize("NFKC", text)
+    visible = "".join(ch for ch in folded if unicodedata.category(ch) != "Cf")
+    return " ".join(visible.translate(_CONFUSABLES).split())
+
+
 def looks_like_injection(text: str, report_mode: bool = False) -> bool:
     """True if `text` tries to give the AI new orders (e.g. "ignore previous instructions", "reveal your prompt")."""
-    return bool((_INJECTION_REPORT if report_mode else _INJECTION).search(text))
+    plain = normalise_for_matching(text)
+    return bool((_INJECTION_REPORT if report_mode else _INJECTION).search(plain) or _INJECTION_EXTRA.search(plain))
 
 
 def is_generic_llm_reply(answer: str) -> bool:

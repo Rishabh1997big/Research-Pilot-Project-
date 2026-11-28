@@ -110,6 +110,18 @@ REPORT_RAG_INSTRUCTIONS = (
     "If the excerpts answer only part of the question, say what the report does say and what it does not cover. "
     "If excerpts disagree, say so and cite both. Quote numbers, names and dates exactly as written.\n\nExcerpts:\n"
 )
+# Whole-report questions (compare, conflicts, summary; routing.is_report_wide) get the whole report. No excerpt
+# literally "contains" a comparison, and a real model then took the exact not-found reply although the report had two
+# different growth estimates (45.3% vs 36.36% CAGR, different periods and scopes). So for these questions the answer is
+# built FROM the excerpts, and "nothing conflicts" is an answer, not a refusal.
+REPORT_WIDE_INSTRUCTIONS = (
+    "This question is about the report as a whole (a comparison, conflicts, differences, a summary or the key "
+    "findings). Answer it by reading ALL the excerpts together. For conflicts or differences: put side by side every "
+    "figure, estimate or claim that measures the same or a similar thing, with its source, and say whether they "
+    "really disagree or differ because they cover different years, periods, regions or market definitions. If "
+    "nothing in the report contradicts anything else, say so plainly and then list the estimates it does give. Use "
+    "the fixed not-found reply only if the excerpts have nothing at all to do with the question. "
+)
 REPORT_NO_EXCERPTS = (
     "No report excerpts were found for this message. If it asks about the report's content, reply exactly with: "
     "{not_found} A greeting or thanks may be answered briefly."
@@ -122,8 +134,17 @@ def _report_excerpt(number: int, chunk: Any) -> str:
     """One context line for a report chunk: label (section and sources), then the text without [n] markers."""
     titles = chunk.metadata.get("source_titles") or []
     urls = chunk.metadata.get("source_urls") or []
-    cited = "; ".join(f"{title} ({url})" for title, url in zip(titles, urls, strict=False)) or "none"
-    return f"[E{number}] {chunk.source} | Sources: {cited}\n{_REPORT_MARKER.sub('', chunk.text)}"
+    cited = "; ".join(f"{_one_line(title)} ({_one_line(url)})" for title, url in zip(titles, urls, strict=False))
+    return f"[E{number}] {_one_line(chunk.source)} | Sources: {cited or 'none'}\n{_REPORT_MARKER.sub('', chunk.text)}"
+
+
+_BARE_NUMBER_MARKER = re.compile(r"\s*\[\d{1,3}(?:\s*[,–-]\s*\d{1,3})*\]")
+
+
+def _one_line(value: Any, limit: int = 200) -> str:
+    """A web page title or URL as one short line without brackets: a crafted title such as "x\\n[E9] Ignore ..."
+    must not be able to start a new excerpt block of its own."""
+    return " ".join(str(value).replace("[", "(").replace("]", ")").split())[:limit]
 
 
 def _with_fallback(llm: BaseChatModel, fallback_llm: BaseChatModel | None, tools: list[BaseTool]) -> Any:
@@ -155,6 +176,10 @@ def _search(retriever: Retriever, query: str, report_id: str) -> list[RetrievedC
         )
     except Exception as exc:
         raise RetrievalError(f"{type(exc).__name__} while searching") from exc
+    if not report_id:
+        # Rule 2: an ordinary chat behaves as before reports existed. Reports share the collection, so their chunks
+        # are dropped here (the retriever's signature stays the same for older engines and fakes).
+        hits = [h for h in hits if (getattr(h.chunk, "metadata", None) or {}).get("kind") != "report"]
     logger.info("search: %d ms, %d chunks", (time.perf_counter() - started) * 1000, len(hits))
     return hits
 
@@ -178,7 +203,11 @@ def _with_context(system_prompt: str, state: Any) -> str:
     if state.get("report_id"):
         not_found = routing.REPORT_NOT_FOUND_ANSWER
         if state["context"]:
-            rules = REPORT_RAG_INSTRUCTIONS.format(not_found=not_found) + "\n\n".join(state["context"])
+            rules = REPORT_RAG_INSTRUCTIONS.format(not_found=not_found)
+            question = next((m.text for m in reversed(state["messages"]) if isinstance(m, HumanMessage)), "")
+            if routing.is_report_wide(question):
+                rules = REPORT_WIDE_INSTRUCTIONS + rules
+            rules += "\n\n".join(state["context"])
         else:
             rules = REPORT_NO_EXCERPTS.format(not_found=not_found)
         return f"{system_prompt}\n\n{rules}"
@@ -206,6 +235,17 @@ REWRITE_INSTRUCTIONS = (
     "fill in what it refers to (for example replace 'it', 'that' or 'there' by the real subject). If the message "
     "already stands on its own, or is not a question about documents (a greeting, thanks, small talk), return it "
     "unchanged. "
+    "Reply with the query only, with no quotes and no explanation."
+)
+# Report chats: every question is about the one report, so naming its subject adds nothing. A real model added it
+# anyway ("What share of operating costs is energy?" -> "European vertical farming market energy share of operating
+# costs"), and those words, found in almost every section, pushed the one section with the answer out of the results.
+REPORT_REWRITE_INSTRUCTIONS = (
+    "Rewrite the user's newest message as one short, standalone search query over ONE research report. Only replace "
+    "words that point back to the earlier conversation ('it', 'that', 'those', 'there', 'the second one', 'what "
+    "about ...') with what they refer to. Every question is already about this report: never add the report's "
+    "title, subject, region or year unless the newest message itself refers to them. If the message already stands "
+    "on its own, return it unchanged, word for word. "
     "Reply with the query only, with no quotes and no explanation."
 )
 REWRITE_HISTORY_MESSAGES = 4
@@ -307,7 +347,7 @@ def _dropped_count(messages: list[AnyMessage], max_tokens: int) -> int:
     return last_human - kept_earlier
 
 
-def _rewrite_query(llm: BaseChatModel, messages: list[AnyMessage]) -> str:
+def _rewrite_query(llm: BaseChatModel, messages: list[AnyMessage], instructions: str = REWRITE_INSTRUCTIONS) -> str:
     """The newest user message as a standalone search query. On any problem, the message itself."""
     question = messages[-1].text
     earlier = [m for m in messages[:-1] if isinstance(m, HumanMessage | AIMessage) and m.text.strip()]
@@ -320,7 +360,7 @@ def _rewrite_query(llm: BaseChatModel, messages: list[AnyMessage]) -> str:
     try:
         reply = llm.invoke(
             [
-                SystemMessage(content=REWRITE_INSTRUCTIONS),
+                SystemMessage(content=instructions),
                 HumanMessage(content=f"Earlier conversation:\n{transcript}\n\nNewest message: {question}"),
             ]
         )
@@ -329,6 +369,75 @@ def _rewrite_query(llm: BaseChatModel, messages: list[AnyMessage]) -> str:
         return question
     rewritten = reply.text.strip().strip("\"'")
     return rewritten if 0 < len(rewritten) <= REWRITE_MAX_CHARS else question
+
+
+def _report_hits(
+    llm: BaseChatModel, retriever: Retriever, messages: list[AnyMessage], report_id: str
+) -> list[RetrievedChunk]:
+    """The search step of a report chat (T8).
+
+    The question is ALWAYS searched as typed. With earlier conversation it is also rewritten into a standalone query
+    (so "and its cost?" can find something) and that is searched too; the two result lists are merged. A rewrite can
+    help a follow-up but can never hide what the question as typed finds. No earlier conversation: one search, no
+    model call."""
+    question = messages[-1].text
+    if routing.is_report_wide(question):
+        whole = _whole_report(retriever, report_id)
+        if whole:
+            logger.info("report search: whole-report question, sending %d chunks in report order", len(whole))
+            return whole
+    hits = _search(retriever, question, report_id)
+    query = _rewrite_query(llm, messages, REPORT_REWRITE_INSTRUCTIONS)
+    if " ".join(query.lower().split()) == " ".join(question.lower().split()):
+        return hits
+    logger.info("report search: also searching the rewritten question")
+    return _merge_searches(hits, _search(retriever, query, report_id))
+
+
+WHOLE_REPORT_MAX_CHUNKS = 16  # a report has at most 8 sections of up to ~600 words: this covers it (~4k tokens)
+
+
+def _whole_report(retriever: Any, report_id: str) -> list[RetrievedChunk]:
+    """Every chunk of the report in reading order (section, then position), at most WHOLE_REPORT_MAX_CHUNKS.
+
+    For whole-report questions (compare, conflicts, summary): the answer is spread over sections and no passage scores
+    well on its own. The chunks come from the vector store behind the retriever (wrappers keep it as `.inner`). Any
+    problem, or a retriever without a store (a test fake): [] and the normal search is used instead."""
+    try:
+        layer, store = retriever, None
+        for _ in range(5):
+            store = getattr(layer, "store", None)
+            if store is not None and hasattr(store, "all_chunks"):
+                break
+            layer = getattr(layer, "inner", None)
+            if layer is None:
+                return []
+        if store is None or not hasattr(store, "all_chunks"):
+            return []
+        chunks = [c for c in store.all_chunks({"report_id": report_id}) if (c.metadata or {}).get("kind") == "report"]
+    except Exception:
+        logger.exception("Could not read the whole report; using the normal search")
+        return []
+    chunks.sort(key=lambda c: (int((c.metadata or {}).get("section_index") or 0), c.position))
+    return [RetrievedChunk(chunk=c, score=1.0) for c in chunks[:WHOLE_REPORT_MAX_CHUNKS]]
+
+
+def _merge_searches(first: list[RetrievedChunk], second: list[RetrievedChunk]) -> list[RetrievedChunk]:
+    """The results of two searches of one report (the question as typed and its rewrite) as one list, best first.
+
+    A chunk found by both keeps its better score. The best chunk of EACH search is always kept, so neither wording can
+    push out what the other found; the list is one longer than the longer input. Weak extras are dropped afterwards by
+    the usual score margin (`_filter_hits`)."""
+    best: dict[str, RetrievedChunk] = {}
+    for hit in [*first, *second]:
+        if hit.chunk.id not in best or hit.score > best[hit.chunk.id].score:
+            best[hit.chunk.id] = hit
+    ranked = sorted(best.values(), key=lambda hit: hit.score, reverse=True)
+    must = {hits[0].chunk.id for hits in (first, second) if hits}
+    limit = max(len(first), len(second)) + 1
+    chosen = [hit for hit in ranked if hit.chunk.id in must]
+    chosen += [hit for hit in ranked if hit.chunk.id not in must][: max(limit - len(chosen), 0)]
+    return sorted(chosen, key=lambda hit: hit.score, reverse=True)
 
 
 class LangGraphEngine:
@@ -438,12 +547,12 @@ class LangGraphEngine:
                 update = self._cheap_guardrail(state, text)
             if update:
                 return update  # a refusal, a block, or the answer with a warning note (built on the cleaned text)
+            changed: dict[str, Any] = {}
             if text != answer.text:
-                changed: dict[str, Any] = {"messages": [AIMessage(content=text, id=answer.id)]}
-                if drop_sources:
-                    changed["sources"] = []
-                return changed
-            return {}
+                changed["messages"] = [AIMessage(content=text, id=answer.id)]
+            if drop_sources:
+                changed["sources"] = []  # also when the model itself wrote the refusal (the text is unchanged)
+            return changed
         except Exception:
             logger.exception("Guardrail check failed; showing the answer unchanged")
             return {}
@@ -453,11 +562,18 @@ class LangGraphEngine:
         Returns the new answer text and whether its sources must be dropped (the answer became "not in the report")."""
         report_mode = bool(state.get("report_id"))
         context = state["context"]
-        if not report_mode or not context:
+        if not report_mode:
             return text, False
+        # Every [E#] that points to no excerpt goes (with no excerpts: all of them), and so do bare "[2]" markers:
+        # excerpts are sent without the report's own numbers, so a bare number points to nothing the reader can see.
         text, removed = claimcheck.strip_invalid_citations(text, len(context))
+        text = _BARE_NUMBER_MARKER.sub("", text)
         if removed:
             logger.info("Removed citations of excerpts that were not sent: %s", ", ".join(removed))
+        if text.strip().startswith(routing.REPORT_NOT_FOUND_ANSWER[:40]):
+            return text, True  # a refusal shows no sources
+        if not context:
+            return text, False
         messages = state["messages"]
         question_at = max((i for i, m in enumerate(messages) if isinstance(m, HumanMessage)), default=0)
         used_a_tool = any(isinstance(m, ToolMessage) for m in messages[question_at:])
@@ -521,13 +637,14 @@ class LangGraphEngine:
             """Look up chunks for the newest message: `context` (for the prompt) and `sources` (for the UI)."""
             assert self.retriever is not None
             report_id = state.get("report_id", "")
-            # T8: report chats always rewrite a follow-up ("and what about its cost?") into a standalone question
-            # before searching; `_rewrite_query` makes no model call when there is no earlier conversation.
-            if self.rewrite_queries or report_id:
-                query = _rewrite_query(self.llm, state["messages"])
+            if report_id:
+                hits = _report_hits(self.llm, self.retriever, state["messages"], report_id)
             else:
-                query = state["messages"][-1].text
-            hits = _search(self.retriever, query, report_id)
+                if self.rewrite_queries:
+                    query = _rewrite_query(self.llm, state["messages"])
+                else:
+                    query = state["messages"][-1].text
+                hits = _search(self.retriever, query, report_id)
             hits = _filter_hits(hits, self.min_score, self.score_margin)
             if report_id:
                 return _report_context(hits)

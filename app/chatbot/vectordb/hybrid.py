@@ -35,12 +35,23 @@ def _words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", text.lower())
 
 
+def _index_text(chunk: Chunk) -> str:
+    """The words a chunk is found by. A report chunk also carries its section title, as the embedder and the reranker
+    already read it: a short section ("Energy expenses are 25% to 35% ...") is then also found by its heading
+    ("Operational Cost Factors"). Other chunks: just the text, as before."""
+    metadata = getattr(chunk, "metadata", None) or {}
+    title = metadata.get("section_title")
+    if metadata.get("kind") == "report" and isinstance(title, str) and title.strip():
+        return f"{title}: {chunk.text}"
+    return chunk.text
+
+
 class KeywordIndex:
     """An in-memory BM25 index over a list of chunks."""
 
     def __init__(self, chunks: list[Chunk]) -> None:
         self.chunks = chunks
-        self._bm25 = BM25Okapi([_words(chunk.text) for chunk in chunks]) if chunks else None
+        self._bm25 = BM25Okapi([_words(_index_text(chunk)) for chunk in chunks]) if chunks else None
 
     def search(self, query: str, k: int) -> list[RetrievedChunk]:
         """The `k` chunks that best match the query words, best first. Chunks sharing no word are never returned."""

@@ -41,11 +41,23 @@ def new_ref() -> str:
 
 
 def _status_code(exc: BaseException) -> int | None:
-    for holder in (exc, getattr(exc, "response", None)):
-        code = getattr(holder, "status_code", None)
-        if isinstance(code, int):
-            return code
+    """The HTTP status behind an error. Google's errors (Gemini) carry it in `.code`, others in `.status_code`;
+    LangChain often wraps the provider error, so its cause is looked at too."""
+    for err in (exc, exc.__cause__):
+        if err is None:
+            continue
+        for holder in (err, getattr(err, "response", None)):
+            for attribute in ("status_code", "code"):
+                code = getattr(holder, attribute, None)
+                if isinstance(code, int) and 100 <= code <= 599:
+                    return code
     return None
+
+
+def _bad_api_key(exc: BaseException) -> bool:
+    """Gemini answers an invalid key with 400 INVALID_ARGUMENT "API key not valid", not 401."""
+    text = f"{exc} {exc.__cause__ or ''}".lower()
+    return "api key not valid" in text or "api_key_invalid" in text
 
 
 def classify_exception(exc: BaseException) -> tuple[str, str]:
@@ -58,9 +70,12 @@ def classify_exception(exc: BaseException) -> tuple[str, str]:
         code = E_LLM_RATE_LIMIT
     elif "timeout" in name or "timedout" in name or isinstance(exc, TimeoutError) or status in (408, 504):
         code = E_LLM_TIMEOUT
-    elif "authentication" in name or "permissiondenied" in name or status in (401, 403):
+    elif "authentication" in name or "permissiondenied" in name or status in (401, 403) or _bad_api_key(exc):
         code = E_LLM_AUTH
-    elif "connection" in name or "unavailable" in name or "overloaded" in name or status in (502, 503, 529):
+    elif (
+        "connection" in name or "unavailable" in name or "overloaded" in name or "servererror" in name
+        or status in (500, 502, 503, 529)
+    ):  # fmt: skip
         code = E_LLM_UNAVAILABLE
     elif "chroma" in name or "sqlite" in name or "operationalerror" in name:
         code = E_STORE

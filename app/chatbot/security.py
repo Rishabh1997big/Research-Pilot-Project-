@@ -58,8 +58,11 @@ class RateLimiter:
 
 
 def _client_key(request: Request, api_key: str | None) -> str:
-    """Who is calling: the API key (hashed, never stored) if sent, else the network address."""
-    if api_key:
+    """Who is calling: the API key (hashed, never stored) only when keys are switched on and this one is valid;
+    otherwise the network address. Without API_KEY any header value was accepted as an identity, so a client that
+    sent a new random header with every request was never limited."""
+    expected = os.environ.get("API_KEY", "").strip()
+    if api_key and expected and hmac.compare_digest(api_key.encode(), expected.encode()):
         return "key:" + hashlib.sha256(api_key.encode()).hexdigest()[:16]
     return "ip:" + (request.client.host if request.client else "unknown")
 

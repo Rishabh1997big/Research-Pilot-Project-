@@ -220,3 +220,15 @@ def test_unknown_modes_given_to_the_engine_mean_off() -> None:
     engine = LangGraphEngine(Scripted(reply="x"), None, [], claim_check="sometimes")
     assert engine.claim_check == "off" and engine.guardrail_enabled is False
     assert claimcheck.CLAIM_CHECK_MODES == ("off", "warn", "strip", "block")
+
+
+def test_a_refusal_written_by_the_model_shows_no_sources() -> None:
+    engine = _engine(Scripted(reply=NOT_FOUND), "warn")  # the real .env has a post-answer check on
+    result = ask(engine)
+    assert result.answer == NOT_FOUND and result.sources == []
+
+
+def test_bare_number_and_dangling_markers_are_removed_from_report_answers() -> None:
+    engine = _engine(Scripted(reply="Ola sold 1,200 units in 2025 [E1] [2]. More in [E7]."), "warn")
+    result = ask(engine)
+    assert "[2]" not in result.answer and "[E7]" not in result.answer and "[E1]" in result.answer
