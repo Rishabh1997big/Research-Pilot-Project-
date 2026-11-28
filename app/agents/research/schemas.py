@@ -20,6 +20,8 @@ SECTION_ID = re.compile(r"^s\d+$")
 SOURCE_ID = re.compile(r"^S\d+$")
 PASSAGE_ID = re.compile(r"^P\d+$")
 MAX_TITLE_CHARS = 70
+MAX_GOAL_CHARS = 300  # goals and subtopics go into every prompt of the run (and into other sections' writer prompts)
+MAX_SUBTOPIC_CHARS = 100
 MIN_SUBTOPICS = 1
 MAX_SUBTOPICS = 6
 
@@ -39,7 +41,7 @@ PageStatus = Literal[
 ]
 SectionStatus = Literal["pending", "researching", "written", "weak", "no_info", "failed", "skipped"]
 SourceStatus = Literal["fetched", "verified", "unverified", "broken"]
-Verdict = Literal["yes", "partial", "no", "unchecked"]
+Verdict = Literal["yes", "partial", "no", "off_topic", "unchecked"]
 ActionType = Literal[
     "add_section",
     "expand_section",
@@ -178,7 +180,7 @@ class WriterOutput(BaseModel):
 
 class CheckOut(BaseModel):
     i: int
-    verdict: Literal["yes", "partial", "no"]
+    verdict: Literal["yes", "partial", "no", "off_topic"]
     reason: str = ""
 
 
@@ -222,9 +224,13 @@ def validate_outline(items: Iterable[OutlineItem | dict[str, Any]], config: Rese
         seen_titles.add(title.lower())
         if not item.goal.strip():
             problems.append(f"Section {number} ({title or 'untitled'}) has no goal.")
+        elif len(" ".join(item.goal.split())) > MAX_GOAL_CHARS:
+            problems.append(f"Section {number}'s goal is longer than {MAX_GOAL_CHARS} characters.")
         subtopics = [s for s in item.subtopics if s.strip()]
         if not MIN_SUBTOPICS <= len(subtopics) <= MAX_SUBTOPICS:
             problems.append(f"Section {number} needs {MIN_SUBTOPICS} to {MAX_SUBTOPICS} subtopics.")
+        elif any(len(" ".join(s.split())) > MAX_SUBTOPIC_CHARS for s in subtopics):
+            problems.append(f"Section {number} has a subtopic longer than {MAX_SUBTOPIC_CHARS} characters.")
         if not SECTION_ID.match(item.section_id):
             problems.append(f"Section {number} has an invalid id {item.section_id!r} (expected s1, s2, ...).")
         elif item.section_id in seen_ids:

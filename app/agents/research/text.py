@@ -12,7 +12,13 @@ import re
 S_MARKERS = re.compile(r"(?:\s*\[S\d+\])+")
 S_ID = re.compile(r"\[(S\d+)\]")
 N_MARKERS = re.compile(r"\[(\d+)\]")
-SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+(?=\S)")
+# A break after ".", "!" or "?", and after a marker followed by a space: in raw text markers always come right before
+# the final punctuation, except after a shortened quote ("... [S1] Next" -> "... [S1]", "Next").
+# Never right before a "[": the markers belong to the text before them.
+SENTENCE_BREAK = re.compile(r"(?<=[.!?\]])\s+(?=[^\s\[])")
+# Footnote markers copied from web pages ("[12]", "[citation needed]"). They are not our citations: a bare "[12]"
+# would pass the contract check as report source 12, or break it. Removed wherever page text meets the model.
+FOOTNOTE = re.compile(r"\s*\[(?:\d{1,4}|citation needed|note \d{1,4})\]", re.IGNORECASE)
 
 
 def paragraphs(raw_text: str) -> list[str]:
@@ -22,6 +28,11 @@ def paragraphs(raw_text: str) -> list[str]:
 def sentences(paragraph: str) -> list[str]:
     """Sentences of a paragraph. A break is a ".", "!" or "?" followed by a space ("[S1]. Next")."""
     return [s for s in SENTENCE_BREAK.split(paragraph.strip()) if s]
+
+
+def strip_footnotes(text: str) -> str:
+    """The text without web footnote markers: "Sales were 5 units[12] in 2024." -> "Sales were 5 units in 2024." """
+    return FOOTNOTE.sub("", text)
 
 
 def source_ids(sentence: str) -> list[str]:

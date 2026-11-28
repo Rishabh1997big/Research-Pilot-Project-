@@ -108,7 +108,9 @@ def test_all_yes_leaves_the_text_unchanged_and_verifies_the_sources(make_deps_fo
     assert update["sections"]["s1"]["raw_text"] == raw
     assert update["sections"]["s1"]["content_hash"] == text_hash(raw)
     assert update["sources"]["S1"]["status"] == update["sources"]["S3"]["status"] == "verified"
-    assert update["verification"] == {"enabled": True, "claims_total": 2, "supported": 2, "partial": 0, "dropped": 0}
+    assert update["verification"] == {
+        "enabled": True, "claims_total": 2, "supported": 2, "partial": 0, "dropped": 0, "off_topic": 0
+    }  # fmt: skip
     assert validate_report_json(update["report"]) == []
 
 
@@ -255,3 +257,18 @@ def test_v1_skips_verification_and_v2_only_changes_sections_whose_text_changed(c
     assert hashes["v1"]["s2"] != hashes["v2"]["s2"]
     texts = {name: [s["text"] for s in r["report"]["sections"]] for name, r in results.items()}
     assert texts["v1"][0] == texts["v2"][0] and "key players figure in report 1 " not in texts["v2"][1]
+
+
+def test_an_off_topic_claim_is_removed_without_re_citing_and_counted_apart(make_deps_for, run_id):
+    raw = ("Sales reached 412,000 units in 2025 [S1]. Charging points numbered 8,400 [S3]. Sales were 412,000 "
+           "units [S2].")  # fmt: skip
+    seen: list[str] = []
+    llm = verifier({"Charging points": "off_topic"}, seen)
+
+    update = verify_node(make_state({"s1": raw}, PASSAGES, run_id), deps_for(make_deps_for, llm))
+
+    assert "Charging points" not in update["sections"]["s1"]["raw_text"]
+    assert update["verification"]["off_topic"] == 1 and update["verification"]["dropped"] == 0
+    assert len(seen) == 1  # supported elsewhere is irrelevant: no re-citation call
+    assert "Section goal: Title s1: g" in seen[0]
+    assert validate_report_json(update["report"]) == []

@@ -37,9 +37,10 @@ SERVER_DOWN = "The server is not reachable. Start it with: uv run uvicorn app.ap
 class ApiError(Exception):
     """The API could not be reached or returned an error. The message is safe to show to the user."""
 
-    def __init__(self, message: str, code: str | None = None) -> None:
+    def __init__(self, message: str, code: str | None = None, suggestions: list[str] | None = None) -> None:
         super().__init__(message)
         self.code = code
+        self.suggestions = suggestions or []  # narrower topics to offer when a topic was too vague or too broad
 
 
 class OutlineRejected(ApiError):
@@ -142,14 +143,16 @@ def health() -> dict[str, Any] | None:
         return None
 
 
+def _suggestions_of(status: dict[str, Any]) -> list[str]:
+    pending = status.get("pending") or {}
+    return [str(s) for s in pending.get("suggestions", []) if str(s).strip()][:3]
+
+
 def _problem_with(status: dict[str, Any]) -> str:
+    if status["status"] == "needs_clarification":
+        return "This topic is too broad or unclear to research well. Pick a narrower one below, or reword it."
     if status.get("error"):
         return str(status["error"].get("message") or "The research could not be completed.")
-    pending = status.get("pending") or {}
-    if status["status"] == "needs_clarification":
-        suggestions = [str(s) for s in pending.get("suggestions", [])]
-        hint = f" For example: {'; '.join(suggestions[:3])}" if suggestions else ""
-        return f"The topic is too broad or unclear. Please make it more specific.{hint}"
     if status["status"] == "cancelled":
         return "The research was cancelled."
     return "The research could not be completed. Please try again."
@@ -172,11 +175,21 @@ def start_research(topic: str) -> dict[str, Any]:
     The research then waits for the outline to be approved (human-in-the-loop)."""
     if use_mock():
         time.sleep(MOCK_DELAY)
+        if topic.strip().lower() in MOCK_BROAD_TOPICS:  # lets the "too broad" screen be tried without the API
+            raise ApiError(
+                "This topic is too broad or unclear to research well. Pick a narrower one below, or reword it.",
+                "E_TOPIC_VAGUE",
+                [
+                    "AI in healthcare diagnostics",
+                    "AI regulation in the European Union",
+                    "AI coding assistants adoption",
+                ],
+            )
         return {"run_id": "mock-run-1", "sections": [dict(s) for s in MOCK_OUTLINE]}
     started = _request("POST", "/api/research", json={"topic": topic})
     status = _wait_for(started["run_id"], {"awaiting_outline"}, PLAN_TIMEOUT)
     if status["status"] != "awaiting_outline":
-        raise ApiError(_problem_with(status), (status.get("error") or {}).get("code"))
+        raise ApiError(_problem_with(status), (status.get("error") or {}).get("code"), _suggestions_of(status))
     return {"run_id": status["run_id"], "sections": [to_ui_section(i) for i in status.get("outline") or []]}
 
 
@@ -265,6 +278,7 @@ def ask(session_id: str, question: str) -> dict[str, Any]:
 # ---------- mock data ----------
 
 _MOCK_POLLS: dict[str, int] = {}
+MOCK_BROAD_TOPICS = {"ai", "technology", "science"}
 MOCK_OUTLINE = [
     {"id": "s1", "title": "Market overview", "goal": "How big the market is and how fast it grows",
      "subtopics": ["sales volume", "growth rate"]},

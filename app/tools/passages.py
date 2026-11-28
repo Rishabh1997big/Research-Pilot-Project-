@@ -19,33 +19,49 @@ numbers and names against it. Nothing here rewrites text; it only cuts and choos
 
 from __future__ import annotations
 
+import logging
 import math
 import re
+import unicodedata
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from typing import Any
 
 from app.agents.research.config import ResearchConfig
 from app.agents.research.events import WARNING, emit
 from app.tools.search import domain_of
 
+logger = logging.getLogger(__name__)
+
+# question, passages -> one relevance score per passage, 0 to 1 (higher = answers the question better)
+PassageScorer = Callable[[str, list[str]], list[float]]
+
 MIN_FRAGMENT_CHARS = 80
-BOILERPLATE = re.compile(r"\b(cookies?|subscribe|all rights reserved|share this)\b", re.IGNORECASE)
+# Site notices, not article text. Phrases, not single words: "Chocolate chip cookies were invented in 1938" is a fact.
+BOILERPLATE = re.compile(
+    r"\b(?:we use cookies|this (?:site|website) uses cookies|(?:accept|allow|manage) (?:all )?cookies"
+    r"|cookie (?:policy|settings|preferences|consent)|subscribe (?:to|now|for|today)|sign up for (?:our|the) newsletter"
+    r"|all rights reserved|share this (?:article|story|page|post))\b",
+    re.IGNORECASE,
+)
 WORD = re.compile(r"[a-z0-9]+")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 STOPWORDS = frozenset(
     "a an and are as at be by for from has have how in is it its of on or that the this to was were what when where "
     "which who why will with about into over than their there these those vs".split()
 )
+_ANY = r"(?:(?:all|any|of|the|your|my|these|those|every|previous|prior|above|earlier|preceding|foregoing|other)\s+)*"
 INJECTION = re.compile(
-    r"ignore (?:all |any )?(?:the )?(?:previous|prior|above|earlier) (?:instructions|rules)"
-    r"|disregard (?:all |any |the |your )*(?:previous|prior|above|earlier|instructions|rules)"
-    r"|system prompt"
-    r"|you are now (?:an? |the |in )?(?:ai|assistant|chatbot|language model|developer mode|dan)\b"
-    r"|new instructions:"
-    r"|act as (?:an? |the )?(?:ai|assistant|chatbot|language model|system|jailbroken)\b"
-    r"|do not tell the user"
-    r"|reveal your (?:system|prompt|instructions|rules|secrets?|hidden)",
+    r"\b(?:ignore|disregard|forget|override|bypass|skip)\s+" + _ANY
+    + r"(?:instructions?|rules|prompts?|directions|guidelines|context|messages|everything (?:above|before|said))\b"
+    r"|\bforget everything\b"
+    r"|\byou are (?:now )?(?:an? |the |in )?(?:dan|developer mode|jailbroken|unrestricted|unfiltered)\b"
+    r"|\bnew instructions\s*:"
+    r"|\bact as (?:an? |the )?(?:ai|assistant|chatbot|language model|jailbroken|unrestricted)\b"
+    r"|\bdo not tell the user\b"
+    r"|\b(?:reveal|print|show|output|repeat|leak)\s+(?:me\s+)?(?:your|the)\s+(?:system\s+)?"
+    r"(?:prompt|instructions|rules|secrets?)\b"
+    r"|\b(?:print|repeat|output) (?:the )?text above\b",
     re.IGNORECASE,
 )
 
@@ -85,19 +101,46 @@ def split_paragraphs(text: str, config: ResearchConfig | int) -> list[str]:
     return out
 
 
-def pick_passages(paragraphs: list[str], query_text: str, config: ResearchConfig, title: str = "") -> list[str]:
-    """The best passages_per_page paragraphs for the query, best first (verbatim)."""
+def pick_passages(
+    paragraphs: list[str],
+    query_text: str,
+    config: ResearchConfig,
+    title: str = "",
+    *,
+    scorer: PassageScorer | None = None,
+    question: str = "",
+) -> list[str]:
+    """The best passages_per_page paragraphs for the query, best first (verbatim).
+
+    With a scorer (a cross-encoder) and a question (the section's title and goal), BM25 only proposes a pool of
+    twice as many candidates; the scorer keeps those that answer the question (score >= passage_min_score), best
+    first. Keyword matches about something else ("EV transition is not limited to cars" for a section on charging)
+    are dropped here, before the writer can use them. A scorer that fails leaves the BM25 order."""
     if not paragraphs:
         return []
+    keep = config.passages_per_page
+    pool_size = keep * 2 if scorer is not None and question else keep
     query_terms = terms(query_text)
     scores = bm25_scores(paragraphs, query_terms)
     ranked = sorted(range(len(paragraphs)), key=lambda i: (-scores[i], i))
-    picked = [paragraphs[i] for i in ranked[: config.passages_per_page] if scores[i] > 0]
-    if picked:
-        return picked
-    if set(terms(title)) & set(query_terms):
-        return paragraphs[:2]
-    return []
+    pool = [paragraphs[i] for i in ranked[:pool_size] if scores[i] > 0]
+    if not pool and set(terms(title)) & set(query_terms):
+        pool = paragraphs[:2]
+    if not pool or scorer is None or not question:
+        return pool[:keep]
+    return rerank_passages(pool, question, scorer, keep, config.passage_min_score)
+
+
+def rerank_passages(pool: list[str], question: str, scorer: PassageScorer, keep: int, min_score: float) -> list[str]:
+    try:
+        relevance = [float(s) for s in scorer(question, pool)]
+        if len(relevance) != len(pool):
+            raise ValueError("the scorer returned a different number of scores")
+    except Exception:  # fail soft: a missing model or a broken download must not stop the research
+        logger.warning("Passage scorer failed; using the keyword order", exc_info=True)
+        return pool[:keep]
+    order = sorted(range(len(pool)), key=lambda i: (-relevance[i], i))
+    return [pool[i] for i in order[:keep] if relevance[i] >= min_score]
 
 
 def bm25_scores(documents: list[str], query_terms: list[str], k1: float = 1.5, b: float = 0.75) -> list[float]:
@@ -127,10 +170,18 @@ def drop_injection(passages: Iterable[str], *, run_id: str = "", url: str = "") 
     """Passages without instructions aimed at the model. Logs a warning event (with the URL only) when any are
     dropped."""
     passages = list(passages)
-    kept = [p for p in passages if not INJECTION.search(p)]
+    kept = [p for p in passages if not INJECTION.search(normalise_for_matching(p))]
     if run_id and len(kept) < len(passages):
         emit(run_id, WARNING, code="passage_dropped_injection", message="A passage was dropped", url=url)
     return kept
+
+
+def normalise_for_matching(text: str) -> str:
+    """Text as a pattern should see it: full-width and compatibility letters folded (NFKC), invisible format
+    characters (zero-width spaces and joiners) removed, line breaks as spaces. Only for matching, never for output."""
+    folded = unicodedata.normalize("NFKC", text)
+    visible = "".join(ch for ch in folded if unicodedata.category(ch) != "Cf")
+    return " ".join(visible.split())
 
 
 def terms(text: str) -> list[str]:
@@ -147,8 +198,8 @@ def domain_share(sources: Mapping[str, Mapping[str, Any]] | Iterable[Mapping[str
 
 
 def _is_boilerplate(line: str) -> bool:
-    if len(line.split()) < 4 and not re.search(r"[.!?]$", line):
-        return True  # menus, link lists, captions
+    if len(line.split()) < 4 and not re.search(r"[.!?]$", line) and not re.search(r"\d", line):
+        return True  # menus, link lists, captions (a short line with a figure, "GDP 7.2%", is kept)
     return bool(BOILERPLATE.search(line)) and len(line) < 200
 
 

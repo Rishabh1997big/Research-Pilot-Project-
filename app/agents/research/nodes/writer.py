@@ -32,6 +32,7 @@ from app.agents.research.errors import LLMOutputError
 from app.agents.research.prompts import FAILED_TEXT, WRITER_FIX, WRITER_PROMPT
 from app.agents.research.schemas import OutlineItem, SectionState, SentenceOut, WriterOutput
 from app.agents.research.state import cited_ids, text_hash
+from app.agents.research.text import strip_footnotes
 
 logger = logging.getLogger(__name__)
 
@@ -88,7 +89,7 @@ def write_section(state: dict, section: SectionState, item: OutlineItem, deps: D
     words = section.word_target or deps.config.section_words
     prompt = WRITER_PROMPT.format(
         title=item.title, goal=item.goal, words=words, instructions=section.instructions.strip(),
-        passages=format_passages(section),
+        other_sections=other_sections(state, item.section_id), passages=format_passages(section),
     )  # fmt: skip
     messages = [HumanMessage(prompt)]
 
@@ -100,7 +101,8 @@ def write_section(state: dict, section: SectionState, item: OutlineItem, deps: D
             logger.warning("Writer gave no usable answer for %s (attempt %d)", section.section_id, attempt + 1)
             output = WriterOutput(paragraphs=[])
         paragraphs, stats = validate_output(output, section)
-        if best is None or stats.kept > best[1].kept:
+        # better = more cited claims (filler sentences without a source do not make an answer better)
+        if best is None or (stats.claims, stats.kept) > (best[1].claims, best[1].kept):
             best = (paragraphs, stats)
         if stats.total and stats.dropped_total / stats.total < RETRY_DROP_SHARE and stats.claims >= MIN_CLAIMS:
             break
@@ -110,12 +112,22 @@ def write_section(state: dict, section: SectionState, item: OutlineItem, deps: D
     return apply_text(section, paragraphs, stats, state["run_id"]), stats
 
 
+def other_sections(state: dict, section_id: str) -> str:
+    """The other outline sections as "title (goal)", so parallel writers do not cover each other's subjects."""
+    others = [
+        f"{item.get('title', '')} ({item.get('goal', '')})".strip()
+        for item in state.get("outline", [])
+        if item.get("section_id") != section_id
+    ]
+    return "; ".join(others) or "none"
+
+
 def format_passages(section: SectionState) -> str:
     """The passages in data tags. [S#] markers are removed from their text, and a closing tag inside the text is
     neutralised, so quoted web text stays inside its tag."""
     lines = []
     for passage in section.passages:
-        text = MARKER.sub("", passage.text).replace("</passage", "&lt;/passage")
+        text = strip_footnotes(MARKER.sub("", passage.text)).replace("</passage", "&lt;/passage")
         lines.append(f'<passage id="{passage.passage_id}" source="{passage.source_id}">{text}</passage>')
     return "\n".join(lines)
 
@@ -126,7 +138,7 @@ def validate_output(output: WriterOutput, section: SectionState) -> tuple[list[l
     numbers_by_source: dict[str, set[str]] = {}
     words_by_passage: list[list[str]] = []
     for passage in section.passages:
-        numbers_by_source.setdefault(passage.source_id, set()).update(numbers_in(passage.text))
+        numbers_by_source.setdefault(passage.source_id, set()).update(numbers_in(strip_footnotes(passage.text)))
         words_by_passage.append(WORDS.findall(passage.text.lower()))
 
     stats = WriteStats()
@@ -153,7 +165,7 @@ def _check_sentence(
     stats: WriteStats,
 ) -> str | None:
     # Models copy non-breaking hyphens (U+2011) from web pages; plain hyphens keep search and number checks consistent.
-    text = " ".join(MARKER.sub("", sentence.text).replace("\u2011", "-").split())
+    text = " ".join(strip_footnotes(MARKER.sub("", sentence.text)).replace("\u2011", "-").split())
     if not text:
         stats.drop("empty")
         return None

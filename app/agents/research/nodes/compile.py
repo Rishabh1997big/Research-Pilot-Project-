@@ -25,7 +25,7 @@ from app.agents.research.config import ResearchConfig
 from app.agents.research.errors import E_INTERNAL, ResearchError, new_ref
 from app.agents.research.export import validate_report_json
 from app.agents.research.prompts import FAILED_TEXT, NO_INFO_TEXT, SKIPPED_TEXT
-from app.agents.research.text import N_MARKERS, paragraphs, sentences, source_ids, strip_markers
+from app.agents.research.text import N_MARKERS, paragraphs, sentences, source_ids, strip_footnotes, strip_markers
 
 logger = logging.getLogger(__name__)
 
@@ -119,13 +119,13 @@ def renumber(raw_text: str, usable: set[str], numbers: dict[str, int]) -> tuple[
     A paragraph is kept only while it still holds a cited sentence."""
     removed = False
     out: list[str] = []
-    for paragraph in paragraphs(raw_text):
+    for paragraph in paragraphs(strip_footnotes(raw_text)):
         kept: list[str] = []
         cited = False
         for sentence in sentences(paragraph):
             ids = source_ids(sentence)
             if not ids:
-                kept.append(sentence)  # a connective sentence without a claim
+                kept.append(strip_footnotes(sentence))  # a connective sentence without a claim
                 continue
             valid = [i for i in ids if i in usable]
             removed = removed or len(valid) < len(ids)
@@ -133,7 +133,7 @@ def renumber(raw_text: str, usable: set[str], numbers: dict[str, int]) -> tuple[
                 continue  # a claim whose sources are all gone is removed
             for source_id in valid:
                 numbers.setdefault(source_id, len(numbers) + 1)
-            kept.append(_numbered(strip_markers(sentence), sorted({numbers[i] for i in valid})))
+            kept.append(_numbered(strip_footnotes(strip_markers(sentence)), sorted({numbers[i] for i in valid})))
             cited = True
         if cited:
             out.append(" ".join(kept))
@@ -173,5 +173,15 @@ def checked_report(state: dict[str, Any], config: ResearchConfig, now: str | Non
 
 
 def compile_node(state: dict, deps: Any) -> dict:
-    """Graph node: the compiled report (finalize sets its final status and version)."""
-    return {"report": checked_report(state, deps.config, now=deps.clock.now().isoformat(timespec="seconds"))}
+    """Graph node: the compiled report (finalize sets its final status and version), after removing facts that two
+    sections both state (nodes/dedupe.py; only from the sections this pass wrote)."""
+    from app.agents.research.nodes.dedupe import dedupe_sections
+
+    deduped = dedupe_sections(state)
+    merged = {**state, "sections": {**state.get("sections", {}), **deduped}} if deduped else state
+    update: dict[str, Any] = {
+        "report": checked_report(merged, deps.config, now=deps.clock.now().isoformat(timespec="seconds"))
+    }
+    if deduped:
+        update["sections"] = deduped
+    return update

@@ -40,6 +40,7 @@ from app.agents.research.errors import SearchUnavailable
 from app.agents.research.schemas import SearchHit
 from app.config import Settings, settings
 from app.tools.cache import DiskCache
+from app.tools.source_quality import RANK_SHIFT, quality_tier
 
 logger = logging.getLogger(__name__)
 
@@ -78,12 +79,17 @@ class SearchProvider(Protocol):
 # ---- URLs ----
 
 
-def canonical_url(url: str) -> str:
+def canonical_url(url: str, *, keep_www: bool = False) -> str:
     """One spelling per page: lower-case scheme and host, no "www.", no fragment, no tracking parameters, sorted
-    parameters, no trailing slash except on the root."""
+    parameters, no trailing slash except on the root. It is the key pages are matched by; with keep_www it is the
+    address shown to readers (some sites only answer on www.). Raises ValueError for a malformed URL."""
     parts = urlsplit(url.strip())
     scheme = parts.scheme.lower()
-    host = (parts.hostname or "").lower().removeprefix("www.")
+    host = (parts.hostname or "").lower()
+    if not keep_www:
+        host = host.removeprefix("www.")
+    if ":" in host:  # an IPv6 address keeps its brackets
+        host = f"[{host}]"
     default_port = {"http": 80, "https": 443}.get(scheme)
     port = f":{parts.port}" if parts.port and parts.port != default_port else ""
     params = sorted(
@@ -124,16 +130,25 @@ def filter_hits(hits: Iterable[SearchHit], config: ResearchConfig, query: str = 
     candidates: dict[str, SearchHit] = {}
     for hit in hits:
         url = hit.url.strip()
-        if urlsplit(url).scheme.lower() not in ("http", "https") or is_blocked(url):
+        try:
+            if urlsplit(url).scheme.lower() not in ("http", "https") or is_blocked(url):
+                continue
+            key = canonical_url(url)
+        except ValueError:  # "http://x:99999/", "http://[bad/": one broken hit must not fail the section
             continue
-        key = canonical_url(url)
         if key not in candidates or hit.rank < candidates[key].rank:
             candidates[key] = hit
 
     def overlap(hit: SearchHit) -> int:
         return len(query_words & set(WORD.findall(f"{hit.title} {hit.snippet}".lower())))
 
-    ranked = sorted(candidates.values(), key=lambda h: (h.rank, -overlap(h)))
+    def tier(hit: SearchHit) -> int:
+        if not config.rank_by_source_quality:
+            return 0
+        return quality_tier(hit.url, config.trusted_domains, config.low_quality_domains)
+
+    # trusted sites move up RANK_SHIFT places, weak ones down; on a tie the more trusted site comes first
+    ranked = sorted(candidates.values(), key=lambda h: (h.rank - RANK_SHIFT * tier(h), -tier(h), -overlap(h), h.rank))
     per_domain: Counter[str] = Counter()
     kept: list[SearchHit] = []
     for hit in ranked:
@@ -299,8 +314,62 @@ class FallbackSearch:
         raise SearchUnavailable()
 
 
+class WikipediaSearch(_RetryingProvider):
+    """English Wikipedia's search API (free, no key). A reference source, used next to web search, never instead."""
+
+    name = "wikipedia"
+    URL = "https://en.wikipedia.org/w/api.php"
+
+    def __init__(self, client: httpx.Client | None = None, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._client = client
+
+    def _search_once(self, query: str, max_results: int, recent: bool) -> list[SearchHit]:
+        from app.tools.reader import user_agent  # the reader names the project and its contact (Wikipedia asks)
+
+        params = {"action": "query", "list": "search", "srsearch": query, "srlimit": max_results, "format": "json",
+                  "srprop": "snippet"}  # fmt: skip
+        get = self._client.get if self._client is not None else httpx.get
+        response = get(self.URL, params=params, headers={"User-Agent": user_agent()}, timeout=TIMEOUT_SECONDS)
+        response.raise_for_status()
+        items = (response.json().get("query") or {}).get("search") or []
+        return [
+            SearchHit(
+                url="https://en.wikipedia.org/wiki/" + str(item["title"]).replace(" ", "_"),
+                title=str(item["title"]),
+                snippet=re.sub(r"<[^>]+>", "", str(item.get("snippet") or "")),
+                rank=rank,
+            )
+            for rank, item in enumerate((i for i in items if i.get("title")), start=1)
+        ]
+
+
+class SupplementedSearch:
+    """The main provider's hits plus a few from extra providers (Wikipedia), placed after the main provider's top
+    hits. An extra provider that fails is skipped silently: it can only add pages, never cost the section any."""
+
+    def __init__(self, main: SearchProvider, extras: list[SearchProvider], per_extra: int = 2, start_rank: int = 4):
+        self.main = main
+        self.extras = extras
+        self.per_extra = per_extra
+        self.start_rank = start_rank
+        self.name = "+".join([main.name, *(e.name for e in extras)])
+
+    def search(self, query: str, max_results: int, recent: bool = False) -> list[SearchHit]:
+        hits = list(self.main.search(query, max_results, recent=recent))
+        for extra in self.extras:
+            try:
+                found = extra.search(query, self.per_extra, recent=recent)
+            except Exception:  # noqa: BLE001 - SearchUnavailable or anything else: the main hits are enough
+                logger.info("%s gave no results for %r", extra.name, query)
+                continue
+            hits += [h.model_copy(update={"rank": self.start_rank + n}) for n, h in enumerate(found[: self.per_extra])]
+        return hits
+
+
 def default_search_provider(cfg: Settings | None = None) -> SearchProvider:
-    """SEARCH_PROVIDER first; the other provider as fallback when it can be used (Tavily needs TAVILY_API_KEY)."""
+    """SEARCH_PROVIDER first; the other provider as fallback when it can be used (Tavily needs TAVILY_API_KEY).
+    Wikipedia is added next to it unless SEARCH_EXTRA_SOURCES is empty."""
     cfg = cfg or settings
     key = cfg.tavily_api_key.strip()
     ddgs: SearchProvider = DdgsSearch()
@@ -308,8 +377,11 @@ def default_search_provider(cfg: Settings | None = None) -> SearchProvider:
     if cfg.search_provider == "tavily":
         if tavily is None:
             raise ValueError("SEARCH_PROVIDER is tavily, but TAVILY_API_KEY is empty in .env")
-        return FallbackSearch([tavily, ddgs])
-    return FallbackSearch([ddgs, tavily]) if tavily else FallbackSearch([ddgs])
+        main: SearchProvider = FallbackSearch([tavily, ddgs])
+    else:
+        main = FallbackSearch([ddgs, tavily]) if tavily else FallbackSearch([ddgs])
+    extras = [WikipediaSearch()] if "wikipedia" in cfg.search_extra_sources.lower() else []
+    return SupplementedSearch(main, extras) if extras else main
 
 
 _ddgs_lock = threading.Lock()

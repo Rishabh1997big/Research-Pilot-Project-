@@ -110,12 +110,21 @@ def budget_for(
 
 
 def start_phase(
-    run_id: str, config: ResearchConfig, clock: Clock | None = None, counts: dict[str, float] | None = None
+    run_id: str,
+    config: ResearchConfig,
+    clock: Clock | None = None,
+    counts: dict[str, float] | None = None,
+    *,
+    reset_counts: bool = False,
 ) -> RunBudget:
-    """A fresh time budget for a new phase. Counts carry over from the previous budget (or `counts`)."""
+    """A fresh time budget for a new phase. Counts carry over from the previous budget (or `counts`), unless
+    reset_counts: a change request gets its own call limits, so a long first run cannot starve every later change."""
     with _lock:
         previous = _budgets.get(run_id)
-        carried = dict(previous.counts) if previous is not None else dict(counts or {})
+        if reset_counts:
+            carried: dict[str, float] = {}
+        else:
+            carried = dict(previous.counts) if previous is not None else dict(counts or {})
         budget = _budgets[run_id] = RunBudget(run_id, config, clock, carried)
         return budget
 

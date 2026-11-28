@@ -31,6 +31,8 @@ class Settings(BaseSettings):
 
     # Search
     search_provider: Literal["ddgs", "tavily"] = "ddgs"
+    # Extra free sources searched next to the main provider ("" = none). Wikipedia gives reliable background pages.
+    search_extra_sources: str = "wikipedia"
     tavily_api_key: str = Field("", repr=False)
     # Search results and pages are cached by the research agent (RA_CACHE_MODE, app/agents/research/config.py).
     # A contact (email or project URL) the reader adds to its User-Agent, so sites know who is reading their pages.
@@ -53,6 +55,12 @@ class Settings(BaseSettings):
 
     # App
     api_base_url: str = "http://localhost:8000"
+
+    @field_validator("llm_provider", "search_provider", mode="before")
+    @classmethod
+    def _lower_case_choice(cls, value: object) -> object:
+        # "Gemini " in .env must not stop the whole app with a validation traceback at import time
+        return value.strip().lower() if isinstance(value, str) else value
 
     @field_validator("chroma_dir", "checkpoint_db", "embedding_cache_dir")
     @classmethod

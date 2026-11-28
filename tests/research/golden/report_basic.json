@@ -117,7 +117,8 @@
     "claims_total": 9,
     "supported": 9,
     "partial": 0,
-    "dropped": 0
+    "dropped": 0,
+    "off_topic": 0
   },
   "warnings": [],
   "metrics": {

@@ -184,7 +184,8 @@ def test_a_page_found_by_two_sections_keeps_one_source_id(make_deps_for, run_id)
     first = research_section(make_state(run_id, outline=outline), "s1", deps)
     second = research_section(make_state(run_id, outline=outline), "s2", deps)
 
-    assert list(first.sources) == ["S1"] and second.sources == {}  # no new source
+    assert list(first.sources) == ["S1"] and list(second.sources) == ["S1"]  # the same source, not a new one
+    assert first.metrics["sources"] == 1 and "sources" not in second.metrics  # counted once
     assert {p.source_id for p in second.section.passages} == {"S1"}
     assert {p.passage_id for p in first.section.passages}.isdisjoint(p.passage_id for p in second.section.passages)
 

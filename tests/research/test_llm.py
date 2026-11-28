@@ -1,5 +1,5 @@
 import pytest
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
 
 from app.agents.research import llm as llm_module
@@ -39,7 +39,7 @@ def test_invalid_then_valid_reply_retries_once_and_says_why(config):
     assert result.count == 3
     assert llm.calls == 2
     retry_prompt = llm.prompts[1]
-    assert isinstance(retry_prompt[-1], SystemMessage)
+    assert isinstance(retry_prompt[-1], HumanMessage)  # Gemini drops a SystemMessage that is not first
     assert "Your last reply was invalid" in retry_prompt[-1].text and "count" in retry_prompt[-1].text
 
 

@@ -234,3 +234,26 @@ def test_the_word_target_and_instructions_reach_the_prompt(make_deps_for):
 
 def test_numbers_in():
     assert numbers_in("Sales of 1,200 units (38%) in 2025, and 1.5 million.") == {"1200", "38", "2025", "1.5"}
+
+
+def test_the_prompt_lists_the_other_sections_so_parallel_writers_do_not_repeat_each_other(make_deps_for):
+    llm = FakeLLM(replies=[GOOD])
+    state = {
+        "run_id": "writer-run",
+        "outline": [
+            {"section_id": "s1", "title": "Market size", "goal": "How big is the market?"},
+            {"section_id": "s2", "title": "Policy", "goal": "Which subsidies exist?"},
+        ],
+    }
+
+    write_section(state, section(), ITEM, make_deps_for(llm))
+
+    prompt = llm.prompt_texts()[0]
+    assert "Other sections of the report" in prompt and "Policy (Which subsidies exist?)" in prompt
+    assert "Market size (How big" not in prompt  # the section itself is not listed as an "other" section
+
+
+def test_with_no_outline_the_other_sections_are_none(make_deps_for):
+    llm = FakeLLM(replies=[GOOD])
+    write_section(STATE, section(), ITEM, make_deps_for(llm))
+    assert "do not repeat their facts here): none" in llm.prompt_texts()[0]

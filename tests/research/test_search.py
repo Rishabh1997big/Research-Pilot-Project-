@@ -282,12 +282,56 @@ def test_the_fallback_provider_is_used_when_the_first_is_unavailable():
 
 
 def test_default_provider_order():
-    no_key = Settings(_env_file=None, search_provider="ddgs", tavily_api_key="")
-    with_key = Settings(_env_file=None, search_provider="ddgs", tavily_api_key="k")
-    tavily_first = Settings(_env_file=None, search_provider="tavily", tavily_api_key="k")
+    no_key = Settings(_env_file=None, search_provider="ddgs", tavily_api_key="", search_extra_sources="")
+    with_key = Settings(_env_file=None, search_provider="ddgs", tavily_api_key="k", search_extra_sources="")
+    tavily_first = Settings(_env_file=None, search_provider="tavily", tavily_api_key="k", search_extra_sources="")
 
     assert default_search_provider(no_key).name == "ddgs"
     assert default_search_provider(with_key).name == "ddgs+tavily"
     assert default_search_provider(tavily_first).name == "tavily+ddgs"
     with pytest.raises(ValueError, match="TAVILY_API_KEY"):
         default_search_provider(Settings(_env_file=None, search_provider="tavily", tavily_api_key=""))
+
+
+def test_wikipedia_is_added_next_to_the_main_provider_by_default():
+    settings = Settings(_env_file=None, search_provider="ddgs", tavily_api_key="")
+    assert default_search_provider(settings).name == "ddgs+wikipedia"
+
+
+def test_supplemented_search_adds_extra_hits_after_the_top_ones_and_survives_their_failure():
+    from app.tools.search import SupplementedSearch
+
+    class Main:
+        name = "main"
+
+        def search(self, query, max_results, recent=False):
+            return [SearchHit(url=f"https://m{n}.org/", rank=n) for n in (1, 2, 3)]
+
+    class Wiki:
+        name = "wikipedia"
+
+        def search(self, query, max_results, recent=False):
+            return [SearchHit(url="https://en.wikipedia.org/wiki/X", rank=1)]
+
+    class Broken:
+        name = "broken"
+
+        def search(self, query, max_results, recent=False):
+            raise SearchUnavailable()
+
+    hits = SupplementedSearch(Main(), [Wiki(), Broken()]).search("q", 8)
+    assert [h.rank for h in hits] == [1, 2, 3, 4] and hits[-1].url.startswith("https://en.wikipedia.org/")
+
+
+def test_wikipedia_search_turns_api_results_into_hits():
+    from app.tools.search import WikipediaSearch
+
+    def handler(request):
+        assert request.url.params["srsearch"] == "solid state battery"
+        body = {"query": {"search": [{"title": "Solid-state battery", "snippet": "A <b>battery</b> type"}]}}
+        return httpx.Response(200, json=body)
+
+    provider = WikipediaSearch(client=httpx.Client(transport=httpx.MockTransport(handler)))
+    hits = provider.search("solid state battery", 2)
+    assert hits == [SearchHit(url="https://en.wikipedia.org/wiki/Solid-state_battery", title="Solid-state battery",
+                              snippet="A battery type", rank=1)]  # fmt: skip

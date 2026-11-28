@@ -27,7 +27,7 @@ from collections.abc import Callable, Sequence
 from typing import Any, TypeVar
 
 from langchain_core.exceptions import OutputParserException
-from langchain_core.messages import BaseMessage, SystemMessage
+from langchain_core.messages import BaseMessage, HumanMessage
 from langchain_core.runnables import Runnable
 from pydantic import BaseModel, ValidationError
 
@@ -180,7 +180,12 @@ class LLMAccess:
                 history += _retry_note(exc)
             except NotImplementedError:
                 pass
-            except Exception as exc:  # e.g. the provider rejected the schema; the plain call decides
+            except Exception as exc:
+                if is_provider_error(exc):
+                    # the SDK already retried: asking again through the plain path only multiplied the waits
+                    logger.warning("LLM %s call failed: %s", role, type(exc).__name__)
+                    raise LLMUnavailable() from exc
+                # e.g. the provider rejected the schema; the plain call decides
                 logger.warning("Structured %s call failed (%s); trying plain JSON", role, type(exc).__name__)
 
         # 2. plain model, JSON taken from the reply
@@ -220,13 +225,41 @@ def structured_call(
 
 
 def extract_json(text: str) -> Any:
-    """The JSON object in a model reply: inside ``` fences if there are any, else from the first { to the last }."""
-    fenced = FENCE.search(text)
-    body = fenced.group(1) if fenced else text
-    start, end = body.find("{"), body.rfind("}")
-    if start < 0 or end < start:
-        raise ValueError("The reply contains no JSON object")
-    return json.loads(body[start : end + 1])
+    """The first JSON object in a model reply: each ``` fenced block in turn, then the whole text; in each, the first
+    "{" where a complete object starts (text before or after it, even with braces, is ignored)."""
+    decoder = json.JSONDecoder()
+    for body in [*FENCE.findall(text), text]:
+        start = body.find("{")
+        while start >= 0:
+            try:
+                value, _ = decoder.raw_decode(body, start)
+            except json.JSONDecodeError:
+                start = body.find("{", start + 1)
+                continue
+            if isinstance(value, dict):
+                return value
+            start = body.find("{", start + 1)
+    raise ValueError("The reply contains no JSON object")
+
+
+PROVIDER_ERROR_NAMES = ("ratelimit", "timeout", "connection", "unavailable", "internalserver", "servererror",
+                        "resourceexhausted", "apistatus", "overloaded", "deadlineexceeded")  # fmt: skip
+
+
+def is_provider_error(exc: BaseException) -> bool:
+    """A rate limit, timeout, connection or server error (not a problem with our request or the reply)."""
+    for err in (exc, exc.__cause__):
+        if err is None:
+            continue
+        name = type(err).__name__.lower()
+        if any(part in name for part in PROVIDER_ERROR_NAMES):
+            return True
+        status = getattr(err, "status_code", None) or getattr(err, "code", None)
+        if isinstance(status, int) and (status == 429 or status >= 500):
+            return True
+        if isinstance(err, (ConnectionError, TimeoutError)):
+            return True
+    return False
 
 
 def _as_model(schema: type[M], value: Any) -> M:
@@ -238,7 +271,9 @@ def _as_model(schema: type[M], value: Any) -> M:
 
 
 def _retry_note(exc: Exception) -> list[BaseMessage]:
-    return [SystemMessage(f"Your last reply was invalid: {_summary(exc)}. Reply with valid JSON only.")]
+    # a HumanMessage: Gemini's LangChain adapter drops a SystemMessage that is not the first message, so the model
+    # never saw the note and every retry repeated the first attempt
+    return [HumanMessage(f"Your last reply was invalid: {_summary(exc)}. Reply with valid JSON only.")]
 
 
 def _summary(exc: Exception) -> str:

@@ -37,11 +37,21 @@ merge_dicts = merge_sections
 
 
 def add_unique(left: list[str] | None, right: list[str] | None) -> list[str]:
+    """Appends new items. An item "-code" removes "code", and "-prefix*" removes every item starting with "prefix":
+    a new pass clears the warnings of the previous one (they used to stick to every later report version)."""
     merged = list(left or [])
     for item in right or []:
-        if item not in merged:
+        if item.startswith("-") and item.endswith("*"):
+            merged = [m for m in merged if not m.startswith(item[1:-1])]
+        elif item.startswith("-"):
+            merged = [m for m in merged if m != item[1:]]
+        elif item not in merged:
             merged.append(item)
     return merged
+
+
+# Warnings that describe one research pass; dispatch clears them before the next pass.
+PASS_WARNINGS_RESET = ["-budget_*", "-verification_*", "-change_not_applied"]
 
 
 def add_numbers(left: dict[str, float] | None, right: dict[str, float] | None) -> dict[str, float]:

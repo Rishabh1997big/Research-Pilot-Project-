@@ -32,6 +32,7 @@ import re
 import threading
 import unicodedata
 import warnings
+import zlib
 from collections.abc import Iterator, MutableMapping
 from contextlib import contextmanager
 from urllib.parse import urljoin, urlsplit
@@ -45,7 +46,7 @@ from app.agents.research.config import ResearchConfig
 from app.agents.research.schemas import PageResult
 from app.config import settings
 from app.tools.cache import DiskCache
-from app.tools.netsafe import HOST_NOT_FOUND, Resolver, is_public_url
+from app.tools.netsafe import HOST_NOT_FOUND, Resolver, connected_to_public_address, is_public_url
 from app.tools.search import canonical_url, domain_of
 
 warnings.filterwarnings("ignore", message="SOCKS support in urllib3")
@@ -146,15 +147,17 @@ class HttpFetcher:
             except httpx.HTTPError as exc:
                 return _failure(url, current, "error", reason=type(exc).__name__)
             try:
+                if not connected_to_public_address(response):
+                    return _failure(url, current, "unsafe_url", reason="connected to a private address")
                 if response.is_redirect and response.headers.get("location"):
                     current = urljoin(current, response.headers["location"])
                     continue
-                return self._read_response(url, current, response)
+                return self._read_response(url, current, response, deadline)
             finally:
                 response.close()
         return _failure(url, current, "error", reason="too many redirects")
 
-    def _read_response(self, url: str, current: str, response: httpx.Response) -> PageResult:
+    def _read_response(self, url: str, current: str, response: httpx.Response, deadline: float) -> PageResult:
         code = response.status_code
         if code in BLOCKED_STATUS:
             return _failure(url, current, "blocked", http_status=code, reason=f"HTTP {code}")
@@ -164,21 +167,23 @@ class HttpFetcher:
         if kind is None:
             content_type = response.headers.get("content-type", "") or "no content type"
             return _failure(url, current, "unsupported_type", http_status=code, reason=content_type[:80])
-        body = bytearray()
         try:
-            for chunk in response.iter_bytes():
-                body += chunk
-                if len(body) > self.config.page_max_bytes:
-                    return _failure(url, current, "too_large", http_status=code, reason="page too large")
-        except httpx.TimeoutException:
+            body = read_limited(response, self.config.page_max_bytes, deadline, self.clock)
+        except BodyTooLarge:
+            return _failure(url, current, "too_large", http_status=code, reason="page too large")
+        except (httpx.TimeoutException, BodyTimeout):
             return _failure(url, current, "timeout", http_status=code, reason="timed out")
-        return extract(url, current, bytes(body), kind, self.config, http_status=code)
+        except UnsupportedEncoding as exc:
+            return _failure(url, current, "unsupported_type", http_status=code, reason=str(exc)[:80])
+        return extract(url, current, body, kind, self.config, http_status=code)
 
     def _headers(self) -> dict[str, str]:
         return {
             "User-Agent": self.user_agent,
             "Accept": "text/html,application/xhtml+xml,application/pdf;q=0.9,text/plain;q=0.8",
             "Accept-Language": "en-US,en;q=0.9",
+            # only encodings read_limited() can decompress with an output limit (no brotli or zstd bombs)
+            "Accept-Encoding": "gzip, deflate",
         }
 
     @contextmanager
@@ -210,18 +215,81 @@ class HttpFetcher:
 
     def _load_robots(self, origin: str) -> RobotFileParser | None:
         """The parsed robots.txt, or None (allowed) when it is missing or cannot be read."""
+        deadline = self.clock.monotonic() + self.config.page_timeout_s
         try:
             with self._polite(domain_of(origin)):
-                response = self.client.get(
-                    f"{origin}/robots.txt", headers=self._headers(), timeout=self.config.page_timeout_s
-                )
-        except httpx.HTTPError:
-            return None
-        if response.status_code != 200:
+                request = self.client.build_request(
+                    "GET", f"{origin}/robots.txt", headers=self._headers(),
+                    timeout=httpx.Timeout(self.config.page_timeout_s),
+                )  # fmt: skip
+                response = self.client.send(request, stream=True)
+            try:
+                if response.status_code != 200:
+                    return None
+                body = read_limited(response, ROBOTS_MAX_BYTES, deadline, self.clock)
+            finally:
+                response.close()
+        except (httpx.HTTPError, BodyTooLarge, BodyTimeout, UnsupportedEncoding):
             return None
         parser = RobotFileParser()
-        parser.parse(response.text.splitlines())
+        parser.parse(body.decode("utf-8", errors="replace").splitlines())
         return parser
+
+
+# ---- reading a body with limits ----
+
+ROBOTS_MAX_BYTES = 512_000
+
+
+class BodyTooLarge(Exception):
+    pass
+
+
+class BodyTimeout(Exception):
+    pass
+
+
+class UnsupportedEncoding(Exception):
+    pass
+
+
+def read_limited(response: httpx.Response, max_bytes: int, deadline: float, clock: Clock) -> bytes:
+    """The response body, decompressed, at most max_bytes, read before `deadline` (clock.monotonic()).
+
+    httpx's own timeout is per read and restarts with every chunk, so a server that drips a few bytes a second never
+    timed out; the deadline is checked after every chunk. Decompression is done here with an output limit: httpx's
+    iter_bytes() decompressed each chunk in full, so a 64 KB gzip chunk became 67 MB before the size check ran."""
+    encoding = response.headers.get("content-encoding", "identity").lower().strip()
+    if encoding in ("", "identity"):
+        decoder = None
+    elif encoding in ("gzip", "x-gzip"):
+        decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    elif encoding == "deflate":
+        decoder = zlib.decompressobj()
+    else:
+        raise UnsupportedEncoding(f"content encoding {encoding}")
+    if getattr(response, "_content", None) is not None:  # already in memory (an in-process transport): no stream
+        content = response.content
+        if len(content) > max_bytes:
+            raise BodyTooLarge()
+        return content
+    body = bytearray()
+    for chunk in response.iter_raw():
+        if decoder is not None:
+            try:
+                data = decoder.decompress(chunk, max_bytes + 1 - len(body))
+            except zlib.error as exc:
+                raise UnsupportedEncoding("broken compressed body") from exc
+            if decoder.unconsumed_tail:
+                raise BodyTooLarge()
+        else:
+            data = chunk
+        body += data
+        if len(body) > max_bytes:
+            raise BodyTooLarge()
+        if clock.monotonic() > deadline:
+            raise BodyTimeout()
+    return bytes(body)
 
 
 # ---- extraction and quality gates ----
@@ -252,7 +320,7 @@ def extract(
         return _failure(url, final, status, http_status=http_status, reason=reason)  # type: ignore[arg-type]
     return PageResult(
         url=url,
-        final_url=canonical_url(final),
+        final_url=canonical_url(final, keep_www=True),  # the address readers can open
         status="ok",
         http_status=http_status,
         title=title,
@@ -289,7 +357,10 @@ def normalise_text(text: str) -> str:
 
 
 def _html_text(body: bytes, url: str) -> tuple[str, str, str | None]:
-    html = body.decode("utf-8", errors="replace")
+    # bytes, not a UTF-8 decode: trafilatura detects the page's own encoding (windows-1252, Latin-1, Shift_JIS, ...)
+    html = trafilatura.load_html(body)
+    if html is None:
+        return "", "", None
     text = trafilatura.extract(html, url=url, include_comments=False, include_tables=True, favor_precision=True)
     metadata = trafilatura.extract_metadata(html, default_url=url)
     title = getattr(metadata, "title", None) or ""

@@ -35,13 +35,21 @@ from app.agents.research.deps import Deps
 from app.agents.research.errors import (
     E_CHANGE_UNCLEAR,
     E_LIMIT_REACHED,
+    BudgetExceeded,
     LLMOutputError,
     LLMUnavailable,
     public_message,
 )
 from app.agents.research.nodes.writer import word_target
 from app.agents.research.prompts import CHANGE_PROMPT
-from app.agents.research.schemas import MAX_TITLE_CHARS, ActionsOut, ChangeAction, ChangePlan, SectionState
+from app.agents.research.schemas import (
+    MAX_GOAL_CHARS,
+    MAX_TITLE_CHARS,
+    ActionsOut,
+    ChangeAction,
+    ChangePlan,
+    SectionState,
+)
 
 MAX_CHANGE_CHARS = 1000
 MAX_VERSIONS = 50
@@ -68,7 +76,7 @@ def change_node(state: dict, deps: Deps) -> dict:
         return {**base, "pending_plan": None, "error": {"code": E_LIMIT_REACHED,
                                                        "message": public_message(E_LIMIT_REACHED)}}  # fmt: skip
 
-    start_phase(run_id, deps.config, deps.clock, counts=state.get("metrics"))
+    start_phase(run_id, deps.config, deps.clock, reset_counts=True)
     plan = classify(text, state, deps)
     record = {"request_text": text, "plan": plan.model_dump(), "ts": _now(deps)}
     events.emit(run_id, events.CHANGE_PLAN_READY, affected=plan.affected_section_ids)
@@ -105,7 +113,7 @@ def classify(text: str, state: dict, deps: Deps) -> ChangePlan:
         actions = deps.llm.structured_call(
             "cheap", ActionsOut, [HumanMessage(prompt)], budget=deps.budget(state)
         ).actions
-    except (LLMOutputError, LLMUnavailable):
+    except (LLMOutputError, LLMUnavailable, BudgetExceeded):
         return _only(text, "clarify", f"The request could not be understood. Which section should change? ({titles})")
     return validate_plan(text, actions, state, deps)
 
@@ -116,6 +124,7 @@ def validate_plan(text: str, actions: list[ChangeAction], state: dict, deps: Dep
     count = len(outline)
     out: list[ChangeAction] = []
     merged: dict[str, ChangeAction] = {}
+    removed: set[str] = set()  # sections an earlier action of this plan removes
     for action in actions or []:
         action = action.model_copy()
         if action.type in ("clarify", "unsupported"):
@@ -140,11 +149,21 @@ def validate_plan(text: str, actions: list[ChangeAction], state: dict, deps: Dep
             out.append(ChangeAction(type="clarify", message=(
                 f"Section {ref} does not exist. The report has sections 1 to {len(outline)}: {titles}.")))  # fmt: skip
             continue
+        if section_id in removed:
+            out.append(ChangeAction(type="clarify", message=(
+                f"Section {section_id} is removed by this request, so it cannot also be changed. "
+                "Please ask for one of the two.")))  # fmt: skip
+            continue
         if action.type == "remove_section":
+            if section_id in merged:
+                out.append(ChangeAction(type="clarify", message=(
+                    f"Section {section_id} cannot be both changed and removed. Please ask for one of the two.")))
+                continue
             if count <= 1:
                 out.append(ChangeAction(type="unsupported", message="A report needs at least one section."))
             else:
                 count -= 1
+                removed.add(section_id)
                 out.append(action.model_copy(update={"section_id": section_id}))
             continue
         if action.type == "reorder_sections":
@@ -191,6 +210,10 @@ def change_confirm_node(state: dict, deps: Deps) -> dict:
 
 def change_apply_node(state: dict, deps: Deps) -> dict:
     config = deps.config
+    # The change's own budget starts now, after the confirmation pause: the time a person spends reading the plan
+    # must not count against max_run_seconds (it used to, and a slow "yes" turned the changed section into
+    # "not researched"). Call limits start again too.
+    start_phase(state["run_id"], config, deps.clock, reset_counts=True)
     plan = ChangePlan.model_validate({k: v for k, v in (state.get("pending_plan") or {}).items() if k != "type"})
     outline = [dict(i) for i in state.get("outline", [])]
     sections: dict[str, dict | None] = {}
@@ -210,7 +233,8 @@ def change_apply_node(state: dict, deps: Deps) -> dict:
             counter += 1
             section_id = f"s{counter}"
             item = {"section_id": section_id, "title": action.title,
-                    "goal": action.instructions or f"What should a reader know about {action.title}?",
+                    "goal": " ".join(action.instructions.split())[:MAX_GOAL_CHARS]
+                    or f"What should a reader know about {action.title}?",
                     "subtopics": [action.title]}  # fmt: skip
             position = _position(action.position, len(outline))
             outline.insert(position, item)
@@ -222,7 +246,9 @@ def change_apply_node(state: dict, deps: Deps) -> dict:
             outline = [i for i in outline if i["section_id"] != action.section_id]
             sections[action.section_id] = None
         elif action.type == "reorder_sections" and action.section_id:
-            item = next(i for i in outline if i["section_id"] == action.section_id)
+            item = next((i for i in outline if i["section_id"] == action.section_id), None)
+            if item is None:  # removed earlier in this plan (validate_plan prevents it; never crash on it)
+                continue
             outline.remove(item)
             outline.insert(_position(action.position, len(outline)), item)
         elif action.type in RUNNABLE and action.section_id:

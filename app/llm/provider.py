@@ -123,8 +123,23 @@ def _structured(model: BaseChatModel, provider: Provider, schema: type[BaseModel
     return model.with_structured_output(schema)
 
 
+def active_provider(cfg: Settings | None = None) -> Provider:
+    """LLM_PROVIDER when its key and model are set; otherwise the other provider when that one is set (a setup with
+    only GEMINI_API_KEY filled in works even if LLM_PROVIDER still says groq); otherwise LLM_PROVIDER (callers then
+    report exactly which values are missing)."""
+    cfg = cfg or settings
+    chosen: Provider = cfg.llm_provider
+    if is_configured(chosen, cfg):
+        return chosen
+    other = next(p for p in PROVIDERS if p != chosen)
+    if is_configured(other, cfg):
+        logger.warning("LLM_PROVIDER is %s but only %s is configured in .env; using %s", chosen, other, other)
+        return other
+    return chosen
+
+
 def _primary_and_fallback(cfg: Settings) -> tuple[Provider, Provider | None]:
-    primary: Provider = cfg.llm_provider
+    primary: Provider = active_provider(cfg)
     if not is_configured(primary, cfg):
         raise LLMConfigError(
             f"LLM_PROVIDER is {primary}, but {primary.upper()}_API_KEY or {primary.upper()}_MODEL is empty in .env"

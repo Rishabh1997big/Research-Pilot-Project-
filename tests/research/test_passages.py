@@ -134,7 +134,9 @@ def test_the_same_url_reuses_its_source_id():
 
     source_id, passages, update = registry.register(page("https://www.example.com/a/?utm_source=t"), "s2", ["y"])
 
-    assert source_id == "S1" and "sources" not in update and passages[0]["section_id"] == "s2"
+    assert source_id == "S1" and passages[0]["section_id"] == "s2"
+    # the reused source's record comes back too (audit 8a), marked as not new
+    assert update["created"] is False and list(update["sources"]) == ["S1"]
 
 
 def test_the_same_text_at_another_url_reuses_its_source_id():
@@ -186,4 +188,4 @@ def test_the_title_falls_back_to_the_domain():
     update = register({}, page("https://www.example.com/a", title="  "), "s1", ["x"])[2]
 
     assert update["sources"]["S1"]["title"] == "example.com"
-    assert update["sources"]["S1"]["url"] == "https://example.com/a"
+    assert update["sources"]["S1"]["url"] == "https://www.example.com/a"  # shown as fetched (www kept)

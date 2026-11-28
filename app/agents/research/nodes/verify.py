@@ -28,14 +28,22 @@ from langchain_core.messages import HumanMessage
 
 from app.agents.research import events
 from app.agents.research.deps import Deps
-from app.agents.research.errors import BudgetExceeded, LLMOutputError, LLMUnavailable
+from app.agents.research.errors import BudgetExceeded, LLMOutputError, LLMUnavailable, RunCancelled, new_ref
 from app.agents.research.nodes.compile import checked_report
 from app.agents.research.nodes.section import outline_item, research_section
 from app.agents.research.nodes.writer import numbers_in, write_section
 from app.agents.research.prompts import NO_INFO_TEXT, VERIFIER_PROMPT
 from app.agents.research.schemas import ClaimCheck, SectionState, VerifyOutput
 from app.agents.research.state import cited_ids, text_hash
-from app.agents.research.text import join, paragraphs, sentences, source_ids, strip_markers, with_markers
+from app.agents.research.text import (
+    join,
+    paragraphs,
+    sentences,
+    source_ids,
+    strip_footnotes,
+    strip_markers,
+    with_markers,
+)
 from app.tools.passages import bm25_scores, terms
 from app.tools.urlcheck import check_urls
 
@@ -43,6 +51,7 @@ logger = logging.getLogger(__name__)
 
 FIX_INSTRUCTIONS = "Focus on facts that the sources state explicitly."
 MAX_DROP_SHARE = 0.4
+DROPPED = ("no", "off_topic")  # verdicts whose sentence is removed; only "no" is re-cited to another source
 
 
 def verify_node(state: dict, deps: Deps) -> dict:
@@ -84,12 +93,23 @@ def verify_node(state: dict, deps: Deps) -> dict:
             continue
         try:
             budget.check()
-            verified, new_sources, new_counters = _verify_section(section, working_state, deps, budget)
+            # a copy: a stop halfway must leave the section exactly as it was, never half-checked
+            verified, new_sources, new_counters = _verify_section(
+                section.model_copy(deep=True), working_state, deps, budget
+            )
         except BudgetExceeded:
             warnings.append("verification_incomplete")
             events.emit(run_id, events.WARNING, code="verification_incomplete",
                         message="Verification stopped at the time or cost limit")  # fmt: skip
             break
+        except RunCancelled:
+            raise
+        except Exception:  # fail soft: an unchecked section is better than a failed run
+            ref = new_ref()
+            logger.exception("Verifying section %s of run %s failed [ref %s]", section_id, run_id, ref)
+            section.warnings = list(dict.fromkeys([*section.warnings, "verification_incomplete"]))
+            warnings.append("verification_incomplete")
+            continue
         sections[section_id] = verified
         extra_sources.update(new_sources)
         counters.update(new_counters)
@@ -139,21 +159,17 @@ def _verify_section(
 
     failing = _failing(section.claim_checks)
     if failing and section.fix_rounds < deps.config.max_fix_rounds:
-        section.fix_rounds += 1
-        sources = state["sources"]
-        weak_urls = {sources[sid]["url"] for sid in _weak_sources(section.claim_checks) if sid in sources}
-        section.instructions = " ".join(x for x in (section.instructions, FIX_INSTRUCTIONS) if x)
-        section.excluded_urls = list(dict.fromkeys([*section.excluded_urls, *sorted(weak_urls)]))
-        section.passages = [p for p in section.passages if sources.get(p.source_id, {}).get("url") not in weak_urls]
-        rerun_state = {**state, "sections": {**state.get("sections", {}), section.section_id: section.model_dump()}}
-        work = research_section(rerun_state, section.section_id, deps, rounds=1)
-        new_sources.update(work.sources)
-        counters = dict(work.counters)
-        section = work.section
-        if section.passages:
-            section, _ = write_section(rerun_state, section, outline_item(state, section.section_id), deps)
-            merged = {**state, "sources": {**sources, **new_sources}}
-            section = _check_and_fix(section, merged, deps, budget)
+        checked = section.model_copy(deep=True)
+        try:
+            section, new_sources, counters = _fix_round(section, state, deps, budget)
+        except RunCancelled:
+            raise
+        except Exception as exc:  # out of budget, the model down, anything: keep the checked text
+            if not isinstance(exc, (BudgetExceeded, LLMUnavailable)):
+                logger.exception("Fix round of section %s failed [ref %s]", section.section_id, new_ref())
+            section, new_sources, counters = checked, {}, {}
+            section.fix_rounds += 1
+            section.warnings = list(dict.fromkeys([*section.warnings, "verification_incomplete"]))
         failing = _failing(section.claim_checks)
     if failing:
         section.warnings = list(dict.fromkeys([*section.warnings, "verification_failed"]))
@@ -167,11 +183,32 @@ def _verify_section(
     return section, new_sources, counters
 
 
+def _fix_round(section: SectionState, state: dict, deps: Deps, budget) -> tuple[SectionState, dict[str, dict], dict]:
+    """Research and write the section once more without its weak sources, then check it again."""
+    new_sources: dict[str, dict] = {}
+    section.fix_rounds += 1
+    sources = state["sources"]
+    weak_urls = {sources[sid]["url"] for sid in _weak_sources(section.claim_checks) if sid in sources}
+    section.instructions = " ".join(x for x in (section.instructions, FIX_INSTRUCTIONS) if x)
+    section.excluded_urls = list(dict.fromkeys([*section.excluded_urls, *sorted(weak_urls)]))
+    section.passages = [p for p in section.passages if sources.get(p.source_id, {}).get("url") not in weak_urls]
+    rerun_state = {**state, "sections": {**state.get("sections", {}), section.section_id: section.model_dump()}}
+    work = research_section(rerun_state, section.section_id, deps, rounds=1)
+    new_sources.update(work.sources)
+    counters = dict(work.counters)
+    section = work.section
+    if section.passages:
+        section, _ = write_section(rerun_state, section, outline_item(state, section.section_id), deps)
+        merged = {**state, "sources": {**sources, **new_sources}}
+        section = _check_and_fix(section, merged, deps, budget)
+    return section, new_sources, counters
+
+
 def _check_and_fix(section: SectionState, state: dict, deps: Deps, budget) -> SectionState:
     """Judge every claim, then keep, re-cite or drop it. Rewrites raw_text."""
     passages_by_source: dict[str, list[str]] = {}
     for passage in section.passages:
-        passages_by_source.setdefault(passage.source_id, []).append(strip_markers(passage.text))
+        passages_by_source.setdefault(passage.source_id, []).append(strip_footnotes(strip_markers(passage.text)))
 
     structure = [[(s, source_ids(s)) for s in sentences(p)] for p in paragraphs(section.raw_text)]
     claims = [(pi, si, s, ids) for pi, para in enumerate(structure) for si, (s, ids) in enumerate(para) if ids]
@@ -184,9 +221,12 @@ def _check_and_fix(section: SectionState, state: dict, deps: Deps, budget) -> Se
         else:
             to_ask.append(n)
 
+    goal = _goal(state, section.section_id)
     incomplete = False
     if to_ask:
-        answers = _ask([(strip_markers(claims[n][2]), claims[n][3]) for n in to_ask], passages_by_source, deps, budget)
+        answers = _ask(
+            [(strip_markers(claims[n][2]), claims[n][3]) for n in to_ask], passages_by_source, deps, budget, goal
+        )
         if answers is None:
             incomplete = True
             for n in to_ask:
@@ -204,7 +244,8 @@ def _check_and_fix(section: SectionState, state: dict, deps: Deps, budget) -> Se
                 recite[n] = [alternative]
     if recite and not incomplete:
         order = sorted(recite)
-        answers = _ask([(strip_markers(claims[n][2]), recite[n]) for n in order], passages_by_source, deps, budget)
+        rechecks = [(strip_markers(claims[n][2]), recite[n]) for n in order]
+        answers = _ask(rechecks, passages_by_source, deps, budget, goal)
         for position, n in enumerate(order, start=1):
             if answers and answers.get(position, ("no", ""))[0] == "yes":
                 claims[n] = (claims[n][0], claims[n][1], with_markers(claims[n][2], recite[n]), recite[n])
@@ -216,7 +257,7 @@ def _check_and_fix(section: SectionState, state: dict, deps: Deps, budget) -> Se
     for n, (pi, si, sentence, ids) in enumerate(claims):
         verdict, reason = verdicts[n]
         checks.append(ClaimCheck(sentence=strip_markers(sentence), source_ids=ids, verdict=verdict, reason=reason))
-        if verdict == "no":
+        if verdict in DROPPED:
             drop_positions.add((pi, si))
         else:
             kept[pi][si] = (sentence, ids)
@@ -235,14 +276,23 @@ def _check_and_fix(section: SectionState, state: dict, deps: Deps, budget) -> Se
     return section
 
 
+def _goal(state: dict, section_id: str) -> str:
+    item = next((i for i in state.get("outline", []) if i.get("section_id") == section_id), {})
+    return f"{item.get('title', '')}: {item.get('goal', '')}".strip(": ") or "not given"
+
+
 def _ask(
-    claims: list[tuple[str, list[str]]], passages_by_source: dict[str, list[str]], deps: Deps, budget
+    claims: list[tuple[str, list[str]]],
+    passages_by_source: dict[str, list[str]],
+    deps: Deps,
+    budget,
+    goal: str = "not given",
 ) -> dict[int, tuple[str, str]] | None:
     """{claim number: (verdict, reason)} from one verifier call, or None when the verifier is unavailable."""
     lines = [f"{n}. {text} (sources: {', '.join(ids)})" for n, (text, ids) in enumerate(claims, start=1)]
     needed = sorted({i for _, ids in claims for i in ids}, key=lambda s: int(s[1:]))
     passages = "\n".join(f"[{sid}] " + " ".join(passages_by_source.get(sid, [])) for sid in needed)
-    prompt = VERIFIER_PROMPT.format(sentences="\n".join(lines), passages=passages)
+    prompt = VERIFIER_PROMPT.format(sentences="\n".join(lines), passages=passages, goal=goal)
     try:
         result = deps.llm.structured_call("verifier", VerifyOutput, [HumanMessage(prompt)], budget=budget)
     except (LLMOutputError, LLMUnavailable):
@@ -270,7 +320,7 @@ def _failing(checks: list[ClaimCheck]) -> bool:
     checked = [c for c in checks if c.verdict != "unchecked"]
     if not checked:
         return False
-    dropped = sum(c.verdict == "no" for c in checked)
+    dropped = sum(c.verdict in DROPPED for c in checked)
     supported = sum(c.verdict in ("yes", "partial") for c in checked)
     return dropped / len(checked) > MAX_DROP_SHARE or supported < 1
 
@@ -313,4 +363,5 @@ def _summary(sections, enabled: bool) -> dict[str, Any]:
         "supported": sum(c.verdict == "yes" for c in checks),
         "partial": sum(c.verdict == "partial" for c in checks),
         "dropped": sum(c.verdict == "no" for c in checks),
+        "off_topic": sum(c.verdict == "off_topic" for c in checks),  # supported but not about the section: removed
     }

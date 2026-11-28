@@ -54,9 +54,18 @@ def test_gemini_can_be_primary():
     assert isinstance(llm.fallbacks[0], ChatGroq)
 
 
-def test_missing_key_for_primary_provider_gives_a_clear_error():
+def test_only_the_other_provider_configured_uses_it():
+    # LLM_PROVIDER still says groq (the example .env), but only the Gemini key is filled in
+    assert isinstance(get_llm(cfg=make_settings(**GEMINI)), ChatGoogleGenerativeAI)
+
+
+def test_no_provider_configured_gives_a_clear_error():
     with pytest.raises(LLMConfigError, match="GROQ_API_KEY"):
-        get_llm(cfg=make_settings(**GEMINI))
+        get_llm(cfg=make_settings())
+
+
+def test_the_provider_name_is_not_case_sensitive():
+    assert make_settings(llm_provider=" Gemini ").llm_provider == "gemini"
 
 
 class Answer(BaseModel):

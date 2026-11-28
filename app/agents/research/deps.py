@@ -16,6 +16,7 @@ from app.agents.research.config import ResearchConfig
 from app.agents.research.llm import LLMAccess, LLMFactory
 from app.agents.research.schemas import PageResult
 from app.tools.cache import DiskCache
+from app.tools.passages import PassageScorer
 from app.tools.search import SearchProvider
 
 
@@ -33,6 +34,7 @@ class Deps:
     search_cache: DiskCache | None = None
     page_cache: DiskCache | None = None
     extra: dict[str, Any] = field(default_factory=dict)  # e.g. a KB delivery function (RA16)
+    passage_scorer: PassageScorer | None = None  # re-scores candidate passages (tools/passages.py); None = BM25 only
 
     def budget(self, state: dict[str, Any]) -> RunBudget:
         """The run's budget for the current phase (created from the run's metrics if this process has none)."""
@@ -46,8 +48,11 @@ def make_deps(
     search: SearchProvider | None = None,
     fetcher: PageFetcher | None = None,
     clock: Clock | None = None,
+    passage_scorer: PassageScorer | None = None,
     **extra: Any,
 ) -> Deps:
+    """The real services for whatever is not given. The passage scorer (a local model) is created only for a real
+    run (no llm_factory given) and when config.passage_rerank_model is set; tests pass their own or get none."""
     if search is None:
         from app.tools.search import default_search_provider
 
@@ -56,6 +61,9 @@ def make_deps(
         from app.tools.reader import HttpFetcher
 
         fetcher = HttpFetcher(config, clock=clock)
+
+    if passage_scorer is None and llm_factory is None and config.passage_rerank_model.strip():
+        passage_scorer = cross_encoder_scorer(config.passage_rerank_model.strip())
 
     def cache(name: str) -> DiskCache | None:
         if config.cache_mode == "off":
@@ -71,4 +79,13 @@ def make_deps(
         search_cache=cache("search"),
         page_cache=cache("pages"),
         extra=extra,
+        passage_scorer=passage_scorer,
     )
+
+
+def cross_encoder_scorer(model_name: str) -> PassageScorer:
+    """The chatbot's local cross-encoder (loaded once per process, on first use) as a passage scorer."""
+    from app.chatbot.vectordb.reranker import CrossEncoderReranker
+
+    reranker = CrossEncoderReranker(model_name)
+    return reranker.score

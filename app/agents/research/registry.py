@@ -55,7 +55,7 @@ def register(
         source_id = f"S{sources_counter}"
         source = Source(
             source_id=source_id,
-            url=url,
+            url=canonical_url(page.final_url or page.url, keep_www=True),  # matched by `url`, shown as fetched
             title=page.title.strip() or domain_of(url),
             domain=domain_of(url),
             fetched_at=(now or datetime.now(UTC)).isoformat(timespec="seconds"),
@@ -106,6 +106,11 @@ class SourceRegistry:
             self._state["passages_counter"] = update["passages_counter"]
             section = self._state["sections"].setdefault(section_id, {"passages": []})
             section["passages"].extend(new_passages)
+            # Always hand back the record of the id that was used, not only when it was created: if the update that
+            # created it was lost (a worker that failed after registering, a stopped fix round), the next section
+            # that reuses the id must still bring the source into the graph state, or its citations dangle.
+            update["created"] = "sources" in update
+            update["sources"] = {source_id: dict(self._state["sources"][source_id])}
             return source_id, new_passages, update
 
     def source(self, source_id: str) -> dict | None:

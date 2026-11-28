@@ -60,9 +60,9 @@ from app.agents.research.nodes.section import outline_item, research_section
 from app.agents.research.nodes.triage import triage_node
 from app.agents.research.nodes.verify import verify_node
 from app.agents.research.nodes.writer import write_section
-from app.agents.research.prompts import FAILED_TEXT, SKIPPED_TEXT
+from app.agents.research.prompts import FAILED_TEXT, FIXED_TEXTS, SKIPPED_TEXT
 from app.agents.research.schemas import SectionState
-from app.agents.research.state import ResearchState, add_numbers, text_hash
+from app.agents.research.state import PASS_WARNINGS_RESET, ResearchState, add_numbers, text_hash
 from app.llm.usage import track_usage
 from app.tools.search import SearchProvider
 
@@ -81,6 +81,7 @@ SECTION_PAYLOAD_KEYS = (
     "passages_counter",
     "metrics",
     "section_plans",
+    "change_record",  # set during a change pass: a section that cannot be changed keeps its text
 )
 SEVERE_STATUSES = {"no_info", "failed", "skipped", "weak"}
 SEVERE_WARNINGS = ("budget_", "verification_")  # a failed KB delivery is only a warning (RA16)
@@ -211,7 +212,8 @@ def dispatch_node(state: dict, deps: Deps) -> dict:
         section = SectionState.model_validate(raw) if raw else SectionState(section_id=section_id)
         section.status = "pending"
         sections[section_id] = section.model_dump()
-    return {"sections": sections, "sections_to_verify": list(state.get("sections_to_run", [])), "status": "researching"}
+    return {"sections": sections, "sections_to_verify": list(state.get("sections_to_run", [])), "status": "researching",
+            "warnings": PASS_WARNINGS_RESET}  # fmt: skip
 
 
 def section_worker(payload: dict, deps: Deps) -> dict:
@@ -222,12 +224,17 @@ def section_worker(payload: dict, deps: Deps) -> dict:
     raw = payload.get("sections", {}).get(section_id)
     section = SectionState.model_validate(raw) if raw else SectionState(section_id=section_id)
     update: dict[str, Any] = {"warnings": []}
+    # In a change pass a section that already had text keeps it when the change cannot be done (out of budget,
+    # the model down, an error, nothing found): a failed edit must never destroy a good section.
+    previous = _previous_text(payload, section)
 
     try:
         budget.check()
         if budget.exhausted():
             raise BudgetExceeded()
     except BudgetExceeded:
+        if previous is not None:
+            return _kept(previous, run_id, update, "budget_exceeded")
         return _skipped(section, run_id, update)
 
     plan = (payload.get("section_plans") or {}).get(section_id, {})
@@ -244,8 +251,10 @@ def section_worker(payload: dict, deps: Deps) -> dict:
         except RunCancelled:
             raise
         except BudgetExceeded:
-            if section.raw_text and section.status in ("written", "weak"):
+            if section.raw_text and section.status in ("written", "weak") and section.raw_text != SKIPPED_TEXT:
                 update["warnings"].append("budget_exceeded")
+            elif previous is not None:
+                return _kept(previous, run_id, update, "budget_exceeded", work)
             else:
                 return _skipped(section, run_id, update, work)
         except LLMUnavailable:
@@ -254,6 +263,9 @@ def section_worker(payload: dict, deps: Deps) -> dict:
             ref = new_ref()
             logger.exception("Section %s of run %s failed [ref %s]", section_id, run_id, ref)
             section = _failed(section, run_id, "section_error")
+        if previous is not None and section.status in ("failed", "no_info", "skipped"):
+            reason = next((w for w in ("llm_unavailable", "section_error") if w in section.warnings), "no_new_evidence")
+            return _kept(previous, run_id, update, reason, work)
 
     metrics = add_numbers(update.get("metrics"), {k: v for k, v in usage.as_metrics().items() if v})
     if work is not None:
@@ -306,6 +318,7 @@ def finalize_node(state: dict, deps: Deps) -> dict:
             sleep=deps.clock.sleep,
         )  # fmt: skip
         if delivered:
+            update["warnings"] = ["-kb_*"]  # an earlier failed delivery is fixed now
             events.emit(run_id, events.KB_DELIVERED, version=version)
         else:
             update["warnings"] = [code]
@@ -313,6 +326,33 @@ def finalize_node(state: dict, deps: Deps) -> dict:
     events.emit(run_id, events.REPORT_READY, version=version)
     events.emit(run_id, events.DONE, status=update["status"])
     return update
+
+
+def _previous_text(payload: dict, section: SectionState) -> SectionState | None:
+    """The section as it was before this change pass, when it had written text worth keeping."""
+    if not payload.get("change_record"):
+        return None
+    if section.status not in ("pending", "written", "weak") or section.raw_text in ("", *FIXED_TEXTS):
+        return None
+    if not section.cited_source_ids:
+        return None
+    return section.model_copy(deep=True)
+
+
+def _kept(previous: SectionState, run_id: str, update: dict, reason: str, work: Any = None) -> dict:
+    """The change could not be applied to this section: its previous text stays, with a warning."""
+    previous.status = "weak" if "single_source" in previous.warnings else "written"
+    previous.warnings = list(dict.fromkeys([*previous.warnings, "change_not_applied"]))
+    events.emit(run_id, events.WARNING, code="change_not_applied", section_id=previous.section_id,
+                message=f"The change could not be applied ({reason}); the section was kept as it was")  # fmt: skip
+    events.emit(run_id, events.SECTION_WRITTEN, section_id=previous.section_id, status=previous.status)
+    result: dict[str, Any] = {"sections": {previous.section_id: previous.model_dump()},
+                              "warnings": [*update.get("warnings", []), "change_not_applied"]}  # fmt: skip
+    if work is not None:
+        result.update(work.counters)
+        result["sources"] = work.sources
+        result["metrics"] = dict(work.metrics)
+    return result
 
 
 def _skipped(section: SectionState, run_id: str, update: dict, work: Any = None) -> dict:

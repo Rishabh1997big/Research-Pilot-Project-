@@ -12,6 +12,7 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.agents.research.errors import (
     E_CHANGE_UNCLEAR,
@@ -25,6 +26,7 @@ from app.api.research import router as research_router
 from app.chatbot.main import mount_chatbot
 from app.chatbot.warmup import chatbot_lifespan
 from app.config import settings
+from app.llm.provider import active_provider
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +37,7 @@ mount_chatbot(app)  # chat sessions, report chat, company documents and /api/rep
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "llm_provider": settings.llm_provider}
+    return {"status": "ok", "llm_provider": active_provider(settings)}
 
 
 @app.exception_handler(RequestValidationError)
@@ -53,6 +55,28 @@ def invalid_request(request: Request, exc: RequestValidationError) -> JSONRespon
     field = ".".join(str(part) for part in first.get("loc", []) if part != "body") or "body"
     message = f"The request is not valid ({field}: {first.get('msg', 'invalid value')})."
     return JSONResponse(status_code=422, content={"detail": {"code": code, "message": message}})
+
+
+_CODE_BY_STATUS = {
+    400: "E_INVALID_INPUT", 401: "E_UNAUTHORIZED", 403: "E_FORBIDDEN", 404: "E_NOT_FOUND", 409: "E_CONFLICT",
+    413: "E_TOO_LARGE", 422: "E_INVALID_INPUT", 429: "E_RATE_LIMITED", 502: "E_UPSTREAM", 503: "E_UNAVAILABLE",
+}  # fmt: skip
+
+
+@app.exception_handler(StarletteHTTPException)
+def http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+    """Rule 6 for every route: a plain-text detail ("Session not found") becomes {"code": "E_...", "message": ...}.
+    Details that already have that shape pass through unchanged, and headers (Retry-After) are kept."""
+    detail = exc.detail
+    if not (isinstance(detail, dict) and "code" in detail):
+        message = str(detail) if detail else "The request could not be completed."
+        code = _CODE_BY_STATUS.get(exc.status_code, f"E_HTTP_{exc.status_code}")
+        if exc.status_code == 404 and "session" in message.lower():
+            code = "E_SESSION_NOT_FOUND"
+        elif exc.status_code == 404 and "approval" in message.lower():
+            code = "E_APPROVAL_NOT_FOUND"
+        detail = {"code": code, "message": message}
+    return JSONResponse(status_code=exc.status_code, content={"detail": detail}, headers=exc.headers)
 
 
 @app.exception_handler(Exception)

@@ -14,6 +14,7 @@ import hmac
 import json
 import logging
 import os
+import re
 import threading
 from collections.abc import Iterator
 from typing import Any, Literal
@@ -63,12 +64,12 @@ class StartBody(_Body):
 
 class OutlineBody(_Body):
     action: Literal["approve", "revise", "cancel"]
-    outline: list[dict[str, Any]] | None = None
-    note: str | None = None
+    outline: list[dict[str, Any]] | None = Field(default=None, max_length=50)
+    note: str | None = Field(default=None, max_length=2000)
 
 
 class ChangeBody(_Body):
-    text: str
+    text: str = Field(max_length=5000)  # the change node asks for 1 to 1000 characters after trimming
 
 
 class ConfirmBody(_Body):
@@ -223,7 +224,8 @@ def stream_events(
     last_event_id: str | None = Header(default=None),
 ) -> StreamingResponse:
     call(runner.status, run_id)  # 404 before the stream starts
-    after = int(last_event_id) if last_event_id and last_event_id.isdigit() else 0
+    # ASCII digits only: "²".isdigit() is True but int("²") raises (a 500 before this fix)
+    after = int(last_event_id) if last_event_id and re.fullmatch(r"[0-9]{1,18}", last_event_id) else 0
     return StreamingResponse(sse(runner, run_id, after), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})  # fmt: skip
 

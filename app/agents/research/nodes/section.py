@@ -59,7 +59,8 @@ class SectionResearch:
 
     section: SectionState
     run_id: str
-    query: str = ""  # what passages are scored against
+    query: str = ""  # what passages are scored against (BM25 keywords)
+    question: str = ""  # what the passage scorer judges relevance against: the section's title and goal
     sources: dict[str, dict] = field(default_factory=dict)  # new Source dicts
     counters: dict[str, int] = field(default_factory=dict)  # sources_counter, passages_counter
     metrics: dict[str, float] = field(default_factory=dict)
@@ -104,7 +105,7 @@ def research_section(state: dict, section_id: str, deps: Deps, *, rounds: int | 
     section.status = "researching"
     budget = deps.budget(state)
     topic = state.get("clean_topic") or state["topic"]
-    work = SectionResearch(section=section, run_id=run_id)
+    work = SectionResearch(section=section, run_id=run_id, question=f"{item.title}: {item.goal}")
     skip = {canonical_url(u) for u in [*section.candidate_urls, *section.excluded_urls]}
     start_sources = _source_count(section)
     target = start_sources + config.target_sources_per_section
@@ -150,7 +151,7 @@ def research_section(state: dict, section_id: str, deps: Deps, *, rounds: int | 
             events.emit(run_id, events.WARNING, code="no_reliable_information",
                         message="No reliable information found", section_id=section_id)  # fmt: skip
     else:
-        if not work.budget_hit:
+        if not work.budget_hit and rounds != 0:  # "shorten" (0 extra rounds) promises no new searching or reading
             try:
                 _diversify(state, deps, budget, work)
             except BudgetExceeded:
@@ -299,17 +300,21 @@ def _use_page(page: PageResult, state: dict, deps: Deps, work: SectionResearch) 
     work.fetched.add(canonical_url(page.url))
     events.emit(work.run_id, events.PAGE_READ, section_id=section.section_id, url=page.url, status=page.status)
     work.count("pages_ok" if page.status == "ok" else "pages_failed")
+    if page.status != "ok":
+        work.count(f"pages_failed.{page.status}")  # why pages fail (blocked, timeout, paywall...), per run
     if page.status != "ok" or deduper_for(work.run_id).is_duplicate(page):
         return
     paragraphs = split_paragraphs(page.text, deps.config)
-    passages = pick_passages(paragraphs, work.query, deps.config, title=page.title)
+    passages = pick_passages(
+        paragraphs, work.query, deps.config, title=page.title, scorer=deps.passage_scorer, question=work.question
+    )
     passages = drop_injection(passages, run_id=work.run_id, url=page.final_url)
     registry = registry_for(work.run_id, state)
     source_id, new_passages, update = registry.register(page, section.section_id, passages, now=deps.clock.now())
     if source_id is None:
         return
-    if update.get("sources"):
-        work.sources.update(update["sources"])
+    work.sources.update(update.get("sources", {}))
+    if update.get("created"):
         work.count("sources")
     work.published[source_id] = page.published
     section.passages += [Passage.model_validate(p) for p in new_passages]
@@ -331,10 +336,11 @@ def _diversify(state: dict, deps: Deps, budget: RunBudget, work: SectionResearch
     top, count = domains.most_common(1)[0]
     if count / len(ids) <= deps.config.max_domain_share_report:
         return
+    excluded = {canonical_url(u) for u in section.excluded_urls}  # "replace sources" and weak sources stay out
     unread = [
         SearchHit(url=u, rank=n)
         for n, u in enumerate(section.candidate_urls, start=1)
-        if domain_of(u) != top and canonical_url(u) not in work.fetched
+        if domain_of(u) != top and canonical_url(u) not in work.fetched and canonical_url(u) not in excluded
     ]
     if unread:
         target = _source_count(section) + EXTRA_DIVERSITY_PAGES

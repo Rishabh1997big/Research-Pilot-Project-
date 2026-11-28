@@ -20,7 +20,7 @@ from urllib.parse import urljoin
 import httpx
 
 from app.agents.research.config import ResearchConfig
-from app.tools.netsafe import Resolver, is_public_url
+from app.tools.netsafe import Resolver, connected_to_public_address, is_public_url
 from app.tools.reader import user_agent
 
 UrlStatus = Literal["ok", "broken", "blocked", "timeout"]
@@ -94,7 +94,12 @@ def _status(url: str, client: httpx.Client, resolver: Resolver | None, timeout: 
             return None
         response = client.request("HEAD", current, headers=headers, timeout=timeout)
         if response.status_code in HEAD_REFUSED:
-            response = client.request("GET", current, headers={**headers, "Range": "bytes=0-0"}, timeout=timeout)
+            # streamed and closed unread: a server that ignores Range must not make us download the whole page
+            request = client.build_request("GET", current, headers={**headers, "Range": "bytes=0-0"}, timeout=timeout)
+            response = client.send(request, stream=True)
+            response.close()
+        if not connected_to_public_address(response):
+            return None
         if response.is_redirect and response.headers.get("location"):
             current = urljoin(current, response.headers["location"])
             continue

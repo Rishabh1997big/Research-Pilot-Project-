@@ -41,7 +41,17 @@ def init_state() -> None:
 
 
 def reset() -> None:
-    for name in ("page", "topic", "run_id", "sections", "report", "chat_session", "chat_messages", "outline_errors"):
+    for name in (
+        "page",
+        "topic",
+        "run_id",
+        "sections",
+        "report",
+        "chat_session",
+        "chat_messages",
+        "outline_errors",
+        "problem",
+    ):
         st.session_state.pop(name, None)
     # widget keys of the old outline would otherwise leak into the next one
     for name in [k for k in st.session_state if str(k).startswith(WIDGET_PREFIXES)]:
@@ -123,17 +133,41 @@ def topic_screen() -> None:
         )
     st.write("")
     if st.button("Start research", type="primary", disabled=not topic.strip()):
-        with st.spinner("Planning the outline..."):
-            try:
-                result = api_client.start_research(topic.strip())
-            except api_client.ApiError as exc:
-                st.error(str(exc))
-                return
-        st.session_state.topic = topic.strip()
-        st.session_state.run_id = result["run_id"]
-        st.session_state.sections = to_editable(result["sections"])
-        st.session_state.page = "outline"
-        st.rerun()
+        start_from_topic(topic.strip())
+    problem_panel()
+
+
+def start_from_topic(topic: str) -> None:
+    """Send the topic and wait for the outline; on a problem, keep it (and any suggested topics) for problem_panel."""
+    st.session_state.pop("problem", None)
+    with st.spinner("Planning the outline..."):
+        try:
+            result = api_client.start_research(topic)
+        except api_client.ApiError as exc:
+            st.session_state.problem = {"message": str(exc), "suggestions": exc.suggestions}
+            return
+    st.session_state.topic = topic
+    st.session_state.run_id = result["run_id"]
+    st.session_state.sections = to_editable(result["sections"])
+    st.session_state.page = "outline"
+    st.rerun()
+
+
+def use_suggestion(text: str) -> None:
+    st.session_state["topic_input"] = text
+    st.session_state.pop("problem", None)
+
+
+def problem_panel() -> None:
+    """Why the topic was not accepted, with the narrower topics the research agent suggested as buttons."""
+    problem = st.session_state.get("problem")
+    if not problem:
+        return
+    st.error(problem["message"])
+    if problem["suggestions"]:
+        st.caption("Try one of these narrower topics:")
+        for index, text in enumerate(problem["suggestions"]):
+            st.button(text, key=f"suggestion-{index}", on_click=use_suggestion, args=(text,), use_container_width=True)
 
 
 def outline_screen() -> None:

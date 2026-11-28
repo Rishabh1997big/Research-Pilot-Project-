@@ -47,6 +47,12 @@ class ResearchConfig(BaseSettings):
     max_search_rounds: int = 2
     passages_per_page: int = 4
     passage_max_chars: int = 1200
+    # Phase 2: a cross-encoder re-scores BM25's candidate passages against the section's title and goal ("" = off)
+    passage_rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    passage_min_score: float = 0.01  # a passage scoring below this (0 to 1) does not answer the section's goal
+    rank_by_source_quality: bool = True  # move trusted sites up and weak sites down (tools/source_quality.py)
+    trusted_domains: str = ""  # extra comma-separated domains to trust
+    low_quality_domains: str = ""  # extra comma-separated domains to rank last
 
     # writing
     section_words: int = 220
@@ -135,6 +141,8 @@ class ResearchConfig(BaseSettings):
         problems += [f"{name} must be positive" for name in positive if getattr(self, name) <= 0]
         non_negative = "domain_delay_s cache_ttl_hours llm_rpm max_fix_rounds max_outline_revisions".split()
         problems += [f"{name} must not be negative" for name in non_negative if getattr(self, name) < 0]
+        if not 0 <= self.passage_min_score < 1:
+            problems.append("passage_min_score must be in [0, 1)")
         if not 0 < self.max_domain_share_report <= 1:
             problems.append("max_domain_share_report must be in (0, 1]")
         if self.expand_factor < 1:

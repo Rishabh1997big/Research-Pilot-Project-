@@ -23,6 +23,7 @@ from app.agents.research.runner import ResearchRunner
 from app.api.main import app
 from app.api.research import get_runner
 from app.chatbot import deps
+from tests.research import replies
 from tests.research.world import World
 
 UI = Path(__file__).resolve().parents[2] / "ui"
@@ -196,3 +197,17 @@ def test_two_questions_in_one_chat_and_a_deleted_report(ui: Any) -> None:
     assert len(at.session_state["chat_messages"]) == 4, "the failed question is not left in the conversation"
     assert not at.exception
     time.sleep(0)  # (no waiting needed: everything above is synchronous)
+
+
+def test_a_too_broad_verdict_from_the_agent_shows_its_suggestions_as_buttons(ui: Any) -> None:
+    ui.world.triage_reply = replies.triage(
+        "too_broad", suggestions=["Electric scooters in Testland: market size", "Charging network in Testland"]
+    )
+    at = start("Everything about scooters")
+    assert at.session_state["page"] == "topic"
+    assert any("too broad" in e.value for e in at.error), [e.value for e in at.error]
+    labels = [b.label for b in at.button if b.key and b.key.startswith("suggestion-")]
+    assert "Electric scooters in Testland: market size" in labels and "Charging network in Testland" in labels
+    assert all("E_" not in e.value and "Traceback" not in e.value for e in at.error)
+    button(at, "Charging network in Testland").click().run()
+    assert at.text_input[0].value == "Charging network in Testland"

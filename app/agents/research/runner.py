@@ -34,7 +34,7 @@ from typing import Any
 from langgraph.types import Command
 
 from app.agents.research import events
-from app.agents.research.budgets import clear_cancel, forget_run, request_cancel
+from app.agents.research.budgets import clear_cancel, forget_run, is_cancel_requested, request_cancel, start_phase
 from app.agents.research.config import ResearchConfig
 from app.agents.research.errors import (
     E_CHANGE_UNCLEAR,
@@ -54,7 +54,9 @@ from app.agents.research.events import Event
 from app.agents.research.export import deliver_to_kb
 from app.agents.research.graph import build_graph, config_for
 from app.agents.research.nodes.compile import checked_report
+from app.agents.research.nodes.section import forget_deduper
 from app.agents.research.nodes.triage import precheck
+from app.agents.research.registry import forget_registry
 from app.agents.research.state import new_state
 
 logger = logging.getLogger(__name__)
@@ -234,7 +236,17 @@ class ResearchRunner:
     def resume(self, run_id: str) -> dict:
         """Continue an interrupted run, or retry a failed one, from its last checkpoint."""
         self._require(run_id, {"interrupted", "failed"})
-        if self.graph.get_state(self._cfg(run_id)).values:
+        snapshot = self.graph.get_state(self._cfg(run_id))
+        retry = self._sections_to_retry(snapshot)
+        if retry:
+            # The graph already ended (every section failed, e.g. the model was down): run those sections again.
+            # Without this, invoke(None) had nothing to do and "retry" left the run failed.
+            def work() -> None:
+                start_phase(run_id, self.config, reset_counts=True)
+                update = {"sections_to_run": retry, "status": "researching", "error": None}
+                self.graph.update_state(self._cfg(run_id), update, as_node="change_apply")
+                self.graph.invoke(None, self._cfg(run_id))
+        elif snapshot.values:
             work = lambda: self.graph.invoke(None, self._cfg(run_id))  # noqa: E731 - continue from the checkpoint
         else:
             topic = self.store.get(run_id)["topic"]  # type: ignore[index]
@@ -246,12 +258,16 @@ class ResearchRunner:
         run = self._run(run_id)
         if run["status"] in TERMINAL:
             raise ResearchError(E_RUN_NOT_AWAITING, "This run has already ended.")
-        request_cancel(run_id)
-        self.store.update(run_id, cancel_requested=1)
-        with self._lock:
+        if run["status"] == "awaiting_change_confirmation" and not self.is_busy(run_id):
+            # The report is finished: "cancel" here means "do not apply this change", not "throw the report away".
+            return self.confirm_change(run_id, False)
+        with self._lock:  # with _submit's lock: a run is either being cancelled or being started, never both
+            request_cancel(run_id)
+            self.store.update(run_id, cancel_requested=1)
             working = run_id in self._busy
-        if not working:  # waiting for a person or interrupted: nothing to stop, it simply ends
-            self.store.update(run_id, status="cancelled")
+            if not working:  # waiting for a person or interrupted: nothing to stop, it simply ends
+                self.store.update(run_id, status="cancelled")
+        if not working:
             events.emit(run_id, events.CANCELLED)
             events.emit(run_id, events.DONE, status="cancelled")
         return self.status(run_id)
@@ -393,6 +409,8 @@ class ResearchRunner:
         with self._lock:
             if run_id in self._busy:
                 raise ResearchError(E_RUN_BUSY)
+            if (self.store.get(run_id) or {}).get("status") == "cancelled":  # cancelled after _require checked it
+                raise ResearchError(E_RUN_NOT_AWAITING, "This run was cancelled.")
             self._busy.add(run_id)
             running = sum(1 for f in self._futures.values() if not f.done())
         clear_cancel(run_id)
@@ -406,7 +424,11 @@ class ResearchRunner:
         try:
             self.store.update(run_id, status=next_status)
             work()
-            self.store.update(run_id, status=self._status_after(run_id))
+            after = self._status_after(run_id)
+            if is_cancel_requested(run_id) and after not in TERMINAL:
+                # cancelled while triage, planning or change classification ran (nodes that never check the flag)
+                raise RunCancelled()
+            self.store.update(run_id, status=after)
             run = self.store.get(run_id)
             values = self._values(run_id)
             error = values.get("error")
@@ -432,8 +454,24 @@ class ResearchRunner:
         finally:
             with self._lock:
                 self._busy.discard(run_id)
+            # The registry and the page de-duplicator are per-step caches; the next step rebuilds them from the
+            # saved graph state. Keeping them leaked memory per run and let them drift from the state.
+            forget_registry(run_id)
+            forget_deduper(run_id)
             if (self.store.get(run_id) or {}).get("status") in TERMINAL:
                 forget_run(run_id)
+
+    def _sections_to_retry(self, snapshot: Any) -> list[str]:
+        """The failed or skipped sections of a run whose graph has ended; [] when it can simply continue."""
+        values = snapshot.values or {}
+        if snapshot.next or not values.get("outline_approved"):
+            return []
+        sections = values.get("sections", {})
+        return [
+            item["section_id"]
+            for item in values.get("outline", [])
+            if sections.get(item["section_id"], {}).get("status") in ("failed", "skipped", "pending", None)
+        ]
 
     def _status_after(self, run_id: str) -> str:
         snapshot = self.graph.get_state(self._cfg(run_id))

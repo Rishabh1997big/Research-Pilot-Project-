@@ -141,3 +141,40 @@ def test_section_shapes_convert_both_ways():
     assert ui == {"id": "s2", "title": "T", "goal": "G", "subtopics": ["a"]}
     assert api_client.to_api_section(ui) == api
     assert "section_id" not in api_client.to_api_section({**ui, "id": None})  # a new section gets its id from the API
+
+
+# ---------- a topic that is too broad: the suggestions are offered as buttons ----------
+
+
+def test_a_too_broad_topic_offers_narrower_topics_as_buttons():
+    at = AppTest.from_file(APP, default_timeout=90).run()
+    at.text_input[0].set_value("AI").run()
+    button(at, "Start research").click().run()
+    assert at.session_state["page"] == "topic"
+    assert any("too broad" in e.value for e in at.error)
+    labels = [b.label for b in at.button if b.key and b.key.startswith("suggestion-")]
+    assert labels == [
+        "AI in healthcare diagnostics",
+        "AI regulation in the European Union",
+        "AI coding assistants adoption",
+    ]
+
+
+def test_clicking_a_suggestion_fills_the_topic_and_it_can_be_started():
+    at = AppTest.from_file(APP, default_timeout=90).run()
+    at.text_input[0].set_value("AI").run()
+    button(at, "Start research").click().run()
+    button(at, "AI in healthcare diagnostics").click().run()
+    assert at.text_input[0].value == "AI in healthcare diagnostics"
+    assert not at.error, "the old message is gone once a suggestion is picked"
+    button(at, "Start research").click().run()
+    assert at.session_state["page"] == "outline"
+
+
+def test_a_new_attempt_clears_the_old_message():
+    at = AppTest.from_file(APP, default_timeout=90).run()
+    at.text_input[0].set_value("AI").run()
+    button(at, "Start research").click().run()
+    at.text_input[0].set_value("Quick commerce in India").run()
+    button(at, "Start research").click().run()
+    assert at.session_state["page"] == "outline" and not at.error

@@ -16,6 +16,7 @@ from __future__ import annotations
 import ipaddress
 import socket
 from collections.abc import Callable
+from typing import Any
 from urllib.parse import urlsplit
 
 Resolver = Callable[[str], list[str]]
@@ -62,6 +63,25 @@ def is_public_url(url: str, resolver: Resolver | None = None, resolve: bool = Tr
         if reason:
             return False, reason
     return True, ""
+
+
+def connected_to_public_address(response: Any) -> bool:
+    """False when the connection behind `response` went to a private address.
+
+    is_public_url() checks the addresses a host name resolves to, but the HTTP client resolves the name again when it
+    connects. A host that answers DNS with a public address first and 127.0.0.1 a moment later (DNS rebinding) passes
+    the check and still reaches the private address. This looks at the address actually connected to, so such a
+    response is never read. (Transports without a network stream, such as test transports, count as public.)"""
+    stream = getattr(response, "extensions", {}).get("network_stream")
+    if stream is None:
+        return True
+    try:
+        peer = stream.get_extra_info("server_addr")
+    except Exception:  # noqa: BLE001 - an unknown stream type: nothing to check
+        return True
+    if not peer:
+        return True
+    return not _private_reason(str(peer[0]))
 
 
 def _private_reason(address: str) -> str:
