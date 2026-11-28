@@ -23,7 +23,7 @@ from typing import Any
 
 from langgraph.types import interrupt
 
-from app.agents.research import events
+from app.agents.research import events, prefetch
 from app.agents.research.budgets import start_phase
 from app.agents.research.deps import Deps
 from app.agents.research.errors import E_OUTLINE_INVALID, public_message
@@ -40,6 +40,7 @@ def outline_gate_node(state: dict, deps: Deps) -> dict:
     revisions = state.get("outline_revisions", 0)
     errors = list(state.get("outline_errors", []))
     invalid = 0
+    prefetch.start(state, deps, outline)  # research while the person reads (a no-op for sections already started)
 
     while True:
         decision = interrupt(

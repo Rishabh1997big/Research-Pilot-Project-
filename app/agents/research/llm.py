@@ -59,29 +59,39 @@ def role_spec(role: str, config: ResearchConfig | None) -> tuple[str, str] | Non
         spec = getattr(config, f"llm_{role}").strip() or config.llm_default.strip()
     if not spec:
         return None
-    name, _, model = spec.partition("/")
-    if name not in provider.PROVIDERS or not model:
-        raise ValueError(f"RA_LLM_{role.upper()} must look like 'groq/<model>' or 'gemini/<model>', not {spec!r}")
-    return name, model
+    return provider.parse_model_spec(spec, f"RA_LLM_{role.upper()}")
 
 
 def get_llm(role: str = "default", config: ResearchConfig | None = None) -> Runnable:
-    """The chat model for a role. Unset roles (and unset default) use app.llm's default model."""
+    """The chat model for a role. Unset roles (and unset default) use app.llm's default model (which has the other
+    provider as spare); a role's own model gets the other provider's default model as spare too."""
     spec = role_spec(role, config)
     if spec is None:
         return provider.get_llm()
     name, model = spec
-    return provider.get_chat_model(name, cfg=settings.model_copy(update={f"{name}_model": model}))  # type: ignore[arg-type]
+    spare = provider.spare_provider(name, settings)
+    if spare is None:
+        return provider.get_chat_model(name, cfg=provider.with_model(name, model, settings))
+    role_cfg = provider.with_model(name, model, settings)
+    primary = provider.get_chat_model(name, cfg=role_cfg, max_retries=provider.SPARE_RETRIES)
+    return provider.with_fallback(primary, provider.get_chat_model(spare, cfg=settings), name, spare)
 
 
 def get_structured_llm(role: str, schema: type[BaseModel], config: ResearchConfig | None = None) -> Runnable:
-    """The role's model returning `schema` objects, using the structured output method that suits the provider."""
+    """The role's model returning `schema` objects, using the structured output method that suits the provider, with
+    the other provider (its default model) as spare when it is configured."""
     spec = role_spec(role, config)
     if spec is None:
         return provider.get_structured_llm(schema)
     name, model = spec
-    chat = provider.get_chat_model(name, cfg=settings.model_copy(update={f"{name}_model": model}))  # type: ignore[arg-type]
-    return provider.structured_output(chat, name, schema)  # type: ignore[arg-type]
+    spare = provider.spare_provider(name, settings)
+    if spare is None:
+        chat = provider.get_chat_model(name, cfg=provider.with_model(name, model, settings))
+        return provider.structured_output(chat, name, schema)
+    role_cfg = provider.with_model(name, model, settings)
+    chat = provider.get_chat_model(name, cfg=role_cfg, max_retries=provider.SPARE_RETRIES)
+    backup = provider.structured_output(provider.get_chat_model(spare, cfg=settings), spare, schema)
+    return provider.with_fallback(provider.structured_output(chat, name, schema), backup, name, spare)
 
 
 class Throttle:

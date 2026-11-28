@@ -224,3 +224,48 @@ def test_one_dominant_site_triggers_extra_reads_from_other_sites(make_deps_for, 
 
 def test_fixture_text_has_passages_for_the_section(config):
     assert "412,000" in fixture_text("article.html")
+
+
+# ---- Step 2: the search provider's copy of a page (Tavily raw content) when our own fetch fails ----
+
+
+def _hit_with_text(url: str, text: str):
+    from app.agents.research.schemas import SearchHit
+
+    return SearchHit(url=url, title=f"Title of {url}", rank=1, page_text=text)
+
+
+@pytest.mark.parametrize("status", ["timeout", "blocked", "http_error", "error"])
+def test_a_failed_fetch_uses_the_search_providers_copy(make_deps_for, run_id, status):
+    search, fetcher = FakeSearch(), FakeFetcher()
+    search.results["q1"] = [_hit_with_text("https://slow.org/1", article(1))]
+    fetcher.add("https://slow.org/1", status=status)
+
+    work = research_section(make_state(run_id), "s1", make_deps_for(query_llm(["q1"]), search, fetcher))
+
+    assert sorted(work.sources) == ["S1"] and work.sources["S1"]["url"] == "https://slow.org/1"
+    assert all(p.text in article(1) for p in work.section.passages)
+    assert work.metrics["pages_from_search_text"] == 1
+
+
+@pytest.mark.parametrize("status", ["robots", "paywall", "unsafe_url", "too_large"])
+def test_the_copy_is_never_used_when_the_site_said_no_or_the_page_is_not_readable(make_deps_for, run_id, status):
+    search, fetcher = FakeSearch(), FakeFetcher()
+    search.results["q1"] = [_hit_with_text("https://private.org/1", article(1))]
+    search.results["q2"] = []
+    fetcher.add("https://private.org/1", status=status)
+
+    work = research_section(make_state(run_id), "s1", make_deps_for(query_llm(["q1"], ["q2"]), search, fetcher))
+
+    assert work.sources == {} and "pages_from_search_text" not in work.metrics
+
+
+def test_a_copy_that_fails_the_quality_gates_is_not_used(make_deps_for, run_id):
+    search, fetcher = FakeSearch(), FakeFetcher()
+    search.results["q1"] = [_hit_with_text("https://thin.org/1", "Too short.")]
+    search.results["q2"] = []
+    fetcher.add("https://thin.org/1", status="timeout")
+
+    work = research_section(make_state(run_id), "s1", make_deps_for(query_llm(["q1"], ["q2"]), search, fetcher))
+
+    assert work.sources == {}

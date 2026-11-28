@@ -239,19 +239,21 @@ def test_tavily_request_and_response_mapping():
 
     def handler(request: httpx.Request) -> httpx.Response:
         seen.append(request)
-        body = {"results": [{"url": "https://a.org/1", "title": "T", "content": "C"}, {"title": "no url"}]}
+        body = {"results": [{"url": "https://a.org/1", "title": "T", "content": "C", "raw_content": "Full text."},
+                            {"title": "no url"}]}  # fmt: skip
         return httpx.Response(200, json=body)
 
     provider = TavilySearch("tvly-key", client=httpx.Client(transport=httpx.MockTransport(handler)))
 
     hits = provider.search("scooters", 4, recent=True)
 
-    assert hits == [SearchHit(url="https://a.org/1", title="T", snippet="C", rank=1)]
+    assert hits == [SearchHit(url="https://a.org/1", title="T", snippet="C", rank=1, page_text="Full text.")]
     assert seen[0].headers["Authorization"] == "Bearer tvly-key"
     assert json.loads(seen[0].content) == {
         "query": "scooters",
         "max_results": 4,
         "search_depth": "basic",
+        "include_raw_content": "text",
         "time_range": "year",
     }
 

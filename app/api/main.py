@@ -1,7 +1,7 @@
 """FastAPI app. The research routes (RA15) are mounted under /api/research. The chatbot (sessions, chat, documents,
 reports) is mounted by app.chatbot.main.mount_chatbot; T24 adds the analysis routes here.
 
-Run:  uv run uvicorn app.api.main:app --reload
+Run:  uv run uvicorn app.api.main:app
 
 Errors always have the shape {"detail": {"code": "E_...", "message": "<plain English>"}}: request validation errors
 and unexpected exceptions are turned into that shape here, so no traceback or exception name reaches a client.

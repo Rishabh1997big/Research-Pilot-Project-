@@ -178,3 +178,28 @@ def test_a_new_attempt_clears_the_old_message():
     at.text_input[0].set_value("Quick commerce in India").run()
     button(at, "Start research").click().run()
     assert at.session_state["page"] == "outline" and not at.error
+
+
+def test_an_interrupted_run_shows_a_message_and_a_resume_button(monkeypatch):
+    resumed = []
+    interrupted = {"status": "interrupted", "done": 2, "total": 4, "warnings": [], "problem": None, "interrupted": True}
+    at = at_outline()
+    button(at, "Approve outline").click().run()
+    monkeypatch.setattr(api_client, "get_progress", lambda run_id: dict(interrupted))
+    monkeypatch.setattr(api_client, "resume_research", resumed.append)
+    at.run()
+    assert any(api_client.INTERRUPTED_MESSAGE in w.value for w in at.warning)
+    button(at, "Resume").click().run()
+    assert resumed == [at.session_state["run_id"]] and not at.exception
+
+
+def test_sections_appear_on_the_writing_screen_as_they_are_written():
+    at = at_outline()
+    button(at, "Approve outline").click().run()
+    seen = False
+    for _ in range(4):
+        at.run()
+        seen = seen or any("Draft text of Market overview" in m.value for m in at.markdown)
+        if at.session_state["page"] == "report":
+            break
+    assert seen and not at.exception

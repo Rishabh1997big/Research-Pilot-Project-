@@ -23,6 +23,7 @@ def config(tmp_path, monkeypatch) -> ResearchConfig:
         cache_dir=tmp_path / "cache",
         checkpoint_db=tmp_path / "checkpoints.sqlite",
         runs_db=tmp_path / "runs.sqlite",
+        prefetch_during_outline=False,  # scripted fakes answer in order; prefetch tests switch it on themselves
     )
 
 

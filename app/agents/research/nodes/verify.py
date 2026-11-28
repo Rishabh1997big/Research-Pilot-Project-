@@ -21,7 +21,9 @@ leaves the claims unchecked (warning verification_incomplete); the report still 
 
 from __future__ import annotations
 
+import contextvars
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from langchain_core.messages import HumanMessage
@@ -83,37 +85,52 @@ def verify_node(state: dict, deps: Deps) -> dict:
         for section in sections.values():
             _remove_sources(section, broken)
 
-    # 2-4. claims, section by section
+    # 2-4. claims: the sections are checked at the same time (each its own AI calls), then merged in outline order.
+    # Step 2: checking one section after another took 10-14 s per report on Gemini. Each worker runs in a copy of
+    # this node's context, so its AI calls are counted in the run's metrics like every other call.
     extra_sources: dict[str, dict] = {}
     counters: dict[str, int] = {}
     working_state = {**state, "sources": sources}
-    for section_id in to_verify:
-        section = sections.get(section_id)
-        if section is None or section.status in ("no_info", "failed", "skipped"):
-            continue
+    eligible = [sid for sid in to_verify
+                if sid in sections and sections[sid].status not in ("no_info", "failed", "skipped")]  # fmt: skip
+
+    def check(section_id: str) -> tuple[str, Any, BaseException | None]:
         try:
             budget.check()
             # a copy: a stop halfway must leave the section exactly as it was, never half-checked
-            verified, new_sources, new_counters = _verify_section(
-                section.model_copy(deep=True), working_state, deps, budget
-            )
-        except BudgetExceeded:
+            return section_id, _verify_section(sections[section_id].model_copy(deep=True), working_state, deps,
+                                               budget), None  # fmt: skip
+        except BaseException as exc:  # noqa: BLE001 - handled below, in outline order
+            return section_id, None, exc
+
+    workers = max(1, min(config.section_concurrency, len(eligible)))
+    with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="verify") as pool:
+        futures = [pool.submit(contextvars.copy_context().run, check, sid) for sid in eligible]
+        outcomes = [future.result() for future in futures]
+
+    stopped = False
+    for section_id, result, error in outcomes:
+        if isinstance(error, RunCancelled):
+            raise error
+        if isinstance(error, BudgetExceeded):
             warnings.append("verification_incomplete")
-            events.emit(run_id, events.WARNING, code="verification_incomplete",
-                        message="Verification stopped at the time or cost limit")  # fmt: skip
-            break
-        except RunCancelled:
-            raise
-        except Exception:  # fail soft: an unchecked section is better than a failed run
+            if not stopped:
+                events.emit(run_id, events.WARNING, code="verification_incomplete",
+                            message="Verification stopped at the time or cost limit")  # fmt: skip
+                stopped = True
+            continue
+        if error is not None:  # fail soft: an unchecked section is better than a failed run
             ref = new_ref()
-            logger.exception("Verifying section %s of run %s failed [ref %s]", section_id, run_id, ref)
+            logger.error("Verifying section %s of run %s failed [ref %s]", section_id, run_id, ref, exc_info=error)
+            section = sections[section_id]
             section.warnings = list(dict.fromkeys([*section.warnings, "verification_incomplete"]))
             warnings.append("verification_incomplete")
             continue
+        verified, new_sources, new_counters = result
         sections[section_id] = verified
         extra_sources.update(new_sources)
-        counters.update(new_counters)
-        working_state = {**working_state, "sources": {**working_state["sources"], **new_sources}}
+        for name, value in new_counters.items():  # registry counters only grow: keep the highest
+            counters[name] = max(counters.get(name, 0), value)
         if "verification_incomplete" in verified.warnings:
             warnings.append("verification_incomplete")
 

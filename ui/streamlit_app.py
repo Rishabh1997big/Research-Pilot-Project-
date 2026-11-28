@@ -1,6 +1,6 @@
 """Streamlit UI. T10 (topic and outline review), T15 (report) and T25 (analysis, chat) by Aasritha.
 
-Run:  uv run streamlit run ui/streamlit_app.py      (needs the API: uv run uvicorn app.api.main:app --reload)
+Run:  uv run streamlit run ui/streamlit_app.py      (needs the API: uv run uvicorn app.api.main:app)
       UI_USE_MOCK=1 uv run streamlit run ui/streamlit_app.py    fake data, no API needed
 
 Screens are chosen by st.session_state.page:  topic -> outline -> writing -> report -> chat
@@ -103,7 +103,7 @@ def sidebar() -> None:
         elif provider := api_provider():
             st.success(f"API running ({provider})")
         else:
-            st.warning("API not reachable; start it: uv run uvicorn app.api.main:app --reload")
+            st.warning("API not reachable; start it: uv run uvicorn app.api.main:app")
         if st.session_state.page != "topic":
             st.button("Start a new topic", on_click=reset)
 
@@ -221,6 +221,9 @@ def outline_screen() -> None:
         st.rerun()
 
 
+DRAFT_NOTE = "Sections appear here as they are written (drafts: the numbered citations are added at the end)."
+
+
 @st.fragment(run_every=POLL_SECONDS)
 def progress_panel() -> None:
     """Asks for the state of the run every few seconds and moves on to the report when it is finished."""
@@ -231,6 +234,16 @@ def progress_panel() -> None:
         return
     if info["problem"]:
         st.error(info["problem"])
+        return
+    if info.get("interrupted"):
+        st.warning(api_client.INTERRUPTED_MESSAGE)
+        if st.button("Resume", type="primary", key="resume_run"):
+            try:
+                api_client.resume_research(st.session_state.run_id)
+            except api_client.ApiError as exc:
+                st.error(str(exc))
+                return
+            st.rerun()
         return
     if info["status"] in api_client.FINISHED:
         try:
@@ -243,6 +256,12 @@ def progress_panel() -> None:
     total = max(info["total"], 1)
     shown_total = info["total"] or len(st.session_state.sections)
     st.progress(min(info["done"] / total, 1.0), text=f"{info['done']} of {shown_total} sections done")
+    ready = info.get("ready") or []
+    if ready:
+        st.caption(DRAFT_NOTE)
+    for section in ready:  # each section appears the moment it is written
+        st.markdown(f"**✓ {html.escape(section['title'])}**")
+        st.markdown(html.escape(section["preview"]))
 
 
 def writing_screen() -> None:

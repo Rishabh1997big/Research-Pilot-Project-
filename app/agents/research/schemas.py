@@ -66,6 +66,9 @@ class SearchHit(BaseModel):
     title: str = ""
     snippet: str = ""
     rank: int = 0
+    # The page's full text as the search provider read it (Tavily raw content), "" when not supplied. Used only when
+    # our own fetch of the page fails for a temporary or access reason (tools/reader.py page_from_search_text).
+    page_text: str = ""
 
 
 class PageResult(BaseModel):

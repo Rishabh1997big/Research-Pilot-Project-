@@ -100,7 +100,8 @@ def test_a_report_chat_passes_the_report_filter(retriever: Any) -> None:
     static = StaticRetriever([])
     engine, _ = _engine(static)
     engine.invoke("anything", [], "s1", report_id=CODING)
-    assert static.filters == [{"report_id": CODING}]
+    # a short phrase is also searched as "What does the report say about ...?": every search stays in the report
+    assert static.filters and all(f == {"report_id": CODING} for f in static.filters)
 
 
 def _injection_chunk() -> Chunk:

@@ -1,0 +1,502 @@
+<title>ResearchPilot Project Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,350;0,9..144,500;1,9..144,350&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column with a sticky section bar; diagrams sit on a paper "sheet" so they read the same in both themes. */
+:root {
+  --paper: #f2ede4;
+  --surface: #faf7f1;
+  --ink: #14181f;
+  --muted: #555f6b;
+  --rule: #d9d1c3;
+  --ember: #c24a24;
+  --ember-soft: #f6dfd3;
+  --good: #2f6b4f;
+  --sheet: #fbf8f3;
+  --sheet-ink: #14181f;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14181f; --surface: #1c222b; --ink: #ece6dc; --muted: #a9b1bb; --rule: #333b46;
+    --ember: #ef7a52; --ember-soft: #3a261f; --good: #7fc3a0; --sheet: #f2ede4; --sheet-ink: #14181f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14181f; --surface: #1c222b; --ink: #ece6dc; --muted: #a9b1bb; --rule: #333b46;
+  --ember: #ef7a52; --ember-soft: #3a261f; --good: #7fc3a0; --sheet: #f2ede4; --sheet-ink: #14181f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 350; letter-spacing: -0.02em; text-wrap: balance; line-height: 1.08; margin: 0; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); }
+h2 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); }
+h3 { font-size: 1.35rem; font-weight: 500; }
+em { font-style: italic; color: var(--ember); }
+p { margin: 0; max-width: 66ch; text-wrap: pretty; }
+a { color: inherit; text-decoration-color: var(--ember); text-underline-offset: 3px; }
+a:hover { color: var(--ember); }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+.label { font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lede { font-size: 1.2rem; color: var(--muted); }
+
+header.hero { padding-block: 4.5rem 3rem; display: grid; gap: 1.4rem; border-bottom: 1px solid var(--rule); }
+.facts { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; color: var(--muted); font-size: 0.95rem; }
+.facts b { color: var(--ink); font-weight: 600; }
+
+nav.toc {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper);
+  border-bottom: 1px solid var(--rule); padding-block: 0.7rem; overflow-x: auto; white-space: nowrap;
+}
+nav.toc a { display: inline-block; padding: 0.45rem 0.7rem; font-size: 0.92rem; text-decoration: none; color: var(--muted); }
+nav.toc a:hover { color: var(--ink); }
+
+section { padding-block: 4rem; border-bottom: 1px solid var(--rule); display: grid; gap: 1.4rem; scroll-margin-top: 4rem; }
+.stack { display: grid; gap: 1rem; }
+
+.sheet { background: var(--sheet); color: var(--sheet-ink); border: 1px solid var(--rule); border-radius: 10px; padding: 1.2rem; overflow-x: auto; }
+.sheet pre.mermaid { margin: 0; background: transparent; text-align: center; min-width: 560px; }
+.caption { font-size: 0.92rem; color: var(--muted); }
+
+.steps { counter-reset: step; display: grid; gap: 0.9rem; padding: 0; margin: 0; list-style: none; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.8rem; align-items: start; }
+.steps li::before { content: counter(step); font-family: var(--display); font-size: 1.6rem; color: var(--ember); line-height: 1.1; }
+.steps b { font-weight: 600; }
+
+.grid2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.box { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem 1.2rem; display: grid; gap: 0.5rem; min-width: 0; }
+.box p { color: var(--muted); }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.96rem; }
+th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--surface); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.up { color: var(--good); font-weight: 600; }
+.chip { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; }
+.chip.done { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.chip.part { background: var(--ember-soft); color: var(--ember); }
+.chip.todo { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
+
+.timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--rule); }
+.timeline li { padding: 0 0 1.4rem 1.4rem; position: relative; display: grid; gap: 0.3rem; }
+.timeline li::before { content: ""; position: absolute; left: -5px; top: 0.45rem; width: 9px; height: 9px; border-radius: 50%; background: var(--ember); }
+.timeline .when { font-size: 0.82rem; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; }
+.timeline p { color: var(--muted); }
+
+pre.code { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.1rem; overflow-x: auto; font-size: 0.9rem; line-height: 1.55; margin: 0; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.92em; }
+
+dl.glossary { display: grid; grid-template-columns: minmax(130px, 220px) 1fr; gap: 0.7rem 1.4rem; margin: 0; }
+dl.glossary dt { font-weight: 600; }
+dl.glossary dd { margin: 0; color: var(--muted); }
+@media (max-width: 560px) { dl.glossary { grid-template-columns: 1fr; } dl.glossary dd { margin-bottom: 0.6rem; } }
+
+footer { padding-block: 3rem 4rem; color: var(--muted); font-size: 0.92rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="label">Project guide · updated 28 Nov 2026</p>
+    <h1>ResearchPilot, <em>explained simply</em></h1>
+    <p class="lede">What the project does, how each part works, everything we changed so far, the results we measured, and what is left. Written for everyone on the team, technical or not.</p>
+    <div class="facts">
+      <span><b>3 parts working:</b> research agent, report chat, web app</span>
+      <span><b>1,739</b> automatic tests passing</span>
+      <span><b>2 parts still to build:</b> analysis, full evaluation</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#what">What it is</a><a href="#picture">Big picture</a><a href="#report">How a report is made</a><a href="#chat">How the chat answers</a><a href="#web">The web app</a><a href="#ai">AI models and limits</a><a href="#journey">What we did</a><a href="#numbers">Results</a><a href="#fixed">Problems fixed</a><a href="#decisions">Decisions</a><a href="#left">What is left</a><a href="#todo">Full to-do list</a><a href="#run">How to run it</a><a href="#words">Glossary</a>
+  </nav>
+
+  <section id="what">
+    <p class="label">In one minute</p>
+    <h2>What ResearchPilot is</h2>
+    <div class="stack">
+      <p>You type a question, for example <b>"Global electric vehicle sales in 2025"</b>. ResearchPilot then does the work a careful researcher would do:</p>
+      <ol class="steps">
+        <li><span><b>Plans</b> the report as an outline of about five sections, and shows it to you first.</span></li>
+        <li><span><b>Searches the web</b> and reads the best pages for each section.</span></li>
+        <li><span><b>Writes</b> each section, and every sentence must point to the page it came from. No source, no sentence.</span></li>
+        <li><span><b>Checks itself</b>: a second pass compares every claim with its source and removes what is not supported.</span></li>
+        <li><span>Lets you <b>chat with the report</b>. The chat answers only from the report, and says so when the report does not cover something.</span></li>
+      </ol>
+      <p>Think of it as a librarian who reads dozens of pages for you, writes a short cited report, and then answers your questions about it without making things up.</p>
+    </div>
+  </section>
+
+  <section id="picture">
+    <p class="label">How the pieces connect</p>
+    <h2>The big picture</h2>
+    <div class="sheet">
+<pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f2ede4","primaryTextColor":"#14181f","primaryBorderColor":"#5b6672","lineColor":"#5b6672","secondaryColor":"#e8e1d4","tertiaryColor":"#fbf8f3","fontFamily":"Instrument Sans, Arial, sans-serif"}}}%%
+flowchart LR
+  U(["You"]) --> W["Web app<br/>(new, Next.js)"]
+  U --> S["Old screen<br/>(Streamlit, still works)"]
+  W --> API["API server<br/>(FastAPI)"]
+  S --> API
+  API --> RA["Research agent<br/>plans, searches, writes, checks"]
+  RA --> WEB[("The web<br/>Tavily search + pages")]
+  RA --> REP["Finished report<br/>with numbered sources"]
+  REP --> KB["Chat knowledge base<br/>(the report, split into pieces)"]
+  KB --> CH["Report chat<br/>answers only from the report"]
+  CH --> W
+  REP -.-> AN["Analysis agent<br/>(not built yet)"]
+  REP -.-> EV["Evaluation<br/>(partly built)"]
+</pre>
+    </div>
+    <p class="caption">Solid arrows work today. Dotted arrows are parts still to build.</p>
+  </section>
+
+  <section id="report">
+    <p class="label">The research agent</p>
+    <h2>How a report is made</h2>
+    <div class="sheet">
+<pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f2ede4","primaryTextColor":"#14181f","primaryBorderColor":"#5b6672","lineColor":"#5b6672","secondaryColor":"#e8e1d4","tertiaryColor":"#fbf8f3","fontFamily":"Instrument Sans, Arial, sans-serif"}}}%%
+flowchart TD
+  A["You type a topic"] --> B{"Topic check<br/>clear and safe?"}
+  B -- "too broad" --> B2["Suggests narrower topics"]
+  B -- "unsafe" --> B3["Refuses politely"]
+  B -- "ok" --> C["Planner drafts an outline<br/>about 5 sections"]
+  C --> D{"You review the outline"}
+  D -- "edit or add sections" --> D
+  D -- "approve" --> E["Sections are researched<br/>3 at a time"]
+  C -. "while you read" .-> P["Background head start:<br/>search and download pages early"]
+  P -.-> E
+  E --> F["For each section:<br/>search, read pages, pick the best passages"]
+  F --> G["Writer: every sentence<br/>must cite a source"]
+  G --> H["Report is assembled<br/>sources numbered 1 to N"]
+  H --> I["Checker: every claim<br/>compared with its source"]
+  I --> J["Finished report"]
+  J --> K["Sent to the chat"]
+</pre>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>Head start while you read</h3><p>New today. As soon as the outline appears, the searching and page downloading begin in the background. By the time you click Approve, much of the reading is done. If you change a section, only that section is searched again.</p></div>
+      <div class="box"><h3>When a page will not load</h3><p>New today. If a website blocks us or is too slow, we use the copy of the page that the search service (Tavily) already read, after the same quality checks. Never for sites that ask not to be read.</p></div>
+      <div class="box"><h3>No source, no sentence</h3><p>The writer must tie every factual sentence to a page that was actually read. Sentences without a valid source are removed, and numbers must match the source exactly.</p></div>
+      <div class="box"><h3>The self-check</h3><p>After writing, a second pass reads each claim next to its source: supported, partly supported, or not supported. Unsupported claims are fixed or removed. New today: all sections are checked at the same time, which is faster.</p></div>
+    </div>
+  </section>
+
+  <section id="chat">
+    <p class="label">The report chat</p>
+    <h2>How the chat answers a question</h2>
+    <p>Before the AI writes anything, the chat decides what kind of question it is. This is where most of today's accuracy work went.</p>
+    <div class="sheet">
+<pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f2ede4","primaryTextColor":"#14181f","primaryBorderColor":"#5b6672","lineColor":"#5b6672","secondaryColor":"#e8e1d4","tertiaryColor":"#fbf8f3","fontFamily":"Instrument Sans, Arial, sans-serif"}}}%%
+flowchart TD
+  Q["Your message"] --> G{"What kind of message?"}
+  G -- "hello, thanks, bye" --> R1["Instant fixed reply<br/>names the report, suggests questions<br/>no AI call"]
+  G -- "about the report itself<br/>how many sources? which sections?" --> R2["Report card<br/>exact list of sources, sites, sections"]
+  G -- "whole report<br/>summarise, compare, conflicts" --> R3["Whole report is read<br/>plus 'compare side by side' rules"]
+  G -- "trick question<br/>why does the report say X?" --> R4["Whole report is read<br/>claim is checked first"]
+  G -- "normal question" --> S1["Search the report three ways:<br/>as typed, with typos fixed,<br/>and rewritten for follow-ups"]
+  S1 --> S2{"Found anything?"}
+  S2 -- "no" --> NF["'This is not in the report'<br/>no AI call"]
+  S2 -- "yes" --> AI["AI writes the answer<br/>from these excerpts only"]
+  R2 --> AI
+  R3 --> AI
+  R4 --> AI
+  AI --> CHK["Checks: citations valid,<br/>numbers appear in the excerpts"]
+  CHK --> ANS["Answer with its sources"]
+</pre>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>Typos are fixed</h3><p>"markt", "helthcare", "cos" are corrected using only words that appear in this report, and real English words are never changed.</p></div>
+      <div class="box"><h3>Follow-ups keep working</h3><p>"Which of those is biggest?" is rewritten using the earlier messages. The question as you typed it is always searched too, so a bad rewrite cannot hide the answer.</p></div>
+      <div class="box"><h3>Trick questions are corrected</h3><p>Ask "Why does the report say Pix is banned?" and the answer starts "The report does not say that", then gives what it does say.</p></div>
+      <div class="box"><h3>Honest refusals</h3><p>Off-topic requests (a poem, code) and questions the report cannot answer get a short, honest refusal instead of a made-up answer.</p></div>
+    </div>
+  </section>
+
+  <section id="web">
+    <p class="label">New today</p>
+    <h2>The web app</h2>
+    <p>A new website in the <code>web/</code> folder, built with Next.js. It talks to the same API as the old screen, so nothing in the research agent or chat had to change.</p>
+    <div class="sheet">
+<pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f2ede4","primaryTextColor":"#14181f","primaryBorderColor":"#5b6672","lineColor":"#5b6672","secondaryColor":"#e8e1d4","tertiaryColor":"#fbf8f3","fontFamily":"Instrument Sans, Arial, sans-serif"}}}%%
+flowchart LR
+  L["Landing page<br/>the story, real reports, numbers"] --> T["01 Ask<br/>type a topic"]
+  T --> O["02 Approve<br/>edit the outline"]
+  O --> WR["03 Write<br/>live 'On the desk' panel<br/>drafts appear one by one"]
+  WR --> RP["04 Read and ask<br/>report with clickable citations<br/>chat beside it"]
+</pre>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>Landing page</h3><p>Big animated headline, a scroll story in six chapters (the scene moves from afternoon to night), a sliding gallery of six real reports, measured numbers, and a real chat example. Works on phones and for people who turn off motion.</p></div>
+      <div class="box"><h3>"On the desk" while you wait</h3><p>Instead of a spinner: what the agent is doing right now ("Reading niti.gov.in"), live counts of pages, sites, searches and claims checked, a feed of recent steps, a timer, and true facts about how the report is made.</p></div>
+      <div class="box"><h3>The report and chat</h3><p>Citations are small numbers you can click to jump to the source list. The chat sits beside the report and shows the sources under each answer.</p></div>
+      <div class="box"><h3>Safe connection</h3><p>The website passes requests to the API through its own server. A private API key, if set, is added there and never reaches the browser.</p></div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <p class="label">The engines underneath</p>
+    <h2>AI models and their limits</h2>
+    <p>We use two AI providers on their free plans. Each has daily and per-minute limits, and these limits turned out to be the main reason for slow or failed runs.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Provider and model</th><th>Used for</th><th>Free limit</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Google Gemini, flash-lite</td><td>Writing reports, planning, checking</td><td class="num">500 requests per day, per model</td><td>Fastest writer in our tests. Today it also returned "busy" (503) and "too slow" (504) errors.</td></tr>
+          <tr><td>Groq, gpt-oss-20b</td><td>The chat, and the backup</td><td class="num">1,000 per day, 8,000 tokens per minute</td><td>Very fast answers. Set to "think less" to save tokens.</td></tr>
+          <tr><td>Groq, gpt-oss-120b</td><td>Backup only</td><td class="num">1,000 per day, 8,000 tokens per minute</td><td>Too slow for whole reports on the free plan: sections failed in our tests.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sheet">
+<pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f2ede4","primaryTextColor":"#14181f","primaryBorderColor":"#5b6672","lineColor":"#5b6672","secondaryColor":"#e8e1d4","tertiaryColor":"#fbf8f3","fontFamily":"Instrument Sans, Arial, sans-serif"}}}%%
+flowchart LR
+  X["A request to the AI"] --> P1{"Main provider answers?"}
+  P1 -- "yes" --> OK["Use the answer"]
+  P1 -- "busy, slow or out of quota" --> P2["Hand over to the backup provider"]
+  P2 --> OK
+</pre>
+    </div>
+    <p class="caption">Today the hand-over can take up to two minutes, because we wait 60 seconds for a busy server and retry once. Making it switch within about 20 seconds is the next task.</p>
+  </section>
+
+  <section id="journey">
+    <p class="label">Everything we did, in order</p>
+    <h2>What we did so far</h2>
+    <ol class="timeline">
+      <li><span class="when">27 Nov · first real runs</span><h3>Found why reports seemed to take 20 minutes</h3><p>The reports actually finished in about a minute. The server restarted itself whenever a code file was saved (the <code>--reload</code> option), the run stopped, and the screen kept spinning forever. We removed <code>--reload</code> from the instructions and added a Resume button.</p></li>
+      <li><span class="when">27 Nov</span><h3>Fixed chat refusing questions it could answer</h3><p>Second questions in a chat were rewritten with the report's topic added, which hid the right section. Now the question is always searched as typed too. On a real report: 9 of 11 right before, 11 of 11 after.</p></li>
+      <li><span class="when">27 Nov</span><h3>Fixed "give me conflicts between different reports"</h3><p>Questions about the whole report were always refused. Now the whole report is read and the AI compares figures side by side.</p></li>
+      <li><span class="when">28 Nov · Step 0</span><h3>Clean starting point</h3><p>Checked all work was healthy, ran every test, and saved it in two git commits.</p></li>
+      <li><span class="when">28 Nov · Step 1</span><h3>Measured everything before changing more</h3><p>30 test topics of different kinds, a report quality scorer, a timing tool, and 301 chat test questions on 6 real reports. This showed what was slow and what was weak.</p></li>
+      <li><span class="when">28 Nov · chat accuracy</span><h3>Typos, report card, trick questions, instant greetings</h3><p>The biggest jumps in accuracy of the day. See the results section.</p></li>
+      <li><span class="when">28 Nov · Step 2</span><h3>Speed and reliability, first half</h3><p>Background head start during outline review, the search provider's page copy as a backup, checking all sections at once, drafts shown as they finish, Groq thinking less, the chat on its own model, faster hand-over between providers (partly).</p></li>
+      <li><span class="when">28 Nov · design</span><h3>Installed design skills</h3><p>Nine design guides for Claude, checked for safety first. One was left out because it runs code automatically after every reply.</p></li>
+      <li><span class="when">28 Nov · web app</span><h3>Built the new web app</h3><p>Landing page and the full working app, tested end to end on real reports, then reviewed and polished against a design checklist (0 problems left).</p></li>
+      <li><span class="when">28 Nov · web app</span><h3>Added the live "On the desk" panel</h3><p>Real-time progress instead of a spinner, from the agent's own events.</p></li>
+    </ol>
+  </section>
+
+  <section id="numbers">
+    <p class="label">Measured, not guessed</p>
+    <h2>Results</h2>
+    <h3>Chat accuracy, before and after today's fixes</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Kind of question</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>Questions with typos or messy wording: right part of the report found</td><td class="num">78%</td><td class="num up">97%</td></tr>
+          <tr><td>Questions with typos: wrongly refused</td><td class="num">11%</td><td class="num up">1.5%</td></tr>
+          <tr><td>Questions about the report itself ("how many sources?"): wrongly refused</td><td class="num">86%</td><td class="num up">0%</td></tr>
+          <tr><td>Questions about the report itself: answered correctly by the real AI</td><td class="num">0 of 14</td><td class="num up">14 of 14</td></tr>
+          <tr><td>Trick questions: right material found</td><td class="num">67%</td><td class="num up">100%</td></tr>
+          <tr><td>Whole-report questions: right material found</td><td class="num">96%</td><td class="num up">100%</td></tr>
+          <tr><td>Greetings answered without searching; off-topic and attacks refused</td><td class="num">100%</td><td class="num up">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Reports</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What we measured</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Time from approving the outline to a finished, checked report (Gemini)</td><td class="num">about 55 to 78 seconds</td></tr>
+          <tr><td>First section visible on screen after approving (new web app)</td><td class="num">about 24 seconds</td></tr>
+          <tr><td>Report length today</td><td class="num">about 600 to 750 words</td></tr>
+          <tr><td>Claims confirmed against their sources</td><td class="num">94% to 100% (98% overall)</td></tr>
+          <tr><td>Expected aspects of the topic covered</td><td class="num">80% to 100%</td></tr>
+          <tr><td>Automatic tests passing</td><td class="num">1,739</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fixed">
+    <p class="label">Found by testing, then fixed</p>
+    <h2>Problems we found and fixed</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What you saw</th><th>Real cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>"Writing your report" spun for 20 minutes</td><td>The server restarted on every code save and the run stopped</td><td>No <code>--reload</code>; Resume button; clear message</td></tr>
+          <tr><td>"This is not in the report" for a question it covered</td><td>Follow-up rewrite added the topic and hid the right section</td><td>Search as typed and as rewritten, merge results</td></tr>
+          <tr><td>"hello" answered with "not in the report"</td><td>The AI was asked to reply to the greeting and refused</td><td>Instant fixed greeting, no AI call</td></tr>
+          <tr><td>"How many sources?" always refused</td><td>The source list was never searchable</td><td>A report card built from the report's own data</td></tr>
+          <tr><td>Sections "could not be written"</td><td>Both AI providers were over their limits at the same moment</td><td>Partly fixed; faster hand-over is next</td></tr>
+          <tr><td>Groq made reports worse</td><td>Its big model "thinks" a lot and hit 8,000 tokens per minute</td><td>Reports stay on Gemini; Groq thinks less</td></tr>
+          <tr><td>Chat page went blank after one question (web app)</td><td>Newer Chrome returns a Promise from a scroll function that React tried to call</td><td>Code corrected, tested in a real browser</td></tr>
+          <tr><td>"0 of 5 sections" while section 1 was showing</td><td>The count only moved when all sections finished</td><td>Counts drafts as they arrive</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <p class="label">Agreed together</p>
+    <h2>Decisions we made</h2>
+    <div class="grid2">
+      <div class="box"><h3>Speed comes first</h3><p>First section on screen within about 30 seconds of approval, full report within about 100 seconds. Longer reports must not break this.</p></div>
+      <div class="box"><h3>Longer reports</h3><p>Standard length about 2,000 to 2,500 words, with a summary, key-figures table and "where sources disagree". The report format may be extended (needs the chatbot owner's agreement).</p></div>
+      <div class="box"><h3>Chat style</h3><p>Citations will show as [1], [2] like the report, with links. Greetings are instant. English only for now.</p></div>
+      <div class="box"><h3>Memory</h3><p>Chat memory stays separate per report: nothing from one report's chats leaks into another's.</p></div>
+      <div class="box"><h3>One worker at a time</h3><p>Only one Claude session edits the code at a time. Two sessions editing the same files caused problems.</p></div>
+      <div class="box"><h3>Test topics</h3><p>30 varied topics (policy, science, comparison, history, news, contested, other countries, niche, company, ethics), not only market sizes.</p></div>
+    </div>
+  </section>
+
+  <section id="left">
+    <p class="label">The road ahead</p>
+    <h2>What is left</h2>
+    <div class="sheet">
+<pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f2ede4","primaryTextColor":"#14181f","primaryBorderColor":"#5b6672","lineColor":"#5b6672","secondaryColor":"#e8e1d4","tertiaryColor":"#fbf8f3","fontFamily":"Instrument Sans, Arial, sans-serif"}}}%%
+flowchart TD
+  S1["1. Faster hand-over between AI providers<br/>(finish speed work)"] --> S2["2. Analysis agent<br/>sentiment and recommendations"]
+  S2 --> S3["3. Evaluation tools<br/>judge, missing metrics, one runner"]
+  S3 --> S4["4. New report format and longer reports"]
+  S4 --> S5["5. Chat: [1] citations, English only,<br/>full scorecard, then memory"]
+  S5 --> S6["6. Evaluation runs, version 1 vs 2,<br/>evaluation report"]
+  S6 --> S7["7. Demo script, slides, screenshots,<br/>docs, pull request"]
+</pre>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Part</th><th>Status</th><th>What is still needed</th></tr></thead>
+        <tbody>
+          <tr><td>Research agent</td><td><span class="chip part">Mostly done</span></td><td>Faster hand-over; longer reports; publication dates for sources; new report format</td></tr>
+          <tr><td>Report chat</td><td><span class="chip part">Mostly done</span></td><td>[1]-style citations; English-only replies; "same meaning, different words" gaps; memory per report</td></tr>
+          <tr><td>Web app</td><td><span class="chip done">Done</span></td><td>Analysis view once the analysis agent exists</td></tr>
+          <tr><td>Analysis agent (Module 2)</td><td><span class="chip todo">Not started</span></td><td>Sentiment per section, per source and overall; recommendations linked to sections; API; edge cases</td></tr>
+          <tr><td>Evaluation (Module 4)</td><td><span class="chip part">About 40%</span></td><td>Judge with a cache; citation validity and hallucination rate; RAGAS chat metrics; one runner for version 1 vs 2; judge check; evaluation report</td></tr>
+          <tr><td>Demo and docs</td><td><span class="chip todo">Not started</span></td><td>10-minute demo script, slides, LangSmith screenshots, updated README</td></tr>
+          <tr><td>Saving the work</td><td><span class="chip todo">Waiting</span></td><td>Everything since the morning of 28 Nov is not committed to git yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">The evaluation needs many AI calls (about 2,000 for all 30 topics, twice). On free plans that means a smaller topic set spread over a few days, or a paid key.</p>
+  </section>
+
+  <section id="todo">
+    <p class="label">Every task, in one place</p>
+    <h2>Full to-do list</h2>
+    <p>Grouped by area. Each group is listed in the order we plan to do it.</p>
+    <div class="grid2">
+      <div class="box"><h3>A. Speed and reliability</h3><p>
+        1. Switch to the backup AI within about 20 seconds when the main one is busy (503), too slow (504) or out of quota.<br>
+        2. Wait and retry on per-minute limits instead of failing a section.<br>
+        3. Find out why sections fail when the backup writes them (sentences came back without sources).<br>
+        4. Pace calls per provider so we stay under the limits.<br>
+        5. Measure again on the same 3 topics and compare with the first measurement.</p></div>
+      <div class="box"><h3>B. Better, longer reports</h3><p>
+        6. One-page spec for the new report format, approved by both owners: summary, key-figures table, sub-headings, "where sources disagree", limitations.<br>
+        7. Publication dates for every source.<br>
+        8. More evidence per section, plus one extra search for what is missing.<br>
+        9. About 2,000 to 2,500 words (Brief, Standard and In-depth options).<br>
+        10. Better writing rules and an editor pass that may not change any number or citation.<br>
+        11. Fewer "no reliable information" sections; no cut-off sentences; no repeated facts; flag old forecasts; skip unrelated Wikipedia pages.<br>
+        12. Update the shared format test and the chat's report reader for the new format.</p></div>
+      <div class="box"><h3>C. Report chat</h3><p>
+        13. Citations as [1], [2] like the report, each with a link.<br>
+        14. English only: a short English reply to other languages.<br>
+        15. Same meaning, different words ("Big Tech" vs "dominant technology firms").<br>
+        16. Clearer wording when something is simply not covered.<br>
+        17. Full real-AI scorecard on all 301 test questions.<br>
+        18. Memory per report: long chats keep their beginning, earlier chats can be reopened.</p></div>
+      <div class="box"><h3>D. Analysis agent (Module 2)</h3><p>
+        19. Output format for sentiment and recommendations.<br>
+        20. Read a report into plain sections and the sources each one cites.<br>
+        21. Sentiment per section: positive, negative, neutral, mixed, or not enough text, with a short reason.<br>
+        22. Sentiment per source, from the sentences that cite it.<br>
+        23. Overall sentiment, weighted by section length, with a "why".<br>
+        24. Recommendations: takeaways, opportunities, risks, next steps, each linked to a real section; unlinked ones are dropped.<br>
+        25. Its own flow, saved results, "out of date" warning when the report changes, and API (run and read).<br>
+        26. Edge cases: one section, conflicting sources, 25 sources, very long or non-English text.<br>
+        27. Analysis view in the web app.</p></div>
+      <div class="box"><h3>E. Evaluation (Module 4)</h3><p>
+        28. One results format and an AI judge with a cache, so re-runs cost nothing.<br>
+        29. Finish the test set: expected answers for the 60 topic questions, after freezing the reports.<br>
+        30. Citation validity: the link works and the page really supports the sentence.<br>
+        31. Hallucination rate: claims not supported by their cited page.<br>
+        32. Structure and readability score (1 to 5).<br>
+        33. Chat quality with RAGAS: faithfulness, answer relevancy, context precision and recall.<br>
+        34. One runner for version 1 (no self-check) vs version 2 (with it), on the same saved pages, resumable after a limit stop.<br>
+        35. Hand-check 20 judge decisions; at least 80% agreement before trusting the numbers.<br>
+        36. Evaluation report with tables, charts, the biggest failures and lessons.<br>
+        37. Run it on 10 to 15 topics over a few days, or with a paid key.</p></div>
+      <div class="box"><h3>F. Web app additions</h3><p>
+        38. Change requests ("rewrite section 4") from the report page.<br>
+        39. A list of past reports to reopen.<br>
+        40. Clear message when the AI limits are reached.<br>
+        41. Analysis view (see D) and, if wanted, an evaluation results page.<br>
+        42. Download the report as Markdown or PDF (nice to have).</p></div>
+      <div class="box"><h3>G. Docs, demo and delivery</h3><p>
+        43. Update README, CLAUDE.md and the guides, including how to run the web app.<br>
+        44. Architecture note: why the analysis agent is a separate flow.<br>
+        45. 3 to 4 LangSmith trace screenshots (research run, chat with sources, refusal, analysis).<br>
+        46. 10-minute demo script, a backup recording, and slides.<br>
+        47. Final before and after scorecard: speed, report quality, chat accuracy.<br>
+        48. Save the work in git in clean pieces, then a pull request for review.<br>
+        49. Decide whether the design skills folder belongs in git.</p></div>
+    </div>
+  </section>
+
+  <section id="run">
+    <p class="label">For anyone on the team</p>
+    <h2>How to run it</h2>
+    <div class="grid2">
+      <div class="box"><h3>1. Start the API</h3><pre class="code"><code>uv run uvicorn app.api.main:app</code></pre><p>Do not add <code>--reload</code> while a report is being written.</p></div>
+      <div class="box"><h3>2. Start the web app</h3><pre class="code"><code>cd web
+npm install    # first time only
+npm run dev</code></pre><p>Then open <code>http://localhost:3000</code>.</p></div>
+      <div class="box"><h3>Old screen (optional)</h3><pre class="code"><code>uv run streamlit run ui/streamlit_app.py</code></pre><p>Opens on <code>http://localhost:8501</code>.</p></div>
+      <div class="box"><h3>Run the tests</h3><pre class="code"><code>uv run pytest
+uv run ruff check .</code></pre><p>All 1,739 tests should pass.</p></div>
+    </div>
+    <div class="box">
+      <h3>Settings in <code>.env</code> (names only, never share the values)</h3>
+      <p><code>GEMINI_API_KEY</code>, <code>GEMINI_MODEL</code>, <code>GROQ_API_KEY</code>, <code>GROQ_MODEL</code>, <code>LLM_PROVIDER=gemini</code>, <code>CHAT_LLM=groq/openai/gpt-oss-20b</code>, <code>TAVILY_API_KEY</code>, <code>SEARCH_PROVIDER=tavily</code>. Reopen a finished report in the web app with <code>/app?run=&lt;run id&gt;</code>.</p>
+    </div>
+  </section>
+
+  <section id="words">
+    <p class="label">Plain-language glossary</p>
+    <h2>Words used in this project</h2>
+    <dl class="glossary">
+      <dt>API</dt><dd>The "back office" program the screens talk to. It runs the research and the chat.</dd>
+      <dt>Research agent</dt><dd>The part that plans, searches, reads, writes and checks a report.</dd>
+      <dt>Outline</dt><dd>The plan of the report: section titles and what each must answer. You approve it first.</dd>
+      <dt>Citation, source</dt><dd>A small number after a sentence, pointing to the web page that sentence came from.</dd>
+      <dt>LLM, AI model</dt><dd>The AI that writes text (Gemini or Groq here).</dd>
+      <dt>Free tier, quota</dt><dd>How many AI requests the free plan allows per minute or per day.</dd>
+      <dt>Rate limit (429)</dt><dd>The AI provider saying "too many requests, slow down".</dd>
+      <dt>503 / 504</dt><dd>The AI provider saying "too busy right now" or "took too long".</dd>
+      <dt>Failover, backup</dt><dd>Switching to the second AI provider when the first one cannot answer.</dd>
+      <dt>Reranker</dt><dd>A small local model that scores how well each piece of the report answers your question.</dd>
+      <dt>Report card</dt><dd>A short summary built from the report's own data: its sources, websites and sections.</dd>
+      <dt>Prefetch, head start</dt><dd>Searching and reading pages in the background while you review the outline.</dd>
+      <dt>Evaluation</dt><dd>Automatic tests that score report and chat quality with numbers.</dd>
+      <dt>v1 and v2</dt><dd>The research agent without the self-check (v1) and with it (v2), compared in the evaluation.</dd>
+      <dt>Commit</dt><dd>Saving a snapshot of the code in git, the project's history.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p>ResearchPilot project guide. Prepared from the work sessions of 27 and 28 November 2026. Numbers come from measured runs and the automatic test suite.</p>
+  </footer>
+</div>

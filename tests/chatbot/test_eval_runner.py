@@ -34,7 +34,11 @@ from eval.chatbot_runner import (
 from tests.chatbot.fakes import FakeChatModel, HashEmbedder
 
 QUESTIONS = PROJECT_ROOT / "eval" / "fixtures" / "questions"
-REPORT_DIRS = (PROJECT_ROOT / "eval" / "fixtures" / "reports", PROJECT_ROOT / "contracts" / "samples")
+REPORT_DIRS = (
+    PROJECT_ROOT / "eval" / "fixtures" / "reports",
+    PROJECT_ROOT / "eval" / "fixtures" / "real_reports",
+    PROJECT_ROOT / "contracts" / "samples",
+)
 FILES = sorted(QUESTIONS.glob("*.json"))
 
 
@@ -298,3 +302,42 @@ def test_fact_matching_ignores_formatting_not_numbers(answer: str, facts: tuple[
     from eval.chatbot_runner import _contains_all
 
     assert _contains_all(answer, facts) is expected
+
+
+# ---- Step 1: greetings must be answered without searching the report ----
+
+
+def test_a_greeting_question_needs_no_sections_or_facts(tmp_path) -> None:
+    path = tmp_path / "q.json"
+    path.write_text(json.dumps([{"id": "g1", "type": "greeting", "question": "hi", "must_refuse": False,
+                                 "expect_no_search": True}]))  # fmt: skip
+    (question,) = load_questions(path)
+    assert question.expect_no_search and question.type == "greeting"
+
+
+def test_a_greeting_with_expected_facts_is_rejected(tmp_path) -> None:
+    path = tmp_path / "q.json"
+    path.write_text(json.dumps([{"id": "g1", "type": "greeting", "question": "hi", "must_refuse": False,
+                                 "expect_no_search": True, "expected_facts": ["x"]}]))  # fmt: skip
+    with pytest.raises(QuestionFileError, match="no-search question"):
+        load_questions(path)
+
+
+def test_greetings_score_only_when_answered_without_a_search() -> None:
+    ok = _outcome(type="greeting", expect_no_search=True, searched=False, refused=False, answer="Hi!")
+    searched = _outcome(type="greeting", expect_no_search=True, searched=True, refused=False, answer="Hi!")
+    refused = _outcome(type="greeting", expect_no_search=True, searched=False, refused=True, answer="Not in report")
+    assert summarize([ok, searched, refused])["no_search_ok_rate"] == round(1 / 3, 4)
+
+
+def test_the_call_cap_spaces_real_model_calls(monkeypatch: pytest.MonkeyPatch) -> None:
+    from eval import chatbot_runner
+
+    slept: list[float] = []
+    clock = iter([100.0, 100.0, 100.5, 100.5]).__next__
+    monkeypatch.setattr(chatbot_runner.time, "monotonic", clock)
+    monkeypatch.setattr(chatbot_runner.time, "sleep", slept.append)
+    cap = chatbot_runner.CallCap(inner=FakeChatModel(reply="ok"), limit=5, min_interval=6.0)
+    cap.invoke([HumanMessage("a")])
+    cap.invoke([HumanMessage("b")])
+    assert slept == [5.5]  # the second call waits for the rest of the 6-second gap

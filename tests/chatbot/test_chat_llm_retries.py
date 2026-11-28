@@ -61,3 +61,26 @@ def test_the_shared_provider_layer_defaults_are_unchanged() -> None:
     import inspect
 
     assert inspect.signature(provider.get_chat_model).parameters["max_retries"].default is None
+
+
+
+def test_chat_llm_picks_its_own_model_with_the_other_provider_as_spare(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[tuple[str, str, int | None]] = []
+
+    def fake(name: str, temperature: float = 0.0, cfg: Any = None, max_retries: int | None = None, **_: Any) -> str:
+        calls.append((name, getattr(cfg, f"{name}_model", "") if cfg is not None else "", max_retries))
+        return f"model:{name}"
+
+    monkeypatch.setattr(chat_llm, "get_chat_model", fake)
+    monkeypatch.setattr(chat_llm, "is_configured", lambda p: True)
+    monkeypatch.setattr(chat_llm.team_settings, "llm_provider", "gemini")
+    monkeypatch.setattr(chat_llm.team_settings, "chat_llm", "groq/openai/gpt-oss-20b")
+    assert chat_llm.get_llm() == "model:groq"
+    assert ("groq", "openai/gpt-oss-20b", chat_llm.CHAT_RETRIES_WITH_SPARE) in calls
+    assert chat_llm.get_fallback_llm() == "model:gemini"  # the other provider is the spare
+
+
+def test_a_malformed_chat_llm_is_reported_by_name(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(chat_llm.team_settings, "chat_llm", "gpt-oss")
+    with pytest.raises(ValueError, match="CHAT_LLM"):
+        chat_llm.get_llm()

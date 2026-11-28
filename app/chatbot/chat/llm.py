@@ -13,16 +13,22 @@ from __future__ import annotations
 
 from langchain_core.language_models import BaseChatModel
 
-from app.llm.provider import PROVIDERS, get_chat_model, is_configured
+from app.llm.provider import PROVIDERS, get_chat_model, is_configured, parse_model_spec, with_model
 from app.llm.provider import settings as team_settings
 
 CHAT_RETRIES_WITH_SPARE = 0  # a rate limit says "wait 15 s"; the SDK sleeps that long per retry, so hand over at once
 
 
 def get_llm() -> BaseChatModel:
-    """The primary provider's chat model from the team settings (LLM_PROVIDER, GROQ_*/GEMINI_* in .env).
-    With a spare provider configured it does not retry (any failure moves straight to the spare); alone it keeps the
-    full retries."""
+    """The chat model: CHAT_LLM ("provider/model") when set, else the primary provider's model from the team settings
+    (LLM_PROVIDER, GROQ_*/GEMINI_* in .env). With a spare provider configured it does not retry (any failure moves
+    straight to the spare); alone it keeps the full retries."""
+    if _chat_spec():
+        name, model = parse_model_spec(_chat_spec(), "CHAT_LLM")
+        if not is_configured(name):
+            raise ValueError(f"CHAT_LLM uses {name}, but {name.upper()}_API_KEY is empty in .env")
+        retries = CHAT_RETRIES_WITH_SPARE if get_fallback_llm() is not None else None
+        return get_chat_model(name, temperature=0.0, cfg=with_model(name, model, team_settings), max_retries=retries)
     provider = _active_provider()
     if not is_configured(provider):
         # Same message style as the provider layer: say exactly which .env values are missing.
@@ -36,11 +42,19 @@ def get_fallback_llm() -> BaseChatModel | None:
     """The other provider's chat model when both providers are configured in .env, else None. Never raises: a broken
     fallback must not stop the chat from starting."""
     try:
-        primary = _active_provider()
+        if _chat_spec():
+            primary, _ = parse_model_spec(_chat_spec(), "CHAT_LLM")
+        else:
+            primary = _active_provider()
         other = next(p for p in PROVIDERS if p != primary)
         return get_chat_model(other, temperature=0.0) if is_configured(other) else None
     except Exception:
         return None
+
+
+def _chat_spec() -> str:
+    """CHAT_LLM, or "" (also for older settings objects without the field: rule 3, new options only when set)."""
+    return str(getattr(team_settings, "chat_llm", "") or "").strip()
 
 
 def _active_provider() -> str:

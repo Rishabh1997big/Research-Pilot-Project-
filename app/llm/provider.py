@@ -33,7 +33,9 @@ Provider = Literal["groq", "gemini"]
 PROVIDERS: tuple[Provider, ...] = ("groq", "gemini")
 
 MAX_RETRIES = 3
+SPARE_RETRIES = 1  # with a spare provider, retry once and then hand over (a used-up daily limit never recovers)
 TIMEOUT_SECONDS = 60
+REASONING_MODELS = ("openai/gpt-oss",)  # Groq models that accept reasoning_effort
 
 
 class LLMConfigError(RuntimeError):
@@ -59,7 +61,12 @@ def get_chat_model(
     if provider == "groq":
         from langchain_groq import ChatGroq
 
-        return ChatGroq(model=model, api_key=key, temperature=temperature, max_retries=retries, timeout=TIMEOUT_SECONDS)
+        extra: dict[str, Any] = {}
+        if cfg.groq_reasoning_effort and model.startswith(REASONING_MODELS):
+            extra["reasoning_effort"] = cfg.groq_reasoning_effort
+        return ChatGroq(
+            model=model, api_key=key, temperature=temperature, max_retries=retries, timeout=TIMEOUT_SECONDS, **extra
+        )
 
     from langchain_google_genai import ChatGoogleGenerativeAI
 
@@ -71,9 +78,9 @@ def get_chat_model(
 def get_llm(temperature: float = 0.0, cfg: Settings = settings) -> Runnable:
     """The primary provider's model, with the other provider as fallback when it is configured."""
     primary, fallback = _primary_and_fallback(cfg)
-    model = get_chat_model(primary, temperature, cfg)
     if fallback is None:
-        return model
+        return get_chat_model(primary, temperature, cfg)
+    model = get_chat_model(primary, temperature, cfg, max_retries=SPARE_RETRIES)
     return with_fallback(model, get_chat_model(fallback, temperature, cfg), primary, fallback)
 
 
@@ -84,9 +91,9 @@ def get_structured_llm(schema: type[BaseModel], temperature: float = 0.0, cfg: S
     cannot add structured output afterwards.
     """
     primary, fallback = _primary_and_fallback(cfg)
-    structured = _structured(get_chat_model(primary, temperature, cfg), primary, schema)
     if fallback is None:
-        return structured
+        return _structured(get_chat_model(primary, temperature, cfg), primary, schema)
+    structured = _structured(get_chat_model(primary, temperature, cfg, max_retries=SPARE_RETRIES), primary, schema)
     return with_fallback(
         structured, _structured(get_chat_model(fallback, temperature, cfg), fallback, schema), primary, fallback
     )
@@ -146,6 +153,25 @@ def _primary_and_fallback(cfg: Settings) -> tuple[Provider, Provider | None]:
         )
     other = next(p for p in PROVIDERS if p != primary)
     return primary, (other if is_configured(other, cfg) else None)
+
+
+def parse_model_spec(spec: str, setting: str) -> tuple[Provider, str]:
+    """("groq", "openai/gpt-oss-20b") from "groq/openai/gpt-oss-20b"; ValueError naming `setting` when malformed."""
+    name, _, model = spec.strip().partition("/")
+    if name not in PROVIDERS or not model:
+        raise ValueError(f"{setting} must look like 'groq/<model>' or 'gemini/<model>', not {spec!r}")
+    return name, model  # type: ignore[return-value]
+
+
+def with_model(provider: Provider, model: str, cfg: Settings = settings) -> Settings:
+    """`cfg` with `provider`'s model replaced (the key stays)."""
+    return cfg.model_copy(update={f"{provider}_model": model})
+
+
+def spare_provider(provider: Provider, cfg: Settings = settings) -> Provider | None:
+    """The other provider when it is configured (its own default model is the spare), else None."""
+    other = next(p for p in PROVIDERS if p != provider)
+    return other if is_configured(other, cfg) else None
 
 
 def _key_and_model(provider: Provider, cfg: Settings) -> tuple[str, str]:

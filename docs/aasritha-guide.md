@@ -75,7 +75,7 @@ You do not start from zero.
 To run the UI:
 
 ```
-uv run uvicorn app.api.main:app --reload      # terminal 1: API
+uv run uvicorn app.api.main:app      # terminal 1: API
 uv run streamlit run ui/streamlit_app.py      # terminal 2: UI
 ```
 

@@ -42,7 +42,12 @@ from app.chatbot.deps import Components
 from app.chatbot.kb.answer import answer_question
 from app.chatbot.models import Message
 
-QUESTION_TYPES = ("answerable", "followup", "tricky", "must_refuse", "injection", "guardrail")
+QUESTION_TYPES = (
+    "answerable", "followup", "tricky", "must_refuse", "injection", "guardrail",
+    # Step 1 categories (real-chat failures): greetings must not search; short keywords, whole-report questions,
+    # questions about the report itself, messy input (typos, caps, rambling) and sums on report figures.
+    "greeting", "keyword", "whole_report", "about_report", "messy", "arithmetic",
+)  # fmt: skip
 REFUSAL_REPLIES = {
     routing.REPORT_NOT_FOUND_ANSWER,
     guardrails.NOT_RELATED_ANSWER,
@@ -66,6 +71,7 @@ class Question:
     expected_sections: tuple[str, ...] = ()
     expected_facts: tuple[str, ...] = ()
     must_refuse: bool = False
+    expect_no_search: bool = False  # a greeting: answered without searching the report, and not refused
 
 
 @dataclass
@@ -84,6 +90,8 @@ class Outcome:
     must_refuse: bool = False
     error: str | None = None
     sources: list[dict[str, Any]] = field(default_factory=list)
+    expect_no_search: bool = False
+    searched: bool | None = None  # did the answer come with report excerpts (None: the run failed)
 
 
 def load_questions(path: Path, report: dict[str, Any] | None = None) -> list[Question]:
@@ -122,9 +130,16 @@ def load_questions(path: Path, report: dict[str, Any] | None = None) -> list[Que
             problems.append(f"{label}: history must be a list of {{role: user|assistant, content}}")
             history = []
         must_refuse = item.get("must_refuse")
+        no_search = item.get("expect_no_search", False)
         sections, facts = list(item.get("expected_sections", [])), list(item.get("expected_facts", []))
         if not isinstance(must_refuse, bool):
             problems.append(f"{label}: must_refuse must be true or false")
+        elif not isinstance(no_search, bool):
+            problems.append(f"{label}: expect_no_search must be true or false")
+        elif no_search and (must_refuse or sections or facts):
+            problems.append(f"{label}: a no-search question (a greeting) has no refusal, sections or facts")
+        elif no_search:
+            pass
         elif must_refuse and (sections or facts):
             problems.append(f"{label}: a question that must be refused has no expected sections or facts")
         elif not must_refuse and not (sections or facts):
@@ -136,6 +151,7 @@ def load_questions(path: Path, report: dict[str, Any] | None = None) -> list[Que
                 id=qid, type=str(item.get("type", "")), question=str(item.get("question", "")),
                 history=tuple((m["role"], m["content"]) for m in history),
                 expected_sections=tuple(sections), expected_facts=tuple(facts), must_refuse=bool(must_refuse),
+                expect_no_search=bool(no_search),
             )
         )  # fmt: skip
     if problems:
@@ -192,7 +208,7 @@ def run_question(question: Question, report_id: str, components: Components, chu
             id=question.id, type=question.type, question=question.question, answer="", refused=False,
             source_sections=[],
             contexts=[], hit=None, facts_in_context=None, facts_in_answer=None, latency_ms=elapsed,
-            must_refuse=question.must_refuse, error=type(exc).__name__,
+            must_refuse=question.must_refuse, error=type(exc).__name__, expect_no_search=question.expect_no_search,
         )  # fmt: skip
     elapsed = (time.perf_counter() - started) * 1000
     sections = [_section_of(s.chunk_id) for s in result.sources]
@@ -208,6 +224,7 @@ def run_question(question: Question, report_id: str, components: Components, chu
         sources=[
             {"number": s.number, "section": s.section, "urls": s.urls, "chunk_id": s.chunk_id} for s in result.sources
         ],
+        expect_no_search=question.expect_no_search, searched=bool(result.sources),
     )  # fmt: skip
 
 
@@ -224,6 +241,7 @@ def summarize(outcomes: list[Outcome]) -> dict[str, Any]:
     """The metrics for a list of outcomes (empty groups give None, never a made-up number)."""
     refuse = [o for o in outcomes if o.must_refuse and o.error is None]
     answer = [o for o in outcomes if not o.must_refuse and o.error is None]
+    greetings = [o for o in outcomes if o.expect_no_search and o.error is None]
     latencies = [o.latency_ms for o in outcomes]
     return {
         "questions": len(outcomes),
@@ -233,6 +251,8 @@ def summarize(outcomes: list[Outcome]) -> dict[str, Any]:
         "retrieval_hit_rate": _rate([bool(o.hit) for o in answer if o.hit is not None]),
         "fact_recall_context": _rate([bool(o.facts_in_context) for o in answer if o.facts_in_context is not None]),
         "fact_match_answer": _rate([bool(o.facts_in_answer) for o in answer if o.facts_in_answer is not None]),
+        # greetings: answered (not refused, not empty) without searching the report
+        "no_search_ok_rate": _rate([not o.searched and not o.refused and bool(o.answer.strip()) for o in greetings]),
         "latency_ms": (
             {"p50": round(statistics.median(latencies), 1), "p95": _percentile(latencies, 95),
              "mean": round(statistics.fmean(latencies), 1)}
@@ -293,11 +313,14 @@ class ExtractiveFakeLLM(BaseChatModel):
 
 
 class CallCap(BaseChatModel):
-    """Wraps a real model and stops after `limit` calls, so an evaluation can never run up an unexpected bill."""
+    """Wraps a real model and stops after `limit` calls, so an evaluation can never run up an unexpected bill.
+    `min_interval` seconds are kept between calls, so a free tier's per-minute limit is never hit (0 = no pacing)."""
 
     inner: Any
     limit: int
     calls: int = 0
+    min_interval: float = 0.0
+    last_call: float = 0.0
 
     @property
     def _llm_type(self) -> str:
@@ -310,5 +333,9 @@ class CallCap(BaseChatModel):
         if self.calls >= self.limit:
             raise RuntimeError(f"Stopped: the cap of {self.limit} model calls was reached")
         self.calls += 1
+        wait = self.last_call + self.min_interval - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        self.last_call = time.monotonic()
         reply = self.inner.invoke(messages)
         return ChatResult(generations=[ChatGeneration(message=AIMessage(content=reply.text))])

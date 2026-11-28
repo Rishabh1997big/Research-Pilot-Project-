@@ -70,13 +70,13 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.store.base import BaseStore
 from langgraph.types import Command
 
-from app.chatbot.chat import approvals, claimcheck, guardrails, routing
+from app.chatbot.chat import approvals, claimcheck, guardrails, report_card, routing, spelling
 from app.chatbot.chat.checkpoints import forget, new_thread_id
 from app.chatbot.chat.llm import get_fallback_llm, get_llm
 from app.chatbot.chat.memory import ChatMemory, fold_into_memory, load_memory, render_memory, save_memory
 from app.chatbot.config import get_settings
 from app.chatbot.errors import RetrievalError
-from app.chatbot.models import EngineResult, Message, PendingApproval, RetrievedChunk, Source
+from app.chatbot.models import Chunk, EngineResult, Message, PendingApproval, RetrievedChunk, Source
 from app.chatbot.vectordb.retriever import Retriever
 
 logger = logging.getLogger(__name__)
@@ -106,9 +106,22 @@ REPORT_SYSTEM_PROMPT = (
 REPORT_RAG_INSTRUCTIONS = (
     "Answer the question using ONLY the report excerpts below. After every sentence that states a fact, add the "
     "excerpt number in square brackets, like [E2], or [E1][E3] when two excerpts support it. Never write a bare "
-    "number marker like [2]. If the excerpts do not contain the answer, reply exactly with: {not_found} "
+    "number marker like [2]. {not_found_rule} "
     "If the excerpts answer only part of the question, say what the report does say and what it does not cover. "
-    "If excerpts disagree, say so and cite both. Quote numbers, names and dates exactly as written.\n\nExcerpts:\n"
+    "If excerpts disagree, say so and cite both. Quote numbers, names and dates exactly as written. "
+    "If the question assumes something the excerpts contradict or do not state, say so first (\"The report does not "
+    "say that; it says ...\") and then give what the report does say, with its excerpt numbers.\n\nExcerpts:\n"
+)
+# The rule for a question the excerpts do not answer. For a question about a claim, the whole report or the report
+# itself it is REPLACED, not contradicted: with both rules in the prompt, a real model (gpt-oss-20b) answered "Why
+# does the report say the market shrank in 2026?" with the exact not-found reply instead of correcting the claim.
+NOT_FOUND_RULE = "If the excerpts do not contain the answer, reply exactly with: {not_found}"
+NOT_FOUND_RULE_PREMISE = (
+    "Do not use a fixed not-found reply for this question: if the report does not make the claim, say \"The report "
+    "does not say that\" and give what it does say about the subject."
+)
+NOT_FOUND_RULE_SPECIAL = (
+    "Reply exactly with: {not_found} only if the excerpts have nothing at all to do with the question."
 )
 # Whole-report questions (compare, conflicts, summary; routing.is_report_wide) get the whole report. No excerpt
 # literally "contains" a comparison, and a real model then took the exact not-found reply although the report had two
@@ -121,6 +134,21 @@ REPORT_WIDE_INSTRUCTIONS = (
     "really disagree or differ because they cover different years, periods, regions or market definitions. If "
     "nothing in the report contradicts anything else, say so plainly and then list the estimates it does give. Use "
     "the fixed not-found reply only if the excerpts have nothing at all to do with the question. "
+)
+# A question that assumes a claim ("Why does the report say X?"; routing.is_premise_question) gets the whole report.
+# Real reports: "Why does the report say the market shrank in 2026?" found the wrong sections; the claim must be
+# checked against everything and corrected, never answered as if true and never refused when the report has the facts.
+REPORT_PREMISE_INSTRUCTIONS = (
+    "The question assumes a claim. First check it against ALL the excerpts. If the report does not make that claim or "
+    "contradicts it, start with \"The report does not say that\" and state what it does say, with excerpt numbers. If "
+    "the report does support it, answer normally. "
+)
+# A question about the report itself gets the "About this report" card (report_card.py), built from the report's data.
+REPORT_CARD_INSTRUCTIONS = (
+    "The question is about the report itself (its sources, sections, websites, reliability or gaps). The excerpt "
+    "\"About this report\" lists them exactly: answer from it, give the exact counts and names it lists, and cite it. "
+    "For reliability, describe only what the report shows (how many sources and websites, sections without "
+    "information); never judge the report with outside knowledge. "
 )
 REPORT_NO_EXCERPTS = (
     "No report excerpts were found for this message. If it asks about the report's content, reply exactly with: "
@@ -203,10 +231,15 @@ def _with_context(system_prompt: str, state: Any) -> str:
     if state.get("report_id"):
         not_found = routing.REPORT_NOT_FOUND_ANSWER
         if state["context"]:
-            rules = REPORT_RAG_INSTRUCTIONS.format(not_found=not_found)
             question = next((m.text for m in reversed(state["messages"]) if isinstance(m, HumanMessage)), "")
-            if routing.is_report_wide(question):
-                rules = REPORT_WIDE_INSTRUCTIONS + rules
+            lead, rule = "", NOT_FOUND_RULE
+            if routing.is_about_report(question):
+                lead, rule = REPORT_CARD_INSTRUCTIONS, NOT_FOUND_RULE_SPECIAL
+            elif routing.is_premise_question(question):
+                lead, rule = REPORT_PREMISE_INSTRUCTIONS, NOT_FOUND_RULE_PREMISE
+            elif routing.is_report_wide(question):
+                lead, rule = REPORT_WIDE_INSTRUCTIONS, NOT_FOUND_RULE_SPECIAL
+            rules = lead + REPORT_RAG_INSTRUCTIONS.format(not_found_rule=rule.format(not_found=not_found))
             rules += "\n\n".join(state["context"])
         else:
             rules = REPORT_NO_EXCERPTS.format(not_found=not_found)
@@ -217,13 +250,15 @@ def _with_context(system_prompt: str, state: Any) -> str:
 
 
 def _report_source(number: int, hit: RetrievedChunk) -> Source:
+    is_card = hit.chunk.metadata.get("kind") == report_card.CARD_KIND
     urls = list(hit.chunk.metadata.get("source_urls") or [])
     count = len(urls)
     return Source(
         source=hit.chunk.source,
         chunk_id=hit.chunk.id,
         score=hit.score,
-        snippet=_REPORT_MARKER.sub("", hit.chunk.text)[:SNIPPET_CHARS],
+        # the report card is short and is the whole answer to "which sources/sections": shown in full
+        snippet=hit.chunk.text if is_card else _REPORT_MARKER.sub("", hit.chunk.text)[:SNIPPET_CHARS],
         details=f"{hit.chunk.source} · {count} source{'' if count == 1 else 's'}",
         section=hit.chunk.source,
         urls=urls,
@@ -376,33 +411,82 @@ def _report_hits(
 ) -> list[RetrievedChunk]:
     """The search step of a report chat (T8).
 
-    The question is ALWAYS searched as typed. With earlier conversation it is also rewritten into a standalone query
-    (so "and its cost?" can find something) and that is searched too; the two result lists are merged. A rewrite can
-    help a follow-up but can never hide what the question as typed finds. No earlier conversation: one search, no
-    model call."""
+    - A question about the report itself (sources, sections, websites) gets the "About this report" card first.
+    - A whole-report question (compare, conflicts, summary, a verdict) or one that assumes a claim ("Why does the report
+      say X?") gets the whole report in reading order: no single passage answers it.
+    - Otherwise the question is searched as typed, with its typos and shorthand fixed against the report's own words,
+      and (with earlier conversation) as rewritten into a standalone question; the result lists are merged, so neither
+      a correction nor a rewrite can hide what the question as typed finds. No earlier conversation: no model call."""
     question = messages[-1].text
-    if routing.is_report_wide(question):
-        whole = _whole_report(retriever, report_id)
-        if whole:
-            logger.info("report search: whole-report question, sending %d chunks in report order", len(whole))
-            return whole
+    chunks = _report_chunks(retriever, report_id)
+    if routing.is_about_report(question) and chunks:
+        card = report_card.build_card(chunks)
+        if card is not None:
+            logger.info("report search: question about the report itself, adding the report card")
+            return _merge_searches([RetrievedChunk(chunk=card, score=1.0)], _search(retriever, question, report_id))
+    if (routing.is_report_wide(question) or routing.is_premise_question(question)) and chunks:
+        whole = _in_reading_order(chunks)
+        logger.info("report search: whole-report or premise question, sending %d chunks in report order", len(whole))
+        return whole
     hits = _search(retriever, question, report_id)
-    query = _rewrite_query(llm, messages, REPORT_REWRITE_INSTRUCTIONS)
-    if " ".join(query.lower().split()) == " ".join(question.lower().split()):
-        return hits
-    logger.info("report search: also searching the rewritten question")
-    return _merge_searches(hits, _search(retriever, query, report_id))
+    tried = {_same(question)}
+    extra: list[str] = []
+    vocab = spelling.vocabulary(c.text for c in chunks) if chunks else None
+    if vocab is not None:
+        extra.append(spelling.correct(question, vocab))
+    if _is_short_phrase(question):  # "Big Tech", "CAGR?": the reranker scores bare phrases low
+        extra.append(f"What does the report say about {question.strip(' ?!.')}?")
+    extra.append(_rewrite_query(llm, messages, REPORT_REWRITE_INSTRUCTIONS))
+    for query in extra:
+        if _same(query) not in tried:
+            tried.add(_same(query))
+            logger.info("report search: also searching %r", query[:80])
+            hits = _merge_searches(hits, _search(retriever, query, report_id))
+    if not hits and vocab is not None and spelling.has_unknown_words(question, vocab):
+        # Last try before "not in the report", only for a question with a word that is neither in the report nor
+        # English ("who bcaks go?"): a clean question the report cannot answer still gets the fixed reply at once,
+        # with no model call (T8), and a question the search answers never waits for this.
+        cleaned = _clean_question(llm, question)
+        if _same(cleaned) not in tried:
+            logger.info("report search: nothing found, trying a cleaned-up question")
+            hits = _search(retriever, cleaned, report_id)
+    return hits
+
+
+def _same(text: str) -> str:
+    return " ".join(text.lower().split())
+
+
+def _is_short_phrase(text: str) -> bool:
+    words = text.strip(" ?!.").split()
+    return 0 < len(words) <= 3 and not routing.is_question_like(text.rstrip("?"))
+
+
+CLEANUP_INSTRUCTIONS = (
+    "Rewrite the user's message as one clear, correctly spelled search question about a research report. Fix typos, "
+    "expand abbreviations and replace slang with plain words. Keep every name, number and subject the message has; "
+    "never add a new subject, name, number or fact. Reply with the question only, no quotes, no explanation."
+)
+
+
+def _clean_question(llm: BaseChatModel, question: str) -> str:
+    """A clean rewrite of a messy question (one model call); the question itself on any problem."""
+    try:
+        reply = llm.invoke([SystemMessage(content=CLEANUP_INSTRUCTIONS), HumanMessage(content=question)])
+    except Exception:
+        logger.exception("Question clean-up failed; keeping the question as typed")
+        return question
+    cleaned = reply.text.strip().strip("\"'")
+    return cleaned if 0 < len(cleaned) <= REWRITE_MAX_CHARS else question
 
 
 WHOLE_REPORT_MAX_CHUNKS = 16  # a report has at most 8 sections of up to ~600 words: this covers it (~4k tokens)
 
 
-def _whole_report(retriever: Any, report_id: str) -> list[RetrievedChunk]:
-    """Every chunk of the report in reading order (section, then position), at most WHOLE_REPORT_MAX_CHUNKS.
+def _report_chunks(retriever: Any, report_id: str) -> list[Chunk]:
+    """Every chunk of the report, from the vector store behind the retriever (wrappers keep it as `.inner`).
 
-    For whole-report questions (compare, conflicts, summary): the answer is spread over sections and no passage scores
-    well on its own. The chunks come from the vector store behind the retriever (wrappers keep it as `.inner`). Any
-    problem, or a retriever without a store (a test fake): [] and the normal search is used instead."""
+    [] on any problem, or for a retriever without a store (a test fake): the normal search is then used."""
     try:
         layer, store = retriever, None
         for _ in range(5):
@@ -414,12 +498,21 @@ def _whole_report(retriever: Any, report_id: str) -> list[RetrievedChunk]:
                 return []
         if store is None or not hasattr(store, "all_chunks"):
             return []
-        chunks = [c for c in store.all_chunks({"report_id": report_id}) if (c.metadata or {}).get("kind") == "report"]
+        return [c for c in store.all_chunks({"report_id": report_id}) if (c.metadata or {}).get("kind") == "report"]
     except Exception:
-        logger.exception("Could not read the whole report; using the normal search")
+        logger.exception("Could not read the report's chunks; using the normal search")
         return []
-    chunks.sort(key=lambda c: (int((c.metadata or {}).get("section_index") or 0), c.position))
-    return [RetrievedChunk(chunk=c, score=1.0) for c in chunks[:WHOLE_REPORT_MAX_CHUNKS]]
+
+
+def _in_reading_order(chunks: list[Chunk]) -> list[RetrievedChunk]:
+    """The chunks in reading order (section, then position), at most WHOLE_REPORT_MAX_CHUNKS."""
+    ordered = sorted(chunks, key=lambda c: (int((c.metadata or {}).get("section_index") or 0), c.position))
+    return [RetrievedChunk(chunk=c, score=1.0) for c in ordered[:WHOLE_REPORT_MAX_CHUNKS]]
+
+
+def _whole_report(retriever: Any, report_id: str) -> list[RetrievedChunk]:
+    """Every chunk of the report in reading order (for whole-report questions); [] when it cannot be read."""
+    return _in_reading_order(_report_chunks(retriever, report_id))
 
 
 def _merge_searches(first: list[RetrievedChunk], second: list[RetrievedChunk]) -> list[RetrievedChunk]:
@@ -621,12 +714,18 @@ class LangGraphEngine:
             return {"messages": [AIMessage(content=routing.not_found_answer(report_mode), id=answer.id)], "sources": []}
         return {"messages": [AIMessage(content=text + guardrails.warn_text(verdict), id=answer.id)]}
 
+    def _greet(self, state: State) -> dict[str, Any]:
+        """Report chats: the instant reply to small talk ("hello", "thanks", "who are you?"), from a template."""
+        chunks = _report_chunks(self.retriever, state.get("report_id", "")) if self.retriever is not None else []
+        reply = report_card.greeting(state["messages"][-1].text, chunks)
+        return {"messages": [AIMessage(content=reply)], "sources": [], "context": []}
+
     def _wire_entry(self, builder: Any, retrieve: Any) -> None:
         after_search = "memory" if self.memory_enabled else "generate"
         if self.retriever is None:
             builder.add_edge(START, after_search)
         elif self.router_enabled:
-            routing.wire(builder, retrieve, after_search)
+            routing.wire(builder, retrieve, after_search, greet=self._greet)
         else:
             builder.add_node("retrieve", retrieve)
             builder.add_edge(START, "retrieve")

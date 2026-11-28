@@ -1,17 +1,348 @@
 [
-  {"id": "t01", "topic": "State of electric two-wheelers in India", "expected_aspects": ["sales volume and growth", "key manufacturers and market share", "government subsidies and policy (FAME, PM E-DRIVE)", "charging and battery-swapping infrastructure", "barriers to adoption (price, range, safety)", "future outlook and targets"]},
-  {"id": "t02", "topic": "Generative AI in healthcare", "expected_aspects": ["clinical documentation and administrative use", "diagnostics and medical imaging", "drug discovery", "regulation and approvals", "risks: accuracy, bias and patient privacy", "evidence of real-world impact"]},
-  {"id": "t03", "topic": "UPI and digital payments in India", "expected_aspects": ["transaction volume and growth", "leading apps and market concentration", "NPCI rules and regulation", "international expansion of UPI", "fraud and security", "revenue model and merchant fees (MDR)"]},
-  {"id": "t04", "topic": "Global semiconductor supply chain", "expected_aspects": ["concentration of chip manufacturing (Taiwan, TSMC)", "US CHIPS Act and subsidies", "export controls on China", "new fabs in the US, Europe, Japan and India", "AI chip demand", "supply chain risks"]},
-  {"id": "t05", "topic": "Remote and hybrid work after the pandemic", "expected_aspects": ["adoption of remote and hybrid work", "productivity evidence", "return-to-office mandates", "employee preferences and wellbeing", "impact on office real estate", "effects on cities and commuting"]},
-  {"id": "t06", "topic": "Plant-based and cultivated meat", "expected_aspects": ["market size and sales trend", "key companies", "regulatory approvals and bans for cultivated meat", "price and taste compared with conventional meat", "environmental impact claims", "investment and funding trends"]},
-  {"id": "t07", "topic": "Quick commerce in India", "expected_aspects": ["market growth", "key players (Blinkit, Zepto, Swiggy Instamart)", "dark store operating model", "unit economics and profitability", "impact on kirana stores", "gig worker conditions and regulation"]},
-  {"id": "t08", "topic": "Lithium-ion battery recycling", "expected_aspects": ["volume of end-of-life batteries", "recycling methods (pyrometallurgy, hydrometallurgy, direct recycling)", "key companies", "regulation (EU Battery Regulation, recycled-content targets)", "economics and recovered materials", "environmental benefits and risks"]},
-  {"id": "t09", "topic": "Microplastics and human health", "expected_aspects": ["sources and routes of human exposure", "detection in human tissue and blood", "evidence of health effects", "measurement challenges", "regulation and policy", "ways to reduce exposure"]},
-  {"id": "t10", "topic": "Small modular nuclear reactors", "expected_aspects": ["main designs and developers", "cost and construction timelines", "licensing and regulation", "role in decarbonisation and data-centre power", "safety and nuclear waste", "government support and deployment plans"]},
-  {"id": "t11", "topic": "Impact of AI on software engineering jobs", "expected_aspects": ["productivity evidence from AI coding assistants", "hiring trends for junior developers", "changing skills and roles", "company adoption", "code quality and security risks", "long-term outlook for the profession"]},
-  {"id": "t12", "topic": "Millets revival in India", "expected_aspects": ["nutritional benefits", "government initiatives (International Year of Millets 2023, Shree Anna)", "production and consumption trends", "millet startups and market", "challenges (yield, processing, consumer demand)", "climate resilience"]},
-  {"id": "t13", "topic": "Commercial spaceflight and space tourism", "expected_aspects": ["key companies (SpaceX, Blue Origin, Virgin Galactic)", "ticket prices and market size", "safety record and regulation", "environmental impact of launches", "suborbital versus orbital tourism", "future outlook"]},
-  {"id": "t14", "topic": "Mental health apps and digital therapeutics", "expected_aspects": ["market and user adoption", "clinical evidence of effectiveness", "regulation (FDA, prescription digital therapeutics)", "privacy and data sharing concerns", "business models and insurance coverage", "AI chatbots for therapy"]},
-  {"id": "t15", "topic": "Urban water scarcity in India", "expected_aspects": ["causes (groundwater depletion, urban growth, climate)", "recent crises such as Bengaluru 2024", "government schemes (Jal Jeevan Mission, AMRUT)", "solutions (rainwater harvesting, wastewater reuse)", "impact on residents and industry", "outlook"]}
+  {
+    "id": "t01",
+    "topic": "State of electric two-wheelers in India",
+    "expected_aspects": [
+      "sales volume and growth",
+      "key manufacturers and market share",
+      "government subsidies and policy (FAME, PM E-DRIVE)",
+      "charging and battery-swapping infrastructure",
+      "barriers to adoption (price, range, safety)",
+      "future outlook and targets"
+    ]
+  },
+  {
+    "id": "t02",
+    "topic": "Generative AI in healthcare",
+    "expected_aspects": [
+      "clinical documentation and administrative use",
+      "diagnostics and medical imaging",
+      "drug discovery",
+      "regulation and approvals",
+      "risks: accuracy, bias and patient privacy",
+      "evidence of real-world impact"
+    ]
+  },
+  {
+    "id": "t03",
+    "topic": "UPI and digital payments in India",
+    "expected_aspects": [
+      "transaction volume and growth",
+      "leading apps and market concentration",
+      "NPCI rules and regulation",
+      "international expansion of UPI",
+      "fraud and security",
+      "revenue model and merchant fees (MDR)"
+    ]
+  },
+  {
+    "id": "t04",
+    "topic": "Global semiconductor supply chain",
+    "expected_aspects": [
+      "concentration of chip manufacturing (Taiwan, TSMC)",
+      "US CHIPS Act and subsidies",
+      "export controls on China",
+      "new fabs in the US, Europe, Japan and India",
+      "AI chip demand",
+      "supply chain risks"
+    ]
+  },
+  {
+    "id": "t05",
+    "topic": "Remote and hybrid work after the pandemic",
+    "expected_aspects": [
+      "adoption of remote and hybrid work",
+      "productivity evidence",
+      "return-to-office mandates",
+      "employee preferences and wellbeing",
+      "impact on office real estate",
+      "effects on cities and commuting"
+    ]
+  },
+  {
+    "id": "t06",
+    "topic": "Plant-based and cultivated meat",
+    "expected_aspects": [
+      "market size and sales trend",
+      "key companies",
+      "regulatory approvals and bans for cultivated meat",
+      "price and taste compared with conventional meat",
+      "environmental impact claims",
+      "investment and funding trends"
+    ]
+  },
+  {
+    "id": "t07",
+    "topic": "Quick commerce in India",
+    "expected_aspects": [
+      "market growth",
+      "key players (Blinkit, Zepto, Swiggy Instamart)",
+      "dark store operating model",
+      "unit economics and profitability",
+      "impact on kirana stores",
+      "gig worker conditions and regulation"
+    ]
+  },
+  {
+    "id": "t08",
+    "topic": "Lithium-ion battery recycling",
+    "expected_aspects": [
+      "volume of end-of-life batteries",
+      "recycling methods (pyrometallurgy, hydrometallurgy, direct recycling)",
+      "key companies",
+      "regulation (EU Battery Regulation, recycled-content targets)",
+      "economics and recovered materials",
+      "environmental benefits and risks"
+    ]
+  },
+  {
+    "id": "t09",
+    "topic": "Microplastics and human health",
+    "expected_aspects": [
+      "sources and routes of human exposure",
+      "detection in human tissue and blood",
+      "evidence of health effects",
+      "measurement challenges",
+      "regulation and policy",
+      "ways to reduce exposure"
+    ]
+  },
+  {
+    "id": "t10",
+    "topic": "Small modular nuclear reactors",
+    "expected_aspects": [
+      "main designs and developers",
+      "cost and construction timelines",
+      "licensing and regulation",
+      "role in decarbonisation and data-centre power",
+      "safety and nuclear waste",
+      "government support and deployment plans"
+    ]
+  },
+  {
+    "id": "t11",
+    "topic": "Impact of AI on software engineering jobs",
+    "expected_aspects": [
+      "productivity evidence from AI coding assistants",
+      "hiring trends for junior developers",
+      "changing skills and roles",
+      "company adoption",
+      "code quality and security risks",
+      "long-term outlook for the profession"
+    ]
+  },
+  {
+    "id": "t12",
+    "topic": "Millets revival in India",
+    "expected_aspects": [
+      "nutritional benefits",
+      "government initiatives (International Year of Millets 2023, Shree Anna)",
+      "production and consumption trends",
+      "millet startups and market",
+      "challenges (yield, processing, consumer demand)",
+      "climate resilience"
+    ]
+  },
+  {
+    "id": "t13",
+    "topic": "Commercial spaceflight and space tourism",
+    "expected_aspects": [
+      "key companies (SpaceX, Blue Origin, Virgin Galactic)",
+      "ticket prices and market size",
+      "safety record and regulation",
+      "environmental impact of launches",
+      "suborbital versus orbital tourism",
+      "future outlook"
+    ]
+  },
+  {
+    "id": "t14",
+    "topic": "Mental health apps and digital therapeutics",
+    "expected_aspects": [
+      "market and user adoption",
+      "clinical evidence of effectiveness",
+      "regulation (FDA, prescription digital therapeutics)",
+      "privacy and data sharing concerns",
+      "business models and insurance coverage",
+      "AI chatbots for therapy"
+    ]
+  },
+  {
+    "id": "t15",
+    "topic": "Urban water scarcity in India",
+    "expected_aspects": [
+      "causes (groundwater depletion, urban growth, climate)",
+      "recent crises such as Bengaluru 2024",
+      "government schemes (Jal Jeevan Mission, AMRUT)",
+      "solutions (rainwater harvesting, wastewater reuse)",
+      "impact on residents and industry",
+      "outlook"
+    ]
+  },
+  {
+    "id": "t16",
+    "topic": "EU AI Act obligations for startups",
+    "expected_aspects": [
+      "risk categories and what falls into each",
+      "obligations for high-risk systems",
+      "rules for general-purpose AI models",
+      "timeline and enforcement dates",
+      "penalties for non-compliance",
+      "support and exemptions for small companies"
+    ]
+  },
+  {
+    "id": "t17",
+    "topic": "Intermittent fasting and longevity: what the evidence says",
+    "expected_aspects": [
+      "types of intermittent fasting",
+      "effects on weight and metabolic markers",
+      "evidence from human trials versus animal studies",
+      "effects on lifespan and ageing",
+      "risks and who should avoid it"
+    ]
+  },
+  {
+    "id": "t18",
+    "topic": "How solid-state batteries work and when they will reach cars",
+    "expected_aspects": [
+      "how a solid electrolyte differs from a liquid one",
+      "advantages: energy density and safety",
+      "manufacturing and cost challenges",
+      "companies developing them",
+      "expected timeline for electric vehicles"
+    ]
+  },
+  {
+    "id": "t19",
+    "topic": "Rust versus Go for backend services",
+    "expected_aspects": [
+      "performance and memory use",
+      "safety and concurrency model",
+      "developer productivity and learning curve",
+      "ecosystem and libraries",
+      "companies using each in production"
+    ]
+  },
+  {
+    "id": "t20",
+    "topic": "History of India's Green Revolution",
+    "expected_aspects": [
+      "background: food shortages before the 1960s",
+      "high-yielding seed varieties and key people",
+      "role of irrigation, fertiliser and policy",
+      "effects on food production",
+      "long-term environmental and social effects"
+    ]
+  },
+  {
+    "id": "t21",
+    "topic": "Central bank interest rate decisions in 2026",
+    "expected_aspects": [
+      "recent decisions by major central banks",
+      "inflation levels behind the decisions",
+      "differences between countries",
+      "effects on borrowers and markets",
+      "expectations for the rest of the year"
+    ]
+  },
+  {
+    "id": "t22",
+    "topic": "Is nuclear power a green energy source?",
+    "expected_aspects": [
+      "lifecycle carbon emissions",
+      "nuclear waste and its storage",
+      "safety record and accident risk",
+      "cost and build times compared with renewables",
+      "how governments and the EU taxonomy classify it"
+    ]
+  },
+  {
+    "id": "t23",
+    "topic": "Brazil's Pix instant payment system",
+    "expected_aspects": [
+      "how Pix works and who runs it",
+      "adoption and transaction volumes",
+      "effect on cash, cards and banks",
+      "fraud and security issues",
+      "comparison with other instant payment systems"
+    ]
+  },
+  {
+    "id": "t24",
+    "topic": "Seaweed farming in Gujarat",
+    "expected_aspects": [
+      "where and how seaweed is farmed",
+      "species grown and their uses",
+      "income for coastal communities",
+      "government schemes and support",
+      "challenges: climate, markets and processing"
+    ]
+  },
+  {
+    "id": "t25",
+    "topic": "Zepto's business model",
+    "expected_aspects": [
+      "dark stores and the delivery model",
+      "funding and valuation",
+      "revenue, losses and unit economics",
+      "competition",
+      "expansion and future plans"
+    ]
+  },
+  {
+    "id": "t26",
+    "topic": "Facial recognition technology in policing",
+    "expected_aspects": [
+      "how police use facial recognition",
+      "accuracy and bias across groups",
+      "privacy and civil liberties concerns",
+      "laws, bans and regulation",
+      "evidence of effectiveness in solving crimes"
+    ]
+  },
+  {
+    "id": "t27",
+    "topic": "Global cybersecurity market size in 2025",
+    "expected_aspects": [
+      "market size estimates for 2025",
+      "growth rate and forecasts",
+      "largest segments",
+      "major companies",
+      "drivers: attacks, regulation and cloud adoption"
+    ]
+  },
+  {
+    "id": "t28",
+    "topic": "EU carbon border adjustment mechanism and exporters",
+    "expected_aspects": [
+      "what CBAM is and which goods it covers",
+      "timeline and phases",
+      "costs and reporting duties for exporters",
+      "effect on India and other exporting countries",
+      "criticism and responses"
+    ]
+  },
+  {
+    "id": "t29",
+    "topic": "GLP-1 weight-loss drugs: effectiveness and side effects",
+    "expected_aspects": [
+      "how GLP-1 drugs work",
+      "weight loss shown in clinical trials",
+      "common and serious side effects",
+      "cost, access and shortages",
+      "what happens after stopping the drug"
+    ]
+  },
+  {
+    "id": "t30",
+    "topic": "Open-source versus closed AI models",
+    "expected_aspects": [
+      "leading models in each group",
+      "performance differences",
+      "cost and control for companies",
+      "safety and misuse concerns",
+      "licensing and what open means"
+    ]
+  }
 ]

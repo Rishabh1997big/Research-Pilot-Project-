@@ -24,7 +24,7 @@ Read `README.md` for setup (and `docs/EASY_GUIDE.md` for the whole flow in plain
 uv run pytest                          # all offline tests (live tests need keys: uv run pytest -m live)
 uv run ruff check .                    # lint (line length 120)
 uv run python scripts/integration_smoke.py   # real search stack on the sample reports, no AI calls
-uv run uvicorn app.api.main:app --reload     # the API
+uv run uvicorn app.api.main:app     # the API
 uv run streamlit run ui/streamlit_app.py     # the UI
 ```
 

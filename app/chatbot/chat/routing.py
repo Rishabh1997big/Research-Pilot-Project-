@@ -39,8 +39,43 @@ _REPORT_WIDE = re.compile(
     r"agree|consensus|vary|varies|summar[iy]\w*|overview|tl;?dr|gist|recap|"
     r"(key|main|major) (points?|takeaways?|findings?|messages?|insights?|themes?)|"
     r"(all|every|each|the different|different) (sections?|sources?|reports?|estimates?|figures?|forecasts?)|"
-    r"(whole|entire|full) report|what does (the|this) report (say|cover|conclude))\b"
+    r"(whole|entire|full) report|what does (the|this) report (say|cover|conclude)(?! about)|"
+    # a verdict over the whole comparison: "Which language wins overall?", "pros and cons", "bottom line"
+    r"wins?|winner|overall|verdict|bottom line|pros and cons|advantages and disadvantages|"
+    r"strengths and weaknesses|which (one|option|language|is) (is )?better)\b"
 )
+
+
+# Questions about the report itself, answered by its structure (sources, sections, websites), not by its text.
+# "sources of revenue" is about the topic, so "source(s) of" never counts.
+_ABOUT_REPORT = re.compile(
+    r"\b(how many|which|what|list( the| all)?|name the|show( me)?( the)?) (sources?|references|citations|websites?|"
+    r"sites|links|urls|sections?|chapters?|parts)\b(?! of)|"
+    r"\b(sources?|references|websites?|sites|links) (does|do|did|are|were|is) (the |this )?(report|it)\b|"
+    r"\b(report|it) (cites?|uses?|references?|links? to)\b|\bwhere (does|did) (the |this )?(report|it|information) "
+    r"come from|\bhow (reliable|trustworthy|accurate|credible|recent|up to date|current) is (the |this )?(report|it)\b|"
+    r"\b(is|was) (the |this )?report (reliable|trustworthy|accurate|credible|verified|up to date)|"
+    r"\b(outline|structure|table of contents) of (the |this )?report\b|\bwhat('s| is) missing (from|in) (the |this )?"
+    r"report|\b(limitations|gaps) (of|in) (the |this )?report\b"
+)
+# A question that assumes something ("Why does the report say X?", "Why is the Netherlands the top performer?"): the
+# claim may be false, so the whole report is read and the answer checks the claim first.
+_PREMISE = re.compile(
+    r"\bwhy (does|did|do|would) (the |this )?report (say|claim|state|suggest|mention|argue|conclude|recommend)|"
+    r"\b(the|this) report (says|claims|states|suggests|concludes) (that )?|\bis it true that\b|\bconfirm that\b|"
+    r"\b(since|given that|as) the report (says|claims|states|shows)|"
+    r"^why (is|are|was|were) .{2,60} the (top|best|largest|biggest|leading|main|worst|smallest|first|only)\b"
+)
+
+
+def is_about_report(text: str) -> bool:
+    """True for a question about the report itself: its sources, sections, websites, reliability or gaps."""
+    return bool(_ABOUT_REPORT.search(_normal(text)))
+
+
+def is_premise_question(text: str) -> bool:
+    """True for a question that assumes a claim the report may not make ("Why does the report say ...?")."""
+    return bool(_PREMISE.search(_normal(text)))
 
 
 def is_report_wide(text: str) -> bool:
@@ -230,7 +265,9 @@ def _not_found_node(state: Any) -> dict[str, Any]:
     return {"messages": [AIMessage(content=answer)], "sources": [], "context": []}
 
 
-def wire(builder: Any, retrieve: Callable[..., Any], after_search: str) -> None:
+def wire(
+    builder: Any, retrieve: Callable[..., Any], after_search: str, greet: Callable[..., Any] | None = None
+) -> None:
     """Add the routing steps to the flow chart (called by the engine when GRAPH_ROUTER is on).
 
         START -> router -+-> chat ---------------------------------------------> `after_search`
@@ -245,11 +282,20 @@ def wire(builder: Any, retrieve: Callable[..., Any], after_search: str) -> None:
     builder.add_node("retrieve", retrieve)
     builder.add_node("not_found", _not_found_node)
     builder.add_edge(START, "router")
-    builder.add_conditional_edges(
-        "router",
-        lambda state: "retrieve" if state["route"] in (DOCS, FOLLOWUP) else after_search,
-        {"retrieve": "retrieve", after_search: after_search},
-    )
+    targets = {"retrieve": "retrieve", after_search: after_search}
+    if greet is not None:  # report chats: small talk gets an instant fixed reply (no search, no AI call)
+        builder.add_node("greet", greet)
+        builder.add_edge("greet", END)
+        targets["greet"] = "greet"
+
+    def after_router(state: Any) -> str:
+        if state["route"] in (DOCS, FOLLOWUP):
+            return "retrieve"
+        if greet is not None and state.get("report_id"):
+            return "greet"
+        return after_search
+
+    builder.add_conditional_edges("router", after_router, targets)
     builder.add_conditional_edges(
         "retrieve",
         lambda state: "not_found" if state["route"] == DOCS and not state["sources"] else after_search,

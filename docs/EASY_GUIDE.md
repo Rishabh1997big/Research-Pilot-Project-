@@ -232,7 +232,7 @@ routes, error codes and settings), `docs/INTEGRATION.md` (how the two halves wer
 
 ```text
 1. Copy .env.example to .env and put your Groq or Gemini key in it.
-2. Start the server:     uv run uvicorn app.api.main:app --reload
+2. Start the server:     uv run uvicorn app.api.main:app      (not with --reload: saving any code file would restart it and stop a running report)
 3. Start the screens:    uv run streamlit run ui/streamlit_app.py      (opens http://localhost:8501)
 4. Just looking around, no server and no key:   UI_USE_MOCK=1 uv run streamlit run ui/streamlit_app.py
 ```

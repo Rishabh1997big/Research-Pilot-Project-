@@ -292,6 +292,24 @@ def read_limited(response: httpx.Response, max_bytes: int, deadline: float, cloc
     return bytes(body)
 
 
+# ---- the search provider's copy of a page ----
+
+# Our fetch failed for a temporary or access reason: the search provider's copy of the same page may be used. Never for
+# robots (the site asked not to be read), paywalls, unsafe URLs or pages that are not text.
+SEARCH_TEXT_STATUSES = frozenset({"http_error", "timeout", "blocked", "error"})
+
+
+def page_from_search_text(url: str, title: str, text: str, config: ResearchConfig) -> PageResult | None:
+    """The page as the search provider read it (Tavily raw content), through the same quality gates as a fetched page;
+    None when there is no text or it does not pass them."""
+    if not text.strip():
+        return None
+    page = extract(url, url, text.encode("utf-8"), "text", config, http_status=None)
+    if page.status != "ok":
+        return None
+    return page.model_copy(update={"title": " ".join(title.split())})
+
+
 # ---- extraction and quality gates ----
 
 

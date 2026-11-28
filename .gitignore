@@ -26,3 +26,6 @@ data/chatbot/*
 Thumbs.db
 eval/results/*
 !eval/results/.gitkeep
+
+# Personal Claude Code settings (never commit)
+.claude/settings.local.json

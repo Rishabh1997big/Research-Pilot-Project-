@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import uuid
 from collections.abc import Iterable
 from pathlib import Path
@@ -27,6 +28,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import Command
 from pydantic import BaseModel
 
+from app.agents.research import prefetch
 from app.agents.research.config import ResearchConfig
 from app.agents.research.graph import build_graph, config_for
 from app.agents.research.state import new_state
@@ -48,6 +50,7 @@ def run_research_sync(
     outline_edit: list[dict] | None = None,
     change_requests: Iterable[str] = (),
     config: ResearchConfig | None = None,
+    review_seconds: float = 0.0,
     **graph_kwargs: Any,
 ) -> ResearchResult:
     """Run one topic to its report (see the module docstring). graph_kwargs (llm_factory, search, fetcher, clock)
@@ -60,6 +63,8 @@ def run_research_sync(
 
     graph.invoke(new_state(topic, run_id), run)
     if approve_outline and _waiting_for_outline(graph, run):
+        if review_seconds > 0:  # a person reading the outline (the background prefetch works meanwhile)
+            time.sleep(review_seconds)
         decision: dict[str, Any] = {"action": "approve"}
         if outline_edit is not None:
             decision["outline"] = outline_edit
@@ -69,6 +74,7 @@ def run_research_sync(
             graph.invoke({"change_text": text}, run)
 
     values = graph.get_state(run).values
+    prefetch.forget(run_id)
     return ResearchResult(
         run_id=run_id,
         status=values.get("status", "failed"),

@@ -27,7 +27,10 @@ PUBLIC = lambda host: ["93.184.216.34"]  # noqa: E731
 
 
 def _config(**overrides) -> ResearchConfig:
-    base = ResearchConfig(_env_file=None, cache_mode="off", section_concurrency=1, max_run_seconds=100_000)
+    base = ResearchConfig(
+        _env_file=None, cache_mode="off", section_concurrency=1, max_run_seconds=100_000,
+        prefetch_during_outline=False,  # scripted scenarios read pages in a fixed order
+    )  # fmt: skip
     return base.with_overrides(**overrides)
 
 

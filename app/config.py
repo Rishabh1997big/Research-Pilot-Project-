@@ -28,6 +28,13 @@ class Settings(BaseSettings):
     groq_model: str = ""
     gemini_api_key: str = Field("", repr=False)
     gemini_model: str = ""
+    # gpt-oss models on Groq "think" before answering; those hidden tokens count against the free tier's 8,000 tokens
+    # per minute. "low" cut a report's output from ~25,000 tokens and sections failing with 429s (Step 1 measurement).
+    # "" = the model's default. Only applied to models that support it (openai/gpt-oss-*).
+    groq_reasoning_effort: Literal["", "low", "medium", "high"] = "low"
+    # The model for chat answers as "provider/model" (e.g. "groq/openai/gpt-oss-20b"); "" = LLM_PROVIDER's model.
+    # The other provider stays the automatic spare. Lets reports and chat use separate free allowances.
+    chat_llm: str = ""
 
     # Search
     search_provider: Literal["ddgs", "tavily"] = "ddgs"

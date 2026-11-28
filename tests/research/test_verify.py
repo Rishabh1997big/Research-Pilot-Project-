@@ -272,3 +272,34 @@ def test_an_off_topic_claim_is_removed_without_re_citing_and_counted_apart(make_
     assert len(seen) == 1  # supported elsewhere is irrelevant: no re-citation call
     assert "Section goal: Title s1: g" in seen[0]
     assert validate_report_json(update["report"]) == []
+
+
+# ---- Step 2: sections are checked at the same time ----
+
+
+def _three_sections(run_id):
+    raws = {
+        "s1": "Sales reached 412,000 units in 2025 [S1]. There were 8,400 charging points [S3].",
+        "s2": "Sales reached 412,000 units in 2025 [S2]. Prices fell sharply [S2].",
+        "s3": "There were 8,400 charging points [S3]. Sales reached 412,000 units in 2025 [S1].",
+    }
+    passages = {sid: PASSAGES["s1"] for sid in raws}
+    return make_state(raws, passages, run_id)
+
+
+def test_checking_sections_at_the_same_time_gives_the_same_result_as_one_after_another(make_deps_for, run_id):
+    rules = {"Prices fell": "no", "charging points": "partial"}
+    one_by_one = verify_node(_three_sections(run_id), deps_for(make_deps_for, verifier(rules), section_concurrency=1))
+    parallel = verify_node(_three_sections(run_id), deps_for(make_deps_for, verifier(rules), section_concurrency=3))
+    for key in ("sections", "sources", "verification", "removed_sources", "warnings"):
+        assert parallel[key] == one_by_one[key], key
+    assert parallel["verification"]["partial"] >= 1  # the rules made a difference, so the comparison means something
+
+
+def test_every_checking_call_is_counted_when_sections_run_at_the_same_time(make_deps_for, run_id):
+    from app.llm.usage import track_usage
+
+    llm = verifier({})
+    with track_usage() as usage:  # what the graph wraps around every node
+        verify_node(_three_sections(run_id), deps_for(make_deps_for, llm, section_concurrency=3))
+    assert usage.as_metrics()["llm_calls"] == llm.calls == 3  # one per section, none lost in a worker thread

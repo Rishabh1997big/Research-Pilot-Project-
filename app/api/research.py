@@ -90,6 +90,7 @@ class RunStatus(BaseModel):
     warnings: list[str] = Field(default_factory=list)
     error: dict[str, Any] | None = None
     report_version: int | None = None
+    sections_ready: list[dict[str, Any]] = Field(default_factory=list)  # written so far, with draft text (Step 2)
 
 
 class RunSummary(BaseModel):

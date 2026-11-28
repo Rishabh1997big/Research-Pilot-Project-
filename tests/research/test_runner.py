@@ -219,3 +219,16 @@ def test_clarify_starts_a_new_run(v1):
     second = runner.clarify(first["run_id"], "Scooters in Testland cities")
     assert second["run_id"] != first["run_id"]
     runner.wait(second["run_id"])
+
+
+def test_written_sections_are_listed_with_their_draft_while_the_report_is_written(v1):
+    runner, _ = make_runner(v1)
+    run_id = runner.wait(runner.start(TOPIC)["run_id"])["run_id"]
+    runner.submit_outline(run_id, {"action": "approve"})
+    status = runner.wait(run_id)
+    assert status["sections_ready"] == []  # finished: the report itself is shown, not drafts
+
+    ready = runner._sections_ready(run_id, "researching", runner._values(run_id))  # as seen while writing
+    outline = runner._values(run_id)["outline"]
+    assert [s["section_id"] for s in ready] == [i["section_id"] for i in outline]  # outline order
+    assert all(s["title"] and s["preview"] and "[S" not in s["preview"] for s in ready)  # no internal markers

@@ -71,6 +71,9 @@ class ResearchConfig(BaseSettings):
 
     # parallelism and budgets
     section_concurrency: int = 3
+    # Step 2: while the outline waits for approval, each section's first search round runs in the background
+    # (prefetch.py); approved, unchanged sections start with their queries, hits and pages ready.
+    prefetch_during_outline: bool = True
     fetch_concurrency: int = 4
     max_concurrent_runs: int = 2
     max_total_searches: int = 40

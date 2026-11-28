@@ -33,7 +33,7 @@ from typing import Any
 
 from langgraph.types import Command
 
-from app.agents.research import events
+from app.agents.research import events, prefetch
 from app.agents.research.budgets import clear_cancel, forget_run, is_cancel_requested, request_cancel, start_phase
 from app.agents.research.config import ResearchConfig
 from app.agents.research.errors import (
@@ -320,8 +320,27 @@ class ResearchRunner:
             if run["error_code"]
             else None,  # fmt: skip
             "report_version": (values.get("report") or {}).get("version") if values.get("version") else None,
+            "sections_ready": self._sections_ready(run_id, run["status"], values),
         }
         return status
+
+    def _sections_ready(self, run_id: str, status: str, values: dict) -> list[dict]:
+        """Sections written so far in this research pass, in outline order, with their draft text (Step 2: the
+        writing screen shows each section as it finishes). Only while the report is being written."""
+        if status not in ("researching", "writing", "verifying", "compiling"):
+            return []
+        latest: dict[str, dict] = {}
+        for event in self.store.events_after(run_id):
+            if event.type == events.OUTLINE_APPROVED:
+                latest = {}  # only this pass
+            elif event.type == events.SECTION_WRITTEN and event.data.get("preview"):
+                latest[event.data["section_id"]] = event.data
+        titles = {i["section_id"]: i["title"] for i in values.get("outline", [])}
+        return [
+            {"section_id": sid, "title": titles[sid], "status": latest[sid].get("status"),
+             "preview": latest[sid]["preview"]}
+            for sid in titles if sid in latest
+        ]  # fmt: skip
 
     def list(self) -> list[dict]:
         return [
@@ -458,6 +477,7 @@ class ResearchRunner:
             # saved graph state. Keeping them leaked memory per run and let them drift from the state.
             forget_registry(run_id)
             forget_deduper(run_id)
+            prefetch.forget(run_id)
             if (self.store.get(run_id) or {}).get("status") in TERMINAL:
                 forget_run(run_id)
 

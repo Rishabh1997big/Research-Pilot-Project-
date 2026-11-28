@@ -32,7 +32,7 @@ from datetime import UTC, datetime, timedelta
 
 from langchain_core.messages import HumanMessage
 
-from app.agents.research import events
+from app.agents.research import events, prefetch
 from app.agents.research.budgets import RunBudget
 from app.agents.research.deps import Deps
 from app.agents.research.errors import BudgetExceeded, LLMOutputError, LLMUnavailable, SearchUnavailable
@@ -41,7 +41,7 @@ from app.agents.research.registry import registry_for
 from app.agents.research.schemas import OutlineItem, PageResult, Passage, QueryList, SearchHit, SectionState
 from app.agents.research.state import text_hash
 from app.tools.passages import drop_injection, pick_passages, split_paragraphs
-from app.tools.reader import ContentDeduper, fetch_page
+from app.tools.reader import SEARCH_TEXT_STATUSES, ContentDeduper, fetch_page, page_from_search_text
 from app.tools.search import canonical_url, domain_of, search_many
 
 logger = logging.getLogger(__name__)
@@ -233,6 +233,16 @@ def _search_round(
 ) -> list[SearchHit]:
     """One round of searching; when the queries find nothing, one more try with broader queries."""
     hits: list[SearchHit] = []
+    if not broader and not section.queries and not section.instructions:
+        ready = prefetch.take(work.run_id, item)  # searched while the outline was being read
+        if ready is not None:
+            section.queries += [q for q in ready.queries if q not in section.queries]
+            for name, amount in ready.counters.items():
+                work.count(name, amount)
+            work.count("prefetched_sections")
+            hits = [h for h in ready.hits if canonical_url(h.url) not in skip]
+            if hits:
+                return hits
     for attempt in range(2):
         queries = gen_queries(item, topic, section.queries, section.instructions, broader or attempt > 0, deps, budget)
         section.queries += [q for q in queries if q not in section.queries]
@@ -270,7 +280,7 @@ def _read(
             break
         budget.check()
         with ThreadPoolExecutor(max_workers=len(batch)) as pool:
-            results = list(pool.map(lambda hit: _fetch_or_limit(hit.url, deps, budget, work), batch))
+            results = list(pool.map(lambda hit: _fetch_or_limit(hit, deps, budget, work), batch))
         fetched += len(batch)
         for result in results:
             if isinstance(result, PageResult):
@@ -280,14 +290,26 @@ def _read(
         budget.check()
 
 
-def _fetch_or_limit(url: str, deps: Deps, budget: RunBudget, work: SectionResearch) -> PageResult | BudgetExceeded:
+def _fetch_or_limit(
+    hit: SearchHit, deps: Deps, budget: RunBudget, work: SectionResearch
+) -> PageResult | BudgetExceeded:
     try:
-        return _fetch(url, deps, budget, work)
+        page = _fetch(hit.url, deps, budget, work)
     except BudgetExceeded as exc:
         return exc
+    if page.status in SEARCH_TEXT_STATUSES and hit.page_text:
+        copy = page_from_search_text(hit.url, hit.title, hit.page_text, deps.config)
+        if copy is not None:
+            work.count("pages_from_search_text")
+            return copy
+    return page
 
 
 def _fetch(url: str, deps: Deps, budget: RunBudget, work: SectionResearch) -> PageResult:
+    ready = prefetch.page(work.run_id, url)  # downloaded while the outline was being read (already counted)
+    if ready is not None:
+        work.count("prefetched_pages")
+        return ready
     counters: dict[str, float] = {}
     page = fetch_page(url, deps.config, fetcher=deps.fetcher, cache=deps.page_cache, budget=budget, counters=counters)
     for name, amount in counters.items():

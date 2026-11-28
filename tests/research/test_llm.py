@@ -112,6 +112,7 @@ def test_usage_totals_add_up(config):
 def test_roles_fall_back_to_the_default_model(config, monkeypatch):
     built = []
     monkeypatch.setattr(llm_module.provider, "get_llm", lambda: "default-model")
+    monkeypatch.setattr(llm_module.provider, "spare_provider", lambda name, cfg: None)  # no spare: the plain model
     monkeypatch.setattr(
         llm_module.provider, "get_chat_model", lambda name, cfg: built.append((name, cfg.groq_model)) or "role-model"
     )
@@ -130,3 +131,18 @@ def test_extract_json_finds_the_object():
     assert extract_json('Sure! {"a": {"b": 1}} Hope that helps.') == {"a": {"b": 1}}
     with pytest.raises(ValueError):
         extract_json("no json here")
+
+
+def test_a_role_model_gets_the_other_provider_as_spare_and_retries_once(config, monkeypatch):
+    built, wrapped = [], []
+    monkeypatch.setattr(llm_module.provider, "spare_provider", lambda name, cfg: "gemini")
+    monkeypatch.setattr(
+        llm_module.provider, "get_chat_model",
+        lambda name, cfg, max_retries=None: built.append((name, max_retries)) or f"model:{name}",
+    )  # fmt: skip
+    monkeypatch.setattr(
+        llm_module.provider, "with_fallback", lambda primary, spare, a, b: wrapped.append((primary, spare)) or "both"
+    )
+    assert get_llm("writer", config.with_overrides(llm_writer="groq/openai/gpt-oss-20b")) == "both"
+    assert built == [("groq", llm_module.provider.SPARE_RETRIES), ("gemini", None)]
+    assert wrapped == [("model:groq", "model:gemini")]

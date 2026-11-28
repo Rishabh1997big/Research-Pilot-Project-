@@ -18,6 +18,15 @@ user question --> input checks (private data, injection, out of scope, blank = 4
                   so the reranker would score every passage below its floor (routing.is_report_wide, _whole_report);
                   the AI also gets REPORT_WIDE_INSTRUCTIONS: compare figures side by side, explain differences in
                   period or scope, and say "nothing conflicts" instead of the not-found reply
+              --> a question ABOUT THE REPORT (how many sources, which sections/websites, how reliable) gets the
+                  "About this report" card, built from the chunks' metadata at question time (chat/report_card.py)
+              --> a question that ASSUMES A CLAIM ("Why does the report say X?") gets the whole report and
+                  REPORT_PREMISE_INSTRUCTIONS: check the claim first, "The report does not say that; it says ..."
+              --> typos and shorthand ("markt", "helthcare", "cos") are fixed against the report's own words, never
+                  touching real English words (chat/spelling.py + chat/data/english_words.txt), and searched too;
+                  a 1-3 word phrase is also searched as "What does the report say about ...?"; only when nothing is
+                  found AND the question has a word that is neither in the report nor English, the AI rewrites it
+                  once (a clean unanswerable question still gets the fixed reply with no AI call)
               --> best chunk below the relevance floor? -> fixed reply "This is not in the report."  (no AI call)
               --> excerpts [E1]..[En] + rules -> the AI model -> answer with [E#] markers
               --> checks: unknown [E#] removed, numbers/words must appear in the excerpts (GUARDRAIL),

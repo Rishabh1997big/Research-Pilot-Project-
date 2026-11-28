@@ -31,7 +31,13 @@ MIN_SECTIONS, MAX_SECTIONS = 3, 8  # the research agent's defaults (RA_MIN_SECTI
 
 ENDED = {"completed", "completed_with_warnings", "failed", "cancelled", "refused", "needs_clarification"}
 FINISHED = {"completed", "completed_with_warnings"}
-SERVER_DOWN = "The server is not reachable. Start it with: uv run uvicorn app.api.main:app --reload"
+# The server restarted while the run was working. Its progress is saved: POST /resume continues it. This status is not
+# in ENDED (the run can go on), and before it was handled the writing screen polled forever with no message.
+INTERRUPTED = "interrupted"
+INTERRUPTED_MESSAGE = (
+    "The server restarted while this report was being written. Your progress is saved: press Resume to continue."
+)
+SERVER_DOWN = "The server is not reachable. Start it with: uv run uvicorn app.api.main:app"
 
 
 class ApiError(Exception):
@@ -162,7 +168,7 @@ def _wait_for(run_id: str, targets: set[str], timeout: float) -> dict[str, Any]:
     deadline = time.monotonic() + timeout
     while True:
         status = _request("GET", f"/api/research/{run_id}")
-        if status["status"] in targets or status["status"] in ENDED:
+        if status["status"] in targets or status["status"] in ENDED or status["status"] == INTERRUPTED:
             return status  # type: ignore[no-any-return]
         if time.monotonic() >= deadline:
             raise ApiError("This is taking longer than expected. Please try again in a moment.", "E_TIMEOUT")
@@ -188,6 +194,8 @@ def start_research(topic: str) -> dict[str, Any]:
         return {"run_id": "mock-run-1", "sections": [dict(s) for s in MOCK_OUTLINE]}
     started = _request("POST", "/api/research", json={"topic": topic})
     status = _wait_for(started["run_id"], {"awaiting_outline"}, PLAN_TIMEOUT)
+    if status["status"] == INTERRUPTED:
+        raise ApiError("The server restarted while planning. Please start the research again.", "E_INTERRUPTED")
     if status["status"] != "awaiting_outline":
         raise ApiError(_problem_with(status), (status.get("error") or {}).get("code"), _suggestions_of(status))
     return {"run_id": status["run_id"], "sections": [to_ui_section(i) for i in status.get("outline") or []]}
@@ -217,12 +225,16 @@ def approve_outline(run_id: str, sections: list[dict[str, Any]]) -> dict[str, An
 
 
 def get_progress(run_id: str) -> dict[str, Any]:
-    """{"status", "done", "total", "warnings", "problem"} for a run; `problem` says why when it ended badly."""
+    """{"status", "done", "total", "warnings", "problem", "interrupted"} for a run; `problem` says why when it ended
+    badly; `interrupted` is True when a server restart stopped it (resume_research() continues it)."""
     if use_mock():
         _MOCK_POLLS[run_id] = _MOCK_POLLS.get(run_id, 0) + 1
         done = min(_MOCK_POLLS[run_id] - 1, len(MOCK_OUTLINE))
         status = "completed" if done >= len(MOCK_OUTLINE) else "researching"
-        return {"status": status, "done": done, "total": len(MOCK_OUTLINE), "warnings": [], "problem": None}
+        ready = [{"section_id": f"s{i + 1}", "title": item["title"], "status": "written",
+                  "preview": f"Draft text of {item['title']}."} for i, item in enumerate(MOCK_OUTLINE[:done])]
+        return {"status": status, "done": done, "total": len(MOCK_OUTLINE), "warnings": [], "problem": None,
+                "interrupted": False, "ready": ready}  # fmt: skip
     status = _request("GET", f"/api/research/{run_id}")
     progress = status.get("progress") or {}
     ended_badly = status["status"] in ENDED - FINISHED
@@ -232,7 +244,17 @@ def get_progress(run_id: str) -> dict[str, Any]:
         "total": progress.get("sections_total", 0),
         "warnings": status.get("warnings", []),
         "problem": _problem_with(status) if ended_badly else None,
+        "interrupted": status["status"] == INTERRUPTED,
+        # sections written so far, with their draft text (shown on the writing screen as they finish)
+        "ready": list(status.get("sections_ready") or []),
     }
+
+
+def resume_research(run_id: str) -> None:
+    """Continue a run that a server restart interrupted, from its last saved step."""
+    if use_mock():
+        return
+    _request("POST", f"/api/research/{run_id}/resume")
 
 
 def get_report(run_id: str) -> dict[str, Any]:

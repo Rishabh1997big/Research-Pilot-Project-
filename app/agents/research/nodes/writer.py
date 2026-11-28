@@ -35,6 +35,7 @@ from app.agents.research.state import cited_ids, text_hash
 from app.agents.research.text import strip_footnotes
 
 logger = logging.getLogger(__name__)
+DRAFT_MARKERS = re.compile(r"\s*\[S\d+(?:\s*,\s*S\d+)*\]")  # internal source markers, removed from the draft
 
 MARKER = re.compile(r"\s*\[S\d+\]")
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
@@ -239,5 +240,8 @@ def apply_text(section: SectionState, paragraphs: list[list[str]], stats: WriteS
     section.content_hash = text_hash(section.raw_text)
     section.version += 1
     section.warnings = list(dict.fromkeys(warnings))
-    events.emit(run_id, events.SECTION_WRITTEN, section_id=section.section_id, status=section.status)
+    # The draft text, so the writing screen can show the section the moment it is ready (Step 2); the report's numbered
+    # [1]..[N] citations only exist once every section is written and compiled.
+    preview = DRAFT_MARKERS.sub("", section.raw_text).strip()
+    events.emit(run_id, events.SECTION_WRITTEN, section_id=section.section_id, status=section.status, preview=preview)
     return section

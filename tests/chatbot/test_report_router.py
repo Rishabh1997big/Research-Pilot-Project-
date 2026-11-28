@@ -64,11 +64,17 @@ def test_ordinary_chats_keep_the_old_not_found_text() -> None:
     assert llm.calls == []
 
 
-def test_small_talk_in_a_report_chat_skips_the_search_and_is_answered() -> None:
-    for greeting in ("thanks!", "hello"):
-        engine, llm, static = _engine([_chunk()], reply="You're welcome.")
-        assert engine.invoke(greeting, [], "s1", report_id=REPORT).answer == "You're welcome."
-        assert static.queries == [] and len(llm.calls) == 1
+def test_small_talk_in_a_report_chat_gets_an_instant_reply_without_search_or_ai() -> None:
+    # The user's decision: greetings are instant. A real model answered "hello" with the not-in-the-report reply.
+    for greeting, start in (("thanks!", "You're welcome!"), ("hello", "Hi! Ask me anything"), ("bye", "Goodbye!")):
+        engine, llm, static = _engine([_chunk()], reply="MODEL REPLY")
+        answer = engine.invoke(greeting, [], "s1", report_id=REPORT).answer
+        assert answer.startswith(start) and static.queries == [] and llm.calls == []
+
+
+def test_small_talk_in_an_ordinary_chat_still_goes_to_the_model() -> None:
+    engine, llm, _ = _engine([_chunk()], reply="Hello there.")
+    assert engine.invoke("hello", [], "s1").answer == "Hello there." and len(llm.calls) == 1
 
 
 def test_a_maths_question_in_a_report_chat_still_searches_the_report() -> None:

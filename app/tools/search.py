@@ -45,6 +45,7 @@ from app.tools.source_quality import RANK_SHIFT, quality_tier
 logger = logging.getLogger(__name__)
 
 TIMEOUT_SECONDS = 10
+MAX_PAGE_TEXT_CHARS = 200_000  # a search provider's page text is kept up to this length
 RETRY_WAITS = (1.0, 2.0, 4.0)
 JITTER = 0.2
 DDGS_GAP_SECONDS = 1.0
@@ -279,7 +280,10 @@ class TavilySearch(_RetryingProvider):
         self._client = client
 
     def _search_once(self, query: str, max_results: int, recent: bool) -> list[SearchHit]:
-        payload: dict[str, Any] = {"query": query, "max_results": max_results, "search_depth": "basic"}
+        payload: dict[str, Any] = {
+            "query": query, "max_results": max_results, "search_depth": "basic",
+            "include_raw_content": "text",  # each page's text, used when our own fetch of that page fails
+        }  # fmt: skip
         if recent:
             payload["time_range"] = "year"
         headers = {"Authorization": f"Bearer {self._api_key}"}
@@ -290,7 +294,10 @@ class TavilySearch(_RetryingProvider):
         response.raise_for_status()
         items = [i for i in response.json().get("results") or [] if i.get("url")]
         return [
-            SearchHit(url=i["url"], title=i.get("title") or "", snippet=i.get("content") or "", rank=rank)
+            SearchHit(
+                url=i["url"], title=i.get("title") or "", snippet=i.get("content") or "", rank=rank,
+                page_text=str(i.get("raw_content") or "")[:MAX_PAGE_TEXT_CHARS],
+            )
             for rank, i in enumerate(items, start=1)
         ]
 

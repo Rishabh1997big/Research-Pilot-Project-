@@ -39,11 +39,13 @@ Then fill in `.env`:
 ## 3. Run
 
 ```powershell
-uv run uvicorn app.api.main:app --reload      # API at http://localhost:8000 (docs at /docs)
+uv run uvicorn app.api.main:app      # API at http://localhost:8000 (docs at /docs)
 uv run streamlit run ui/streamlit_app.py      # UI at http://localhost:8501 (UI_USE_MOCK=1 = fake data, no API)
 uv run pytest                                 # tests (add --cov to see coverage; the gate is 90%)
 uv run ruff check .                           # lint
 ```
+
+Do not add `--reload` while a report is being written: it restarts the server whenever a `.py` file is saved (even a test) and the running research stops (it can be resumed, but it is lost time). Use `--reload` only while editing code.
 
 ## 4. Project structure
 

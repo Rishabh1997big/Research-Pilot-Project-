@@ -4,9 +4,10 @@
     uv run python scripts/eval_report_chat.py --real-llm --max-calls 60   # the real model, with a hard cap on calls
     uv run python scripts/eval_report_chat.py --only 8de61c69e6e6  # one report
 
-Reports come from eval/fixtures/reports/ and contracts/samples/; each needs a question file in
-eval/fixtures/questions/<report_id>.json. Everything runs in a temporary data folder (never data/chatbot) with the real
-embedding model, hybrid search and reranker. Results go to eval/results/chatbot_<time>.json; a table is printed.
+Reports come from eval/fixtures/reports/ (synthetic), eval/fixtures/real_reports/ and contracts/samples/; each needs
+a question file in eval/fixtures/questions/<report_id>.json. Everything runs in a temporary data folder (never
+data/chatbot) with the real embedding model, hybrid search and reranker. Results go to
+eval/results/chatbot_<time>.json; a table is printed.
 Exit code 1 if any question errored.
 """
 
@@ -42,7 +43,11 @@ from eval.chatbot_runner import (  # noqa: E402
     summarize,
 )
 
-REPORT_DIRS = (ROOT / "eval" / "fixtures" / "reports", ROOT / "contracts" / "samples")
+REPORT_DIRS = (
+    ROOT / "eval" / "fixtures" / "reports",  # synthetic test reports
+    ROOT / "eval" / "fixtures" / "real_reports",  # real reports frozen for the Step 1 baseline
+    ROOT / "contracts" / "samples",
+)
 QUESTIONS = ROOT / "eval" / "fixtures" / "questions"
 
 
@@ -99,18 +104,26 @@ def choose_llm(args: argparse.Namespace, components: deps.Components) -> object 
     if inner is None:
         print("No real model is configured (set the keys in .env).", components.missing)
         return None
-    return CallCap(inner=inner, limit=args.max_calls)
+    return CallCap(inner=inner, limit=args.max_calls, min_interval=60 / args.rpm if args.rpm > 0 else 0.0)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--real-llm", action="store_true", help="use the real model (needs keys in .env)")
     parser.add_argument("--max-calls", type=int, default=60, help="hard cap on real model calls (default 60)")
+    parser.add_argument("--rpm", type=float, default=10, help="real model calls per minute at most (0 = no pacing)")
     parser.add_argument("--only", help="one report id")
+    parser.add_argument("--reports", help="comma-separated report ids")
+    parser.add_argument("--types", help="comma-separated question types to ask (default: all)")
     parser.add_argument("--out", type=Path, default=ROOT / "eval" / "results")
     args = parser.parse_args(argv)
 
-    files = [f for f in sorted(QUESTIONS.glob("*.json")) if not args.only or f.stem == args.only]
+    wanted = {r.strip() for r in (args.reports or "").split(",") if r.strip()}
+    types = {t.strip() for t in (args.types or "").split(",") if t.strip()}
+    files = [
+        f for f in sorted(QUESTIONS.glob("*.json"))
+        if (not args.only or f.stem == args.only) and (not wanted or f.stem in wanted)
+    ]
     if not files:
         print("No question files found.")
         return 1
@@ -146,11 +159,19 @@ def main(argv: list[str] | None = None) -> int:
         ingest_report(parse_report(data), embedder=components.embedder, store=components.store)
         chunks = {c.id: c.text for c in components.store.all_chunks({"report_id": file.stem})}
         started = time.time()
-        results[file.stem] = run_report(file.stem, load_questions(file, data), components, chunks)
+        questions = [q for q in load_questions(file, data) if not types or q.type in types]
+        results[file.stem] = run_report(file.stem, questions, components, chunks)
         outcomes += [Outcome(**o) for o in results[file.stem]["outcomes"]]
         print_report(file.stem, results[file.stem], time.time() - started, args.real_llm)
 
     overall = summarize(outcomes)
+    by_type = {t: summarize([o for o in outcomes if o.type == t]) for t in sorted({o.type for o in outcomes})}
+    print("\nBY CATEGORY (all reports)")
+    for kind, m in by_type.items():
+        print(f"  {kind:13} n={m['questions']:3} refused-when-should={m['refusal_recall']} "
+              f"wrongly-refused={m['wrong_refusal_rate']} section-found={m['retrieval_hit_rate']} "
+              f"facts-reach-AI={m['fact_recall_context']} facts-in-answer={m['fact_match_answer']} "
+              f"greeting-no-search={m['no_search_ok_rate']}")
     print("OVERALL", {k: v for k, v in overall.items() if k != "latency_ms"}, "| latency ms:", overall["latency_ms"])
     args.out.mkdir(parents=True, exist_ok=True)
     out = args.out / f"chatbot_{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}.json"
@@ -158,7 +179,8 @@ def main(argv: list[str] | None = None) -> int:
         "real_llm": args.real_llm, "router": settings.graph_router, "guardrail": settings.guardrail,
         "rerank_min_score": settings.rerank_min_score, "created": datetime.now(UTC).isoformat(),
     }  # fmt: skip
-    out.write_text(json.dumps({"run": run, "overall": overall, "reports": results}, indent=2), encoding="utf-8")
+    payload = {"run": run, "overall": overall, "by_type": by_type, "reports": results}
+    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print("Results:", out)
     return 1 if overall["errors"] else 0
 
