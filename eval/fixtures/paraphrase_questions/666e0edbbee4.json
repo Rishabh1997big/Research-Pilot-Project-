@@ -1,0 +1,62 @@
+[
+  {
+    "id": "par01",
+    "type": "answerable",
+    "question": "Which language squeezes more out of server hardware?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s2"
+    ],
+    "expected_facts": [
+      "memory efficiency"
+    ]
+  },
+  {
+    "id": "par02",
+    "type": "answerable",
+    "question": "How soon can a new hire start shipping useful work in Go?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s3"
+    ],
+    "expected_facts": [
+      "within days"
+    ]
+  },
+  {
+    "id": "par03",
+    "type": "answerable",
+    "question": "Which company stands behind Go?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s3"
+    ],
+    "expected_facts": [
+      "Google"
+    ]
+  },
+  {
+    "id": "par04",
+    "type": "answerable",
+    "question": "Can programs in either language slowly eat up RAM over time?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s4"
+    ],
+    "expected_facts": [
+      "unbounded caches"
+    ]
+  },
+  {
+    "id": "par05",
+    "type": "answerable",
+    "question": "Does Rust stop whole classes of crashes before the program even runs?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s4"
+    ],
+    "expected_facts": [
+      "buffer overflows"
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "par01",
+    "type": "answerable",
+    "question": "Which Big Tech companies are moving into health AI?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s3"
+    ],
+    "expected_facts": [
+      "Microsoft",
+      "Amazon"
+    ]
+  },
+  {
+    "id": "par02",
+    "type": "answerable",
+    "question": "How quickly will the sector grow per year up to 2031?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s1"
+    ],
+    "expected_facts": [
+      "36.21%"
+    ]
+  },
+  {
+    "id": "par03",
+    "type": "answerable",
+    "question": "How much of a person's health comes down to their genes?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s2"
+    ],
+    "expected_facts": [
+      "30%"
+    ]
+  },
+  {
+    "id": "par04",
+    "type": "answerable",
+    "question": "Do smart medical gadgets need fresh sign-off after a software update?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s4"
+    ],
+    "expected_facts": [
+      "510(k)"
+    ]
+  },
+  {
+    "id": "par05",
+    "type": "answerable",
+    "question": "How much money did the sector make back in 2018?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s5"
+    ],
+    "expected_facts": [
+      "USD 2.5 billion"
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "par01",
+    "type": "answerable",
+    "question": "How big are the small warehouses used for super-fast delivery?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s1"
+    ],
+    "expected_facts": [
+      "4,000-square-foot"
+    ]
+  },
+  {
+    "id": "par02",
+    "type": "answerable",
+    "question": "How much of the business do the five biggest apps control?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s1"
+    ],
+    "expected_facts": [
+      "96%"
+    ]
+  },
+  {
+    "id": "par03",
+    "type": "answerable",
+    "question": "What share of sales is food and household staples?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s3"
+    ],
+    "expected_facts": [
+      "60.92%"
+    ]
+  },
+  {
+    "id": "par04",
+    "type": "answerable",
+    "question": "Why do these delivery apps struggle to make money?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s4"
+    ],
+    "expected_facts": [
+      "profitability"
+    ]
+  },
+  {
+    "id": "par05",
+    "type": "answerable",
+    "question": "Will smaller towns drive the next wave of growth?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s5"
+    ],
+    "expected_facts": [
+      "tier-2"
+    ]
+  }
+]

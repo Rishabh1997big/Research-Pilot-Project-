@@ -1,0 +1,62 @@
+[
+  {
+    "id": "par01",
+    "type": "answerable",
+    "question": "What share of running costs goes on power bills?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s3"
+    ],
+    "expected_facts": [
+      "25% to 35%"
+    ]
+  },
+  {
+    "id": "par02",
+    "type": "answerable",
+    "question": "How long until an indoor farm pays for itself?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s3"
+    ],
+    "expected_facts": [
+      "seven years"
+    ]
+  },
+  {
+    "id": "par03",
+    "type": "answerable",
+    "question": "Which nation leads the indoor farming scene in Europe?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s1"
+    ],
+    "expected_facts": [
+      "Germany"
+    ]
+  },
+  {
+    "id": "par04",
+    "type": "answerable",
+    "question": "Which crops besides salad leaves are producers moving into?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s2"
+    ],
+    "expected_facts": [
+      "berries"
+    ]
+  },
+  {
+    "id": "par05",
+    "type": "answerable",
+    "question": "Which part of the setup eats the most electricity?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s4"
+    ],
+    "expected_facts": [
+      "LED lighting"
+    ]
+  }
+]

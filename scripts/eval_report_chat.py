@@ -116,12 +116,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--reports", help="comma-separated report ids")
     parser.add_argument("--types", help="comma-separated question types to ask (default: all)")
     parser.add_argument("--out", type=Path, default=ROOT / "eval" / "results")
+    parser.add_argument("--questions", type=Path, default=QUESTIONS,
+                        help="folder of <report_id>.json question files (default: the 301-question set)")  # fmt: skip
     args = parser.parse_args(argv)
 
     wanted = {r.strip() for r in (args.reports or "").split(",") if r.strip()}
     types = {t.strip() for t in (args.types or "").split(",") if t.strip()}
     files = [
-        f for f in sorted(QUESTIONS.glob("*.json"))
+        f for f in sorted(args.questions.glob("*.json"))
         if (not args.only or f.stem == args.only) and (not wanted or f.stem in wanted)
     ]
     if not files:

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "par01",
+    "type": "answerable",
+    "question": "Which eating patterns mean going without food on two days of the week?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s1"
+    ],
+    "expected_facts": [
+      "5:2"
+    ]
+  },
+  {
+    "id": "par02",
+    "type": "answerable",
+    "question": "How much longer did the worms live after skipping food for a whole day?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s3"
+    ],
+    "expected_facts": [
+      "57.1%"
+    ]
+  },
+  {
+    "id": "par03",
+    "type": "answerable",
+    "question": "Can cutting meals make people's bodies age more slowly?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s4"
+    ],
+    "expected_facts": [
+      "Horvath"
+    ]
+  },
+  {
+    "id": "par04",
+    "type": "answerable",
+    "question": "What follow-up studies do scientists still want to see?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s5"
+    ],
+    "expected_facts": [
+      "longitudinal"
+    ]
+  },
+  {
+    "id": "par05",
+    "type": "answerable",
+    "question": "What switches on inside the body when someone stops eating for hours?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s2"
+    ],
+    "expected_facts": [
+      "metabolic switch"
+    ]
+  }
+]

@@ -452,6 +452,8 @@ def _report_hits(
             tried.add(_same(query))
             logger.info("report search: also searching %r", query[:80])
             hits = _merge_searches(hits, _search(retriever, query, report_id))
+    if not hits:
+        hits = _similar_enough(retriever, question, report_id)
     if not hits and vocab is not None and spelling.has_unknown_words(question, vocab):
         # Last try before "not in the report", only for a question with a word that is neither in the report nor
         # English ("who bcaks go?"): a clean question the report cannot answer still gets the fixed reply at once,
@@ -465,6 +467,60 @@ def _report_hits(
 
 def _same(text: str) -> str:
     return " ".join(text.lower().split())
+
+
+# C3: the reranker was trained on queries that share words with their answers, so a question worded differently from
+# the report ("Big Tech" for "dominant technology firms", "pays for itself" for "break-even") scored every excerpt below
+# its floor and got "not in the report" although the right section was among the candidates (30 of 30 in our test).
+# Measured on the 6 real reports: those questions had a meaning similarity of 0.56-0.76 with the right excerpt; clearly
+# off-topic questions ("Who won the World Cup?") 0.36-0.47.
+SIMILARITY_FLOOR = 0.55
+SIMILAR_KEEP = 3
+
+
+def _similar_enough(retriever: Retriever, question: str, report_id: str) -> list[RetrievedChunk]:
+    """Report chats, when the reranker's floor left nothing: the candidates closest IN MEANING to the question (the
+    search's own embedding model), if the best reaches SIMILARITY_FLOOR. The AI then answers from them or gives the
+    fixed "not in the report" reply, as for any excerpts. No AI call; [] when the search has no embedding model."""
+    inner, embedder = getattr(retriever, "inner", None), _embedder_of(retriever)
+    if inner is None or embedder is None:
+        return []
+    try:
+        candidates = inner.retrieve(question, k=10, filters={"report_id": report_id})
+        if not candidates:
+            return []
+        query = embedder.embed_query(question)
+        vectors = embedder.embed_documents([hit.chunk.text for hit in candidates])
+    except Exception:
+        logger.warning("Meaning check failed; keeping the 'not in the report' answer", exc_info=True)
+        return []
+    scored = sorted(
+        ((_cosine(query, vector), hit) for vector, hit in zip(vectors, candidates, strict=True)),
+        key=lambda pair: pair[0], reverse=True,
+    )  # fmt: skip
+    if scored[0][0] < SIMILARITY_FLOOR:
+        return []
+    logger.info("report search: nothing passed the reranker; %.2f meaning similarity, sending the closest excerpts",
+                scored[0][0])  # fmt: skip
+    return [RetrievedChunk(chunk=hit.chunk, score=score) for score, hit in scored[:SIMILAR_KEEP]]
+
+
+def _embedder_of(retriever: Any) -> Any:
+    """The embedding model inside the (reranking -> hybrid -> vector) search chain, or None."""
+    for _ in range(4):
+        embedder = getattr(retriever, "embedder", None)
+        if embedder is not None and hasattr(embedder, "embed_query") and hasattr(embedder, "embed_documents"):
+            return embedder
+        retriever = getattr(retriever, "inner", None)
+        if retriever is None:
+            return None
+    return None
+
+
+def _cosine(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b, strict=False))
+    norm = (sum(x * x for x in a) ** 0.5) * (sum(y * y for y in b) ** 0.5)
+    return dot / norm if norm else 0.0
 
 
 def _is_short_phrase(text: str) -> bool:
