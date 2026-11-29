@@ -66,11 +66,25 @@ class Settings(BaseSettings):
     chroma_dir: Path = Path("data/chroma")
     checkpoint_db: Path = Path("data/checkpoints.sqlite")
 
-    # Accounts (app/auth): the users and sign-in sessions database, how long a sign-in lasts, and whether the cookie is
-    # sent only over https (set true when the site runs on https)
+    # Accounts (app/auth, docs/ACCOUNTS.md): the users and sign-in sessions database; a "remember me" sign-in lasts
+    # session_days, one without it short_session_hours (its cookie ends when the browser closes); cookie_secure: send
+    # the cookie only over https (set true when the site runs on https)
     accounts_db: Path = Path("data/accounts.sqlite")
-    session_days: float = 7
+    session_days: float = 30
+    short_session_hours: float = 24
     cookie_secure: bool = False
+    verify_link_hours: float = 24
+    reset_link_hours: float = 1
+    # The web app's address, used in the links of account emails, and the sites allowed to send account forms
+    app_base_url: str = "http://localhost:3000"
+    allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:8000,http://127.0.0.1:8000"
+    # Account emails: with SMTP_HOST empty they are saved as files in mail_outbox (the local test mailbox)
+    mail_outbox: Path = Path("data/outbox")
+    mail_from: str = "ResearchPilot <no-reply@researchpilot.local>"
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = Field("", repr=False)
 
     # App
     api_base_url: str = "http://localhost:8000"
@@ -81,7 +95,7 @@ class Settings(BaseSettings):
         # "Gemini " in .env must not stop the whole app with a validation traceback at import time
         return value.strip().lower() if isinstance(value, str) else value
 
-    @field_validator("chroma_dir", "checkpoint_db", "embedding_cache_dir", "accounts_db")
+    @field_validator("chroma_dir", "checkpoint_db", "embedding_cache_dir", "accounts_db", "mail_outbox")
     @classmethod
     def _relative_to_project_root(cls, value: Path) -> Path:
         # Relative paths in .env are taken from the project root, not from wherever the command was run.
