@@ -280,7 +280,8 @@ def open_chat(run_id: str, report: dict[str, Any]) -> str:
 
 
 def ask(session_id: str, question: str) -> dict[str, Any]:
-    """Ask a question in a report chat. Returns {"answer": str, "sources": [{"number","section","urls"}]}."""
+    """Ask a question in a report chat. Returns {"answer": str, "sources": [{"number","section","urls"}],
+    "citations": [{"number","title","url"}]} (citations: the report's [n] in the answer)."""
     if use_mock():
         time.sleep(MOCK_DELAY)
         source = {"number": 1, "section": "Section 1: Market overview", "urls": ["https://example.com/market"]}
@@ -293,6 +294,11 @@ def ask(session_id: str, question: str) -> dict[str, Any]:
         "sources": [
             {"number": s.get("number"), "section": s.get("section", ""), "urls": s.get("urls", [])}
             for s in message.get("sources", [])
+        ],
+        # C1: the report's own source numbers used in the answer as [n], with title and link (empty for older answers)
+        "citations": [
+            {"number": c["number"], "title": c.get("title", ""), "url": c.get("url", "")}
+            for c in message.get("citations", [])
         ],
     }
 

@@ -297,6 +297,15 @@ def report_screen() -> None:
         st.markdown(f"[{source['id']}] [{label}]({source['url']})")
 
 
+def show_citations(citations: list[dict]) -> None:
+    """C1: the report's sources cited in the answer as [n], with links."""
+    with st.expander(f"Sources ({len(citations)})"):
+        for citation in citations:
+            label = citation.get("title") or citation.get("url", "")
+            link = f"[{label}]({citation['url']})" if citation.get("url") else label
+            st.markdown(f"[{citation['number']}] {link}")
+
+
 def show_sources(sources: list[dict]) -> None:
     with st.expander(f"Sources ({len(sources)})"):
         for source in sources:
@@ -322,7 +331,9 @@ def chat_screen() -> None:
     for message in st.session_state.chat_messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
-            if message.get("sources"):
+            if message.get("citations"):
+                show_citations(message["citations"])
+            elif message.get("sources"):
                 show_sources(message["sources"])
     question = st.chat_input("Ask a question about this report")
     if question and question.strip():
@@ -335,7 +346,8 @@ def chat_screen() -> None:
                 st.error(str(exc))
                 return
         st.session_state.chat_messages.append(
-            {"role": "assistant", "content": reply["answer"], "sources": reply["sources"]}
+            {"role": "assistant", "content": reply["answer"], "sources": reply["sources"],
+             "citations": reply.get("citations", [])}
         )
         st.rerun()
 

@@ -58,6 +58,19 @@ class Source(BaseModel):
     section: str = ""  # "Section 3: Government policy"
     urls: list[str] = Field(default_factory=list)  # the web pages this excerpt cites
     number: int | None = None  # the excerpt number the answer cites as [E1], [E2], ...
+    # C1: the report's own source numbers this excerpt cites (with their titles), and the excerpt text with its [n]
+    # markers (used to turn [E#] into [n]; never sent to clients).
+    source_ids: list[int] = Field(default_factory=list)
+    source_titles: list[str] = Field(default_factory=list)
+    excerpt: str = Field(default="", exclude=True)
+
+
+class Citation(BaseModel):
+    """C1: one of the report's sources cited in a chat answer as [number]."""
+
+    number: int
+    title: str = ""
+    url: str = ""
 
 
 class ToolRequest(BaseModel):
@@ -95,6 +108,7 @@ class Message(BaseModel):
     content: str
     timestamp: str = Field(default_factory=utc_now)
     sources: list[Source] = Field(default_factory=list)
+    citations: list[Citation] = Field(default_factory=list)  # C1, report chats: the [n] in `content`, with links
 
 
 class Session(BaseModel):

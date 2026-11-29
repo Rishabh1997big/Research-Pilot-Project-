@@ -102,7 +102,8 @@ def test_the_whole_journey_from_topic_to_a_chat_answer_with_sources(ui: Any) -> 
     assert at.session_state["page"] == "chat" and at.session_state["chat_session"], [e.value for e in at.error]
     at.chat_input[0].set_value(f"What does the report say about {titles[0]}?").run()
     answer = at.session_state["chat_messages"][-1]
-    assert answer["role"] == "assistant" and answer["content"] == "From the report [E1]."
+    assert answer["role"] == "assistant" and answer["content"].startswith("From the report [")  # C1: [n], not [E1]
+    assert "[E" not in answer["content"]
     assert answer["sources"] and all(s["urls"] for s in answer["sources"])
     assert all(s["section"].startswith("Section ") for s in answer["sources"])
     assert not at.exception

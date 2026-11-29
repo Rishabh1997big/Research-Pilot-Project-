@@ -17,7 +17,8 @@ export type ReportSource = { id: number; url: string; title?: string; domain?: s
 export type ReportSection = { section_id: string; index: number; title: string; text: string; status?: string };
 export type Report = { report_id: string; title: string; sections: ReportSection[]; sources: ReportSource[]; warnings?: string[] };
 export type ChatSource = { number: number | null; section: string; urls: string[] };
-export type ChatAnswer = { answer: string; sources: ChatSource[] };
+export type ChatCitation = { number: number; title: string; url: string };
+export type ChatAnswer = { answer: string; sources: ChatSource[]; citations: ChatCitation[] };
 
 export const MIN_SECTIONS = 3;
 export const MAX_SECTIONS = 8;
@@ -203,6 +204,9 @@ export async function ask(sessionId: string, question: string): Promise<ChatAnsw
     answer: message.content,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     sources: (message.sources ?? []).map((s: any) => ({ number: s.number ?? null, section: s.section ?? "", urls: s.urls ?? [] })),
+    // the report's own source numbers used in `answer` as [n] (C1); empty for older answers, which show [E#] sources
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    citations: (message.citations ?? []).map((c: any) => ({ number: c.number, title: c.title ?? "", url: c.url ?? "" })),
   };
 }
 

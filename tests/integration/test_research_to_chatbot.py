@@ -161,7 +161,9 @@ def test_reports_api_round_trip_and_report_chat(client: TestClient, config: Any,
     assert session.status_code == 201
     sid = session.json()["id"]
     reply = client.post(f"/api/sessions/{sid}/messages", json={"content": report["sections"][0]["title"]}).json()
-    assert reply["assistant_message"]["content"] == "From the report [E1]."
+    content = reply["assistant_message"]["content"]  # C1: the report's own numbers, each with a citation and link
+    assert content.startswith("From the report [") and "[E" not in content
+    assert reply["assistant_message"]["citations"] and all(c["url"] for c in reply["assistant_message"]["citations"])
     assert reply["assistant_message"]["sources"][0]["urls"]
 
     assert client.delete(f"/api/reports/{rid}").status_code == 204

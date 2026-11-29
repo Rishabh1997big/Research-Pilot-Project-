@@ -12,6 +12,7 @@ from typing import Any
 
 from app.chatbot.chat import guardrails
 from app.chatbot.chat.checkpoints import forget_session
+from app.chatbot.chat.citations import strip_report_numbers, to_report_numbers
 from app.chatbot.chat.engine import ChatEngine
 from app.chatbot.chat.memory import forget_memory
 from app.chatbot.config import Settings
@@ -42,6 +43,29 @@ class ApprovalNotFoundError(LookupError):
 def _report_kwargs(report_id: str | None) -> dict[str, str]:
     """`report_id` for the engine ONLY when the chat has one, so engines written before T6 keep working (rule R2)."""
     return {"report_id": report_id} if report_id else {}
+
+
+def _answer_message(result: Any, report_id: str | None) -> Message:
+    """The assistant message for an engine result. Report chats (C1): the [E#] excerpt markers become the report's own
+    source numbers [n], with a citation (title, link) for each."""
+    if not report_id:
+        return Message(role="assistant", content=result.answer, sources=result.sources)
+    content, citations = to_report_numbers(result.answer, result.sources)
+    return Message(role="assistant", content=content, sources=result.sources, citations=citations)
+
+
+def _history_for_engine(history: list[Message], report_id: str | None) -> list[Message]:
+    """Report chats (C1): earlier answers without their [n] markers, so the AI (which cites [E#] only) never copies a
+    bare number that points to nothing it was given. Ordinary chats: unchanged."""
+    if not report_id:
+        return history
+    return [_without_report_numbers(m) for m in history]
+
+
+def _without_report_numbers(message: Message) -> Message:
+    if message.role != "assistant" or not message.citations:
+        return message
+    return message.model_copy(update={"content": strip_report_numbers(message.content)})
 
 
 def prepare_message(content: str, report_id: str | None) -> tuple[str | None, str]:
@@ -76,10 +100,10 @@ def run_chat_turn_outcome(store: SessionStore, engine: ChatEngine, session_id: s
     user_message = Message(role="user", content=content)
     pending = None
     try:
-        result = engine.invoke(
-            message=content, history=session.messages, session_id=session_id, **_report_kwargs(session.report_id)
-        )
-        assistant_message = Message(role="assistant", content=result.answer, sources=result.sources)
+        history = _history_for_engine(session.messages, session.report_id)
+        kwargs = _report_kwargs(session.report_id)
+        result = engine.invoke(message=content, history=history, session_id=session_id, **kwargs)
+        assistant_message = _answer_message(result, session.report_id)
         pending = getattr(result, "pending", None)
     except Exception as exc:
         ref = new_ref()
@@ -113,7 +137,7 @@ def resolve_approval(
     answer), the error is raised and nothing is saved. The decision is already used up (an approved tool has run), so
     the question has to be asked again; the snapshots stay for inspection until they expire.
     """
-    store.get(session_id)  # raises SessionNotFoundError
+    session = store.get(session_id)  # raises SessionNotFoundError
     find, resume = getattr(engine, "pending", None), getattr(engine, "resume", None)
     # An approval id starts with the id of the chat it belongs to, so one chat cannot decide another chat's answer.
     pending = find(approval_id) if find is not None and approval_id.startswith(f"{session_id}:") else None
@@ -121,7 +145,7 @@ def resolve_approval(
         raise ApprovalNotFoundError(approval_id)
     result = resume(approval_id, approved, session_id)
     user_message = Message(role="user", content=pending.question)
-    assistant_message = Message(role="assistant", content=result.answer, sources=result.sources)
+    assistant_message = _answer_message(result, session.report_id)
     if result.pending is None:
         store.append_messages(session_id, user_message, assistant_message)
     return TurnOutcome(user_message, assistant_message, result.pending)
@@ -148,7 +172,8 @@ def stream_chat_turn(
     The session is checked right away (SessionNotFoundError is raised before any streaming starts). If the caller
     stops early, the question and the partial answer are still saved."""
     session = store.get(session_id)
-    return _stream_turn(store, engine, session_id, content, session.messages, session.report_id)
+    history = _history_for_engine(session.messages, session.report_id)
+    return _stream_turn(store, engine, session_id, content, history, session.report_id)
 
 
 def _stream_turn(
@@ -178,7 +203,7 @@ def _stream_turn(
             for event in _engine_events(engine, content, history, session_id, report_id):
                 if event["type"] == "result":
                     result = event["result"]
-                    assistant_message = Message(role="assistant", content=result.answer, sources=result.sources)
+                    assistant_message = _answer_message(result, report_id)
                     pending = getattr(result, "pending", None)
                 else:
                     if event["type"] == "token":

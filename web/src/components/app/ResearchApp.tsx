@@ -19,6 +19,7 @@ import {
   getRun,
   resumeResearch,
   startResearch,
+  type ChatCitation,
   type ChatSource,
   type Progress,
   type Report,
@@ -26,7 +27,7 @@ import {
 } from "@/lib/api";
 
 type Stage = "topic" | "planning" | "outline" | "writing" | "report";
-type ChatMessage = { role: "user" | "assistant"; content: string; sources?: ChatSource[] };
+type ChatMessage = { role: "user" | "assistant"; content: string; sources?: ChatSource[]; citations?: ChatCitation[] };
 
 const STEPS: { stage: Stage; label: string }[] = [
   { stage: "topic", label: "Ask" },
@@ -532,8 +533,8 @@ function WritingStep({
 
 /* ---------------------------------------------------------------- 04 report + chat */
 
-function cited(text: string) {
-  // "[3]" / "[2, 5]" -> superscript links to the source list
+function cited(text: string, linkColor = "text-ember-text") {
+  // "[3]" / "[2, 5]" -> superscript links to the source list (the dark chat panel passes a lighter link colour)
   const parts = text.split(/(\[\d+(?:\s*,\s*\d+)*\])/g);
   return parts.map((part, i) => {
     const m = part.match(/^\[(.+)\]$/);
@@ -541,7 +542,7 @@ function cited(text: string) {
     return (
       <sup key={i} className="ml-0.5 text-[0.7em]">
         {m[1].split(",").map((n, j) => (
-          <a key={j} href={`#source-${n.trim()}`} className="mx-px text-ember-text underline-offset-2 hover:underline">
+          <a key={j} href={`#source-${n.trim()}`} className={`mx-px ${linkColor} underline-offset-2 hover:underline`}>
             {n.trim()}
           </a>
         ))}
@@ -633,7 +634,7 @@ function Chat({ report, runId }: { report: Report; runId: string }) {
     setSending(true);
     try {
       const reply = await ask(sessionId, question);
-      setMessages((m) => [...m, { role: "assistant", content: reply.answer, sources: reply.sources }]);
+      setMessages((m) => [...m, { role: "assistant", content: reply.answer, sources: reply.sources, citations: reply.citations }]);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -659,8 +660,29 @@ function Chat({ report, runId }: { report: Report; runId: string }) {
             </p>
           ) : (
             <div key={i} className="border-l border-paper/20 pl-4">
-              <p className="whitespace-pre-line leading-relaxed text-paper/85">{m.content}</p>
-              {m.sources && m.sources.length > 0 && (
+              <p className="whitespace-pre-line leading-relaxed text-paper/85">
+                {m.citations && m.citations.length > 0 ? cited(m.content, "text-ember") : m.content}
+              </p>
+              {m.citations && m.citations.length > 0 ? (
+                <details className="mt-3 text-sm text-paper/60">
+                  <summary className="link-line min-h-0 cursor-pointer">Sources ({m.citations.length})</summary>
+                  <ul className="mt-2 space-y-2">
+                    {m.citations.map((c) => (
+                      <li key={c.number}>
+                        <a href={`#source-${c.number}`} className="text-ember underline-offset-2 hover:underline">
+                          [{c.number}]
+                        </a>{" "}
+                        {c.title || c.url}
+                        {c.url && (
+                          <a href={c.url} target="_blank" rel="noreferrer noopener" className="ml-2 underline-offset-2 hover:text-paper hover:underline">
+                            ↗
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : m.sources && m.sources.length > 0 && (
                 <details className="mt-3 text-sm text-paper/60">
                   <summary className="link-line min-h-0 cursor-pointer">Sources ({m.sources.length})</summary>
                   <ul className="mt-2 space-y-2">

@@ -270,6 +270,9 @@ def _report_source(number: int, hit: RetrievedChunk) -> Source:
         section=hit.chunk.source,
         urls=urls,
         number=number,
+        source_ids=[int(i) for i in hit.chunk.metadata.get("source_ids") or []],
+        source_titles=[str(t) for t in hit.chunk.metadata.get("source_titles") or []],
+        excerpt="" if is_card else hit.chunk.text,
     )
 
 REWRITE_INSTRUCTIONS = (

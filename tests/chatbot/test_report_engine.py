@@ -168,7 +168,12 @@ def test_end_to_end_through_the_api_saves_sources_with_links(
     sid = client.post("/api/sessions", json={"report_id": EV}).json()["id"]
     reply = client.post(f"/api/sessions/{sid}/messages", json={"content": "What does the subsidy pay?"}).json()
     sources = reply["assistant_message"]["sources"]
-    assert reply["assistant_message"]["content"] == "The subsidy pays 15,000 rupees [E1]."
+    # C1: the excerpt marker [E1] became the report's own source numbers, each with a citation (title and link)
+    content, citations = reply["assistant_message"]["content"], reply["assistant_message"]["citations"]
+    assert content.startswith("The subsidy pays 15,000 rupees [") and "[E" not in content
+    cited = {int(n) for n in re.findall(r"\[(\d+)\]", content)}
+    assert cited and cited == {c["number"] for c in citations} and all(c["url"] for c in citations)
+    assert "excerpt" not in sources[0], "the excerpt text used for the conversion is never sent"
     assert sources and sources[0]["number"] == 1 and sources[0]["urls"] and sources[0]["section"]
     saved = client.get(f"/api/sessions/{sid}").json()["messages"][1]["sources"]
     assert saved == sources
