@@ -133,3 +133,30 @@ def test_get_llm_names_the_missing_env_values(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setattr(llm_module, "is_configured", lambda provider: False)
     with pytest.raises(ValueError, match="GEMINI_API_KEY or GEMINI_MODEL"):
         llm_module.get_llm()
+
+
+def test_a_primary_that_keeps_failing_is_skipped_by_later_questions() -> None:
+    primary, backup = DownLLM(), FakeChatModel(reply="From the backup.")
+    engine = _engine(primary, backup)
+    for turn in range(4):
+        assert engine.invoke("How much leave?", [], f"s{turn}").answer == "From the backup."
+    assert primary.attempts == 2, "after two failures the chat stops waiting on the broken service"
+
+
+def test_a_primary_that_works_is_never_skipped() -> None:
+    primary, backup = FakeChatModel(reply="Primary."), FakeChatModel(reply="Backup.")
+    engine = _engine(primary, backup)
+    for turn in range(4):
+        assert engine.invoke("How much leave?", [], f"s{turn}").answer == "Primary."
+    assert backup.calls == []
+
+
+def test_streaming_still_works_once_the_primary_is_skipped() -> None:
+    primary = DownLLM()
+    engine = _engine(primary, FakeChatModel(reply="Backup."))
+    engine.invoke("How much leave?", [], "s1")
+    engine.invoke("How much leave?", [], "s2")  # two failures: the primary is now skipped
+    events = list(engine.stream("How much leave?", [], "s3"))
+    assert events[-1]["type"] == "result" and events[-1]["result"].answer == "Backup."
+    assert "".join(e["text"] for e in events if e["type"] == "token") == "Backup."
+    assert primary.attempts == 2

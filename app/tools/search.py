@@ -302,23 +302,59 @@ class TavilySearch(_RetryingProvider):
         ]
 
 
-class FallbackSearch:
-    """Tries the providers in order; the next one is used only when one raises SearchUnavailable."""
+SKIP_AFTER_FAILURES = 2  # a provider that failed this many queries in a row (after its own retries) ...
+SKIP_SECONDS = 300.0  # ... is skipped for this long, while a later provider can answer
 
-    def __init__(self, providers: list[SearchProvider]) -> None:
+
+class FallbackSearch:
+    """Tries the providers in order; the next one is used only when one raises SearchUnavailable.
+
+    Each failure already cost the provider's own retries (about 7 s), so a provider that failed SKIP_AFTER_FAILURES
+    queries in a row is skipped for SKIP_SECONDS and the next provider answers at once. The last provider is never
+    skipped. One FallbackSearch serves one research run, so what it learns lasts for that run only."""
+
+    def __init__(self, providers: list[SearchProvider], clock: Callable[[], float] = time.monotonic) -> None:
         if not providers:
             raise ValueError("FallbackSearch needs at least one provider")
         self.providers = providers
         self.name = "+".join(p.name for p in providers)
+        self._clock = clock
+        self._lock = threading.Lock()
+        self._failures: Counter[int] = Counter()  # by position: two providers may share a name
+        self._skip_until: dict[int, float] = {}
 
     def search(self, query: str, max_results: int, recent: bool = False) -> list[SearchHit]:
+        last = len(self.providers) - 1
         for position, provider in enumerate(self.providers):
+            if position < last and self._skipped(position):
+                continue
             try:
-                return provider.search(query, max_results, recent=recent)
+                hits = provider.search(query, max_results, recent=recent)
             except SearchUnavailable:
-                if position + 1 < len(self.providers):
+                if position < last:
+                    self._failed(position)
                     logger.warning("%s unavailable; using %s", provider.name, self.providers[position + 1].name)
+                continue
+            self._succeeded(position)
+            return hits
         raise SearchUnavailable()
+
+    def _skipped(self, position: int) -> bool:
+        with self._lock:
+            return self._clock() < self._skip_until.get(position, 0.0)
+
+    def _failed(self, position: int) -> None:
+        with self._lock:
+            self._failures[position] += 1
+            if self._failures[position] >= SKIP_AFTER_FAILURES:
+                self._failures[position] = 0
+                self._skip_until[position] = self._clock() + SKIP_SECONDS
+                logger.warning("%s failed %d queries in a row; skipping it for %.0f s",
+                               self.providers[position].name, SKIP_AFTER_FAILURES, SKIP_SECONDS)  # fmt: skip
+
+    def _succeeded(self, position: int) -> None:
+        with self._lock:
+            self._failures.pop(position, None)
 
 
 class WikipediaSearch(_RetryingProvider):

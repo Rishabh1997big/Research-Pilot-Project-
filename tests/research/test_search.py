@@ -337,3 +337,46 @@ def test_wikipedia_search_turns_api_results_into_hits():
     hits = provider.search("solid state battery", 2)
     assert hits == [SearchHit(url="https://en.wikipedia.org/wiki/Solid-state_battery", title="Solid-state battery",
                               snippet="A battery type", rank=1)]  # fmt: skip
+
+
+class _Clock:
+    def __init__(self) -> None:
+        self.now = 0.0
+
+    def __call__(self) -> float:
+        return self.now
+
+
+def test_a_provider_that_keeps_failing_is_skipped_for_the_rest_of_the_run():
+    from app.tools.search import SKIP_SECONDS
+
+    first, second, clock = FakeSearch(fail_times=99), FakeSearch(), _Clock()
+    second.add("q", "https://example.com/a")
+    search = FallbackSearch([first, second], clock=clock)
+    for _ in range(5):
+        assert [h.url for h in search.search("q", 5)] == ["https://example.com/a"]
+    assert len(first.queries) == 2, "after two failed queries the first provider is not asked (or waited on) again"
+    clock.now += SKIP_SECONDS + 1
+    search.search("q", 5)
+    assert len(first.queries) == 3, "after the pause it is tried again"
+
+
+def test_one_failure_between_successes_does_not_skip_a_provider():
+    first, second, clock = FakeSearch(), FakeSearch(), _Clock()
+    first.add("q", "https://example.com/first")
+    search = FallbackSearch([first, second], clock=clock)
+    for _ in range(3):
+        first.fail_times = 1
+        search.search("q", 5)  # fails, the second answers
+        assert [h.url for h in search.search("q", 5)] == ["https://example.com/first"]
+    assert len(first.queries) == 6
+
+
+def test_the_last_provider_is_never_skipped():
+    only = FakeSearch(fail_times=3)
+    only.add("q", "https://example.com/a")
+    search = FallbackSearch([only], clock=_Clock())
+    for _ in range(3):
+        with pytest.raises(SearchUnavailable):
+            search.search("q", 5)
+    assert [h.url for h in search.search("q", 5)] == ["https://example.com/a"]

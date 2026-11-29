@@ -15,3 +15,16 @@ for _name, _value in {
 
 # Importing app.api.main mounts the chatbot, which creates its data folders: keep them out of the repository in tests.
 os.environ.setdefault("CHATBOT_DATA_DIR", tempfile.mkdtemp(prefix="researchpilot-chatbot-tests-"))
+
+
+import pytest  # noqa: E402 (after the environment set-up above)
+
+
+@pytest.fixture(autouse=True)
+def _fresh_provider_health():
+    """Every test starts with no remembered AI failures (app.llm.health is shared by the whole process)."""
+    from app.llm.health import HEALTH
+
+    HEALTH.reset()
+    yield
+    HEALTH.reset()

@@ -17,25 +17,34 @@ from app.llm.provider import PROVIDERS, get_chat_model, is_configured, parse_mod
 from app.llm.provider import settings as team_settings
 
 CHAT_RETRIES_WITH_SPARE = 0  # a rate limit says "wait 15 s"; the SDK sleeps that long per retry, so hand over at once
+CHAT_TIMEOUT_WITH_SPARE = 20  # seconds; a chat answer normally takes 1-5 s, so a longer wait means the service is stuck
 
 
 def get_llm() -> BaseChatModel:
     """The chat model: CHAT_LLM ("provider/model") when set, else the primary provider's model from the team settings
     (LLM_PROVIDER, GROQ_*/GEMINI_* in .env). With a spare provider configured it does not retry (any failure moves
-    straight to the spare); alone it keeps the full retries."""
+    straight to the spare) and waits at most CHAT_TIMEOUT_WITH_SPARE seconds; alone it keeps the full retries and
+    timeout."""
     if _chat_spec():
         name, model = parse_model_spec(_chat_spec(), "CHAT_LLM")
         if not is_configured(name):
             raise ValueError(f"CHAT_LLM uses {name}, but {name.upper()}_API_KEY is empty in .env")
-        retries = CHAT_RETRIES_WITH_SPARE if get_fallback_llm() is not None else None
-        return get_chat_model(name, temperature=0.0, cfg=with_model(name, model, team_settings), max_retries=retries)
+        cfg = with_model(name, model, team_settings)
+        if get_fallback_llm() is None:
+            return get_chat_model(name, temperature=0.0, cfg=cfg, max_retries=None)
+        return get_chat_model(
+            name, temperature=0.0, cfg=cfg, max_retries=CHAT_RETRIES_WITH_SPARE, timeout=CHAT_TIMEOUT_WITH_SPARE
+        )
     provider = _active_provider()
     if not is_configured(provider):
         # Same message style as the provider layer: say exactly which .env values are missing.
         prefix = provider.upper()
         raise ValueError(f"LLM_PROVIDER is {provider}, but {prefix}_API_KEY or {prefix}_MODEL is empty in .env")
-    retries = CHAT_RETRIES_WITH_SPARE if get_fallback_llm() is not None else None
-    return get_chat_model(provider, temperature=0.0, max_retries=retries)
+    if get_fallback_llm() is None:
+        return get_chat_model(provider, temperature=0.0, max_retries=None)
+    return get_chat_model(
+        provider, temperature=0.0, max_retries=CHAT_RETRIES_WITH_SPARE, timeout=CHAT_TIMEOUT_WITH_SPARE
+    )
 
 
 def get_fallback_llm() -> BaseChatModel | None:

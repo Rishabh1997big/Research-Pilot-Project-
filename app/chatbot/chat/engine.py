@@ -78,6 +78,7 @@ from app.chatbot.config import get_settings
 from app.chatbot.errors import RetrievalError
 from app.chatbot.models import Chunk, EngineResult, Message, PendingApproval, RetrievedChunk, Source
 from app.chatbot.vectordb.retriever import Retriever
+from app.llm.provider import model_key, with_fallback
 
 logger = logging.getLogger(__name__)
 
@@ -178,13 +179,14 @@ def _one_line(value: Any, limit: int = 200) -> str:
 def _with_fallback(llm: BaseChatModel, fallback_llm: BaseChatModel | None, tools: list[BaseTool]) -> Any:
     """The model that writes answers: `llm` with the tools bound, and, if there is one, `fallback_llm` behind it.
 
-    The fallback is tried only when the primary call fails (after its own timeout and retries); each use is logged.
+    The fallback is tried when the primary call fails, and directly while the primary keeps failing; each use is logged.
     Tools are bound to both models separately, because a fallback wrapper cannot bind tools afterwards."""
     primary = llm.bind_tools(tools) if tools else llm
     if fallback_llm is None:
         return primary
     backup = fallback_llm.bind_tools(tools) if tools else fallback_llm
-    return primary.with_config(callbacks=[_FallbackNotice()]).with_fallbacks([backup])
+    # the provider layer's wrapper: same fallback, plus it skips the primary while it keeps failing (app.llm.health)
+    return with_fallback(primary, backup, "chat", "fallback", health_key=model_key(llm), notice=_FallbackNotice())
 
 
 class _FallbackNotice(BaseCallbackHandler):

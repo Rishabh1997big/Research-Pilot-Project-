@@ -36,6 +36,7 @@ from app.agents.research.config import ResearchConfig
 from app.agents.research.errors import LLMOutputError, LLMUnavailable
 from app.config import settings
 from app.llm import provider
+from app.llm.health import PROVIDER_ERROR_NAMES, is_provider_error  # noqa: F401 (moved there; still importable here)
 from app.llm.usage import UsageCounter
 
 logger = logging.getLogger(__name__)
@@ -73,8 +74,12 @@ def get_llm(role: str = "default", config: ResearchConfig | None = None) -> Runn
     if spare is None:
         return provider.get_chat_model(name, cfg=provider.with_model(name, model, settings))
     role_cfg = provider.with_model(name, model, settings)
-    primary = provider.get_chat_model(name, cfg=role_cfg, max_retries=provider.SPARE_RETRIES)
-    return provider.with_fallback(primary, provider.get_chat_model(spare, cfg=settings), name, spare)
+    primary = provider.get_chat_model(
+        name, cfg=role_cfg, max_retries=provider.SPARE_RETRIES, timeout=provider.SPARE_TIMEOUT_SECONDS
+    )
+    return provider.with_fallback(
+        primary, provider.get_chat_model(spare, cfg=settings), name, spare, health_key=f"{name}/{model}"
+    )
 
 
 def get_structured_llm(role: str, schema: type[BaseModel], config: ResearchConfig | None = None) -> Runnable:
@@ -89,9 +94,13 @@ def get_structured_llm(role: str, schema: type[BaseModel], config: ResearchConfi
         chat = provider.get_chat_model(name, cfg=provider.with_model(name, model, settings))
         return provider.structured_output(chat, name, schema)
     role_cfg = provider.with_model(name, model, settings)
-    chat = provider.get_chat_model(name, cfg=role_cfg, max_retries=provider.SPARE_RETRIES)
+    chat = provider.get_chat_model(
+        name, cfg=role_cfg, max_retries=provider.SPARE_RETRIES, timeout=provider.SPARE_TIMEOUT_SECONDS
+    )
     backup = provider.structured_output(provider.get_chat_model(spare, cfg=settings), spare, schema)
-    return provider.with_fallback(provider.structured_output(chat, name, schema), backup, name, spare)
+    return provider.with_fallback(
+        provider.structured_output(chat, name, schema), backup, name, spare, health_key=f"{name}/{model}"
+    )
 
 
 class Throttle:
@@ -252,24 +261,6 @@ def extract_json(text: str) -> Any:
     raise ValueError("The reply contains no JSON object")
 
 
-PROVIDER_ERROR_NAMES = ("ratelimit", "timeout", "connection", "unavailable", "internalserver", "servererror",
-                        "resourceexhausted", "apistatus", "overloaded", "deadlineexceeded")  # fmt: skip
-
-
-def is_provider_error(exc: BaseException) -> bool:
-    """A rate limit, timeout, connection or server error (not a problem with our request or the reply)."""
-    for err in (exc, exc.__cause__):
-        if err is None:
-            continue
-        name = type(err).__name__.lower()
-        if any(part in name for part in PROVIDER_ERROR_NAMES):
-            return True
-        status = getattr(err, "status_code", None) or getattr(err, "code", None)
-        if isinstance(status, int) and (status == 429 or status >= 500):
-            return True
-        if isinstance(err, (ConnectionError, TimeoutError)):
-            return True
-    return False
 
 
 def _as_model(schema: type[M], value: Any) -> M:

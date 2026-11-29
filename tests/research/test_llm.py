@@ -138,11 +138,12 @@ def test_a_role_model_gets_the_other_provider_as_spare_and_retries_once(config, 
     monkeypatch.setattr(llm_module.provider, "spare_provider", lambda name, cfg: "gemini")
     monkeypatch.setattr(
         llm_module.provider, "get_chat_model",
-        lambda name, cfg, max_retries=None: built.append((name, max_retries)) or f"model:{name}",
+        lambda name, cfg, max_retries=None, timeout=None: built.append((name, max_retries)) or f"model:{name}",
     )  # fmt: skip
     monkeypatch.setattr(
-        llm_module.provider, "with_fallback", lambda primary, spare, a, b: wrapped.append((primary, spare)) or "both"
-    )
+        llm_module.provider, "with_fallback",
+        lambda primary, spare, a, b, **_: wrapped.append((primary, spare)) or "both",
+    )  # fmt: skip
     assert get_llm("writer", config.with_overrides(llm_writer="groq/openai/gpt-oss-20b")) == "both"
     assert built == [("groq", llm_module.provider.SPARE_RETRIES), ("gemini", None)]
     assert wrapped == [("model:groq", "model:gemini")]
