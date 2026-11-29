@@ -66,6 +66,12 @@ class Settings(BaseSettings):
     chroma_dir: Path = Path("data/chroma")
     checkpoint_db: Path = Path("data/checkpoints.sqlite")
 
+    # Accounts (app/auth): the users and sign-in sessions database, how long a sign-in lasts, and whether the cookie is
+    # sent only over https (set true when the site runs on https)
+    accounts_db: Path = Path("data/accounts.sqlite")
+    session_days: float = 7
+    cookie_secure: bool = False
+
     # App
     api_base_url: str = "http://localhost:8000"
 
@@ -75,7 +81,7 @@ class Settings(BaseSettings):
         # "Gemini " in .env must not stop the whole app with a validation traceback at import time
         return value.strip().lower() if isinstance(value, str) else value
 
-    @field_validator("chroma_dir", "checkpoint_db", "embedding_cache_dir")
+    @field_validator("chroma_dir", "checkpoint_db", "embedding_cache_dir", "accounts_db")
     @classmethod
     def _relative_to_project_root(cls, value: Path) -> Path:
         # Relative paths in .env are taken from the project root, not from wherever the command was run.
