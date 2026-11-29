@@ -110,16 +110,20 @@ REPORT_RAG_INSTRUCTIONS = (
     "number marker like [2]. {not_found_rule} "
     "If the excerpts answer only part of the question, say what the report does say and what it does not cover. "
     "If excerpts disagree, say so and cite both. Quote numbers, names and dates exactly as written. "
-    "If the question assumes something the excerpts contradict or do not state, say so first (\"The report does not "
-    "say that; it says ...\") and then give what the report does say, with its excerpt numbers.\n\nExcerpts:\n"
+    "If the question assumes something the excerpts contradict, say so first (\"The report does not say that; it "
+    "says ...\") and then give what the report does say, with its excerpt numbers.\n\nExcerpts:\n"
 )
 # The rule for a question the excerpts do not answer. For a question about a claim, the whole report or the report
 # itself it is REPLACED, not contradicted: with both rules in the prompt, a real model (gpt-oss-20b) answered "Why
 # does the report say the market shrank in 2026?" with the exact not-found reply instead of correcting the claim.
 NOT_FOUND_RULE = "If the excerpts do not contain the answer, reply exactly with: {not_found}"
 NOT_FOUND_RULE_PREMISE = (
-    "Do not use a fixed not-found reply for this question: if the report does not make the claim, say \"The report "
-    "does not say that\" and give what it does say about the subject."
+    "Do not use a fixed not-found reply for this question. First decide which case it is. (1) The excerpts mention "
+    "the subject but say something different (another number, year, name or method): start with \"The report does "
+    "not say that\" and give what it does say, with excerpt numbers. (2) The excerpts never mention the subject at "
+    "all (for example an event, a ban or a crash that no excerpt talks about): start with \"The report does not "
+    "cover\" and name the subject, then give what the report says that is closest to the question (related rules, "
+    "risks, numbers or findings), with excerpt numbers; in this case do not write \"The report does not say that\"."
 )
 NOT_FOUND_RULE_SPECIAL = (
     "Reply exactly with: {not_found} only if the excerpts have nothing at all to do with the question."

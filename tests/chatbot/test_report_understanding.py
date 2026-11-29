@@ -270,3 +270,52 @@ def test_a_greeting_in_a_report_chat_never_calls_the_model_or_searches() -> None
     result, llm = _ask("hello", retriever)
     assert llm.calls == [] and retriever.queries == [] and result.sources == []
     assert "Quick Commerce in India" in result.answer
+
+
+# --------------------------------------------------------------------------- C2: English only, C4: "does not cover"
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["इस रिपोर्ट का सारांश दो", "この報告書を要約して", "这份报告的主要发现是什么？", "Какие основные выводы?",
+     "¿Cuáles son los principales hallazgos del informe?", "Quels sont les principaux résultats du rapport ?",
+     "Was sind die wichtigsten Ergebnisse des Berichts?", "Quais são as principais conclusões do relatório?",
+     "Quali sono i risultati principali del rapporto?"],
+)  # fmt: skip
+def test_another_language_gets_the_instant_english_only_reply(message: str) -> None:
+    retriever = StoreBackedRetriever(ALL)
+    result, llm = _ask(message, retriever)
+    assert llm.calls == [] and retriever.queries == [] and result.sources == []
+    assert result.answer.startswith("I can only answer in English for now.")
+    assert "Quick Commerce in India" in result.answer
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["wat is the totl cost of elctric buses", "What is 働き方改革?", "What did the Ministerio de Economía say?",
+     "café prices in São Paulo", "Is Pix better than UPI?", "La Niña effects?", "summary pls", "tl;dr",
+     "Compare Tokio Marine and Sompo", "Who is Jean-Luc Mélenchon?"],
+)  # fmt: skip
+def test_english_with_typos_or_foreign_names_is_never_taken_for_another_language(message: str) -> None:
+    from app.chatbot.chat.language import is_other_language
+
+    assert not is_other_language(message)
+
+
+def test_ordinary_chats_route_other_languages_exactly_as_before() -> None:
+    assert routing.classify("¿Cuáles son los principales hallazgos del informe?", False, report_mode=False) == "docs"
+    assert routing.classify("Quels sont les principaux résultats ?", False, report_mode=True) == "chat"
+
+
+def test_the_ai_is_told_to_say_plainly_when_the_report_does_not_cover_something() -> None:
+    from app.chatbot.chat.engine import NOT_FOUND_RULE_PREMISE, REPORT_RAG_INSTRUCTIONS
+
+    # ordinary questions: a subject the report does not cover gets the plain fixed reply; only a contradicted claim is
+    # corrected with "The report does not say that" (it used to be said for anything the report "does not state")
+    assert "contradict or do not state" not in REPORT_RAG_INSTRUCTIONS
+    assert "The report does not say that" in REPORT_RAG_INSTRUCTIONS
+    # questions with a claim (the fixed reply is switched off for them): "does not cover" for a subject never mentioned
+    assert "The report does not cover" in NOT_FOUND_RULE_PREMISE
+    assert "The report does not say that" in NOT_FOUND_RULE_PREMISE
+    _, llm = _ask("Why does the report say quick commerce is banned in India?", StoreBackedRetriever(ALL))
+    assert "The report does not cover" in str(llm.calls[-1][0].content)

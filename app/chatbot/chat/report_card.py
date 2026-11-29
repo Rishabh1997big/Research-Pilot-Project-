@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import urlparse
 
+from app.chatbot.chat.language import ENGLISH_ONLY_REPLY, is_other_language
 from app.chatbot.models import Chunk
 
 CARD_KIND = "report_card"
@@ -95,6 +96,8 @@ def greeting(message: str, chunks: list[Chunk]) -> str:
     report = [c for c in chunks if (c.metadata or {}).get("kind") == "report"]
     title = str(report[0].metadata.get("report_title") or "") if report else ""
     name = f'the report "{title}"' if title else "this report"
+    if is_other_language(message):  # C2: English only for now
+        return ENGLISH_ONLY_REPLY.format(name=name)
     if any(word in text for word in _GOODBYE):
         return f"Goodbye! Come back any time with more questions about {name}."
     if any(word in text for word in _THANKS):

@@ -18,6 +18,8 @@ from typing import Any
 from langchain_core.messages import AIMessage
 from langgraph.graph import END, START
 
+from app.chatbot.chat.language import is_other_language
+
 CHAT, FOLLOWUP, DOCS = "chat", "followup", "docs"
 
 NOT_FOUND_ANSWER = (
@@ -244,12 +246,13 @@ def is_followup(text: str) -> bool:
 def classify(message: str, has_history: bool, report_mode: bool = False) -> str:
     """The route for `message`: CHAT, FOLLOWUP or DOCS (see the module description).
 
-    Report chats (T8): only small talk is CHAT; everything else is DOCS, so a question the report cannot answer gets
-    the fixed "not in the report" reply. There is no maths/date shortcut (a sum about report figures must still reach
-    the report) and no FOLLOWUP route (follow-ups are rewritten into standalone questions before searching)."""
+    Report chats (T8): only small talk and other languages (C2) are CHAT; everything else is DOCS, so a question the
+    report cannot answer gets the fixed "not in the report" reply. There is no maths/date shortcut (a sum about report
+    figures must still reach the report) and no FOLLOWUP route (follow-ups are rewritten into standalone questions
+    before searching)."""
     message = _TOOL_REMARK.sub(" ", _normal(message)).strip() or message
-    if report_mode:
-        return CHAT if is_small_talk(message) else DOCS
+    if report_mode:  # C2: another language gets the instant English-only reply, like small talk (no search, no AI)
+        return CHAT if is_small_talk(message) or is_other_language(message) else DOCS
     if is_small_talk(message) or is_maths(message) or is_date_or_time(message):
         return CHAT
     if not is_question_like(message):
