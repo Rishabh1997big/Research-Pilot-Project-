@@ -93,22 +93,14 @@ def on(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "accounts_required", True)
 
 
-def person(client: TestClient, store: AccountStore, email: str = "asha@example.com", name: str = "Asha"):
-    user = store.create_user(email, name, PASSWORD, verified=True)
+def person(client: TestClient, store: AccountStore, username: str = "asha"):
+    user = store.create_user(username, PASSWORD)
     client.cookies.clear()
     client.cookies.set(auth.COOKIE, store.new_session(user.id, 1))
     return user
 
 
 # ---- name and password ----
-
-
-def test_change_the_name(client: TestClient, store: AccountStore) -> None:
-    person(client, store)
-    renamed = client.patch("/api/auth/me", json={"name": "  Asha   Rao "})
-    assert renamed.status_code == 200 and renamed.json()["user"]["name"] == "Asha Rao"
-    assert client.get("/api/auth/me").json()["user"]["name"] == "Asha Rao"
-    assert client.patch("/api/auth/me", json={"name": "   "}).status_code == 422
 
 
 def test_change_the_password_needs_the_current_one_and_signs_out_other_devices(
@@ -125,13 +117,12 @@ def test_change_the_password_needs_the_current_one_and_signs_out_other_devices(
     assert done.status_code == 200 and auth.COOKIE in done.headers["set-cookie"]
     assert client.get("/api/auth/me").status_code == 200, "this device stays signed in"
     assert store.user_for_token(other_device) is None, "other devices are signed out"
-    assert store.authenticate(user.email, "a new good one") is not None
-    assert store.authenticate(user.email, PASSWORD) is None
+    assert store.authenticate(user.username, "a new good one") is not None
+    assert store.authenticate(user.username, PASSWORD) is None
 
 
-def test_name_and_password_changes_need_a_sign_in(client: TestClient) -> None:
+def test_a_password_change_needs_a_sign_in(client: TestClient) -> None:
     client.cookies.clear()
-    assert client.patch("/api/auth/me", json={"name": "X"}).status_code == 401
     body = {"current_password": "a", "new_password": "b"}
     assert client.post("/api/auth/change-password", json=body).status_code == 401
 
@@ -161,7 +152,7 @@ def test_the_library_lists_your_reports_newest_first_with_their_chats(
     assert [r["run_id"] for r in library["reports"]] == [second, first]
     assert library["reports"][0]["in_chat"] is True and [c["id"] for c in library["reports"][0]["chats"]] == [chat]
     assert plain in [c["id"] for c in library["other_chats"]]
-    person(client, store, email="bilal@example.com", name="Bilal")
+    person(client, store, username="bilal")
     assert client.get("/api/account/library").json() == {"reports": [], "other_chats": []}
 
 
@@ -171,7 +162,7 @@ def test_the_library_lists_your_reports_newest_first_with_their_chats(
 def test_deleting_the_account_needs_the_password_and_removes_its_reports_and_chats(
     client: TestClient, store: AccountStore, runner: FakeRunner, vectors: FakeVectorStore, on: None
 ) -> None:
-    store.create_user("first@example.com", "First", PASSWORD, verified=True)  # owns everything from before accounts
+    store.create_user("first", PASSWORD)  # owns everything from before accounts
     user = person(client, store)
     run_id = client.post("/api/research", json={"topic": "Solar panels"}).json()["run_id"]
     data = json.loads(REPORT_FILE.read_text())
@@ -193,7 +184,7 @@ def test_deleting_the_account_needs_the_password_and_removes_its_reports_and_cha
 def test_deleting_an_account_leaves_other_peoples_data_alone(
     client: TestClient, store: AccountStore, runner: FakeRunner, vectors: FakeVectorStore, on: None
 ) -> None:
-    person(client, store, email="bilal@example.com", name="Bilal")
+    person(client, store, username="bilal")
     bilal_run = client.post("/api/research", json={"topic": "Bilal's report"}).json()["run_id"]
     person(client, store)
     client.post("/api/research", json={"topic": "Asha's report"})

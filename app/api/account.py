@@ -70,11 +70,11 @@ def delete_account(
     runner: Any = Depends(get_runner),
     rp_session: Annotated[str | None, Cookie()] = None,
 ) -> None:
-    wait = failed.paused_for(user.email)
+    wait = failed.paused_for(user.username)
     if wait > 0:
         raise auth._error(429, auth.E_TOO_MANY_ATTEMPTS, headers={"Retry-After": str(int(wait) + 1)})
     if not accounts.check_password(user.id, body.password):
-        failed.failed(user.email)
+        failed.failed(user.username)
         auth._log(accounts, "account_delete_failed", user.id, request)
         raise auth._error(401, auth.E_WRONG_PASSWORD)
     owned = accounts.owned_items

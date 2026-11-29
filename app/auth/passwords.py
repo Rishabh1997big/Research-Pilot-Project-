@@ -30,7 +30,7 @@ COMMON = frozenset(
 )
 
 
-def password_problem(password: str, email: str = "") -> str | None:
+def password_problem(password: str, username: str = "") -> str | None:
     """Why `password` cannot be used, in plain words, or None when it is fine (G2)."""
     if len(password) < MIN_LENGTH:
         return f"Use at least {MIN_LENGTH} characters."
@@ -41,9 +41,9 @@ def password_problem(password: str, email: str = "") -> str | None:
     lowered = password.lower()
     if lowered in COMMON or len(set(lowered)) <= 2:
         return "This password is too easy to guess. Choose a less common one."
-    local = email.strip().lower().split("@")[0]
-    if email and (lowered == email.strip().lower() or (len(local) >= 4 and local in lowered)):
-        return "The password cannot contain your email address."
+    name = username.strip().lower()
+    if name and (lowered == name or (len(name) >= 4 and name in lowered)):
+        return "The password cannot contain your username."
     return None
 
 

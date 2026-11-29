@@ -5,13 +5,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ACCOUNT_CHANGED, AuthShell, Field, Notice, Problem, messageOf } from "@/components/account/AccountKit";
+import { AuthShell, Field, Notice, Problem, messageOf } from "@/components/account/AccountKit";
 import {
   changePassword,
   currentUser,
   deleteAccount,
   getLibrary,
-  renameMe,
   signOutEverywhere,
   type Library,
   type User,
@@ -57,10 +56,10 @@ export function AccountPage() {
   return (
     <AuthShell
       eyebrow="Account"
-      title={<>Hello, <em className="text-ember">{user.name.replace(/[.!?]+$/, "")}</em>.</>}
+      title={<>Hello, <em className="text-ember">{user.username}</em>.</>}
       intro={
         <p>
-          Signed in as {user.email}.{" "}
+          Signed in as {user.username}.{" "}
           <Link href="/library" className="link-line text-ink">
             My reports &amp; chats
           </Link>
@@ -68,45 +67,11 @@ export function AccountPage() {
       }
     >
       <div className="space-y-16">
-        <NameForm user={user} onSaved={setUser} />
         <PasswordForm />
         <SignOutEverywhere />
         <DeleteAccount />
       </div>
     </AuthShell>
-  );
-}
-
-function NameForm({ user, onSaved }: { user: User; onSaved: (u: User) => void }) {
-  const [name, setName] = useState(user.name);
-  const [state, setState] = useState<string | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
-  return (
-    <form
-      className="space-y-6"
-      aria-labelledby="name-title"
-      onSubmit={async (event) => {
-        event.preventDefault();
-        setProblem(null);
-        try {
-          onSaved(await renameMe(name));
-          window.dispatchEvent(new Event(ACCOUNT_CHANGED)); // the header menu shows the new name at once
-          setState("Saved.");
-        } catch (error) {
-          setProblem(messageOf(error));
-        }
-      }}
-    >
-      <h2 id="name-title" className="display text-2xl">
-        Name
-      </h2>
-      <Field label="Your name" autoComplete="name" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
-      {problem && <Problem>{problem}</Problem>}
-      {state && <Notice>{state}</Notice>}
-      <button type="submit" className="btn-ghost">
-        Save name
-      </button>
-    </form>
   );
 }
 
@@ -144,7 +109,7 @@ function PasswordForm() {
         required
         minLength={8}
         maxLength={200}
-        hint="At least 8 characters. Not a common password, and not your email name."
+        hint="At least 8 characters. Not a common password, and not your username."
         value={next}
         onChange={(e) => setNext(e.target.value)}
       />

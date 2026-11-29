@@ -102,9 +102,6 @@ export function nextPath(fallback = "/app"): string {
   return next.startsWith("/") && !next.startsWith("//") ? next : fallback;
 }
 
-/** Sent on window when the signed-in person's details change (a new name), so headers update at once. */
-export const ACCOUNT_CHANGED = "researchpilot:account-changed";
-
 /** The signed-in person's name with links, for headers. Nothing when accounts are off. */
 export function AccountMenu() {
   const router = useRouter();
@@ -118,10 +115,8 @@ export function AccountMenu() {
       if (alive) setState({ required, user });
     };
     void load();
-    window.addEventListener(ACCOUNT_CHANGED, load);
     return () => {
       alive = false;
-      window.removeEventListener(ACCOUNT_CHANGED, load);
     };
   }, []);
 
@@ -143,8 +138,8 @@ export function AccountMenu() {
       <Link href="/library" className="link-line">
         My reports &amp; chats
       </Link>
-      <Link href="/account" className="link-line hidden sm:inline" title={state.user.email}>
-        {state.user.name}
+      <Link href="/account" className="link-line hidden sm:inline">
+        {state.user.username}
       </Link>
       <button
         type="button"

@@ -239,7 +239,7 @@ export function followEvents(runId: string, onEvent: (event: RunEvent) => void):
 
 /* ---------------------------------------------------------------- accounts (docs/ACCOUNTS.md) */
 
-export type User = { id: string; email: string; name: string; created_at: string; verified: boolean };
+export type User = { id: string; username: string; created_at: string };
 export type LibraryChat = { id: string; title: string; updated_at: string; message_count: number; report_id: string | null };
 export type LibraryReport = {
   run_id: string;
@@ -271,18 +271,12 @@ export async function currentUser(): Promise<User | null> {
   }
 }
 
-export const signUp = (name: string, email: string, password: string): Promise<{ message: string }> =>
-  request("POST", "/auth/signup", { name, email, password });
-export const verifyEmail = async (token: string): Promise<User> => (await request("POST", "/auth/verify", { token })).user;
-export const resendVerification = (email: string) => request("POST", "/auth/resend-verification", { email });
-export const signIn = async (email: string, password: string, remember: boolean): Promise<User> =>
-  (await request("POST", "/auth/signin", { email, password, remember })).user;
+export const signUp = async (username: string, password: string): Promise<User> =>
+  (await request("POST", "/auth/signup", { username, password })).user;
+export const signIn = async (username: string, password: string, remember: boolean): Promise<User> =>
+  (await request("POST", "/auth/signin", { username, password, remember })).user;
 export const signOut = () => request("POST", "/auth/signout");
 export const signOutEverywhere = () => request("POST", "/auth/signout-all");
-export const forgotPassword = (email: string) => request("POST", "/auth/forgot-password", { email });
-export const resetPassword = async (token: string, password: string): Promise<User> =>
-  (await request("POST", "/auth/reset-password", { token, password })).user;
-export const renameMe = async (name: string): Promise<User> => (await request("PATCH", "/auth/me", { name })).user;
 export const changePassword = (currentPassword: string, newPassword: string) =>
   request("POST", "/auth/change-password", { current_password: currentPassword, new_password: newPassword });
 export const deleteAccount = (password: string) => request("DELETE", "/account", { password });

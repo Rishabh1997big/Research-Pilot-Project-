@@ -50,8 +50,8 @@ class FakeRunner:
 class People:
     def __init__(self, store: AccountStore) -> None:
         self.store = store
-        self.a = store.create_user("a@example.com", "Asha", "correct horse battery", verified=True)
-        self.b = store.create_user("b@example.com", "Bilal", "another fine password", verified=True)
+        self.a = store.create_user("asha", "correct horse battery")
+        self.b = store.create_user("bilal", "another fine password")
 
     def cookie(self, user) -> dict[str, str]:
         return {auth.COOKIE: self.store.new_session(user.id, 1)}
@@ -129,7 +129,7 @@ def test_signed_out_requests_must_sign_in_first(client: TestClient, on: None, pa
 def test_account_routes_and_health_stay_open(client: TestClient, on: None) -> None:
     client.cookies.clear()
     assert client.get("/health").status_code == 200
-    assert client.post("/api/auth/forgot-password", json={"email": "x@example.com"}).status_code == 202
+    assert client.post("/api/auth/signin", json={"username": "nobody", "password": "x"}).status_code == 401
 
 
 def test_a_research_run_belongs_to_its_creator(client: TestClient, store: AccountStore, on: None) -> None:
