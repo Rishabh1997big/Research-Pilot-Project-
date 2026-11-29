@@ -19,7 +19,7 @@ import threading
 from collections.abc import Iterator
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -27,6 +27,7 @@ from app.agents.research import errors
 from app.agents.research.errors import ResearchError, public_message
 from app.agents.research.events import TERMINAL_TYPES
 from app.agents.research.runner import ResearchRunner
+from app.api.access import REPORT, Viewer, guard, record, visible
 
 logger = logging.getLogger(__name__)
 
@@ -124,7 +125,8 @@ def require_api_key(x_api_key: str | None = Header(default=None)) -> None:
         raise api_error(errors.E_UNAUTHORIZED)
 
 
-router = APIRouter(prefix="/api/research", tags=["research"], dependencies=[Depends(require_api_key)])
+# guard (G7): with ACCOUNTS_REQUIRED on, a run id in the path must belong to the signed-in user; off: no check at all
+router = APIRouter(prefix="/api/research", tags=["research"], dependencies=[Depends(require_api_key), Depends(guard)])
 
 
 def api_error(code: str, message: str | None = None) -> HTTPException:
@@ -145,18 +147,19 @@ def call(fn, *args, **kwargs):
 
 
 @router.post("", status_code=202)
-def start(body: StartBody, runner: ResearchRunner = Depends(get_runner),
+def start(body: StartBody, request: Request, user: Viewer, runner: ResearchRunner = Depends(get_runner),
           idempotency_key: str | None = Header(default=None)) -> dict[str, str]:  # fmt: skip
     topic = " ".join(body.topic.split())
     if not 3 <= len(topic) <= 300:
         raise api_error(errors.E_TOPIC_INVALID)
     status = call(runner.start, topic, body.options, idempotency_key=idempotency_key)
+    record(request, REPORT, status["run_id"], user)
     return {"run_id": status["run_id"], "status": status["status"]}
 
 
 @router.get("")
-def list_runs(runner: ResearchRunner = Depends(get_runner)) -> list[RunSummary]:
-    return [RunSummary(**r) for r in runner.list()]
+def list_runs(request: Request, user: Viewer, runner: ResearchRunner = Depends(get_runner)) -> list[RunSummary]:
+    return [RunSummary(**r) for r in visible(request, REPORT, runner.list(), "run_id", user)]
 
 
 @router.get("/{run_id}")

@@ -6,6 +6,8 @@
   of this file cannot be used to sign in), the user, and when it expires
 - links: emailed verification and password-reset links, also stored as fingerprints; single use, with an expiry
 - security_events: sign-ups, sign-ins, failures, resets... (G8), never passwords or tokens
+- owners (G7): which user owns which report ("report": a research run and its report share one id) or chat ("chat").
+  An item with no owner row was made before accounts existed (or while they were off) and belongs to the first account
 
 A database made by an earlier version is upgraded in place (missing columns and tables are added).
 One connection per call and a lock around writes: the API serves requests from several threads.
@@ -71,6 +73,14 @@ CREATE TABLE IF NOT EXISTS links (
     used_at TEXT
 );
 CREATE INDEX IF NOT EXISTS links_user ON links(user_id, purpose);
+CREATE TABLE IF NOT EXISTS owners (
+    kind TEXT NOT NULL,
+    item_id TEXT NOT NULL,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (kind, item_id)
+);
+CREATE INDEX IF NOT EXISTS owners_user ON owners(user_id, kind);
 CREATE TABLE IF NOT EXISTS security_events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     at TEXT NOT NULL,
@@ -235,6 +245,34 @@ class AccountStore:
                 return None
             db.execute("UPDATE links SET used_at = ? WHERE token_hash = ?", (now, _fingerprint(token)))
         return str(row[0])
+
+    # ---- owners (G7) ----
+
+    def record_owner(self, kind: str, item_id: str, user_id: str) -> None:
+        """`user_id` owns the item from now on (an item keeps its first owner)."""
+        with self._lock, self._db() as db:
+            db.execute(
+                "INSERT OR IGNORE INTO owners (kind, item_id, user_id, created_at) VALUES (?, ?, ?, ?)",
+                (kind, item_id, user_id, self._stamp()),
+            )
+
+    def owner_of(self, kind: str, item_id: str) -> str | None:
+        """The owner recorded for the item, or None (an item from before accounts: see `first_user_id`)."""
+        with self._db() as db:
+            row = db.execute("SELECT user_id FROM owners WHERE kind = ? AND item_id = ?", (kind, item_id)).fetchone()
+        return str(row[0]) if row else None
+
+    def owned_items(self, kind: str) -> dict[str, str]:
+        """Every item of `kind` with a recorded owner: item id -> user id (for filtering lists)."""
+        with self._db() as db:
+            rows = db.execute("SELECT item_id, user_id FROM owners WHERE kind = ?", (kind,)).fetchall()
+        return {str(item): str(user) for item, user in rows}
+
+    def first_user_id(self) -> str | None:
+        """The first account created: it owns everything made before accounts existed."""
+        with self._db() as db:
+            row = db.execute("SELECT id FROM users ORDER BY created_at, rowid LIMIT 1").fetchone()
+        return str(row[0]) if row else None
 
     # ---- security log (G8) ----
 

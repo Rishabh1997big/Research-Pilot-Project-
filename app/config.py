@@ -70,6 +70,9 @@ class Settings(BaseSettings):
     # session_days, one without it short_session_hours (its cookie ends when the browser closes); cookie_secure: send
     # the cookie only over https (set true when the site runs on https)
     accounts_db: Path = Path("data/accounts.sqlite")
+    # G6/G7: when true, reports and chats need a signed-in account and each person sees only their own. When false (the
+    # default until the web pages exist) nothing needs an account and the app works exactly as before.
+    accounts_required: bool = False
     session_days: float = 30
     short_session_hours: float = 24
     cookie_secure: bool = False

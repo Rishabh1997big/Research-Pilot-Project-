@@ -15,6 +15,7 @@ import logging
 
 from fastapi import Depends, FastAPI
 
+from app.api.access import guard
 from app.chatbot.api import chat, documents, reports, sessions
 from app.chatbot.bridge import shared_registry
 from app.chatbot.config import Settings, get_settings
@@ -51,8 +52,9 @@ def mount_chatbot(app: FastAPI, settings: Settings | None = None, *, share_compo
     app.state.share_components = share_components  # True in the real app: one set of components for the whole process
     app.state.tracing_enabled = configure_tracing()
     _log_effective_settings(settings)
+    # guard (G7): with ACCOUNTS_REQUIRED on, a chat or report id in the path must belong to the signed-in user
     for router in (sessions.router, chat.router, documents.router, reports.router):
-        app.include_router(router, dependencies=[Depends(require_api_key)])
+        app.include_router(router, dependencies=[Depends(require_api_key), Depends(guard)])
     return app
 
 

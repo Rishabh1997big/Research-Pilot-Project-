@@ -18,10 +18,11 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import Response
 from pydantic import BaseModel
 
+from app.api.access import REPORT, Viewer, record, visible
 from app.chatbot.deps import Components, get_components, get_registry
 from app.chatbot.kb.ingest import delete_report, ingest_report, replace_section
 from app.chatbot.kb.registry import ReportNotFoundError, ReportRegistry
@@ -83,6 +84,8 @@ def save_report(
     report_id: str,
     body: dict[str, Any],
     response: Response,
+    request: Request,
+    user: Viewer,
     components: Components = Depends(get_components),
     registry: ReportRegistry = Depends(get_registry),
 ) -> ReportStatus:
@@ -106,6 +109,7 @@ def save_report(
         message = "The report could not be saved. Please try again."
         raise _error(status.HTTP_503_SERVICE_UNAVAILABLE, "E_STORE", message) from None
     response.status_code = status.HTTP_200_OK if existed else status.HTTP_201_CREATED
+    record(request, REPORT, report_id, user)  # G7: a new report belongs to whoever saved it (no-op when off)
     return _status(registry, report_id)
 
 
@@ -156,8 +160,11 @@ def replace_report_section(
 
 
 @router.get("", response_model=list[ReportStatus])
-def list_reports(registry: ReportRegistry = Depends(get_registry)) -> list[ReportStatus]:
-    return [ReportStatus(**summary.model_dump()) for summary in registry.list()]
+def list_reports(
+    request: Request, user: Viewer, registry: ReportRegistry = Depends(get_registry)
+) -> list[ReportStatus]:
+    summaries = visible(request, REPORT, registry.list(), "report_id", user)  # G7: only your own (all when off)
+    return [ReportStatus(**summary.model_dump()) for summary in summaries]
 
 
 @router.get("/{report_id}", response_model=ReportStatus)
