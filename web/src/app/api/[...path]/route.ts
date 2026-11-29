@@ -6,7 +6,8 @@
  * is added on the server and never reaches the browser.
  *
  * Accounts: the sign-in cookie goes both ways (Cookie to the API, Set-Cookie back to the browser), and the browser's
- * Origin and Sec-Fetch-Site are passed on so the API can refuse forms sent by other websites.
+ * Origin and Sec-Fetch-Site are passed on so the API can refuse forms sent by other websites. Report downloads keep
+ * their file name (Content-Disposition).
  */
 
 const BACKEND = (process.env.RESEARCHPILOT_API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
@@ -39,8 +40,11 @@ async function forward(request: Request, params: Promise<{ path: string[] }>): P
     const outType = response.headers.get("content-type");
     if (outType) out.set("content-type", outType);
     for (const cookie of response.headers.getSetCookie()) out.append("set-cookie", cookie);
-    const retryAfter = response.headers.get("retry-after");
-    if (retryAfter) out.set("retry-after", retryAfter);
+    // retry-after for pauses; content-disposition and cache-control so a report download keeps its file name
+    for (const name of ["retry-after", "content-disposition", "cache-control"]) {
+      const value = response.headers.get(name);
+      if (value) out.set(name, value);
+    }
     if (outType?.startsWith("text/event-stream")) {
       // the live progress stream: pass it through as it arrives, never buffered or cached
       out.set("cache-control", "no-cache, no-transform");

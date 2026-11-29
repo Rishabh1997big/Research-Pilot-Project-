@@ -19,8 +19,8 @@ import threading
 from collections.abc import Iterator
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
-from fastapi.responses import StreamingResponse
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
+from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.agents.research import errors
@@ -28,6 +28,7 @@ from app.agents.research.errors import ResearchError, public_message
 from app.agents.research.events import TERMINAL_TYPES
 from app.agents.research.runner import ResearchRunner
 from app.api.access import REPORT, Viewer, guard, record, visible
+from app.export import FORMATS, export_report, filename_for
 
 logger = logging.getLogger(__name__)
 
@@ -209,6 +210,30 @@ def report(run_id: str, runner: ResearchRunner = Depends(get_runner)) -> dict[st
     if result is None:
         raise HTTPException(409, detail={"code": errors.E_RUN_NOT_AWAITING, "message": "The report is not ready yet."})
     return result
+
+
+@router.get("/{run_id}/report/download")
+def download(
+    run_id: str, fmt: str = Query(default="pdf", alias="format"), runner: ResearchRunner = Depends(get_runner)
+) -> Response:
+    """H1 to H4: the report as a file (pdf, docx or md). Like every route here it is owner-only when accounts are on."""
+    fmt = fmt.strip().lower()
+    if fmt not in FORMATS:
+        message = "Choose a download format: pdf, docx or md."
+        raise HTTPException(422, detail={"code": "E_INVALID_INPUT", "message": message})
+    result = report(run_id, runner)
+    try:
+        body = export_report(result, fmt)
+    except Exception:
+        logger.exception("Could not make the %s download of run %s", fmt, run_id)
+        message = "The file could not be made. Please try another format."
+        raise HTTPException(500, detail={"code": "E_EXPORT_FAILED", "message": message}) from None
+    headers = {
+        "Content-Disposition": f'attachment; filename="{filename_for(result, fmt)}"',
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+    }
+    return Response(content=body, media_type=FORMATS[fmt], headers=headers)
 
 
 @router.get("/{run_id}/report/versions")

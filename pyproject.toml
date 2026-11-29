@@ -9,6 +9,7 @@ dependencies = [
     "ddgs>=9.16.1",
     "fastapi>=0.165.0",
     "fastembed>=0.9.1",
+    "fpdf2>=2.8",
     "httpx>=0.28.1",
     "langchain-chroma>=1.1.0",
     "langchain-core>=1.8.4",

@@ -82,6 +82,40 @@ async function request(method: string, path: string, body?: unknown): Promise<an
   return data;
 }
 
+/* ---- H1 to H4: download the report as a file ---- */
+
+export const DOWNLOAD_FORMATS = [
+  { format: "pdf", label: "PDF" },
+  { format: "docx", label: "Word" },
+  { format: "md", label: "Markdown" },
+] as const;
+export type DownloadFormat = (typeof DOWNLOAD_FORMATS)[number]["format"];
+
+/** Fetches the file (owner-only when accounts are on) and hands it to the browser under the server's file name. */
+export async function downloadReport(runId: string, format: DownloadFormat): Promise<void> {
+  let response: Response;
+  try {
+    response = await fetch(`/api/research/${encodeURIComponent(runId)}/report/download?format=${format}`);
+  } catch {
+    throw new ApiError("The research server is not reachable. Start it with: uv run uvicorn app.api.main:app", "E_UNREACHABLE");
+  }
+  if (!response.ok) {
+    const detail = await response.json().then((data) => data?.detail, () => null);
+    if (detail && typeof detail === "object" && detail.message) throw new ApiError(String(detail.message), detail.code ?? null);
+    throw new ApiError(`The download could not be made (HTTP ${response.status}). Please try again.`);
+  }
+  const blob = await response.blob();
+  const name = /filename="([^"]+)"/.exec(response.headers.get("content-disposition") ?? "")?.[1] ?? `report.${format}`;
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const toSection = (item: any): Section => ({
   id: item.section_id,

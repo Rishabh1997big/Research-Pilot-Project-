@@ -6,6 +6,7 @@ import { AccountMenu } from "@/components/account/AccountKit";
 import LiveDesk from "@/components/app/LiveDesk";
 import {
   ApiError,
+  DOWNLOAD_FORMATS,
   FINISHED,
   INTERRUPTED_MESSAGE,
   MAX_SECTIONS,
@@ -13,6 +14,7 @@ import {
   approveOutline,
   ask,
   cancelResearch,
+  downloadReport,
   getChat,
   getProgress,
   getReport,
@@ -23,6 +25,7 @@ import {
   startResearch,
   type ChatCitation,
   type ChatSource,
+  type DownloadFormat,
   type Progress,
   type Report,
   type Section,
@@ -557,6 +560,39 @@ function cited(text: string, linkColor = "text-ember-text") {
   });
 }
 
+function Downloads({ runId }: { runId: string }) {
+  const [busy, setBusy] = useState<DownloadFormat | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const get = async (format: DownloadFormat) => {
+    setBusy(format);
+    setProblem(null);
+    try {
+      await downloadReport(runId, format);
+    } catch (e) {
+      setProblem(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <div className="mt-8">
+      <div role="group" aria-label="Download the report" className="flex flex-wrap items-center gap-x-7 gap-y-1">
+        <span className="eyebrow text-slate">Download</span>
+        {DOWNLOAD_FORMATS.map(({ format, label }) => (
+          <button key={format} type="button" className="link-line" disabled={busy !== null} onClick={() => get(format)}>
+            {busy === format ? `Preparing ${label}…` : label}
+          </button>
+        ))}
+      </div>
+      {problem && (
+        <p role="alert" className="mt-2 text-sm text-ember-text">
+          {problem}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function ReportStep({
   report,
   runId,
@@ -575,6 +611,7 @@ function ReportStep({
         <h1 id="report-title" className="display mt-6 text-[clamp(2.4rem,5vw,4.6rem)]">
           {report.title}
         </h1>
+        <Downloads runId={runId} />
         {report.sections.map((s) => (
           <section key={s.section_id} className="mt-16 border-t border-ink/15 pt-8">
             <h2 className="display text-[clamp(1.6rem,2.6vw,2.4rem)]">
