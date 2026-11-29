@@ -293,6 +293,9 @@ def _check_and_fix(section: SectionState, state: dict, deps: Deps, budget) -> Se
     return section
 
 
+VERIFY_RETRY_WAIT_S = 8.0
+
+
 def _goal(state: dict, section_id: str) -> str:
     item = next((i for i in state.get("outline", []) if i.get("section_id") == section_id), {})
     return f"{item.get('title', '')}: {item.get('goal', '')}".strip(": ") or "not given"
@@ -310,11 +313,22 @@ def _ask(
     needed = sorted({i for _, ids in claims for i in ids}, key=lambda s: int(s[1:]))
     passages = "\n".join(f"[{sid}] " + " ".join(passages_by_source.get(sid, [])) for sid in needed)
     prompt = VERIFIER_PROMPT.format(sentences="\n".join(lines), passages=passages, goal=goal)
-    try:
-        result = deps.llm.structured_call("verifier", VerifyOutput, [HumanMessage(prompt)], budget=budget)
-    except (LLMOutputError, LLMUnavailable):
-        logger.warning("Verifier call failed; claims stay unchecked")
-        return None
+    for attempt in range(2):
+        try:
+            result = deps.llm.structured_call("verifier", VerifyOutput, [HumanMessage(prompt)], budget=budget)
+            break
+        except LLMUnavailable:
+            # no AI service answered (the spare was tried too), most often a per-minute limit: wait and ask once more
+            if attempt == 0 and not budget.exhausted():
+                logger.warning("No AI service could check claims; trying once more in %.0f s", VERIFY_RETRY_WAIT_S)
+                deps.clock.sleep(VERIFY_RETRY_WAIT_S)
+                if not budget.exhausted():
+                    continue
+            logger.warning("Verifier call failed; claims stay unchecked")
+            return None
+        except LLMOutputError:
+            logger.warning("Verifier call failed; claims stay unchecked")
+            return None
     return {check.i: (check.verdict, check.reason[:120]) for check in result.checks}
 
 

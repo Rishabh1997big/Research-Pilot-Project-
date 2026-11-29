@@ -303,3 +303,68 @@ def test_every_checking_call_is_counted_when_sections_run_at_the_same_time(make_
     with track_usage() as usage:  # what the graph wraps around every node
         verify_node(_three_sections(run_id), deps_for(make_deps_for, llm, section_concurrency=3))
     assert usage.as_metrics()["llm_calls"] == llm.calls == 3  # one per section, none lost in a worker thread
+
+
+def _busy_then(llm: FakeLLM, times: int) -> list[int]:
+    """`llm` refuses its first `times` calls like an AI service at its rate limit (the spare too), then answers."""
+    calls = [0]
+    respond = llm.responder
+
+    def busy(messages):
+        calls[0] += 1
+        if calls[0] <= times:
+            raise TimeoutError("rate limited, try again in 5 s")
+        return respond(messages)
+
+    llm.responder = busy
+    return calls
+
+
+def test_a_busy_verifier_is_asked_once_more_and_the_claims_get_checked(make_deps_for, run_id, clock):
+    from app.agents.research.nodes.verify import VERIFY_RETRY_WAIT_S
+
+    raw = "Sales reached 412,000 units in 2025 [S1]. There were 8,400 charging points [S3]."
+    llm = verifier({})
+    calls = _busy_then(llm, times=1)
+
+    update = verify_node(make_state({"s1": raw}, PASSAGES, run_id), deps_for(make_deps_for, llm))
+
+    assert calls[0] == 2 and VERIFY_RETRY_WAIT_S in clock.slept
+    assert {c["verdict"] for c in update["sections"]["s1"]["claim_checks"]} == {"yes"}
+    assert update["verification"]["supported"] == 2
+    assert validate_report_json(update["report"]) == []
+
+
+def test_a_verifier_that_stays_busy_leaves_claims_unchecked_as_before(make_deps_for, run_id):
+    raw = "Sales reached 412,000 units in 2025 [S1]. There were 8,400 charging points [S3]."
+    llm = verifier({})
+    calls = _busy_then(llm, times=99)
+
+    update = verify_node(make_state({"s1": raw}, PASSAGES, run_id), deps_for(make_deps_for, llm))
+
+    assert calls[0] == 2, "one more try only"
+    assert {c["verdict"] for c in update["sections"]["s1"]["claim_checks"]} == {"unchecked"}
+    assert "verification_incomplete" in update["warnings"]
+    assert validate_report_json(update["report"]) == []
+
+
+def test_no_second_check_when_the_run_is_out_of_time(make_deps_for, run_id, clock):
+    raw = "Sales reached 412,000 units in 2025 [S1]. There were 8,400 charging points [S3]."
+    llm = verifier({})
+    calls = _busy_then(llm, times=99)
+    deps = deps_for(make_deps_for, llm)
+    busy = llm.responder
+
+    def busy_and_out_of_time(messages):
+        try:
+            return busy(messages)
+        except TimeoutError:
+            clock.advance(deps.config.max_run_seconds + 1)  # the run's time runs out while the service is busy
+            raise
+
+    llm.responder = busy_and_out_of_time
+
+    update = verify_node(make_state({"s1": raw}, PASSAGES, run_id), deps)
+
+    assert calls[0] == 1, "no second try without time left"
+    assert {c["verdict"] for c in update["sections"]["s1"]["claim_checks"]} == {"unchecked"}
