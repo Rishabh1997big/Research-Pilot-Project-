@@ -38,6 +38,10 @@ _REPORT_WIDE = re.compile(
     r"\b(conflict\w*|contradict\w*|disagree\w*|inconsisten\w*|discrepanc\w*|compar\w*|differences?|differ|"
     r"agree|consensus|vary|varies|summar[iy]\w*|overview|tl;?dr|gist|recap|"
     r"(key|main|major) (points?|takeaways?|findings?|messages?|insights?|themes?)|"
+    # "the 3 most important findings", "top findings", "key facts", "the highlights", "the report's conclusions"
+    r"((\d+|three|five|top|key|main|major|most important|important|biggest|central|core) )+(points?|takeaways?|"
+    r"findings?|messages?|insights?|themes?|facts|results|conclusions|lessons|highlights)\b(?! (of|about|for|on) )|"
+    r"highlights|(the|its|report's) conclusions|"
     r"(all|every|each|the different|different) (sections?|sources?|reports?|estimates?|figures?|forecasts?)|"
     r"(whole|entire|full) report|what does (the|this) report (say|cover|conclude)(?! about)|"
     # a verdict over the whole comparison: "Which language wins overall?", "pros and cons", "bottom line"
@@ -56,7 +60,11 @@ _ABOUT_REPORT = re.compile(
     r"come from|\bhow (reliable|trustworthy|accurate|credible|recent|up to date|current) is (the |this )?(report|it)\b|"
     r"\b(is|was) (the |this )?report (reliable|trustworthy|accurate|credible|verified|up to date)|"
     r"\b(outline|structure|table of contents) of (the |this )?report\b|\bwhat('s| is) missing (from|in) (the |this )?"
-    r"report|\b(limitations|gaps) (of|in) (the |this )?report\b"
+    r"report|\b(limitations|gaps) (of|in) (the |this )?report\b|"
+    # "What is this report about?", "Tell me about this report", "What topics does the report cover?"
+    r"\bwhat('s| is| was) (the |this )?(report|document|it) about\W*$|"
+    r"\b(tell me about|describe|explain) (the |this )?report\W*$|"
+    r"\bwhat (topics|subjects|areas|themes) (does|did) (the |this )?report (cover|discuss|include)\b"
 )
 # A question that assumes something ("Why does the report say X?", "Why is the Netherlands the top performer?"): the
 # claim may be false, so the whole report is read and the answer checks the claim first.

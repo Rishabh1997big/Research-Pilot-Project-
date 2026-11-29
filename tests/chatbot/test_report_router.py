@@ -156,3 +156,43 @@ def test_no_warning_with_the_router_on_or_in_ordinary_chats(caplog: pytest.LogCa
     _engine([_chunk()], router=True)[0].invoke("q", [], "s1", report_id=REPORT)
     _engine([_chunk()], router=False)[0].invoke("q", [], "s1")
     assert "GRAPH_ROUTER" not in caplog.text
+
+
+# Real UI test, 29 Nov 2026: "What is this report about?" and "Give me the 3 most important findings" were answered
+# "This is not in the report" because neither wording was recognised. (question, about the report, whole report);
+# None = either is fine.
+REPORT_LEVEL_WORDINGS = [
+    ("What is this report about?", True, None),
+    ("what's the report about", True, None),
+    ("What is it about?", True, None),
+    ("Tell me about this report", True, None),
+    ("Describe the report", True, None),
+    ("What topics does the report cover?", True, None),
+    ("Give me the 3 most important findings", None, True),
+    ("What are the top findings?", None, True),
+    ("most important takeaways?", None, True),
+    ("What are the key facts?", None, True),
+    ("What are the highlights?", None, True),
+    ("What are the report's conclusions?", None, True),
+    ("give me the important results", None, True),
+    # ordinary questions must stay ordinary
+    ("What does the report say about productivity?", False, False),
+    ("Which companies tried a 4-day work week?", False, False),
+    ("Who are the key players in Japan?", False, False),
+    ("What is the 4-day week?", False, False),
+    ("What did Microsoft Japan find about productivity?", False, False),
+    ("What is the most important driver of adoption?", False, False),
+    ("How many hours do Japanese employees work?", False, False),
+    ("What was it about Microsoft's trial that worked?", False, False),
+    ("What is the biggest risk for small firms?", False, False),
+]
+
+
+@pytest.mark.parametrize(("question", "about", "wide"), REPORT_LEVEL_WORDINGS)
+def test_report_level_wordings_are_recognised(question: str, about: bool | None, wide: bool | None) -> None:
+    from app.chatbot.chat import routing
+
+    if about is not None:
+        assert routing.is_about_report(question) is about
+    if wide is not None:
+        assert routing.is_report_wide(question) is wide
