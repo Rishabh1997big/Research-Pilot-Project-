@@ -35,6 +35,10 @@ class ServiceUnavailableError(Exception):
     """Named like the SDKs' 503 errors."""
 
 
+class RateLimitError(Exception):
+    """Named like the SDKs' 429 errors."""
+
+
 class FakeClock:
     def __init__(self) -> None:
         self.now = 1000.0
@@ -108,12 +112,31 @@ def test_failures_far_apart_do_not_add_up() -> None:
 def test_a_tripped_model_is_tried_again_after_the_cooldown() -> None:
     clock = FakeClock()
     health = ProviderHealth(clock)
-    health.record_failure("k", TimeoutError())
-    health.record_failure("k", TimeoutError())
+    health.record_failure("k", RateLimitError("429"))
+    health.record_failure("k", RateLimitError("429"))
     clock.now += health_module.COOLDOWN_SECONDS - 1
     assert health.is_down("k")
     clock.now += 2
     assert not health.is_down("k")
+
+
+def test_after_timeouts_or_server_errors_the_pause_is_longer() -> None:
+    clock = FakeClock()
+    health = ProviderHealth(clock)
+    health.record_failure("k", TimeoutError())
+    health.record_failure("k", ServiceUnavailableError("504 DEADLINE_EXCEEDED"))
+    clock.now += health_module.COOLDOWN_SECONDS + 1
+    assert health.is_down("k"), "an overloaded service is not asked again after only a minute"
+    clock.now = 1000.0 + health_module.HANG_COOLDOWN_SECONDS + 1
+    assert not health.is_down("k")
+
+
+def test_hangs_and_rate_limits_are_told_apart() -> None:
+    from app.llm.health import is_hang
+
+    assert is_hang(TimeoutError()) and is_hang(ServiceUnavailableError("503"))
+    assert is_hang(RuntimeError("504 DEADLINE_EXCEEDED. Deadline expired"))
+    assert not is_hang(RateLimitError("429 Too Many Requests")) and not is_hang(ConnectionError())
 
 
 def test_a_used_up_daily_quota_trips_at_once_for_longer() -> None:
@@ -163,7 +186,7 @@ def test_the_primary_is_tried_again_after_the_cooldown_and_kept_when_it_works(cl
     primary.failure = None
     primary.reply = "primary again"
     assert llm.invoke("hi").text == "spare"
-    clock.now += health_module.COOLDOWN_SECONDS + 1
+    clock.now += health_module.HANG_COOLDOWN_SECONDS + 1  # 503s: the longer pause
     assert llm.invoke("hi").text == "primary again"
     assert llm.invoke("hi").text == "primary again"
 
@@ -204,7 +227,7 @@ def test_with_a_spare_the_primary_waits_less_and_does_not_retry() -> None:
     assert isinstance(llm, RunnableWithFallbacks)
     primary, spare = llm.runnable.bound, llm.fallbacks[0]
     assert primary.max_retries == SPARE_RETRIES == 0
-    assert primary.request_timeout == SPARE_TIMEOUT_SECONDS
+    assert primary.request_timeout == SPARE_TIMEOUT_SECONDS == 20
     assert spare.timeout == TIMEOUT_SECONDS, "the spare keeps the full timeout: it is the last chance"
     assert llm.health_key == "groq/llama-3.1-8b-instant"
 

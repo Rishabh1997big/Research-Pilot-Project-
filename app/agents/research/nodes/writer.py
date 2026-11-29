@@ -71,7 +71,11 @@ class WriteStats:
         }
         parts = [f"{count} {reasons.get(reason, reason)}" for reason, count in self.dropped.items()]
         detail = "; ".join(parts) if parts else "too few sentences with sources"
-        return f"{self.dropped_total} of {self.total} sentences were dropped ({detail})"
+        summary = f"{self.dropped_total} of {self.total} sentences were dropped ({detail})"
+        if self.trimmed:  # B6: those sentences were cut off with "..."; ask for them in the writer's own words
+            summary += (f"; {self.trimmed} sentences copied more than {COPY_WORDS} words in a row from a passage: say"
+                        " them in your own words, keeping every number, name and source id")  # fmt: skip
+        return summary
 
 
 def word_target(config: ResearchConfig, mode: str = "normal") -> int:
@@ -102,15 +106,21 @@ def write_section(state: dict, section: SectionState, item: OutlineItem, deps: D
             logger.warning("Writer gave no usable answer for %s (attempt %d)", section.section_id, attempt + 1)
             output = WriterOutput(paragraphs=[])
         paragraphs, stats = validate_output(output, section)
-        # better = more cited claims (filler sentences without a source do not make an answer better)
-        if best is None or (stats.claims, stats.kept) > (best[1].claims, best[1].kept):
+        # better = more cited claims (filler sentences without a source do not make an answer better); on a tie, fewer
+        # sentences cut off with "..."
+        if best is None or _rank(stats) > _rank(best[1]):
             best = (paragraphs, stats)
-        if stats.total and stats.dropped_total / stats.total < RETRY_DROP_SHARE and stats.claims >= MIN_CLAIMS:
+        good = stats.total and stats.dropped_total / stats.total < RETRY_DROP_SHARE and stats.claims >= MIN_CLAIMS
+        if good and not stats.trimmed:
             break
         messages = [HumanMessage(prompt + "\n" + WRITER_FIX.format(summary=stats.summary()))]
 
     paragraphs, stats = best
     return apply_text(section, paragraphs, stats, state["run_id"]), stats
+
+
+def _rank(stats: WriteStats) -> tuple[int, int, int]:
+    return stats.claims, stats.kept, -stats.trimmed
 
 
 def other_sections(state: dict, section_id: str) -> str:

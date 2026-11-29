@@ -201,12 +201,42 @@ def test_a_long_copied_sentence_is_trimmed(make_deps_for):
     long_passage = " ".join(f"word{n}" for n in range(60)) + "."
     sec = SectionState(section_id="s1", passages=[Passage(passage_id="P1", source_id="S1", section_id="s1",
                                                           text=long_passage)])  # fmt: skip
-    llm = FakeLLM(replies=[written([sentence(long_passage, "S1"), sentence("word1 word2 word3.", "S1")])])
+    copying = written([sentence(long_passage, "S1"), sentence("word1 word2 word3.", "S1")])
+    llm = FakeLLM(replies=[copying, copying])  # asked once more to rephrase (B6), it copies again
 
     result, stats = write_section(STATE, sec, ITEM, make_deps_for(llm))
 
+    assert llm.calls == 2 and "in your own words" in llm.prompts[1][0].text
     assert stats.trimmed == 1 and "long_quote_trimmed" in result.warnings
     assert result.raw_text.startswith(" ".join(f"word{n}" for n in range(25)) + "... [S1]")
+
+
+def test_a_long_copied_sentence_rephrased_on_the_second_try_is_not_cut_off(make_deps_for):
+    long_passage = " ".join(f"word{n}" for n in range(60)) + "."
+    sec = SectionState(section_id="s1", passages=[Passage(passage_id="P1", source_id="S1", section_id="s1",
+                                                          text=long_passage)])  # fmt: skip
+    copying = written([sentence(long_passage, "S1"), sentence("word1 word2 word3.", "S1")])
+    rephrased = written([sentence("word5 and word9 appear together.", "S1"), sentence("word1 word2 word3.", "S1")])
+    llm = FakeLLM(replies=[copying, rephrased])
+
+    result, stats = write_section(STATE, sec, ITEM, make_deps_for(llm))
+
+    assert stats.trimmed == 0 and "..." not in result.raw_text
+    assert "long_quote_trimmed" not in result.warnings
+    assert result.raw_text == "word5 and word9 appear together [S1]. word1 word2 word3 [S1]."
+
+
+def test_a_rephrased_answer_with_fewer_claims_does_not_replace_a_better_one(make_deps_for):
+    long_passage = " ".join(f"word{n}" for n in range(60)) + "."
+    sec = SectionState(section_id="s1", passages=[Passage(passage_id="P1", source_id="S1", section_id="s1",
+                                                          text=long_passage)])  # fmt: skip
+    copying = written([sentence(long_passage, "S1"), sentence("word1 word2 word3.", "S1")])
+    worse = written([sentence("word1 word2 word3.", "S1")])
+    llm = FakeLLM(replies=[copying, worse])
+
+    _, stats = write_section(STATE, sec, ITEM, make_deps_for(llm))
+
+    assert stats.claims == 2 and stats.trimmed == 1, "more cited claims still win over fewer cut-offs"
 
 
 def test_no_passages_means_no_llm_call(make_deps_for):

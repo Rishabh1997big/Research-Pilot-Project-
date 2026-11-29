@@ -59,6 +59,10 @@ Rules:
   names, dates, places.
 - Forecasts, estimates and opinions must name who made them ("IMARC projects ...", "according to the ministry ...").
 - Neutral, clear style. No headings. Group sentences into short paragraphs.
+- Write connected prose: start each paragraph with its main point and join related facts into one sentence where the
+  same sources support them. Use linking words ("while", "but", "because") only for links the passages state.
+- When the passages give comparable values for different things (prices, sizes, growth rates, speeds, shares), state
+  the comparison in one sentence ("X ... compared with Y ..."), with the source ids of both values.
 Reply with JSON only: {{"paragraphs": [[{{"text": "...", "source_ids": ["S1"], "is_claim": true}}]]}}
 Passages:
 {passages}"""  # noqa: E501

@@ -60,7 +60,8 @@ def test_an_edited_section_is_researched_normally(make_deps_for, run_id, on):
     search, fetcher = _world()
     search.add("q2", "https://d.org/4")
     fetcher.add("https://d.org/4", article(4))
-    deps = make_deps_for(query_llm(["q1"], ["q2"]), search, fetcher, cfg=on)
+    one_source_is_enough = on.with_overrides(enough_sources_per_section=1)  # this test is about the prefetch, not B3
+    deps = make_deps_for(query_llm(["q1"], ["q2"]), search, fetcher, cfg=one_source_is_enough)
     state = make_state(run_id)
     _prefetch_and_wait(state, deps)
     edited = [{**OUTLINE[0], "goal": "Who sells the most scooters in Testland?"}]

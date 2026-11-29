@@ -109,13 +109,18 @@ def pick_passages(
     *,
     scorer: PassageScorer | None = None,
     question: str = "",
+    query_question: str = "",
 ) -> list[str]:
     """The best passages_per_page paragraphs for the query, best first (verbatim).
 
     With a scorer (a cross-encoder) and a question (the section's title and goal), BM25 only proposes a pool of
     twice as many candidates; the scorer keeps those that answer the question (score >= passage_min_score), best
     first. Keyword matches about something else ("EV transition is not limited to cars" for a section on charging)
-    are dropped here, before the writer can use them. A scorer that fails leaves the BM25 order."""
+    are dropped here, before the writer can use them. A scorer that fails leaves the BM25 order.
+
+    `query_question` (the section's title, subtopics and queries, worded like the search queries the cross-encoder was
+    trained on) keeps a passage too when it scores at least passage_query_min_score against it; every passage the
+    first rule keeps is still kept."""
     if not paragraphs:
         return []
     keep = config.passages_per_page
@@ -128,7 +133,30 @@ def pick_passages(
         pool = paragraphs[:2]
     if not pool or scorer is None or not question:
         return pool[:keep]
+    if query_question:
+        return rerank_two_ways(pool, question, query_question, scorer, keep, config)
     return rerank_passages(pool, question, scorer, keep, config.passage_min_score)
+
+
+def rerank_two_ways(
+    pool: list[str], question: str, query_question: str, scorer: PassageScorer, keep: int, config: ResearchConfig
+) -> list[str]:
+    """Kept when the passage scores >= passage_min_score for `question` OR >= passage_query_min_score for
+    `query_question`; best first by the higher of the two scores. A failing scorer leaves the BM25 order."""
+    try:
+        by_goal = [float(s) for s in scorer(question, pool)]
+        by_query = [float(s) for s in scorer(query_question, pool)]
+        if len(by_goal) != len(pool) or len(by_query) != len(pool):
+            raise ValueError("the scorer returned a different number of scores")
+    except Exception:  # fail soft, as in rerank_passages
+        logger.warning("Passage scorer failed; using the keyword order", exc_info=True)
+        return pool[:keep]
+    wanted = [
+        i for i in range(len(pool))
+        if by_goal[i] >= config.passage_min_score or by_query[i] >= config.passage_query_min_score
+    ]  # fmt: skip
+    wanted.sort(key=lambda i: (-max(by_goal[i], by_query[i]), i))
+    return [pool[i] for i in wanted[:keep]]
 
 
 def rerank_passages(pool: list[str], question: str, scorer: PassageScorer, keep: int, min_score: float) -> list[str]:

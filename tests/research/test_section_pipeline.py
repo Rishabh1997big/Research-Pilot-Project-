@@ -176,10 +176,11 @@ def test_excluded_urls_are_never_fetched(make_deps_for, run_id):
     assert "https://bad.org/weak" not in fetcher.fetched
 
 
-def test_a_page_found_by_two_sections_keeps_one_source_id(make_deps_for, run_id):
+def test_a_page_found_by_two_sections_keeps_one_source_id(make_deps_for, run_id, config):
     outline = [*OUTLINE, {**OUTLINE[0], "section_id": "s2", "title": "Growth"}]
     search, fetcher = site("https://a.org/1")
-    deps = make_deps_for(query_llm(["q1"], ["q1"]), search, fetcher)
+    one_source_is_enough = config.with_overrides(enough_sources_per_section=1)  # about source ids, not B3
+    deps = make_deps_for(query_llm(["q1"], ["q1"]), search, fetcher, cfg=one_source_is_enough)
 
     first = research_section(make_state(run_id, outline=outline), "s1", deps)
     second = research_section(make_state(run_id, outline=outline), "s2", deps)

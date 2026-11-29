@@ -40,7 +40,7 @@ PROVIDERS: tuple[Provider, ...] = ("groq", "gemini")
 MAX_RETRIES = 3
 SPARE_RETRIES = 0  # with a spare provider, hand over at once: a retry waited the full timeout again (503/504, quotas)
 TIMEOUT_SECONDS = 60
-SPARE_TIMEOUT_SECONDS = 30  # the primary's timeout when a spare can answer instead (long section drafts take ~10 s)
+SPARE_TIMEOUT_SECONDS = 20  # the primary's timeout when a spare can answer (healthy calls take 3-10 s; hangs cost this)
 REASONING_MODELS = ("openai/gpt-oss",)  # Groq models that accept reasoning_effort
 
 

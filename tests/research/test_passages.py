@@ -189,3 +189,88 @@ def test_the_title_falls_back_to_the_domain():
 
     assert update["sources"]["S1"]["title"] == "example.com"
     assert update["sources"]["S1"]["url"] == "https://www.example.com/a"  # shown as fetched (www kept)
+
+
+# ---- B6: the section worded like a search query keeps passages the goal wording missed ----
+
+PARAS = [
+    "The cybersecurity market reached $200 billion in 2025 and is expected to grow 12% a year.",
+    "Download free sample pages and subscribe to our newsletter for the full cybersecurity report.",
+    "Palo Alto Networks and CrowdStrike are the two largest vendors by revenue.",
+]
+
+
+def two_way_scorer(goal_scores, query_scores):
+    """Scores by question: the first question asked gets goal_scores, the second query_scores."""
+
+    def score(question, pool):
+        table = goal_scores if question.startswith("GOAL") else query_scores
+        return [table[PARAS.index(p)] for p in pool]
+
+    return score
+
+
+def test_a_passage_the_goal_wording_misses_is_kept_by_the_query_wording(config):
+    scorer = two_way_scorer(goal_scores=[0.001, 0.0005, 0.002], query_scores=[0.9, 0.1, 0.6])
+    picked = pick_passages(PARAS, "cybersecurity market vendors revenue report", config, scorer=scorer,
+                           question="GOAL: This section examines", query_question="QUERY: market")  # fmt: skip
+    assert picked == [PARAS[0], PARAS[2]], "kept by the query wording, best first; the sales pitch scores too low"
+
+
+def test_every_passage_the_old_rule_kept_is_still_kept(config):
+    scorer = two_way_scorer(goal_scores=[0.02, 0.0, 0.0], query_scores=[0.0, 0.0, 0.0])
+    picked = pick_passages(PARAS, "cybersecurity market vendors revenue report", config, scorer=scorer,
+                           question="GOAL: x", query_question="QUERY: y")  # fmt: skip
+    assert picked == [PARAS[0]]
+
+
+def test_without_the_query_wording_the_old_rule_alone_applies(config):
+    scorer = two_way_scorer(goal_scores=[0.001, 0.0, 0.002], query_scores=[0.9, 0.9, 0.9])
+    picked = pick_passages(PARAS, "cybersecurity market vendors revenue report", config, scorer=scorer,
+                           question="GOAL: x")  # fmt: skip
+    assert picked == []
+
+
+def test_a_failing_scorer_keeps_the_keyword_order_with_both_wordings(config):
+    def broken(question, pool):
+        raise RuntimeError("model download failed")
+
+    picked = pick_passages(PARAS, "cybersecurity market vendors revenue", config, scorer=broken,
+                           question="GOAL: x", query_question="QUERY: y")  # fmt: skip
+    assert picked and set(picked) <= set(PARAS)
+
+
+def test_the_query_wording_threshold_is_a_setting(config):
+    assert config.passage_query_min_score == 0.35
+    import pytest
+
+    with pytest.raises(ValueError):
+        config.with_overrides(passage_query_min_score=1.5)
+
+
+# ---- B6: unrelated Wikipedia articles are skipped ----
+
+
+def test_wikipedia_articles_must_share_a_word_with_the_topic():
+    from app.agents.research.nodes.section import on_topic_wikipedia
+    from app.agents.research.schemas import SearchHit
+
+    wiki = "https://en.wikipedia.org/wiki/"
+    hits = [
+        SearchHit(url=wiki + "Economic_policy", title="Economic policy of the first Trump administration", rank=1),
+        SearchHit(url=wiki + "Strategy%26", title="Strategy&", rank=2),
+        SearchHit(url=wiki + "NIST", title="NIST Cybersecurity Framework - Wikipedia", rank=3),
+        SearchHit(url="https://www.statista.com/chart/1", title="Economic policy and growth", rank=4),
+    ]
+    kept = on_topic_wikipedia(hits, "Global cybersecurity market size in 2025")
+    assert [h.rank for h in kept] == [3, 4], "other sites are never dropped by this check"
+
+
+def test_plurals_match_and_numbers_do_not_count():
+    from app.agents.research.nodes.section import on_topic_wikipedia
+    from app.agents.research.schemas import SearchHit
+
+    wiki = "https://en.wikipedia.org/wiki/"
+    hits = [SearchHit(url=wiki + "Electric_scooter", title="Electric scooter", rank=1),
+            SearchHit(url=wiki + "2025", title="2025 in science", rank=2)]  # fmt: skip
+    assert [h.rank for h in on_topic_wikipedia(hits, "Electric scooters in 2025")] == [1]

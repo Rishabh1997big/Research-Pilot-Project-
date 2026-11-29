@@ -44,12 +44,18 @@ class ResearchConfig(BaseSettings):
     max_pages_per_section: int = 6
     target_sources_per_section: int = 3
     min_sources_per_section: int = 1
+    # B3: a section with fewer sources than this after a round uses its next round (if any) before writing
+    enough_sources_per_section: int = 2
     max_search_rounds: int = 2
     passages_per_page: int = 4
     passage_max_chars: int = 1200
     # Phase 2: a cross-encoder re-scores BM25's candidate passages against the section's title and goal ("" = off)
     passage_rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     passage_min_score: float = 0.01  # a passage scoring below this (0 to 1) does not answer the section's goal
+    # B6: the cross-encoder was trained on search queries, so the section's goal ("This section examines ...") scored
+    # nearly every paragraph under passage_min_score (29 of 36 pages gave nothing). A passage is also kept when it
+    # scores at least this against the section's title, subtopics and queries (measured on real pages: junk is lower).
+    passage_query_min_score: float = 0.35
     rank_by_source_quality: bool = True  # move trusted sites up and weak sites down (tools/source_quality.py)
     trusted_domains: str = ""  # extra comma-separated domains to trust
     low_quality_domains: str = ""  # extra comma-separated domains to rank last
@@ -146,6 +152,8 @@ class ResearchConfig(BaseSettings):
         problems += [f"{name} must not be negative" for name in non_negative if getattr(self, name) < 0]
         if not 0 <= self.passage_min_score < 1:
             problems.append("passage_min_score must be in [0, 1)")
+        if not 0 <= self.passage_query_min_score <= 1:
+            problems.append("passage_query_min_score must be in [0, 1]")
         if not 0 < self.max_domain_share_report <= 1:
             problems.append("max_domain_share_report must be in (0, 1]")
         if self.expand_factor < 1:

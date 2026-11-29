@@ -41,7 +41,7 @@ def test_a_skipped_model_is_shown_with_its_wait(client: TestClient, monkeypatch:
     HEALTH.record_failure("groq/g-model", TimeoutError())
     body = client.get("/health/ai").json()
     groq = body["providers"][0]
-    assert groq["status"] == "skipped" and 0 < groq["retry_in_s"] <= 60
+    assert groq["status"] == "skipped" and 0 < groq["retry_in_s"] <= 120
     assert "groq/g-model" in body["skipped_models"]
     assert body["providers"][1]["status"] == "ok"
 

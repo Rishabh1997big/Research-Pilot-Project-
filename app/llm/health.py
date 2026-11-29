@@ -3,7 +3,8 @@
 Without this, every call (every report section, every chat answer) waited for the broken model's full timeout before
 the spare took over. Now:
 
-- after FAILURES_TO_TRIP provider errors within WINDOW_SECONDS, the model is skipped for COOLDOWN_SECONDS;
+- after FAILURES_TO_TRIP provider errors within WINDOW_SECONDS, the model is skipped for COOLDOWN_SECONDS (for
+  HANG_COOLDOWN_SECONDS when the last error was a timeout or a server error: overload clears slowly);
 - a used-up daily quota ("per day" in the error) is skipped at once for QUOTA_COOLDOWN_SECONDS (it cannot recover
   sooner);
 - after the cooldown the model is simply tried again; a success clears its record.
@@ -27,10 +28,12 @@ FAILURES_TO_TRIP = 2
 WINDOW_SECONDS = 60.0
 COOLDOWN_SECONDS = 60.0
 QUOTA_COOLDOWN_SECONDS = 600.0
+HANG_COOLDOWN_SECONDS = 120.0  # timeouts and 5xx (overload) clear slower than a per-minute limit (B, 29 Nov runs)
 
 PROVIDER_ERROR_NAMES = ("ratelimit", "timeout", "connection", "unavailable", "internalserver", "servererror",
                         "resourceexhausted", "apistatus", "overloaded", "deadlineexceeded")  # fmt: skip
 DAILY_QUOTA_HINTS = ("per day", "perday", "daily")
+HANG_ERROR_NAMES = ("timeout", "deadlineexceeded", "unavailable", "internalserver", "servererror")
 
 
 def is_provider_error(exc: BaseException) -> bool:
@@ -76,6 +79,25 @@ def suggested_wait(exc: BaseException, default: float, low: float = 2.0, high: f
     return default
 
 
+def is_hang(exc: BaseException) -> bool:
+    """A timeout or a server error (5xx, "deadline exceeded", "unavailable"): the service is overloaded, which takes
+    longer to clear than a rate limit (429)."""
+    for err in (exc, exc.__cause__):
+        if err is None:
+            continue
+        name = type(err).__name__.lower()
+        if any(part in name for part in HANG_ERROR_NAMES):
+            return True
+        if isinstance(err, TimeoutError):
+            return True
+        status = getattr(err, "status_code", None) or getattr(err, "code", None)
+        if isinstance(status, int) and status >= 500:
+            return True
+        if "deadline_exceeded" in str(err).lower() or "504" in str(err)[:40]:
+            return True
+    return False
+
+
 def is_daily_quota(exc: BaseException) -> bool:
     text = f"{exc} {exc.__cause__ or ''}".lower()
     return is_provider_error(exc) and any(hint in text for hint in DAILY_QUOTA_HINTS)
@@ -111,7 +133,8 @@ class ProviderHealth:
             recent = [t for t in self._failures.get(key, []) if now - t <= WINDOW_SECONDS] + [now]
             self._failures[key] = recent
             if len(recent) >= FAILURES_TO_TRIP:
-                self._trip(key, now, COOLDOWN_SECONDS, f"{len(recent)} failures in {WINDOW_SECONDS:.0f} s")
+                seconds = HANG_COOLDOWN_SECONDS if is_hang(error) else COOLDOWN_SECONDS
+                self._trip(key, now, seconds, f"{len(recent)} failures in {WINDOW_SECONDS:.0f} s")
 
     def skipped(self) -> dict[str, float]:
         """The models being skipped right now, with the seconds until each is tried again."""

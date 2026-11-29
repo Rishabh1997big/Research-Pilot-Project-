@@ -234,3 +234,41 @@ def test_the_section_retry_waits_the_seconds_the_provider_asked_for(v1, run_id, 
 
     assert 3.5 in clock.slept and calls[0] == 2
     assert all(s["status"] == "written" for s in result["report"]["sections"])
+
+
+def _thin_first_round(world: World, title: str) -> None:
+    """`title` finds one page with its first queries and two other pages with the broader second-round queries."""
+    from tests.research.world import page_text
+
+    first, *later = world.urls(title, 3, start=20)
+    for query in (f"{title} query 1", f"{title} query 2"):
+        world.search.add(query, first)
+    for query in (f"{title} query 3", f"{title} query 4"):
+        world.search.add(query, *later)
+    for n, url in enumerate([first, *later], start=20):
+        world.fetcher.add(url, page_text(title, n), title=f"{title} report {n}")
+
+
+def test_a_section_with_one_source_looks_again_before_writing(v1, run_id):
+    world = World()
+    _thin_first_round(world, "Key players")
+    graph = world.graph(v1, MemorySaver())
+
+    result = approve(graph, start_run(graph, v1, run_id))
+
+    s2 = result["sections"]["s2"]
+    assert s2["search_rounds"] == 2 and len(s2["cited_source_ids"]) >= 2
+    assert "single_source" not in s2["warnings"]
+    assert result["sections"]["s1"]["search_rounds"] == 1, "a section with enough sources does not search again"
+
+
+def test_with_enough_sources_set_to_one_a_thin_section_is_written_at_once_as_before(v1, run_id):
+    cfg = v1.with_overrides(enough_sources_per_section=1)
+    world = World()
+    _thin_first_round(world, "Key players")
+    graph = world.graph(cfg, MemorySaver())
+
+    result = approve(graph, start_run(graph, cfg, run_id))
+
+    s2 = result["sections"]["s2"]
+    assert s2["search_rounds"] == 1 and "single_source" in s2["warnings"]

@@ -14,8 +14,9 @@ Steps, per round (at most max_search_rounds):
    paragraphs, the relevant passages are picked, passages that try to instruct the model are dropped, and the page is
    registered (it gets its source id only now). page_read is emitted for every attempt. Reading stops early once
    target_sources_per_section new sources have passages. Cancellation and the time budget are checked between pages.
-4. decide: at least min_sources_per_section sources -> writing; else another round with broader queries; else
-   no_info (fixed text, warning no_reliable_information). Exactly one source gives the warning single_source.
+4. decide: at least enough_sources_per_section sources (or the last round) -> writing; else another round with broader
+   queries. Fewer than min_sources_per_section after the last round: no_info (fixed text, warning
+   no_reliable_information). Exactly one source gives the warning single_source.
 Then, for time-sensitive topics, passages from pages published in the last 24 months come first, and if one site
 supplies more than max_domain_share_report of the section's sources, up to 2 more pages from other sites are read.
 """
@@ -40,7 +41,7 @@ from app.agents.research.prompts import BROADER_QUERIES, NO_INFO_TEXT, QUERY_PRO
 from app.agents.research.registry import registry_for
 from app.agents.research.schemas import OutlineItem, PageResult, Passage, QueryList, SearchHit, SectionState
 from app.agents.research.state import text_hash
-from app.tools.passages import drop_injection, pick_passages, split_paragraphs
+from app.tools.passages import drop_injection, pick_passages, split_paragraphs, terms
 from app.tools.reader import SEARCH_TEXT_STATUSES, ContentDeduper, fetch_page, page_from_search_text
 from app.tools.search import canonical_url, domain_of, search_many
 
@@ -61,6 +62,7 @@ class SectionResearch:
     run_id: str
     query: str = ""  # what passages are scored against (BM25 keywords)
     question: str = ""  # what the passage scorer judges relevance against: the section's title and goal
+    query_question: str = ""  # the same section worded like a search query (title, subtopics, queries)
     sources: dict[str, dict] = field(default_factory=dict)  # new Source dicts
     counters: dict[str, int] = field(default_factory=dict)  # sources_counter, passages_counter
     metrics: dict[str, float] = field(default_factory=dict)
@@ -129,10 +131,12 @@ def research_section(state: dict, section_id: str, deps: Deps, *, rounds: int | 
             section.candidate_urls += [h.url for h in hits if h.url not in section.candidate_urls]
             skip |= {canonical_url(h.url) for h in hits}
             work.query = query_text(item, section)
+            work.query_question = query_question(item, section)
             _read(hits, state, deps, budget, work, target, config.max_pages_per_section)
-            if _source_count(section) - start_sources >= config.min_sources_per_section or (
-                rounds is None and _source_count(section) >= config.min_sources_per_section
-            ):
+            if rounds is None:  # a normal run: B3, a thin section uses its next round before writing
+                if _source_count(section) >= max(config.min_sources_per_section, config.enough_sources_per_section):
+                    break
+            elif _source_count(section) - start_sources >= config.min_sources_per_section:  # a change request
                 break
     except BudgetExceeded:
         # Finish this section with what it has; sections that have not started are skipped by their workers.
@@ -217,6 +221,11 @@ def query_text(item: OutlineItem, section: SectionState) -> str:
     return " ".join([item.title, item.goal, *item.subtopics, *section.queries])
 
 
+def query_question(item: OutlineItem, section: SectionState) -> str:
+    """The section worded like a search query for the cross-encoder: its title, subtopics and queries (B6)."""
+    return f"{item.title}: {'; '.join([*item.subtopics, *section.queries])}"[:400]
+
+
 # ---- internals ----
 
 
@@ -240,7 +249,7 @@ def _search_round(
             for name, amount in ready.counters.items():
                 work.count(name, amount)
             work.count("prefetched_sections")
-            hits = [h for h in ready.hits if canonical_url(h.url) not in skip]
+            hits = on_topic_wikipedia([h for h in ready.hits if canonical_url(h.url) not in skip], topic)
             if hits:
                 return hits
     for attempt in range(2):
@@ -252,10 +261,28 @@ def _search_round(
             deps.search, queries, deps.config, work.metrics, budget=budget, cache=deps.search_cache,
             recent=bool(state.get("time_sensitive")),
         )  # fmt: skip
-        hits = [h for h in found if canonical_url(h.url) not in skip]
+        hits = on_topic_wikipedia([h for h in found if canonical_url(h.url) not in skip], topic)
         if hits:
             break
     return hits
+
+
+def on_topic_wikipedia(hits: list[SearchHit], topic: str) -> list[SearchHit]:
+    """`hits` without Wikipedia articles whose title shares no word with the report's topic (B6).
+
+    Wikipedia's search answers loosely: a cybersecurity outlook query brought "Economic policy of the first Trump
+    administration" and "Strategy&". Words are compared on their first 5 letters (plurals match); numbers do not count.
+    Section titles are not used: their words are generic ("strategic", "outlook"). Other sites are never dropped."""
+    wanted = {w[:5] for w in terms(topic) if not w.isdigit()}
+    kept = []
+    for hit in hits:
+        if domain_of(hit.url).endswith("wikipedia.org"):
+            article = hit.title.replace(" - Wikipedia", "")
+            if not {w[:5] for w in terms(article) if not w.isdigit()} & wanted:
+                logger.info("Skipping unrelated Wikipedia article %r", article[:80])
+                continue
+        kept.append(hit)
+    return kept
 
 
 def _read(
@@ -328,8 +355,9 @@ def _use_page(page: PageResult, state: dict, deps: Deps, work: SectionResearch) 
         return
     paragraphs = split_paragraphs(page.text, deps.config)
     passages = pick_passages(
-        paragraphs, work.query, deps.config, title=page.title, scorer=deps.passage_scorer, question=work.question
-    )
+        paragraphs, work.query, deps.config, title=page.title, scorer=deps.passage_scorer, question=work.question,
+        query_question=work.query_question,
+    )  # fmt: skip
     passages = drop_injection(passages, run_id=work.run_id, url=page.final_url)
     registry = registry_for(work.run_id, state)
     source_id, new_passages, update = registry.register(page, section.section_id, passages, now=deps.clock.now())
