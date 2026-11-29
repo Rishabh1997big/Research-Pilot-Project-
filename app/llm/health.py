@@ -85,6 +85,12 @@ class ProviderHealth:
             if len(recent) >= FAILURES_TO_TRIP:
                 self._trip(key, now, COOLDOWN_SECONDS, f"{len(recent)} failures in {WINDOW_SECONDS:.0f} s")
 
+    def skipped(self) -> dict[str, float]:
+        """The models being skipped right now, with the seconds until each is tried again."""
+        with self._lock:
+            now = self._clock()
+            return {key: round(until - now, 1) for key, until in sorted(self._down_until.items()) if until > now}
+
     def reset(self) -> None:
         with self._lock:
             self._failures.clear()

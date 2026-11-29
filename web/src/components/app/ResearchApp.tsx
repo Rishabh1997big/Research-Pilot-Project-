@@ -16,6 +16,7 @@ import {
   getReport,
   openChat,
   outlineProblems,
+  getRun,
   resumeResearch,
   startResearch,
   type ChatSource,
@@ -72,7 +73,8 @@ export default function ResearchApp() {
     }
   }, []);
 
-  // /app?topic=... (from the landing page) starts at once; /app?run=<id> reopens a finished report.
+  // /app?topic=... (from the landing page) starts at once; /app?run=<id> reopens a finished report, or the writing
+  // screen of a report that is still being written (or was interrupted by a server restart: Resume is shown there).
   // Scheduled after the first paint and cancelled on clean-up, so it runs exactly once even when React mounts the
   // component twice (development's strict mode); the URL is tidied only when it actually runs.
   useEffect(() => {
@@ -87,6 +89,15 @@ export default function ResearchApp() {
         return;
       }
       try {
+        const run = await getRun(finished as string).catch(() => null); // unknown: open it as a report, as before
+        if (run?.writing) {
+          setRunId(finished as string);
+          setTopic(run.topic);
+          setSections(run.sections);
+          setProgress(null);
+          setStage("writing");
+          return;
+        }
         const opened = await getReport(finished as string);
         setRunId(finished as string);
         setTopic(opened.title);
@@ -124,6 +135,7 @@ export default function ResearchApp() {
         const p = await getProgress(runId);
         if (!alive) return;
         setProgress(p);
+        setError(null); // the API answers again (e.g. after a restart): drop the old "cannot reach" message
         if (FINISHED.has(p.status)) {
           setReport(await getReport(runId));
           setStage("report");
@@ -143,6 +155,7 @@ export default function ResearchApp() {
   }, [stage, runId, pollRound]);
 
   const restart = () => {
+    window.history.replaceState(null, "", "/app");
     setStage("topic");
     setRunId("");
     setSections([]);
@@ -162,6 +175,13 @@ export default function ResearchApp() {
       setError(e instanceof Error ? e.message : String(e));
     }
   };
+
+  // while writing and on the report, the address is /app?run=<id>: a page reload (or a server restart) finds the run again
+  useEffect(() => {
+    if (!runId || (stage !== "writing" && stage !== "report")) return;
+    const address = `/app?run=${encodeURIComponent(runId)}`;
+    if (window.location.pathname + window.location.search !== address) window.history.replaceState(null, "", address);
+  }, [stage, runId]);
 
   // every new step starts at the top of the page
   useEffect(() => {

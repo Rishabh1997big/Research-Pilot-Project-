@@ -8,7 +8,7 @@ from app.agents.research.export import validate_report_json
 from app.agents.research.graph import config_for
 from app.agents.research.prompts import FAILED_TEXT, NO_INFO_TEXT, SKIPPED_TEXT
 from app.agents.research.schemas import PageResult
-from tests.research.world import World, start_run
+from tests.research.world import SECTION, World, start_run
 
 
 @pytest.fixture
@@ -143,3 +143,72 @@ def test_config_for_never_contains_the_raw_topic(v1):
 
     assert "secret" not in str(cfg)
     assert cfg["metadata"]["version_tag"] == "dev" and cfg["max_concurrency"] == 3 and cfg["recursion_limit"] == 100
+
+
+def _writer_fails(world: World, title: str, times: int) -> list[int]:
+    """Make the writer of `title` fail `times` times (no AI service answered), then work. Returns the call count."""
+    calls = [0]
+    respond = world.respond
+
+    def flaky(messages):
+        text = "\n".join(m.text for m in messages)
+        if "You write ONE section" in text and SECTION.search(text).group(1) == title:
+            calls[0] += 1
+            if calls[0] <= times:
+                raise TimeoutError("both AI services timed out")
+        return respond(messages)
+
+    world.llm.responder = flaky
+    return calls
+
+
+def test_a_section_whose_writer_fails_once_is_written_on_the_second_try(v1, run_id, clock):
+    from app.agents.research.graph import WRITE_RETRY_WAIT_S
+
+    world = World()
+    calls = _writer_fails(world, "Key players", times=1)
+    graph = world.graph(v1, MemorySaver(), clock=clock)
+
+    result = approve(graph, start_run(graph, v1, run_id))
+
+    sections = {s["section_id"]: s for s in result["report"]["sections"]}
+    assert calls[0] == 2, "the writing was tried once more"
+    assert all(s["status"] == "written" for s in sections.values())
+    assert "llm_unavailable" not in sections["s2"]["warnings"]
+    assert WRITE_RETRY_WAIT_S in clock.slept
+    assert validate_report_json(result["report"]) == []
+
+
+def test_a_section_whose_writer_keeps_failing_fails_as_before(v1, run_id, clock):
+    world = World()
+    calls = _writer_fails(world, "Key players", times=99)
+    graph = world.graph(v1, MemorySaver(), clock=clock)
+
+    result = approve(graph, start_run(graph, v1, run_id))
+
+    sections = {s["section_id"]: s for s in result["report"]["sections"]}
+    assert calls[0] == 2, "one more try only"
+    assert sections["s2"]["status"] == "failed" and sections["s2"]["text"] == FAILED_TEXT
+    assert "llm_unavailable" in sections["s2"]["warnings"]
+    assert sections["s1"]["status"] == sections["s3"]["status"] == "written"
+    assert validate_report_json(result["report"]) == []
+
+
+def test_no_second_try_when_the_run_is_out_of_time(v1, run_id, clock):
+    world = World()
+    calls = _writer_fails(world, "Key players", times=99)
+    respond = world.llm.responder
+
+    def out_of_time_after_failing(messages):
+        try:
+            return respond(messages)
+        except TimeoutError:
+            clock.advance(v1.max_run_seconds + 1)
+            raise
+
+    world.llm.responder = out_of_time_after_failing
+    graph = world.graph(v1.with_overrides(section_concurrency=1), MemorySaver(), clock=clock)
+
+    approve(graph, start_run(graph, v1, run_id))
+
+    assert calls[0] == 1

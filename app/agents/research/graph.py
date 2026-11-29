@@ -246,7 +246,8 @@ def section_worker(payload: dict, deps: Deps) -> dict:
             if work.budget_hit:
                 update["warnings"].append("budget_exceeded")
             if section.status != "no_info":
-                section, stats = write_section(payload, section, outline_item(payload, section_id), deps)
+                item = outline_item(payload, section_id)
+                section, stats = _write_with_one_retry(payload, section, item, deps, budget)
                 update["metrics"] = {"claims_total": stats.total, "claims_dropped": stats.dropped_total}
         except RunCancelled:
             raise
@@ -276,6 +277,29 @@ def section_worker(payload: dict, deps: Deps) -> dict:
     update["metrics"] = metrics
     update["sections"] = {section_id: section.model_dump()}
     return update
+
+
+WRITE_RETRY_WAIT_S = 8.0
+
+
+def _write_with_one_retry(payload: dict, section: Any, item: Any, deps: Deps, budget: Any) -> tuple[Any, Any]:
+    """write_section(), once more after WRITE_RETRY_WAIT_S when no AI service could answer.
+
+    The spare provider has already been tried by then, so both were unavailable at that moment, most often a
+    per-minute rate limit that clears within seconds. Without this the section's searching and reading was thrown
+    away and the section failed. A failed write leaves `section` unchanged, so the second try starts clean. Not retried
+    when the run is out of time; a second failure is raised as before."""
+    try:
+        return write_section(payload, section, item, deps)
+    except LLMUnavailable:
+        if budget.exhausted():
+            raise
+        logger.warning("No AI service could write section %s; trying once more in %.0f s", section.section_id,
+                       WRITE_RETRY_WAIT_S)  # fmt: skip
+        deps.clock.sleep(WRITE_RETRY_WAIT_S)
+        if budget.exhausted():
+            raise
+    return write_section(payload, section, item, deps)
 
 
 def finalize_node(state: dict, deps: Deps) -> dict:

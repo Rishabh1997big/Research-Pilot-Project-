@@ -8,6 +8,7 @@ and unexpected exceptions are turned into that shape here, so no traceback or ex
 """
 
 import logging
+from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -26,7 +27,8 @@ from app.api.research import router as research_router
 from app.chatbot.main import mount_chatbot
 from app.chatbot.warmup import chatbot_lifespan
 from app.config import settings
-from app.llm.provider import active_provider
+from app.llm.health import HEALTH
+from app.llm.provider import PROVIDERS, active_provider, is_configured, model_key_for
 
 logger = logging.getLogger(__name__)
 
@@ -38,6 +40,25 @@ mount_chatbot(app)  # chat sessions, report chat, company documents and /api/rep
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "llm_provider": active_provider(settings)}
+
+
+@app.get("/health/ai")
+def ai_health() -> dict[str, Any]:
+    """Which AI services are set up and which models are being skipped right now (after repeated errors or a used-up
+    daily quota; see app.llm.health). Read only, no keys: model names and seconds only."""
+    primary = active_provider(settings)
+    skipped = HEALTH.skipped()
+    providers = []
+    for name in PROVIDERS:
+        if not is_configured(name, settings):
+            providers.append({"provider": name, "configured": False, "status": "not_configured"})
+            continue
+        key = model_key_for(name, settings)
+        status = "skipped" if key in skipped else "ok"
+        providers.append({"provider": name, "configured": True, "model": key, "status": status,
+                          "primary": name == primary, "retry_in_s": skipped.get(key)})  # fmt: skip
+    spare = any(p["configured"] for p in providers if p["provider"] != primary)
+    return {"primary": primary, "spare_configured": spare, "providers": providers, "skipped_models": skipped}
 
 
 @app.exception_handler(RequestValidationError)

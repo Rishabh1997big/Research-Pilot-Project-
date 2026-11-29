@@ -170,6 +170,16 @@ export async function getProgress(runId: string): Promise<Progress> {
   };
 }
 
+const BEING_WRITTEN = new Set(["queued", "triaging", "planning", "researching", "verifying", "applying_changes", INTERRUPTED]);
+
+/** A run's topic and outline, and whether it is still being written (or was interrupted by a server restart), so
+ * /app?run=<id> can reopen the writing screen after a page reload. */
+export async function getRun(runId: string): Promise<{ status: string; topic: string; sections: Section[]; writing: boolean }> {
+  const status = await request("GET", `/research/${runId}`);
+  const sections = ((status.outline ?? []) as unknown[]).map(toSection);
+  return { status: status.status, topic: status.topic ?? "", sections, writing: BEING_WRITTEN.has(status.status) && sections.length > 0 };
+}
+
 export const resumeResearch = (runId: string) => request("POST", `/research/${runId}/resume`);
 export const cancelResearch = (runId: string) => request("POST", `/research/${runId}/cancel`);
 export const getReport = (runId: string): Promise<Report> => request("GET", `/research/${runId}/report`);
