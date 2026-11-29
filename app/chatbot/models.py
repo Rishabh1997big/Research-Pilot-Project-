@@ -126,3 +126,4 @@ class SessionSummary(BaseModel):
     title: str
     updated_at: str
     message_count: int
+    report_id: str | None = None  # the report this chat is about (report mode); None for an ordinary chat

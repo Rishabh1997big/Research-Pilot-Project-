@@ -23,6 +23,7 @@ from app.agents.research.errors import (
     new_ref,
     public_message,
 )
+from app.api.account import router as account_router
 from app.api.auth import router as auth_router
 from app.api.research import router as research_router
 from app.chatbot.main import mount_chatbot
@@ -36,6 +37,7 @@ logger = logging.getLogger(__name__)
 app = FastAPI(title="ResearchPilot API", version="0.1.0", lifespan=chatbot_lifespan)
 app.include_router(research_router)
 app.include_router(auth_router)  # accounts: sign up, sign in, sign out, me
+app.include_router(account_router)  # accounts: my reports & chats, delete the account (G9)
 mount_chatbot(app)  # chat sessions, report chat, company documents and /api/reports (the report knowledge base)
 
 
@@ -66,7 +68,7 @@ def ai_health() -> dict[str, Any]:
 @app.exception_handler(RequestValidationError)
 def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
     path = request.url.path
-    if path.startswith(("/api/sessions", "/api/reports", "/api/documents", "/api/auth")):  # chatbot and accounts
+    if path.startswith(("/api/sessions", "/api/reports", "/api/documents", "/api/auth", "/api/account")):
         code = "E_INVALID_INPUT"
     elif path.endswith("/outline"):
         code = E_OUTLINE_INVALID

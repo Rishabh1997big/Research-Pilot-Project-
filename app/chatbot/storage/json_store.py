@@ -54,6 +54,7 @@ class SessionStore:
                     title=session.title,
                     updated_at=session.updated_at,
                     message_count=len(session.messages),
+                    report_id=session.report_id,
                 )
             )
         return sorted(summaries, key=lambda s: s.updated_at, reverse=True)

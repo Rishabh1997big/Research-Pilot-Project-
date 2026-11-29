@@ -1,7 +1,16 @@
 # Accounts: how sign up, sign in and verification work (G1)
 
-Status: DRAFT for approval by both module owners (research agent and chatbot), 29 Nov 2026. Phase A (the API) is
-built; owners on reports and chats (G7), the account page (G9) and the web pages (G6) follow.
+Status: DRAFT for approval by both module owners (research agent and chatbot), 29 Nov 2026. Built: the API (G2-G5,
+G8), owners on reports and chats (G7), the account page and "My reports & chats" (G9), and the web pages (G6).
+
+## Switching accounts on
+
+Accounts are OFF by default: nothing needs an account and the app works exactly as before. To switch them on, add
+`ACCOUNTS_REQUIRED=true` to `.env` and restart the API. Then `/app` sends signed-out visitors to Sign in, and every
+person sees only their own reports and chats. The landing page stays public. The old Streamlit screen does not sign in,
+so it only works with accounts off.
+
+Web pages: `/signup`, `/signin`, `/verify`, `/forgot-password`, `/reset-password`, `/account`, `/library`.
 
 ## Decisions
 
@@ -12,7 +21,8 @@ built; owners on reports and chats (G7), the account page (G9) and the web pages
 | How does the browser stay signed in? | An `rp_session` cookie: HttpOnly (page scripts cannot read it), SameSite=Lax, Secure on https (`COOKIE_SECURE`). The database keeps only a SHA-256 fingerprint of the token. Without "remember me" the cookie ends when the browser closes (at most 24 h on the server); with it, 30 days. |
 | Which email service? | None needed locally: with `SMTP_HOST` empty, every account email is saved as a `.eml` file in `MAIL_OUTBOX` (default `data/outbox`, git-ignored), the test mailbox. For real emails set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` and `MAIL_FROM` in `.env` (any SMTP service, for example a Gmail app password, Brevo or Resend). |
 | How are reports tied to users? (G7, next) | Every research run, chat session and report in the chatbot's knowledge base gets an `owner` (the user id). Lists show only your own; another user's id answers 404. Reports made before accounts go to the first account created. |
-| Can accounts be switched off? | Yes (G6): until the web pages exist, nothing requires an account and the app works exactly as before. |
+| Can accounts be switched off? | Yes (G6): `ACCOUNTS_REQUIRED=false` (the default) and nothing requires an account; the app works exactly as before. |
+| What does deleting an account remove? (G9) | The account, its sign-ins and links, every research run it started (record, checkpoint, events), those reports in the chatbot's knowledge base, and its chats. Items made before accounts existed are not deleted with the first account: it never created them. |
 
 ## The flows
 

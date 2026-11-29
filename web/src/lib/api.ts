@@ -236,3 +236,73 @@ export function followEvents(runId: string, onEvent: (event: RunEvent) => void):
   EVENT_TYPES.forEach((type) => source.addEventListener(type, handle(type) as EventListener));
   return () => source.close();
 }
+
+/* ---------------------------------------------------------------- accounts (docs/ACCOUNTS.md) */
+
+export type User = { id: string; email: string; name: string; created_at: string; verified: boolean };
+export type LibraryChat = { id: string; title: string; updated_at: string; message_count: number; report_id: string | null };
+export type LibraryReport = {
+  run_id: string;
+  topic: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+  in_chat: boolean;
+  chats: LibraryChat[];
+};
+export type Library = { reports: LibraryReport[]; other_chats: LibraryChat[] };
+
+/** Whether reports and chats need an account (ACCOUNTS_REQUIRED on the API). Off: the app works without signing in. */
+export async function accountsRequired(): Promise<boolean> {
+  try {
+    return Boolean((await request("GET", "/auth/config")).accounts_required);
+  } catch {
+    return false;
+  }
+}
+
+/** The signed-in user, or null. */
+export async function currentUser(): Promise<User | null> {
+  try {
+    return (await request("GET", "/auth/me")).user as User;
+  } catch (error) {
+    if (error instanceof ApiError && error.code === "E_UNAUTHORIZED") return null;
+    throw error;
+  }
+}
+
+export const signUp = (name: string, email: string, password: string): Promise<{ message: string }> =>
+  request("POST", "/auth/signup", { name, email, password });
+export const verifyEmail = async (token: string): Promise<User> => (await request("POST", "/auth/verify", { token })).user;
+export const resendVerification = (email: string) => request("POST", "/auth/resend-verification", { email });
+export const signIn = async (email: string, password: string, remember: boolean): Promise<User> =>
+  (await request("POST", "/auth/signin", { email, password, remember })).user;
+export const signOut = () => request("POST", "/auth/signout");
+export const signOutEverywhere = () => request("POST", "/auth/signout-all");
+export const forgotPassword = (email: string) => request("POST", "/auth/forgot-password", { email });
+export const resetPassword = async (token: string, password: string): Promise<User> =>
+  (await request("POST", "/auth/reset-password", { token, password })).user;
+export const renameMe = async (name: string): Promise<User> => (await request("PATCH", "/auth/me", { name })).user;
+export const changePassword = (currentPassword: string, newPassword: string) =>
+  request("POST", "/auth/change-password", { current_password: currentPassword, new_password: newPassword });
+export const deleteAccount = (password: string) => request("DELETE", "/account", { password });
+export const getLibrary = (): Promise<Library> => request("GET", "/account/library");
+
+/** An earlier chat with its messages (to carry on from the library). */
+export async function getChat(sessionId: string): Promise<{ id: string; report_id: string | null; messages: ChatMessageData[] }> {
+  const session = await request("GET", `/sessions/${sessionId}`);
+  return {
+    id: String(session.id),
+    report_id: session.report_id ?? null,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    messages: (session.messages ?? []).map((m: any) => ({
+      role: m.role === "user" ? "user" : "assistant",
+      content: String(m.content ?? ""),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      sources: (m.sources ?? []).map((s: any) => ({ number: s.number ?? null, section: s.section ?? "", urls: s.urls ?? [] })),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      citations: (m.citations ?? []).map((c: any) => ({ number: c.number, title: c.title ?? "", url: c.url ?? "" })),
+    })),
+  };
+}
+export type ChatMessageData = { role: "user" | "assistant"; content: string; sources: ChatSource[]; citations: ChatCitation[] };

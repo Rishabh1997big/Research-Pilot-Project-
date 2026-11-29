@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AccountMenu } from "@/components/account/AccountKit";
 import LiveDesk from "@/components/app/LiveDesk";
 import {
   ApiError,
@@ -12,6 +13,7 @@ import {
   approveOutline,
   ask,
   cancelResearch,
+  getChat,
   getProgress,
   getReport,
   openChat,
@@ -49,6 +51,7 @@ export default function ResearchApp() {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [report, setReport] = useState<Report | null>(null);
+  const [chatId, setChatId] = useState<string | null>(null); // an earlier chat to carry on (/app?run=...&chat=...)
   const [pollRound, setPollRound] = useState(0); // bumped to restart polling (after Resume)
 
   const begin = useCallback(async (text: string) => {
@@ -103,6 +106,7 @@ export default function ResearchApp() {
         setRunId(finished as string);
         setTopic(opened.title);
         setReport(opened);
+        setChatId(params.get("chat"));
         setStage("report");
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
@@ -157,6 +161,7 @@ export default function ResearchApp() {
 
   const restart = () => {
     window.history.replaceState(null, "", "/app");
+    setChatId(null);
     setStage("topic");
     setRunId("");
     setSections([]);
@@ -208,6 +213,7 @@ export default function ResearchApp() {
             );
           })}
         </ol>
+        <AccountMenu />
       </header>
 
       <main className="px-6 pb-24 md:px-12">
@@ -242,7 +248,7 @@ export default function ResearchApp() {
             onRestart={restart}
           />
         )}
-        {stage === "report" && report && <ReportStep report={report} runId={runId} onRestart={restart} />}
+        {stage === "report" && report && <ReportStep report={report} runId={runId} chatId={chatId} onRestart={restart} />}
       </main>
     </div>
   );
@@ -551,7 +557,17 @@ function cited(text: string, linkColor = "text-ember-text") {
   });
 }
 
-function ReportStep({ report, runId, onRestart }: { report: Report; runId: string; onRestart: () => void }) {
+function ReportStep({
+  report,
+  runId,
+  chatId,
+  onRestart,
+}: {
+  report: Report;
+  runId: string;
+  chatId: string | null;
+  onRestart: () => void;
+}) {
   return (
     <section className="grid gap-16 pt-[8vh] lg:grid-cols-12" aria-labelledby="report-title">
       <article className="lg:col-span-7">
@@ -593,14 +609,14 @@ function ReportStep({ report, runId, onRestart }: { report: Report; runId: strin
       </article>
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-8">
-          <Chat report={report} runId={runId} />
+          <Chat report={report} runId={runId} chatId={chatId} />
         </div>
       </div>
     </section>
   );
 }
 
-function Chat({ report, runId }: { report: Report; runId: string }) {
+function Chat({ report, runId, chatId }: { report: Report; runId: string; chatId: string | null }) {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [text, setText] = useState("");
@@ -610,13 +626,29 @@ function Chat({ report, runId }: { report: Report; runId: string }) {
 
   useEffect(() => {
     let alive = true;
-    openChat(runId, report)
-      .then((id) => alive && setSessionId(id))
+    // an earlier chat from "My reports & chats" carries on with its messages; otherwise (or if it cannot be opened)
+    // a new chat starts, as before
+    const earlier = chatId
+      ? getChat(chatId)
+          .then((chat) => (chat.report_id === report.report_id ? chat : null))
+          .catch(() => null)
+      : Promise.resolve(null);
+    earlier
+      .then(async (chat) => {
+        if (!alive) return;
+        if (chat) {
+          setMessages(chat.messages);
+          setSessionId(chat.id);
+          return;
+        }
+        const id = await openChat(runId, report);
+        if (alive) setSessionId(id);
+      })
       .catch((e) => alive && setError(e instanceof Error ? e.message : String(e)));
     return () => {
       alive = false;
     };
-  }, [runId, report]);
+  }, [runId, report, chatId]);
 
   useEffect(() => {
     // braces on purpose: an effect must return nothing or a clean-up function, and newer browsers make

@@ -117,6 +117,14 @@ class RunStore:
             row = self._db.execute("SELECT * FROM runs WHERE idempotency_key = ?", (key,)).fetchone()
         return dict(row) if row else None
 
+    def delete(self, run_id: str) -> bool:
+        """Remove the run and its events (an account deleting its data, G9). True when the run existed."""
+        with self._lock:
+            removed = self._db.execute("DELETE FROM runs WHERE run_id = ?", (run_id,)).rowcount
+            self._db.execute("DELETE FROM events WHERE run_id = ?", (run_id,))
+            self._db.commit()
+        return bool(removed)
+
     def all(self) -> list[dict]:
         with self._lock:
             return [dict(r) for r in self._db.execute("SELECT * FROM runs ORDER BY created_at DESC, rowid DESC")]
@@ -341,6 +349,22 @@ class ResearchRunner:
              "preview": latest[sid]["preview"]}
             for sid in titles if sid in latest
         ]  # fmt: skip
+
+    def delete(self, run_id: str) -> bool:
+        """Delete a run for good (an account deleting its data, G9): a working run is cancelled first, then its
+        checkpoint, record and events are removed. True when the run existed. Nothing else calls this."""
+        run = self.store.get(run_id)
+        if run is None:
+            return False
+        if run["status"] in WORKING:
+            try:
+                self.cancel(run_id)
+            except Exception:  # already finishing: deleting below is still right
+                logger.info("Run %s could not be cancelled before deletion", run_id)
+        checkpointer = getattr(self.graph, "checkpointer", None)
+        if checkpointer is not None and hasattr(checkpointer, "delete_thread"):
+            checkpointer.delete_thread(run_id)
+        return self.store.delete(run_id)
 
     def list(self) -> list[dict]:
         return [

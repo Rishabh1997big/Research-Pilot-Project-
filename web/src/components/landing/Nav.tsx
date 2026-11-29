@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NavAccount from "@/components/landing/NavAccount";
 
 /** Fixed top bar. mix-blend-difference keeps it readable over paper and ink scenes alike. */
 export default function Nav() {
@@ -18,6 +19,9 @@ export default function Nav() {
             <a href="#reports" className="link-line">
               Reports
             </a>
+          </li>
+          <li className="hidden sm:block">
+            <NavAccount />
           </li>
           <li>
             <Link href="/app" className="link-line">

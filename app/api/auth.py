@@ -9,6 +9,9 @@
     POST /api/auth/forgot-password      {email}                     202 (always the same reply)
     POST /api/auth/reset-password       {token, password}           200 {user} + cookie; signs out everywhere first (G5)
     GET  /api/auth/me                                               200 {user} | 401 E_UNAUTHORIZED
+    PATCH /api/auth/me                  {name}                      200 {user} (G9)
+    POST /api/auth/change-password      {current_password, new_password}  200 {user}; other browsers signed out (G9)
+    GET  /api/auth/config                                           {"accounts_required": bool} (public)
 
 Security (G8):
 - the same reply whether an email has an account or not: sign up, forgot password and resend always say "check your
@@ -52,6 +55,7 @@ E_NOT_VERIFIED = "E_NOT_VERIFIED"
 E_LINK_INVALID = "E_LINK_INVALID"
 E_WEAK_PASSWORD = "E_WEAK_PASSWORD"
 E_OTHER_SITE = "E_OTHER_SITE"
+E_WRONG_PASSWORD = "E_WRONG_PASSWORD"
 MESSAGES = {
     E_WRONG_SIGN_IN: "The email or password is not right.",
     E_TOO_MANY_ATTEMPTS: "Too many wrong passwords. Please wait a minute and try again.",
@@ -59,6 +63,7 @@ MESSAGES = {
     E_NOT_VERIFIED: "Please confirm your email first: open the link we sent you, or ask for a new one.",
     E_LINK_INVALID: "This link is not valid any more (it was used or has expired). Please ask for a new one.",
     E_OTHER_SITE: "This request came from another website and was blocked.",
+    E_WRONG_PASSWORD: "Your current password is not right.",
 }
 CHECK_EMAIL = "Check your email: if this address can be used, we have sent it a link to continue."
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -102,6 +107,22 @@ class Token(BaseModel):
 
 class NewPassword(Token):
     password: str = Field(max_length=passwords.MAX_LENGTH)
+
+
+class Rename(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+
+    @field_validator("name")
+    @classmethod
+    def _name(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("enter your name")
+        return value
+
+
+class ChangePassword(BaseModel):
+    current_password: str = Field(max_length=passwords.MAX_LENGTH)
+    new_password: str = Field(max_length=passwords.MAX_LENGTH)
 
 
 # ---- limits ----
@@ -322,6 +343,48 @@ def sign_out_everywhere(
 
 @router.get("/me")
 def me(user: Annotated[User, Depends(require_user)]) -> dict:
+    return {"user": user.public()}
+
+
+@router.get("/config")
+def config() -> dict:
+    """Public: whether reports and chats need an account (the web app shows sign-in only then)."""
+    return {"accounts_required": bool(settings.accounts_required)}
+
+
+# ---- account page (G9) ----
+
+
+@router.patch("/me")
+def rename(body: Rename, request: Request, accounts: Accounts, user: Annotated[User, Depends(require_user)]) -> dict:
+    accounts.set_name(user.id, body.name)
+    _log(accounts, "name_changed", user.id, request)
+    renamed = accounts.user(user.id)
+    assert renamed is not None
+    return {"user": renamed.public()}
+
+
+@router.post("/change-password")
+def change_password(
+    body: ChangePassword,
+    request: Request,
+    response: Response,
+    accounts: Accounts,
+    user: Annotated[User, Depends(require_user)],
+    failed: Annotated[FailedSignIns, Depends(get_failed_sign_ins)],
+) -> dict:
+    wait = failed.paused_for(user.email)
+    if wait > 0:
+        raise _error(429, E_TOO_MANY_ATTEMPTS, headers={"Retry-After": str(int(wait) + 1)})
+    if not accounts.check_password(user.id, body.current_password):
+        failed.failed(user.email)
+        _log(accounts, "password_change_failed", user.id, request)
+        raise _error(401, E_WRONG_PASSWORD)
+    _check_password(body.new_password, user.email)
+    accounts.set_password(user.id, body.new_password)
+    ended = accounts.end_all_sessions(user.id)  # every other browser must sign in with the new password
+    _start_session(response, accounts, user, remember=False)
+    _log(accounts, "password_changed", user.id, request, f"{ended} sign-ins ended")
     return {"user": user.public()}
 
 
