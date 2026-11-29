@@ -16,6 +16,7 @@ inside its fallback wrapper. Keys are "provider/model", because quotas are count
 from __future__ import annotations
 
 import logging
+import re
 import threading
 import time
 from collections.abc import Callable
@@ -46,6 +47,33 @@ def is_provider_error(exc: BaseException) -> bool:
         if isinstance(err, (ConnectionError, TimeoutError)):
             return True
     return False
+
+
+RETRY_HINT = re.compile(r"(?:try again|retry) in\s*(?:(\d+)m)?\s*(\d+(?:\.\d+)?)\s*(ms|s)\b", re.I)
+
+
+def suggested_wait(exc: BaseException, default: float, low: float = 2.0, high: float = 20.0) -> float:
+    """The seconds a provider asked us to wait in `exc` (its cause chain): a Retry-After header, or text such as
+    "Please try again in 6.5s" (Groq) or "Please retry in 41.6s" (Gemini). Kept between `low` and `high`; `default`
+    when the error says nothing."""
+    err: BaseException | None = exc
+    for _ in range(4):
+        if err is None:
+            break
+        headers = getattr(getattr(err, "response", None), "headers", None)
+        try:
+            header = headers.get("retry-after") if headers is not None else None
+            if header is not None:
+                return min(max(float(header), low), high)
+        except (TypeError, ValueError, AttributeError):
+            pass
+        match = RETRY_HINT.search(str(err))
+        if match:
+            minutes, amount, unit = match.groups()
+            seconds = float(amount) / (1000 if unit.lower() == "ms" else 1) + 60 * int(minutes or 0)
+            return min(max(seconds, low), high)
+        err = err.__cause__ or err.__context__
+    return default
 
 
 def is_daily_quota(exc: BaseException) -> bool:

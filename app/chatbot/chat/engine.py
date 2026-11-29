@@ -186,7 +186,8 @@ def _with_fallback(llm: BaseChatModel, fallback_llm: BaseChatModel | None, tools
         return primary
     backup = fallback_llm.bind_tools(tools) if tools else fallback_llm
     # the provider layer's wrapper: same fallback, plus it skips the primary while it keeps failing (app.llm.health)
-    return with_fallback(primary, backup, "chat", "fallback", health_key=model_key(llm), notice=_FallbackNotice())
+    return with_fallback(primary, backup, "chat", "fallback", health_key=model_key(llm), notice=_FallbackNotice(),
+                         fallback_key=model_key(fallback_llm))  # fmt: skip
 
 
 class _FallbackNotice(BaseCallbackHandler):

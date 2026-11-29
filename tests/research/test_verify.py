@@ -329,7 +329,8 @@ def test_a_busy_verifier_is_asked_once_more_and_the_claims_get_checked(make_deps
 
     update = verify_node(make_state({"s1": raw}, PASSAGES, run_id), deps_for(make_deps_for, llm))
 
-    assert calls[0] == 2 and VERIFY_RETRY_WAIT_S in clock.slept
+    assert calls[0] == 2 and 5.0 in clock.slept, "waits the 5 s the service asked for"
+    assert VERIFY_RETRY_WAIT_S not in clock.slept
     assert {c["verdict"] for c in update["sections"]["s1"]["claim_checks"]} == {"yes"}
     assert update["verification"]["supported"] == 2
     assert validate_report_json(update["report"]) == []

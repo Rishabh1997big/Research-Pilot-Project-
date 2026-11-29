@@ -257,3 +257,51 @@ def test_with_no_outline_the_other_sections_are_none(make_deps_for):
     llm = FakeLLM(replies=[GOOD])
     write_section(STATE, section(), ITEM, make_deps_for(llm))
     assert "do not repeat their facts here): none" in llm.prompt_texts()[0]
+
+
+def test_a_passage_id_is_read_as_its_source_the_way_groq_cites():
+    """Groq's gpt-oss models put the passage id ("P2") where the source id ("S2") belongs (real runs, Nov 2026)."""
+    from app.agents.research.nodes.writer import validate_output
+    from app.agents.research.schemas import WriterOutput
+
+    output = WriterOutput.model_validate(written(
+        [sentence("Sales reached 412,000 units in 2025.", "P1"),
+         sentence("Zephyr Mobility sold 96,000 units.", "P2", "P1"),
+         sentence("A subsidy of 12,000 testmarks runs until March 2027.", "p3")],
+    ))  # fmt: skip
+
+    paragraphs, stats = validate_output(output, section())
+
+    assert paragraphs == [[
+        "Sales reached 412,000 units in 2025 [S1].",
+        "Zephyr Mobility sold 96,000 units [S1][S2].",
+        "A subsidy of 12,000 testmarks runs until March 2027 [S4].",
+    ]]  # fmt: skip
+    assert stats.claims == 3 and stats.dropped_total == 0
+
+
+def test_bracketed_and_lower_case_source_ids_are_accepted():
+    from app.agents.research.nodes.writer import validate_output
+    from app.agents.research.schemas import WriterOutput
+
+    output = WriterOutput.model_validate(written([sentence("Sales reached 412,000 units in 2025.", "[S1]", " s2 ")]))
+
+    paragraphs, _ = validate_output(output, section())
+
+    assert paragraphs == [["Sales reached 412,000 units in 2025 [S1][S2]."]]
+
+
+def test_unknown_passage_ids_and_wrong_numbers_are_still_dropped():
+    from app.agents.research.nodes.writer import validate_output
+    from app.agents.research.schemas import WriterOutput
+
+    output = WriterOutput.model_validate(written(
+        [sentence("Voltra sold 50,000 units.", "P9"),  # no such passage in this section
+         sentence("Sales reached 999,000 units in 2025.", "P1"),  # the passage's source does not have this number
+         sentence("Zephyr Mobility sold 96,000 units.", "P2")],
+    ))  # fmt: skip
+
+    paragraphs, stats = validate_output(output, section())
+
+    assert paragraphs == [["Zephyr Mobility sold 96,000 units [S2]."]]
+    assert stats.dropped == {"no_source": 1, "number_mismatch": 1}

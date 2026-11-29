@@ -63,6 +63,7 @@ from app.agents.research.nodes.writer import write_section
 from app.agents.research.prompts import FAILED_TEXT, FIXED_TEXTS, SKIPPED_TEXT
 from app.agents.research.schemas import SectionState
 from app.agents.research.state import PASS_WARNINGS_RESET, ResearchState, add_numbers, text_hash
+from app.llm.health import suggested_wait
 from app.llm.usage import track_usage
 from app.tools.search import SearchProvider
 
@@ -291,12 +292,13 @@ def _write_with_one_retry(payload: dict, section: Any, item: Any, deps: Deps, bu
     when the run is out of time; a second failure is raised as before."""
     try:
         return write_section(payload, section, item, deps)
-    except LLMUnavailable:
+    except LLMUnavailable as exc:
         if budget.exhausted():
             raise
+        wait = suggested_wait(exc, default=WRITE_RETRY_WAIT_S)  # the seconds the provider asked for, 2 to 20
         logger.warning("No AI service could write section %s; trying once more in %.0f s", section.section_id,
-                       WRITE_RETRY_WAIT_S)  # fmt: skip
-        deps.clock.sleep(WRITE_RETRY_WAIT_S)
+                       wait)  # fmt: skip
+        deps.clock.sleep(wait)
         if budget.exhausted():
             raise
     return write_section(payload, section, item, deps)

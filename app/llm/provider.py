@@ -30,6 +30,7 @@ from pydantic import BaseModel
 
 from app.config import Settings, settings
 from app.llm.health import HEALTH
+from app.llm.pacing import PACER, estimate_tokens
 
 logger = logging.getLogger(__name__)
 
@@ -92,8 +93,9 @@ def get_llm(temperature: float = 0.0, cfg: Settings = settings) -> Runnable:
         return get_chat_model(primary, temperature, cfg)
     model = primary_with_spare(primary, temperature, cfg)
     return with_fallback(
-        model, get_chat_model(fallback, temperature, cfg), primary, fallback, health_key=model_key_for(primary, cfg)
-    )
+        model, get_chat_model(fallback, temperature, cfg), primary, fallback,
+        health_key=model_key_for(primary, cfg), fallback_key=model_key_for(fallback, cfg),
+    )  # fmt: skip
 
 
 def get_structured_llm(schema: type[BaseModel], temperature: float = 0.0, cfg: Settings = settings) -> Runnable:
@@ -107,7 +109,10 @@ def get_structured_llm(schema: type[BaseModel], temperature: float = 0.0, cfg: S
         return _structured(get_chat_model(primary, temperature, cfg), primary, schema)
     structured = _structured(primary_with_spare(primary, temperature, cfg), primary, schema)
     backup = _structured(get_chat_model(fallback, temperature, cfg), fallback, schema)
-    return with_fallback(structured, backup, primary, fallback, health_key=model_key_for(primary, cfg))
+    return with_fallback(
+        structured, backup, primary, fallback,
+        health_key=model_key_for(primary, cfg), fallback_key=model_key_for(fallback, cfg),
+    )  # fmt: skip
 
 
 def primary_with_spare(provider: Provider, temperature: float = 0.0, cfg: Settings = settings) -> BaseChatModel:
@@ -122,33 +127,77 @@ def with_fallback(
     fallback: str,
     health_key: str | None = None,
     notice: BaseCallbackHandler | None = None,
+    fallback_key: str = "",
 ) -> Runnable:
     """`primary_runnable` with `fallback_runnable` behind it, logging a warning whenever the fallback is needed.
 
     The primary's errors and successes are recorded under `health_key` ("provider/model"; `primary` when not given),
     and while app.llm.health says that model is down, calls go straight to the fallback. `notice` replaces the
-    default warning (the chat logs its own wording)."""
+    default warning (the chat logs its own wording). With per-minute limits set for either model (app.llm.pacing;
+    `fallback_key` names the spare's model), calls are paced to stay under them."""
     key = health_key or primary
     callbacks = [notice or _FallbackNotice(primary, fallback), _HealthRecorder(key)]
     return SkipFailingPrimary(
-        runnable=primary_runnable.with_config(callbacks=callbacks), fallbacks=[fallback_runnable], health_key=key
+        runnable=primary_runnable.with_config(callbacks=callbacks),
+        fallbacks=[fallback_runnable],
+        health_key=key,
+        fallback_key=fallback_key,
     )
 
 
 class SkipFailingPrimary(RunnableWithFallbacks):
-    """RunnableWithFallbacks that calls the fallback directly while the primary's model is marked down."""
+    """RunnableWithFallbacks that calls the fallback directly while the primary's model is marked down, and, when
+    per-minute limits are set for either model, keeps the calls under them (app.llm.pacing)."""
 
     health_key: str = ""
+    fallback_key: str = ""
 
     def invoke(self, input: Any, config: RunnableConfig | None = None, **kwargs: Any) -> Any:
-        if self.fallbacks and HEALTH.is_down(self.health_key):
+        if not self.fallbacks:
+            return super().invoke(input, config, **kwargs)
+        if not self._paced():  # no limits set: exactly as before
+            if HEALTH.is_down(self.health_key):
+                return self.fallbacks[0].invoke(input, config, **kwargs)
+            return super().invoke(input, config, **kwargs)
+        tokens = estimate_tokens(input)
+        first_error: Exception | None = None
+        if not HEALTH.is_down(self.health_key) and PACER.try_take(self.health_key, tokens):
+            try:
+                return self.runnable.invoke(input, config, **kwargs)
+            except self.exceptions_to_handle as exc:  # type: ignore[misc]
+                first_error = exc
+        PACER.take(self.fallback_key, tokens)
+        try:
             return self.fallbacks[0].invoke(input, config, **kwargs)
-        return super().invoke(input, config, **kwargs)
+        except self.exceptions_to_handle:  # type: ignore[misc]
+            if first_error is not None:
+                raise first_error from None  # like RunnableWithFallbacks: the primary's error when both failed
+            raise
 
     async def ainvoke(self, input: Any, config: RunnableConfig | None = None, **kwargs: Any) -> Any:
-        if self.fallbacks and HEALTH.is_down(self.health_key):
+        if not self.fallbacks:
+            return await super().ainvoke(input, config, **kwargs)
+        if not self._paced():
+            if HEALTH.is_down(self.health_key):
+                return await self.fallbacks[0].ainvoke(input, config, **kwargs)
+            return await super().ainvoke(input, config, **kwargs)
+        tokens = estimate_tokens(input)
+        first_error: Exception | None = None
+        if not HEALTH.is_down(self.health_key) and PACER.try_take(self.health_key, tokens):
+            try:
+                return await self.runnable.ainvoke(input, config, **kwargs)
+            except self.exceptions_to_handle as exc:  # type: ignore[misc]
+                first_error = exc
+        await PACER.atake(self.fallback_key, tokens)
+        try:
             return await self.fallbacks[0].ainvoke(input, config, **kwargs)
-        return await super().ainvoke(input, config, **kwargs)
+        except self.exceptions_to_handle:  # type: ignore[misc]
+            if first_error is not None:
+                raise first_error from None
+            raise
+
+    def _paced(self) -> bool:
+        return PACER.active(self.health_key) or PACER.active(self.fallback_key)
 
 
 class _HealthRecorder(BaseCallbackHandler):

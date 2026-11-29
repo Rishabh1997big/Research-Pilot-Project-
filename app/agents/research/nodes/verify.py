@@ -46,6 +46,7 @@ from app.agents.research.text import (
     strip_markers,
     with_markers,
 )
+from app.llm.health import suggested_wait
 from app.tools.passages import bm25_scores, terms
 from app.tools.urlcheck import check_urls
 
@@ -317,11 +318,13 @@ def _ask(
         try:
             result = deps.llm.structured_call("verifier", VerifyOutput, [HumanMessage(prompt)], budget=budget)
             break
-        except LLMUnavailable:
-            # no AI service answered (the spare was tried too), most often a per-minute limit: wait and ask once more
+        except LLMUnavailable as exc:
+            # no AI service answered (the spare was tried too), most often a per-minute limit: wait the seconds the
+            # provider asked for (2 to 20; VERIFY_RETRY_WAIT_S when it did not say) and ask once more
             if attempt == 0 and not budget.exhausted():
-                logger.warning("No AI service could check claims; trying once more in %.0f s", VERIFY_RETRY_WAIT_S)
-                deps.clock.sleep(VERIFY_RETRY_WAIT_S)
+                wait = suggested_wait(exc, default=VERIFY_RETRY_WAIT_S)
+                logger.warning("No AI service could check claims; trying once more in %.0f s", wait)
+                deps.clock.sleep(wait)
                 if not budget.exhausted():
                     continue
             logger.warning("Verifier call failed; claims stay unchecked")

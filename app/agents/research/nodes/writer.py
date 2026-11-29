@@ -136,6 +136,9 @@ def format_passages(section: SectionState) -> str:
 def validate_output(output: WriterOutput, section: SectionState) -> tuple[list[list[str]], WriteStats]:
     """Paragraphs of finished sentences (with markers) and what was dropped."""
     allowed = {p.source_id for p in section.passages}
+    # Groq's gpt-oss models often cite the passage ("P8") instead of its source ("S3"): every sentence then had no
+    # source and the whole section was removed. A passage id of THIS section names exactly one fetched source.
+    source_of_passage = {p.passage_id.upper(): p.source_id for p in section.passages}
     numbers_by_source: dict[str, set[str]] = {}
     words_by_passage: list[list[str]] = []
     for passage in section.passages:
@@ -149,7 +152,8 @@ def validate_output(output: WriterOutput, section: SectionState) -> tuple[list[l
         kept: list[str] = []
         for sentence in paragraph:
             stats.total += 1
-            finished = _check_sentence(sentence, allowed, numbers_by_source, words_by_passage, seen, stats)
+            ids = cited_source_ids(sentence.source_ids, allowed, source_of_passage)
+            finished = _check_sentence(sentence, ids, numbers_by_source, words_by_passage, seen, stats)
             if finished:
                 kept.append(finished)
         if kept:
@@ -157,9 +161,22 @@ def validate_output(output: WriterOutput, section: SectionState) -> tuple[list[l
     return paragraphs, stats
 
 
+def cited_source_ids(raw: list[str], allowed: set[str], source_of_passage: dict[str, str]) -> list[str]:
+    """The section's source ids a sentence cites, sorted. "S3", "s3" and "[S3]" mean S3; a passage id of this section
+    ("P8") means that passage's source. Anything else (an unknown id) is ignored, as before."""
+    ids: set[str] = set()
+    for value in raw:
+        key = value.strip().strip("[]").strip().upper()
+        if key in allowed:
+            ids.add(key)
+        elif key in source_of_passage:
+            ids.add(source_of_passage[key])
+    return sorted(ids, key=lambda s: int(s[1:]))
+
+
 def _check_sentence(
     sentence: SentenceOut,
-    allowed: set[str],
+    ids: list[str],
     numbers_by_source: dict[str, set[str]],
     words_by_passage: list[list[str]],
     seen: set[str],
@@ -170,7 +187,6 @@ def _check_sentence(
     if not text:
         stats.drop("empty")
         return None
-    ids = sorted({s.strip() for s in sentence.source_ids if s.strip() in allowed}, key=lambda s: int(s[1:]))
     numbers = numbers_in(text)
     if sentence.is_claim or numbers:
         if not ids:

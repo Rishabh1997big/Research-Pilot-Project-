@@ -35,6 +35,12 @@ class Settings(BaseSettings):
     # The model for chat answers as "provider/model" (e.g. "groq/openai/gpt-oss-20b"); "" = LLM_PROVIDER's model.
     # The other provider stays the automatic spare. Lets reports and chat use separate free allowances.
     chat_llm: str = ""
+    # Per-minute limits for pacing AI calls (app/llm/pacing.py; 0 = not paced). Groq's free tier: 8,000 tokens a minute
+    # for openai/gpt-oss-120b (from its response headers), so 7,000 leaves room for estimates. Gemini sends no limits.
+    groq_rpm: int = 30
+    groq_tpm: int = 7000
+    gemini_rpm: int = 0
+    gemini_tpm: int = 0
 
     # Search
     search_provider: Literal["ddgs", "tavily"] = "ddgs"

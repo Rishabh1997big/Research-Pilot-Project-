@@ -24,7 +24,13 @@ import pytest  # noqa: E402 (after the environment set-up above)
 def _fresh_provider_health():
     """Every test starts with no remembered AI failures (app.llm.health is shared by the whole process)."""
     from app.llm.health import HEALTH
+    from app.llm.pacing import PACER
 
     HEALTH.reset()
+    PACER.reset()
+    real_limits = PACER._limits
+    PACER._limits = lambda key: (0, 0)  # no pacing (and no waiting) unless a test sets its own limits
     yield
+    PACER._limits = real_limits
     HEALTH.reset()
+    PACER.reset()

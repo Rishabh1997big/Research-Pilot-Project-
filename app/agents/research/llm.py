@@ -78,8 +78,9 @@ def get_llm(role: str = "default", config: ResearchConfig | None = None) -> Runn
         name, cfg=role_cfg, max_retries=provider.SPARE_RETRIES, timeout=provider.SPARE_TIMEOUT_SECONDS
     )
     return provider.with_fallback(
-        primary, provider.get_chat_model(spare, cfg=settings), name, spare, health_key=f"{name}/{model}"
-    )
+        primary, provider.get_chat_model(spare, cfg=settings), name, spare,
+        health_key=f"{name}/{model}", fallback_key=provider.model_key_for(spare, settings),
+    )  # fmt: skip
 
 
 def get_structured_llm(role: str, schema: type[BaseModel], config: ResearchConfig | None = None) -> Runnable:
@@ -99,8 +100,9 @@ def get_structured_llm(role: str, schema: type[BaseModel], config: ResearchConfi
     )
     backup = provider.structured_output(provider.get_chat_model(spare, cfg=settings), spare, schema)
     return provider.with_fallback(
-        provider.structured_output(chat, name, schema), backup, name, spare, health_key=f"{name}/{model}"
-    )
+        provider.structured_output(chat, name, schema), backup, name, spare,
+        health_key=f"{name}/{model}", fallback_key=provider.model_key_for(spare, settings),
+    )  # fmt: skip
 
 
 class Throttle:

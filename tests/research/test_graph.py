@@ -212,3 +212,25 @@ def test_no_second_try_when_the_run_is_out_of_time(v1, run_id, clock):
     approve(graph, start_run(graph, v1, run_id))
 
     assert calls[0] == 1
+
+
+def test_the_section_retry_waits_the_seconds_the_provider_asked_for(v1, run_id, clock):
+    world = World()
+    calls = [0]
+    respond = world.respond
+
+    def busy_once(messages):
+        text = "\n".join(m.text for m in messages)
+        if "You write ONE section" in text and SECTION.search(text).group(1) == "Key players":
+            calls[0] += 1
+            if calls[0] == 1:
+                raise TimeoutError("Rate limit reached. Please try again in 3.5s.")
+        return respond(messages)
+
+    world.llm.responder = busy_once
+    graph = world.graph(v1, MemorySaver(), clock=clock)
+
+    result = approve(graph, start_run(graph, v1, run_id))
+
+    assert 3.5 in clock.slept and calls[0] == 2
+    assert all(s["status"] == "written" for s in result["report"]["sections"])
