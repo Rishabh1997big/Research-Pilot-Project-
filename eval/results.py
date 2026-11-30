@@ -19,18 +19,22 @@ Rules checked on every save and load:
 
 from __future__ import annotations
 
+import math
 import os
 import re
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field, StrictFloat, StrictInt, field_validator, model_validator
 
 from eval.config import RESULTS_DIR
 
-MetricValue = StrictInt | StrictFloat | None
+# NaN and infinity are refused: JSON has no such numbers, so a file holding them would save but never load again.
+# A metric that came out as NaN (RAGAS does this for rows it cannot score) goes through set_metric(), which stores a
+# null with the reason instead.
+MetricValue = StrictInt | Annotated[StrictFloat, Field(allow_inf_nan=False)] | None
 Metrics = dict[str, MetricValue]
 METRIC_GROUPS = ("report_metrics", "chatbot_metrics", "system_metrics")
 RUN_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
@@ -73,7 +77,11 @@ class TopicResult(BaseModel):
         return self
 
     def set_metric(self, group: str, name: str, value: int | float) -> None:
+        """Record a number; a NaN or infinite value becomes a null with the reason (fail soft)."""
         _check_group(group)
+        if isinstance(value, float) and not math.isfinite(value):
+            self.fail_metric(group, name, f"the metric came out as {value} (not a number)")
+            return
         getattr(self, group)[name] = value
 
     def fail_metric(self, group: str, name: str, reason: str) -> None:
@@ -125,9 +133,11 @@ def save_run(run: RunResult, results_dir: Path | str = RESULTS_DIR) -> Path:
     """Validate and write the run atomically: a temporary file in the same folder, then os.replace, so a crash or a
     full disk never leaves a half-written results file (the old one stays as it was)."""
     checked = RunResult.model_validate(run.model_dump())  # in-place changes (set_metric, appends) are checked here
+    text = checked.model_dump_json(indent=2)
+    RunResult.model_validate_json(text)  # the exact text must load back, or the old file stays as it was
     path = run_path(checked.run_name, results_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
-    write_atomic(path, checked.model_dump_json(indent=2))
+    write_atomic(path, text)
     return path
 
 
@@ -157,13 +167,21 @@ def load_or_new(
     prompt_versions: dict[str, str] | None = None,
     results_dir: Path | str = RESULTS_DIR,
 ) -> RunResult:
-    """The saved run to resume, or a new one. Resuming a run under another version tag is refused, so v1 and v2
-    results never mix in one file."""
+    """The saved run to resume, or a new one. Resuming is refused when the version tag, the models or the prompt
+    versions differ from the saved run (when given): the file would then mix scores from two setups under one set of
+    names. Use a new run name instead."""
     path = run_path(run_name, results_dir)
     if path.exists():
         run = load_run(run_name, results_dir)
         if run.version_tag != version_tag:
             raise ValueError(f"Run {run_name} was saved as {run.version_tag}, not {version_tag}; use another name")
+        for label, saved, given in (("models", run.models, models), ("prompt versions", run.prompt_versions,
+                                                                     prompt_versions)):
+            if given is not None and given != saved:
+                raise ValueError(
+                    f"Run {run_name} was saved with other {label} ({saved}), not {given}; "
+                    "its scores would carry the wrong names, so use another run name"
+                )
         return run
     return RunResult(
         run_name=run_name,

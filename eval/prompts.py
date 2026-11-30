@@ -24,11 +24,16 @@ INJECTION_GUARD = (
 DATA_OPEN = "<<<DATA"
 DATA_CLOSE = "DATA>>>"
 KIND = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
+# Any run of 3 or more brackets next to DATA (any case): one pass shortens every run to 2, so "DATA>>>>" cannot
+# turn back into "DATA>>>" (a plain replace of "DATA>>>" leaves exactly that), and no run disappears, so removing
+# brackets never joins two pieces of text into a new marker.
+OPEN_RUN = re.compile(r"<{3,}(?=data)", re.IGNORECASE)
+CLOSE_RUN = re.compile(r"(?<=data)>{3,}", re.IGNORECASE)
 
 
 def quote(value: object) -> str:
     """Put a value between the DATA markers; markers inside the value are defused so data cannot end the quote."""
-    text = str(value).replace(DATA_OPEN, "<<DATA").replace(DATA_CLOSE, "DATA>>")
+    text = CLOSE_RUN.sub(">>", OPEN_RUN.sub("<<", str(value)))
     return f"{DATA_OPEN}\n{text}\n{DATA_CLOSE}"
 
 
