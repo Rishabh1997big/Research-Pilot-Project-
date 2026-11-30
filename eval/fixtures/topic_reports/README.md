@@ -19,7 +19,7 @@ The evaluation only reads the app. These were found while writing the expected a
 agent's owner:
 
 1. **Internal ids leak into report text.** Several reports contain the writer's working labels in the sentences, for
-   example `(source_ids: ["P25","P26"])` (t01, t06, t09, t10, t11, t14), `【P8】` (t10), `"is_claim": true` (t06, t10)
+   example `(source_ids: ["P25","P26"])` (t01, t06, t09, t10, t11, t14, t28), `【P8】` (t10), `"is_claim": true` (t06, t10)
    and "according to S15" (t11). They are harmless for the `[n]` contract check but read badly and confuse the judge.
 2. **Stray brackets** such as `[ [3]` in t03's last section.
 3. **Failed sections** stay in some reports (for example t02 section 1, t29 section 4 on side effects), so a few

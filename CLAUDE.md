@@ -15,7 +15,8 @@ Read `README.md` for setup (and `docs/EASY_GUIDE.md` for the whole flow in plain
 | `app/kb/` | Deepanshu's first knowledge base (T09). Not used by chat; see `docs/INTEGRATION.md` Open 1 | `tests/test_kb_*.py` |
 | `app/export/` | Report downloads: PDF, Word, Markdown (`docs/DOWNLOADS.md`) | `tests/test_export.py` |
 | `app/api/main.py` | The one FastAPI app (research + chatbot routes) | `tests/integration/` |
-| `ui/`, `eval/`, `app/agents/analysis/` | Streamlit UI, evaluation, analysis agent (partly stubs) | |
+| `eval/` | Evaluation (E1 to E10): frozen test set, cached AI judge, report and chat metrics, v1/v2 runner (`docs/EVALUATION_REPORT.md`, `eval/runs_log.md`) | `tests/eval/`, `tests/test_eval_datasets.py` |
+| `ui/`, `app/agents/analysis/` | Streamlit UI, analysis agent (partly stubs) | |
 | `contracts/samples/` | Report exports from the research agent; every file is checked by `tests/test_contract_research_to_kb.py` | |
 | `docs/tasks/` | The three task lists (chatbot, research agent, analysis + evaluation) | |
 
