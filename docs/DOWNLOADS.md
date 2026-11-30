@@ -30,7 +30,10 @@ address. Word and PDF have page numbers.
 | `app/export/pdf.py` | H1 PDF, with fpdf2 and the bundled DejaVu Sans font (`app/export/fonts`, free licence included). A character the font lacks (for example Japanese) prints as "?" |
 | `tests/test_export.py` | Every sample report in every format, read back and checked; the route; owner-only |
 
-## H5: the analysis (waiting for the analysis agent)
+## H5: the analysis
 
-`export_report(report, fmt, analysis=[Section(...), ...])` already adds extra sections under an "Analysis" heading before
-the sources in all three formats. Once the analysis agent produces results, the route only needs to pass them in.
+When the report has a saved analysis that is still fresh (its `report_hash` matches the report's sections), every format
+adds an "Analysis" part before the sources: the overall sentiment (with a line per section), then takeaways,
+opportunities, risks and next steps, each with its `[n]` sources and the titles of the sections it comes from
+(`app/agents/analysis/export.py`). Without an analysis, or with a stale one, the files are exactly as before. A problem
+reading the analysis never stops a download; the analysis is then left out (logged).

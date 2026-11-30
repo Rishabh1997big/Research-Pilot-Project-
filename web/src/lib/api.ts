@@ -334,3 +334,54 @@ export async function getChat(sessionId: string): Promise<{ id: string; report_i
   };
 }
 export type ChatMessageData = { role: "user" | "assistant"; content: string; sources: ChatSource[]; citations: ChatCitation[] };
+
+/* ---- D9: the analysis of a report (format: docs/ANALYSIS.md) ---- */
+
+export type SentimentLabel = "positive" | "neutral" | "negative" | "mixed" | "insufficient";
+export type SectionSentiment = {
+  section_id: string;
+  label: SentimentLabel;
+  confidence: number;
+  justification: string;
+  evidence_source_ids: number[];
+};
+export type SourceSentiment = { source_id: number; label: SentimentLabel; justification: string; section_ids: string[] };
+export type RecommendationKind = "takeaway" | "opportunity" | "risk" | "next_step";
+export type Recommendation = { kind: RecommendationKind; text: string; section_ids: string[]; source_ids: number[] };
+export type Analysis = {
+  report_id: string;
+  report_version: number | null;
+  report_hash: string;
+  overall: SectionSentiment;
+  sections: SectionSentiment[];
+  sources: SourceSentiment[];
+  recommendations: Recommendation[];
+  warnings: string[];
+  model: string;
+  created_at: string;
+};
+export type AnalysisStatus = { status: "running" | "done" | "failed"; analysis: Analysis | null; stale: boolean; message: string };
+
+/** Starts an analysis of the report (it runs on the server, in the background). Makes sure the server has the report
+ * first, as openChat does. An analysis that is already running is fine: the caller just keeps checking. */
+export async function runAnalysis(reportId: string): Promise<void> {
+  const id = encodeURIComponent(reportId);
+  try {
+    await request("POST", `/analysis/${id}`);
+  } catch (error) {
+    if (error instanceof ApiError && error.code === "E_ANALYSIS_RUNNING") return;
+    if (!(error instanceof ApiError) || error.code !== "E_REPORT_NOT_FOUND") throw error;
+    await request("POST", `/research/${id}/kb`); // the report never reached the server's report store: send it now
+    await request("POST", `/analysis/${id}`);
+  }
+}
+
+/** The latest analysis and whether it is still running; null when the report has not been analysed yet. */
+export async function getAnalysis(reportId: string): Promise<AnalysisStatus | null> {
+  try {
+    return (await request("GET", `/analysis/${encodeURIComponent(reportId)}`)) as AnalysisStatus;
+  } catch (error) {
+    if (error instanceof ApiError && (error.code === "E_ANALYSIS_NOT_FOUND" || error.code === "E_REPORT_NOT_FOUND")) return null;
+    throw error;
+  }
+}

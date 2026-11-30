@@ -78,3 +78,62 @@ def source_judge(label_for: Callable[[int], str] | None = None) -> JudgeModel:
         return {"sources": [{"source_id": n, "label": pick(n), "justification": f"Source {n}."} for n in ids]}
 
     return JudgeModel(respond=respond)
+
+
+SECTION_IN_RECOMMENDATIONS = re.compile(r'^Section (\S+) "[^"\n]*" \(sentiment: [a-z ]+\): <<<(.*?)>>>', re.M | re.S)
+
+
+def full_judge(label_for: Callable[[str], str] | None = None) -> JudgeModel:
+    """Answers every analysis prompt (sections, sources, overall, recommendations) with valid, linked answers."""
+    sections = section_judge(label_for)
+    sources = source_judge()
+
+    def respond(prompt: str) -> Any:
+        if "SEVERAL sections" in prompt or "ONE section" in prompt:
+            return sections.respond(prompt)
+        if "how each source is used" in prompt:
+            return sources.respond(prompt)
+        if "overall label is already decided" in prompt:
+            return {"justification": "The sections mostly point the same way."}
+        if "into recommendations" in prompt:
+            items = []
+            for sid, text in SECTION_IN_RECOMMENDATIONS.findall(prompt):
+                ids = cited_source_ids(text)
+                if ids:
+                    items.append(
+                        {"kind": "takeaway", "text": f"Point from {sid}.", "section_ids": [sid], "source_ids": ids}
+                    )
+                items.append(
+                    {"kind": "next_step", "text": f"Check {sid} again.", "section_ids": [sid], "source_ids": []}
+                )
+            return {"recommendations": items}
+        return "{}"  # a retry note
+
+    return JudgeModel(respond=respond)
+
+
+GOOD_WORDS = ("rose", "grew", "gain", "improv", "stieg", "増", "kept")
+BAD_WORDS = ("fell", "declin", "loss", "worse", "returned", "sank", "減")
+
+
+def lexicon_judge() -> JudgeModel:
+    """Like full_judge, but each section's label follows its words: good and bad words -> mixed, only good -> positive,
+    only bad -> negative, neither -> neutral. Lets the flow's results depend on the report text."""
+    base = full_judge()
+
+    def label_of(text: str) -> str:
+        good = any(w in text.lower() for w in GOOD_WORDS)
+        bad = any(w in text.lower() for w in BAD_WORDS)
+        return {(True, True): "mixed", (True, False): "positive", (False, True): "negative"}.get((good, bad), "neutral")
+
+    def respond(prompt: str) -> Any:
+        if "ONE section" in prompt:
+            text = QUOTED.findall(prompt)[-1]
+            ids = cited_source_ids(text)
+            return judgement(label_of(text) if ids else "neutral", evidence=ids)
+        if "SEVERAL sections" in prompt:
+            pairs = zip(BATCH_SECTION.findall(prompt), QUOTED.findall(prompt), strict=True)
+            return {"sections": [judgement(label_of(t), evidence=cited_source_ids(t), section_id=s) for s, t in pairs]}
+        return base.respond(prompt)
+
+    return JudgeModel(respond=respond)
