@@ -1,0 +1,185 @@
+{
+  "report_id": "9ff1c6608ca4",
+  "title": "Research Report on Small Modular Nuclear Reactors",
+  "topic": "Small modular nuclear reactors",
+  "version": 1,
+  "status": "completed",
+  "updated_at": "2026-11-30T09:39:18+00:00",
+  "sections": [
+    {
+      "section_id": "s1",
+      "index": 1,
+      "title": "Introduction to Small Modular Reactor Technology",
+      "text": "Small modular reactors (SMRs) are an emergent class of nuclear reactors generally defined by a rated electrical power of 300 MWe or less [1][2][3]. The term refers to their physical size, electrical capacity, and a design philosophy centered on modularity, factory fabrication, and serial production [1][2]. Unlike traditional large-scale reactors that prioritize maximizing output from a single unit, SMRs utilize components manufactured in controlled factory environments and transported to the site for assembly [4]. This approach aims to achieve streamlined construction, shorter build times, and potential cost reductions through economies of series production [1][2].\n\nDesign philosophies for SMRs vary, with some featuring integral designs where the primary core, steam generator, and pressurizer are contained within a single sealed vessel to enhance safety by reducing accident risks [1]. These reactors can employ diverse coolants, including light water, liquid metal, or molten salt, and may be installed underground [1]. While the World Nuclear Association classifies any reactor under 300 MWe as an SMR if it uses modular technology, the United States Nuclear Regulatory Commission specifically defines SMRs as light-water reactors under 300 MWe, categorizing non-LWR designs as advanced reactors [1]. The flexibility of modular construction allows for incremental capacity additions to the grid as electrical load increases [1].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "2608829a4f4e8de659ed2d268fdbc8f5129460db46e50081a431fb441eeeb8d7",
+      "word_count": 206
+    },
+    {
+      "section_id": "s2",
+      "index": 2,
+      "title": "Strategic Drivers and Market Adoption",
+      "text": "Governments and industries are increasingly pursuing Small Modular Reactors (SMRs) to meet net-zero emission commitments, enhance energy security, and support global energy transition goals. [ [5][6]. The primary drivers for this adoption include the need for clean, reliable, and flexible energy solutions that provide baseload power, complement renewable energy systems, and improve grid stability. [ [5][6]. SMRs are viewed as energy multipliers capable of decarbonizing industries, retrofitting old fossil-fuel fired plants, and providing power in regions with limited grid infrastructure. [ [5][6].\n\nIndustrial sectors, including chemicals, refining, and hydrogen production, are exploring SMRs to decarbonize energy-intensive operations, secure reliable process heat, and enhance supply chain resilience. [ [6]. The market for these reactors is supported by the potential for lower upfront capital requirements compared to traditional large-sized nuclear reactors. [ [5][6]. To facilitate large-scale deployment, strategic partnerships between national laboratories, academic institutions, private companies, and government departments are considered necessary for research, safety assessments, and regulatory harmonization. [ [5][6]. Furthermore, the inclusion of nuclear energy in sustainable taxonomies and the provision of financial incentives are identified as mechanisms to attract the green finance required to meet global investment needs, which the IEA estimates at around USD 100 billion annually by 2030. [ [5].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "0029b20190b8e2e48b90842139b18e3aa0116b98ff989c48cb12c3df7b78f13f",
+      "word_count": 203
+    },
+    {
+      "section_id": "s3",
+      "index": 3,
+      "title": "Key Industry Players and Development Status",
+      "text": "Major nations are actively advancing small modular reactor (SMR) development through national roadmaps and investment programs, with the United States currently leading the market in a global pipeline that has reached 22 GW [1][7]. Canada has issued construction permits for the BWRX-300, while Russia has deployed the floating Akademik Lomonosov, and China is testing its high-temperature gas-cooled HTR-PM reactor [7]. India is currently in the design approval stage for its Bharat Small Modular Reactor, which utilizes Pressurised Heavy Water Reactor technology [7].\n\nIn the United States, the Nuclear Regulatory Commission has approved the NuScale design, a compact pressurized water reactor capable of generating about 77 megawatts per module [7]. The U.S. Department of Energy supports these efforts through the Advanced Reactor Demonstration Program, providing billions in cost-shared funding to accelerate projects [7][8]. Private-sector entities are also key players, with BWX Technologies developing a microreactor for the Defense Department and Holtec International planning to deploy an SMR-300 reactor at the Palisades site in Michigan [8].\n\nInternational organizations including the IAEA and the OECD Nuclear Energy Agency are facilitating global cooperation by promoting frameworks to harmonize safety standards and share technical knowledge [7]. The IAEA’s SMR Platform serves as a centralized hub for information exchange among member states to support scaled-up deployment [7].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "a3e44a383e4ef6f2236849f6430c070f701db02492480233ef07cf19468c7084",
+      "word_count": 211
+    },
+    {
+      "section_id": "s4",
+      "index": 4,
+      "title": "Technical and Regulatory Challenges",
+      "text": "Licensing hurdles for SMRs are identified as regulator-imposed fees, gaps in regulatory expertise, and extended licensing timelines, which together increase project duration and cost and thus affect overall economics [9]. Additional obstacles noted include high regulatory costs, insufficient competency within licensing agencies, and protracted licensing processes, all of which significantly impact timelines, capital expenditures, and economic feasibility [10].\n\nThe literature distinguishes five long-term licensing barriers—existing legal and regulatory frameworks, prescriptive regulatory approaches, technological novelty, regulatory fragmentation, and the lack of in-factory certification—that are expected to impede SMR deployment for more than a decade and require coordinated action by multiple organisations [9][10]. Conversely, licensing challenges such as specific technical issues can be resolved within ten years and may be addressed by a single organisation [9].\n\nTo accelerate licensing and improve economic viability, the findings emphasize the need for adaptable, harmonised, and technology-inclusive regulatory frameworks from a policy perspective [10].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "bb3d092b74baaa9eb660ca9ae8ebc49c7d584a2fb8c1c59595f2f38d927cb0a9",
+      "word_count": 148
+    },
+    {
+      "section_id": "s5",
+      "index": 5,
+      "title": "Future Outlook and Economic Viability",
+      "text": "Small modular reactors (SMRs) are designed to achieve cost competitiveness through modularity and mass production rather than the economies of scale associated with traditional large-scale reactors [ [11]. Their modular nature allows for factory-built assembly on-site, which is intended to reduce construction time and initial capital costs compared to traditional nuclear plants [ [12]. However, the economic viability of SMRs remains subject to uncertainty regarding techno-economic performance, and the cancellation of the Carbon Free Power Project in the U.S. due to cost increases has raised concerns about the commercial prospects of other SMR designs [ [11][13].\n\nLong-term economic viability depends on factors including capital costs, operating efficiency, market demand, regulatory processes, financing availability, and technological advancements [ [12]. Sensitivity analysis suggests SMRs could account for 3% to 9% of the energy market by 2050, with a base case of 4.5% [ [11]. To improve economic potential, research is focused on maximizing system value through co-generation and hybrid systems, such as industrial and district heating, hydrogen production, or Direct Air Carbon Capture, to ensure thermal energy is fully utilized [ [11][12]. Additionally, optimizing turbogenerator designs for flexible, load-following, and peaker-plant operational modes is considered necessary to meet the fluctuating demands of grids dominated by intermittent renewable energy sources [ [11].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "2391527a12ae916352ec033437b30cd46788883dd016a0cf47fce7b75c348634",
+      "word_count": 209
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://en.wikipedia.org/wiki/Small_modular_reactor",
+      "title": "Small modular reactor",
+      "domain": "en.wikipedia.org",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 2,
+      "url": "https://world-nuclear.org/information-library/nuclear-power-reactors/small-modular-reactors/small-modular-reactors",
+      "title": "Small Modular Reactors",
+      "domain": "world-nuclear.org",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 3,
+      "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+      "title": "Small modular reactors explained",
+      "domain": "energy.ec.europa.eu",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 4,
+      "url": "https://energy.sustainability-directory.com/question/what-are-smrs-advantages-over-traditional-reactors",
+      "title": "What Are SMRs Advantages over Traditional Reactors? → Question",
+      "domain": "energy.sustainability-directory.com",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 5,
+      "url": "https://www.niti.gov.in/sites/default/files/2023-05/The-Role-of-Small-Modular-Reactors-in-the-Energy-Transition-05162023.pdf",
+      "title": "THE ROLE OF SMALL MODULAR REACTORS IN THE ENERGY TRANSITION",
+      "domain": "niti.gov.in",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 6,
+      "url": "https://researchintelo.com/report/small-modular-reactor-market",
+      "title": "Small Modular Reactor Market Research Report 2033",
+      "domain": "researchintelo.com",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 7,
+      "url": "https://www.un.org/scientific-advisory-board/sites/default/files/2025-12/Small%20Modular%20Nuclear%20Reactors_Brief_EN_Rev11.pdf",
+      "title": "Small Modular Nuclear Reactors_Brief_EN_Rev11",
+      "domain": "un.org",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 8,
+      "url": "https://business-news-today.com/how-public-private-partnerships-are-fast-tracking-commercial-deployment-of-microreactors-and-smrs-in-north-america",
+      "title": "How public-private partnerships are fast-tracking commercial deployment of",
+      "domain": "business-news-today.com",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 9,
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/203205",
+      "title": "Licensing small modular reactors: A state-of-the-art review of the challenges and barriers",
+      "domain": "eprints.whiterose.ac.uk",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 10,
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6336002",
+      "title": "Finding Licensing Obstacles and Difficulties for the Deployment of Small Modular Reactors: A Comprehensive Review of the Literature by Zhao Qiang Qiang :: SSRN",
+      "domain": "papers.ssrn.com",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 11,
+      "url": "https://www.ijert.org/small-modular-reactors-in-the-energy-transition-economic-regulatory-and-technological-perspectives-ijertv15is020788",
+      "title": "Small Modular Reactors in the Energy Transition: Economic, Regulatory, and Technological Perspectives",
+      "domain": "ijert.org",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 12,
+      "url": "https://www.hilarispublisher.com/articles/229448/economic-viability-of-small-modular-reactors-under-a-net-zero-policy",
+      "title": "Economic Viability of Small Modular Reactors under a Net Zero Policy",
+      "domain": "hilarispublisher.com",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": 13,
+      "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_the_United_States",
+      "title": "Nuclear power in the United States",
+      "domain": "en.wikipedia.org",
+      "accessed_at": "2026-11-30",
+      "status": "verified"
+    }
+  ],
+  "removed_sources": [],
+  "verification": {
+    "enabled": true,
+    "claims_total": 35,
+    "supported": 35,
+    "partial": 0,
+    "dropped": 0,
+    "off_topic": 0
+  },
+  "warnings": [],
+  "metrics": {
+    "latency_s": 118.875,
+    "llm_calls": 17,
+    "input_tokens": 22439,
+    "output_tokens": 5555,
+    "searches": 12,
+    "fetches": 22,
+    "pages_ok": 25
+  }
+}

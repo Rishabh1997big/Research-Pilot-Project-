@@ -2,10 +2,13 @@
   {
     "id": "q01",
     "topic_id": "t01",
-    "question": "Which companies lead the Indian electric two-wheeler market?",
+    "question": "What kinds of companies make up India's electric two-wheeler market?",
     "answerable": true,
     "aspect": "key manufacturers and market share",
-    "expected_answer": null
+    "expected_answer": "The market is a mix of startups, traditional OEMs and regional manufacturers, and it is moving between a highly competitive environment and an emerging oligopoly.",
+    "expected_sections": [
+      "s1"
+    ]
   },
   {
     "id": "q02",
@@ -13,7 +16,11 @@
     "question": "Which government schemes support electric two-wheeler buyers in India?",
     "answerable": true,
     "aspect": "government subsidies and policy (FAME, PM E-DRIVE)",
-    "expected_answer": null
+    "expected_answer": "The PM E-Drive scheme, extended until March 31, 2028, gives Rs 2,500 per kWh of battery capacity, capped at Rs 5,000 per vehicle; earlier, the FAME I and II subsidies drove growth between 2020 and 2023.",
+    "expected_sections": [
+      "s2",
+      "s1"
+    ]
   },
   {
     "id": "q03",
@@ -28,7 +35,11 @@
     "question": "How is generative AI used to reduce doctors' administrative work?",
     "answerable": true,
     "aspect": "clinical documentation and administrative use",
-    "expected_answer": null
+    "expected_answer": "Generative AI writes letters, summarizes documents, assists with coding, generates prior-authorization documentation and clarifies bills; health systems also deploy ambient scribes that capture the details of medical visits.",
+    "expected_sections": [
+      "s3",
+      "s2"
+    ]
   },
   {
     "id": "q05",
@@ -36,7 +47,10 @@
     "question": "What are the main risks of using generative AI in patient care?",
     "answerable": true,
     "aspect": "risks: accuracy, bias and patient privacy",
-    "expected_answer": null
+    "expected_answer": "Algorithmic bias that can cause misdiagnosis or delayed treatment for marginalized groups, opaque black-box models that blur clinician liability, problems with informed consent and data governance, and misinformation and overreliance without meaningful human oversight.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q06",
@@ -48,10 +62,13 @@
   {
     "id": "q07",
     "topic_id": "t03",
-    "question": "Which apps handle most UPI transactions?",
+    "question": "Who takes part in the UPI ecosystem, and how many banks are live on UPI?",
     "answerable": true,
     "aspect": "leading apps and market concentration",
-    "expected_answer": null
+    "expected_answer": "The UPI ecosystem is a network of banks, fintech companies, mobile applications, merchants and regulators; the number of banks live on UPI grew from 44 in FY 2016-17 to 703 by FY 2025-26.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q08",
@@ -59,7 +76,10 @@
     "question": "In which countries can UPI be used?",
     "answerable": true,
     "aspect": "international expansion of UPI",
-    "expected_answer": null
+    "expected_answer": "UPI is operational in the UAE, Singapore, France, Bhutan, Nepal, Sri Lanka, Mauritius and Qatar.",
+    "expected_sections": [
+      "s5"
+    ]
   },
   {
     "id": "q09",
@@ -74,7 +94,10 @@
     "question": "Why is the semiconductor supply chain considered fragile?",
     "answerable": true,
     "aspect": "supply chain risks",
-    "expected_answer": null
+    "expected_answer": "Because of extreme geographic concentration, reliance on specialized intellectual property and long qualification cycles; a blockade around a bottleneck such as the Taiwan Strait could disrupt 90% of advanced chip production.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q11",
@@ -82,7 +105,10 @@
     "question": "What do US export controls restrict in chip trade with China?",
     "answerable": true,
     "aspect": "export controls on China",
-    "expected_answer": null
+    "expected_answer": "US export controls and sanctions restrict China's access to advanced technologies such as EUV lithography.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q12",
@@ -94,18 +120,26 @@
   {
     "id": "q13",
     "topic_id": "t05",
-    "question": "What does research say about the productivity of remote workers?",
+    "question": "What do business leaders say about productivity under flexible work?",
     "answerable": true,
     "aspect": "productivity evidence",
-    "expected_answer": null
+    "expected_answer": "84% of business leaders cite increased productivity as a factor in changing their workplace model, and sustained productivity gains have reinforced hybrid work as a long-term advantage for employers.",
+    "expected_sections": [
+      "s2",
+      "s5"
+    ]
   },
   {
     "id": "q14",
     "topic_id": "t05",
-    "question": "Why are some companies ordering employees back to the office?",
+    "question": "What share of U.S. CEOs expect a full return to the office?",
     "answerable": true,
     "aspect": "return-to-office mandates",
-    "expected_answer": null
+    "expected_answer": "34% of U.S. CEOs expect a full return to the office within the next 3 years, while a growing number of businesses are shifting away from full-time remote work.",
+    "expected_sections": [
+      "s5",
+      "s1"
+    ]
   },
   {
     "id": "q15",
@@ -120,15 +154,21 @@
     "question": "Where has cultivated meat been approved for sale?",
     "answerable": true,
     "aspect": "regulatory approvals and bans for cultivated meat",
-    "expected_answer": null
+    "expected_answer": "Singapore approved lab-grown chicken in 2020; in the US, the FDA declared cultivated meat safe in November 2022 and the USDA approved two companies in June 2023.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q17",
     "topic_id": "t06",
-    "question": "How have plant-based meat sales changed in recent years?",
+    "question": "What was the global market for plant-based meat substitutes worth in 2024?",
     "answerable": true,
     "aspect": "market size and sales trend",
-    "expected_answer": null
+    "expected_answer": "About $10.33 billion in 2024, with plant-based products now in mainstream retail and food service.",
+    "expected_sections": [
+      "s1"
+    ]
   },
   {
     "id": "q18",
@@ -143,15 +183,22 @@
     "question": "What is a dark store and why do quick commerce companies use them?",
     "answerable": true,
     "aspect": "dark store operating model",
-    "expected_answer": null
+    "expected_answer": "Dark stores are small neighbourhood warehouses from which platforms deliver groceries and daily essentials in about ten to twenty minutes; dark-store-based fulfilment made up 46.90% of India's quick-commerce logistics market in 2025.",
+    "expected_sections": [
+      "s1",
+      "s3"
+    ]
   },
   {
     "id": "q20",
     "topic_id": "t07",
-    "question": "How does quick commerce affect neighbourhood kirana stores?",
+    "question": "Is quick commerce expected to replace other retail channels in India?",
     "answerable": true,
     "aspect": "impact on kirana stores",
-    "expected_answer": null
+    "expected_answer": "No; it is expected to coexist with other retail channels rather than replace them, potentially growing to 5-10% of all retail sales in India.",
+    "expected_sections": [
+      "s5"
+    ]
   },
   {
     "id": "q21",
@@ -166,15 +213,22 @@
     "question": "What methods are used to recycle lithium-ion batteries?",
     "answerable": true,
     "aspect": "recycling methods (pyrometallurgy, hydrometallurgy, direct recycling)",
-    "expected_answer": null
+    "expected_answer": "Pyrometallurgy (high-temperature smelting into a cobalt, nickel and copper alloy), hydrometallurgy (acid leaching followed by solvent extraction or precipitation, with purities of 96.5% to 99.7%), hybrids of the two, and direct recycling, which preserves the cathode's crystal structure.",
+    "expected_sections": [
+      "s3"
+    ]
   },
   {
     "id": "q23",
     "topic_id": "t08",
-    "question": "What does EU regulation require for battery recycling?",
+    "question": "Which government rules drive the lithium-ion battery recycling market?",
     "answerable": true,
     "aspect": "regulation (EU Battery Regulation, recycled-content targets)",
-    "expected_answer": null
+    "expected_answer": "Mandates such as the EU's Battery Regulation and India's Battery Waste Management Rules 2022, together with subsidies and tax incentives; in the US, the EPA classifies most end-of-life lithium-ion batteries as hazardous waste.",
+    "expected_sections": [
+      "s2",
+      "s4"
+    ]
   },
   {
     "id": "q24",
@@ -189,7 +243,10 @@
     "question": "How do microplastics enter the human body?",
     "answerable": true,
     "aspect": "sources and routes of human exposure",
-    "expected_answer": null
+    "expected_answer": "Mainly by ingestion, the primary route (seafood, drinking water, fruits, vegetables, meat, dairy, table salt and processed foods), then by inhaling airborne particles, and to a lesser extent through dermal contact.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q26",
@@ -197,7 +254,10 @@
     "question": "What is known about the health effects of microplastics?",
     "answerable": true,
     "aspect": "evidence of health effects",
-    "expected_answer": null
+    "expected_answer": "Microplastics have been found in the placenta, blood, lungs, liver and kidneys and are linked to immune, metabolic, endocrine and respiratory disorders and cancers, but their combined health effects remain largely under-researched.",
+    "expected_sections": [
+      "s3"
+    ]
   },
   {
     "id": "q27",
@@ -209,10 +269,13 @@
   {
     "id": "q28",
     "topic_id": "t10",
-    "question": "Why are technology companies interested in small modular reactors?",
+    "question": "Why are governments and industries pursuing small modular reactors?",
     "answerable": true,
     "aspect": "role in decarbonisation and data-centre power",
-    "expected_answer": null
+    "expected_answer": "To meet net-zero commitments and improve energy security with clean, reliable, flexible baseload power that complements renewables; industries such as chemicals, refining and hydrogen production see them as a way to decarbonize energy-intensive operations.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q29",
@@ -220,7 +283,11 @@
     "question": "What problems have small modular reactor projects faced with cost or delays?",
     "answerable": true,
     "aspect": "cost and construction timelines",
-    "expected_answer": null
+    "expected_answer": "The Carbon Free Power Project in the U.S. was cancelled because of cost increases, and licensing fees, gaps in regulatory expertise and long licensing timelines add to project duration and cost.",
+    "expected_sections": [
+      "s5",
+      "s4"
+    ]
   },
   {
     "id": "q30",
@@ -232,10 +299,13 @@
   {
     "id": "q31",
     "topic_id": "t11",
-    "question": "What evidence is there that AI coding assistants make developers more productive?",
+    "question": "How much code at large companies is now written with AI tools?",
     "answerable": true,
     "aspect": "productivity evidence from AI coding assistants",
-    "expected_answer": null
+    "expected_answer": "About 30% of new code at Google and Microsoft is estimated to be AI-generated, and a Stack Overflow survey found that 82% of developers using AI tools use them mainly for writing code.",
+    "expected_sections": [
+      "s1"
+    ]
   },
   {
     "id": "q32",
@@ -243,7 +313,10 @@
     "question": "How is AI affecting the hiring of junior software developers?",
     "answerable": true,
     "aspect": "hiring trends for junior developers",
-    "expected_answer": null
+    "expected_answer": "After GPT-4's release, employment of 22-25-year-olds in highly AI-exposed roles such as software development fell by roughly 13% while senior roles grew; generative AI acts as a seniority-biased change.",
+    "expected_sections": [
+      "s1"
+    ]
   },
   {
     "id": "q33",
@@ -258,15 +331,22 @@
     "question": "Why are millets considered climate-resilient crops?",
     "answerable": true,
     "aspect": "climate resilience",
-    "expected_answer": null
+    "expected_answer": "Millets are recognized as smart foods because of their resilience in adverse climates, and integrating them into agroforestry systems, such as intercropping with legumes, oilseeds and fruit trees, is identified as a climate-smart strategy.",
+    "expected_sections": [
+      "s2",
+      "s5"
+    ]
   },
   {
     "id": "q35",
     "topic_id": "t12",
-    "question": "What has the Indian government done to promote millets?",
+    "question": "What has raised the visibility of millets in recent years?",
     "answerable": true,
     "aspect": "government initiatives (International Year of Millets 2023, Shree Anna)",
-    "expected_answer": null
+    "expected_answer": "Awareness campaigns and the International Year of Millets (2023), with interest driven mostly by younger, educated consumers in urban and semi-urban areas.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q36",
@@ -281,7 +361,11 @@
     "question": "Which companies offer space tourism flights?",
     "answerable": true,
     "aspect": "key companies (SpaceX, Blue Origin, Virgin Galactic)",
-    "expected_answer": null
+    "expected_answer": "Virgin Galactic and Blue Origin fly suborbital vehicles (Virgin Galactic from a spaceport in New Mexico, Blue Origin with New Shepard), Space Adventures arranges private trips, and chartering a SpaceX capsule for an orbital mission costs around $200 million.",
+    "expected_sections": [
+      "s2",
+      "s3"
+    ]
   },
   {
     "id": "q38",
@@ -289,7 +373,10 @@
     "question": "What safety and regulatory issues does space tourism face?",
     "answerable": true,
     "aspect": "safety record and regulation",
-    "expected_answer": null
+    "expected_answer": "U.S. companies need an FAA Office of Commercial Space Transportation licence focused on public safety under the Commercial Space Launch Amendments Act of 2004, which many consider insufficient for liability, insurance and passenger safety; orbital congestion and debris add risk, and any accident could erode public confidence.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q39",
@@ -304,7 +391,11 @@
     "question": "Is there evidence that mental health apps work?",
     "answerable": true,
     "aspect": "clinical evidence of effectiveness",
-    "expected_answer": null
+    "expected_answer": "Computerized cognitive behavioural therapy and mindfulness-based online interventions have shown benefits for depression, anxiety and stress, and the FDA has cleared apps such as reSET-O and Rejoyn, but user engagement remains consistently low.",
+    "expected_sections": [
+      "s1",
+      "s3"
+    ]
   },
   {
     "id": "q41",
@@ -312,7 +403,10 @@
     "question": "What privacy concerns have been raised about mental health apps?",
     "answerable": true,
     "aspect": "privacy and data sharing concerns",
-    "expected_answer": null
+    "expected_answer": "An analysis of 20 top-rated mental health apps found 145 vulnerabilities, 68% of studied depression apps had unacceptable data-security transparency scores, and nearly half of the apps had no privacy policy at all.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q42",
@@ -324,10 +418,13 @@
   {
     "id": "q43",
     "topic_id": "t15",
-    "question": "What caused Bengaluru's water crisis in 2024?",
+    "question": "How many of India's districts are affected by extreme water depletion?",
     "answerable": true,
     "aspect": "recent crises such as Bengaluru 2024",
-    "expected_answer": null
+    "expected_answer": "Two-thirds of India's 718 districts are affected by extreme water depletion.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q44",
@@ -335,7 +432,11 @@
     "question": "What solutions are Indian cities using to deal with water shortages?",
     "answerable": true,
     "aspect": "solutions (rainwater harvesting, wastewater reuse)",
-    "expected_answer": null
+    "expected_answer": "Puri runs a continuous, pressurised supply with round-the-clock quality monitoring under reforms aligned with the Jal Jeevan Mission; Madurai has a proposed integrated plan that uses wastewater reuse to meet a forecast demand of 109 Mm3/year; and Bangalore uses World Bank-supported flood simulation.",
+    "expected_sections": [
+      "s1",
+      "s5"
+    ]
   },
   {
     "id": "q45",
@@ -350,7 +451,11 @@
     "question": "What obligations apply to high-risk AI systems under the EU AI Act?",
     "answerable": true,
     "aspect": "obligations for high-risk systems",
-    "expected_answer": null
+    "expected_answer": "High-risk systems must meet security, transparency and quality obligations and undergo conformity assessments, including Article 10 data governance for training, validation and testing data and Article 14 design for effective human oversight.",
+    "expected_sections": [
+      "s2",
+      "s3"
+    ]
   },
   {
     "id": "q47",
@@ -358,7 +463,12 @@
     "question": "When do the EU AI Act's rules start to apply?",
     "answerable": true,
     "aspect": "timeline and enforcement dates",
-    "expected_answer": null
+    "expected_answer": "The Act entered into force on August 1, 2024, with requirements phasing in through 2028: binding enforcement starts in August 2026, rules for high-risk use cases in sensitive areas apply from 2 December 2027, and rules for high-risk AI in regulated products from 2 August 2028.",
+    "expected_sections": [
+      "s1",
+      "s2",
+      "s4"
+    ]
   },
   {
     "id": "q48",
@@ -373,7 +483,10 @@
     "question": "What do human trials show about intermittent fasting and weight loss?",
     "answerable": true,
     "aspect": "effects on weight and metabolic markers",
-    "expected_answer": null
+    "expected_answer": "Most human trials show weight loss of 2.5% to 9.9%, comparable to calorie-restricted diets, with benefits coming mainly from eating fewer calories; trials also link it to lower fasting insulin, lower blood pressure and better lipid profiles.",
+    "expected_sections": [
+      "s3"
+    ]
   },
   {
     "id": "q50",
@@ -381,7 +494,10 @@
     "question": "Who should avoid intermittent fasting?",
     "answerable": true,
     "aspect": "risks and who should avoid it",
-    "expected_answer": null
+    "expected_answer": "Children and adolescents under 18, pregnant or lactating women, the elderly and people with a history of eating disorders, as well as people with type 1 diabetes, those taking medications that require food, people who are underweight and those recovering from surgery or illness.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q51",
@@ -396,7 +512,10 @@
     "question": "Why are solid-state batteries considered safer?",
     "answerable": true,
     "aspect": "advantages: energy density and safety",
-    "expected_answer": null
+    "expected_answer": "Solid electrolytes are generally nonflammable, which lowers the risk of thermal runaway and fire; heat generated during thermal runaway is about 20-30% of that in liquid-electrolyte batteries, although dendrites and interface problems mean the risk is not eliminated.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q53",
@@ -404,7 +523,11 @@
     "question": "When are solid-state batteries expected in mass-market cars?",
     "answerable": true,
     "aspect": "expected timeline for electric vehicles",
-    "expected_answer": null
+    "expected_answer": "Pilot production is expected in 2026-2028, niche commercialization in 2028-2030 and full-scale mass manufacturing from 2030, with widespread adoption in electric vehicles possible by 2035 if costs drop enough.",
+    "expected_sections": [
+      "s5",
+      "s2"
+    ]
   },
   {
     "id": "q54",
@@ -419,7 +542,11 @@
     "question": "How do Rust and Go compare on memory safety?",
     "answerable": true,
     "aspect": "safety and concurrency model",
-    "expected_answer": null
+    "expected_answer": "Rust guarantees memory safety at compile time through its ownership model, without a garbage collector, while Go manages memory at runtime with a garbage collector.",
+    "expected_sections": [
+      "s1",
+      "s5"
+    ]
   },
   {
     "id": "q56",
@@ -427,7 +554,10 @@
     "question": "Which language is considered easier to learn, Rust or Go?",
     "answerable": true,
     "aspect": "developer productivity and learning curve",
-    "expected_answer": null
+    "expected_answer": "Go: most developers become productive within days, while Rust has a steep learning curve because of ownership, borrowing and lifetimes.",
+    "expected_sections": [
+      "s3"
+    ]
   },
   {
     "id": "q57",
@@ -442,7 +572,10 @@
     "question": "Why did India start the Green Revolution?",
     "answerable": true,
     "aspect": "background: food shortages before the 1960s",
-    "expected_answer": null
+    "expected_answer": "To address recurring food shortages and reduce dependence on food imports under the US PL-480 programme after two severe droughts in the early 1960s; it was first introduced in Punjab in late 1966-67.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q59",
@@ -450,7 +583,10 @@
     "question": "What were the long-term environmental effects of the Green Revolution?",
     "answerable": true,
     "aspect": "long-term environmental and social effects",
-    "expected_answer": null
+    "expected_answer": "Intensive farming depleted soil nutrients and degraded soil quality, disrupted carbon, nitrogen and phosphorus cycles, and heavy agrochemical and inefficient water use caused water pollution and loss of biodiversity; the IPCC says these practices also contributed to climate change and reduced crop diversity.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q60",
@@ -462,10 +598,13 @@
   {
     "id": "q61",
     "topic_id": "t21",
-    "question": "Which major central banks changed interest rates in 2026?",
+    "question": "Did central banks in developed markets raise or cut interest rates in 2026?",
     "answerable": true,
     "aspect": "recent decisions by major central banks",
-    "expected_answer": null
+    "expected_answer": "Several developed-market central banks raised interest rates in 2026 as higher energy prices complicated their inflation outlooks, with central banks increasingly following local rather than global conditions.",
+    "expected_sections": [
+      "s1"
+    ]
   },
   {
     "id": "q62",
@@ -473,7 +612,11 @@
     "question": "Why did central banks change rates in 2026?",
     "answerable": true,
     "aspect": "inflation levels behind the decisions",
-    "expected_answer": null
+    "expected_answer": "Higher energy prices complicated inflation outlooks, and the outlook shifted towards further increases because of stable employment, persistent core inflation and renewed oil-price pressure, with policy aiming to contain second-round effects of tariff and energy shocks.",
+    "expected_sections": [
+      "s1",
+      "s3"
+    ]
   },
   {
     "id": "q63",
@@ -485,18 +628,24 @@
   {
     "id": "q64",
     "topic_id": "t22",
-    "question": "How do nuclear power's lifecycle emissions compare with wind and solar?",
+    "question": "How do nuclear power's lifecycle emissions compare with wind power and fossil fuels?",
     "answerable": true,
     "aspect": "lifecycle carbon emissions",
-    "expected_answer": null
+    "expected_answer": "The IPCC gives a median of 12 g CO2-equivalent per kWh for nuclear; other analyses put it at 5-15 g per kWh, comparable to wind and far lower than coal, oil or natural gas, and newer reactors such as the HPR1000 may reach 1.31 g/kWh.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q65",
     "topic_id": "t22",
-    "question": "How does the EU taxonomy classify nuclear power?",
+    "question": "What place does nuclear energy have in the European Union's energy plans?",
     "answerable": true,
     "aspect": "how governments and the EU taxonomy classify it",
-    "expected_answer": null
+    "expected_answer": "The EU recognizes nuclear energy as having a place in its future energy mix despite majority opposition among citizens, and European energy strategy includes developing fourth-generation reactors.",
+    "expected_sections": [
+      "s5"
+    ]
   },
   {
     "id": "q66",
@@ -511,15 +660,22 @@
     "question": "Who operates Brazil's Pix system?",
     "answerable": true,
     "aspect": "how Pix works and who runs it",
-    "expected_answer": null
+    "expected_answer": "The Central Bank of Brazil (BCB), which launched Pix in November 2020 and manages its settlement infrastructure (the SPI) and the directory of Pix keys (the DICT).",
+    "expected_sections": [
+      "s1",
+      "s2"
+    ]
   },
   {
     "id": "q68",
     "topic_id": "t23",
-    "question": "How has Pix affected card payments in Brazil?",
+    "question": "How do Pix fees for merchants compare with card fees, and what happened to cash use?",
     "answerable": true,
     "aspect": "effect on cash, cards and banks",
-    "expected_answer": null
+    "expected_answer": "Pix is free for individuals and costs businesses 0.33%, against 1.13% for debit cards and 2.34% for credit cards; the share of people using cash fell from 43% in 2019 to 6% in 2024.",
+    "expected_sections": [
+      "s3"
+    ]
   },
   {
     "id": "q69",
@@ -531,10 +687,13 @@
   {
     "id": "q70",
     "topic_id": "t24",
-    "question": "Which seaweed species are farmed in Gujarat?",
+    "question": "For which seaweed has ICAR-CMFRI developed Integrated Multi-Trophic Aquaculture technology?",
     "answerable": true,
     "aspect": "species grown and their uses",
-    "expected_answer": null
+    "expected_answer": "ICAR-CMFRI has developed Integrated Multi-Trophic Aquaculture (IMTA) technology for the commercial cultivation of G. edulis.",
+    "expected_sections": [
+      "s3"
+    ]
   },
   {
     "id": "q71",
@@ -542,7 +701,10 @@
     "question": "What government support exists for seaweed farmers?",
     "answerable": true,
     "aspect": "government schemes and support",
-    "expected_answer": null
+    "expected_answer": "The Department of Fisheries set up an Inter-Ministerial Committee and a Technical Advisory Committee on Seaweed Development; Gujarat has run a seaweed cultivation scheme since 2018, works with ICAR-CMFRI on mariculture zoning, and made Kamdhenu University a Center of Excellence in Seaweed Research and Utilization.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q72",
@@ -557,15 +719,21 @@
     "question": "How does Zepto deliver orders so quickly?",
     "answerable": true,
     "aspect": "dark stores and the delivery model",
-    "expected_answer": null
+    "expected_answer": "Through dark stores: as of 31 March 2026 it ran 1,139 across 66 cities, each stocking about 2,500 SKUs within one and a half to two kilometres of dense residential areas, with an AI-orchestrated system handling demand forecasting, replenishment, picker routing and rider dispatch.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q74",
     "topic_id": "t25",
-    "question": "How much funding has Zepto raised?",
+    "question": "How much funding did Zepto raise in 2024?",
     "answerable": true,
     "aspect": "funding and valuation",
-    "expected_answer": null
+    "expected_answer": "About $1.4 billion in 2024, to support aggressive expansion.",
+    "expected_sections": [
+      "s3"
+    ]
   },
   {
     "id": "q75",
@@ -580,15 +748,21 @@
     "question": "What evidence is there of bias in police facial recognition?",
     "answerable": true,
     "aspect": "accuracy and bias across groups",
-    "expected_answer": null
+    "expected_answer": "A 2018 study found error rates for darker-skinned women 40 times higher than for white men, and commercial gender recognition erred 23.8% to 36% of the time for women of color against 0.0% to 1.6% for lighter-skinned men; NIST tests show leading algorithms still have slightly higher false positive rates for non-white faces, though below 0.5%.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q77",
     "topic_id": "t26",
-    "question": "Which places have banned police use of facial recognition?",
+    "question": "What legal framework does the UK plan for police use of facial recognition?",
     "answerable": true,
     "aspect": "laws, bans and regulation",
-    "expected_answer": null
+    "expected_answer": "A bespoke legislative framework for law enforcement use of biometric technologies, with operational requirements and safeguards in a statutory Code of Practice so that police use is justified, necessary and proportionate, building on existing rules for DNA and fingerprints.",
+    "expected_sections": [
+      "s5"
+    ]
   },
   {
     "id": "q78",
@@ -603,7 +777,10 @@
     "question": "How big was the global cybersecurity market in 2025?",
     "answerable": true,
     "aspect": "market size estimates for 2025",
-    "expected_answer": null
+    "expected_answer": "Estimates vary: Statista puts 2025 revenues at nearly $200 billion, another analysis puts the broader market at USD 251.40 billion, and the cybersecurity services market alone reached $105.8 billion.",
+    "expected_sections": [
+      "s1"
+    ]
   },
   {
     "id": "q80",
@@ -611,7 +788,10 @@
     "question": "What is driving growth in cybersecurity spending?",
     "answerable": true,
     "aspect": "drivers: attacks, regulation and cloud adoption",
-    "expected_answer": null
+    "expected_answer": "Rising cyberattacks, regulatory compliance, the expansion of cloud and IoT infrastructure, remote work security needs and digital transformation, with banking and financial services (BFSI) projected as the fastest-growing segment.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q81",
@@ -626,15 +806,21 @@
     "question": "Which goods does the EU carbon border adjustment mechanism cover?",
     "answerable": true,
     "aspect": "what CBAM is and which goods it covers",
-    "expected_answer": null
+    "expected_answer": "Iron and steel, aluminium, cement, fertilisers, electricity and hydrogen; on 17 December 2025 the Commission proposed extending it to 180 steel- and aluminium-intensive downstream products.",
+    "expected_sections": [
+      "s1"
+    ]
   },
   {
     "id": "q83",
     "topic_id": "t28",
-    "question": "How will CBAM affect Indian steel exporters?",
+    "question": "Which exporting countries are most affected by CBAM, and how does it hurt non-EU exporters?",
     "answerable": true,
     "aspect": "effect on India and other exporting countries",
-    "expected_answer": null
+    "expected_answer": "Russia, Turkey and Ukraine are the most affected in absolute terms; non-EU exporters face higher costs and lower margins because CBAM certificates must be bought for each shipment, which weakens their price competitiveness against EU producers.",
+    "expected_sections": [
+      "s2"
+    ]
   },
   {
     "id": "q84",
@@ -649,7 +835,10 @@
     "question": "How much weight do people lose on GLP-1 drugs in trials?",
     "answerable": true,
     "aspect": "weight loss shown in clinical trials",
-    "expected_answer": null
+    "expected_answer": "Semaglutide and tirzepatide achieve 15 to 21% weight loss; in Phase 2, oral orforglipron showed about 14.7% at 36 weeks and tri-agonists around 24%.",
+    "expected_sections": [
+      "s5"
+    ]
   },
   {
     "id": "q86",
@@ -657,7 +846,10 @@
     "question": "What are the common side effects of GLP-1 drugs?",
     "answerable": true,
     "aspect": "common and serious side effects",
-    "expected_answer": null
+    "expected_answer": "Nearly 95% of patients have early gastrointestinal side effects such as nausea or diarrhea; longer-term concerns include lean muscle loss, bone density loss, gallbladder disease (2.6% of semaglutide users versus 1.2% on placebo), and rare pancreatitis and persistent gastroparesis.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q87",
@@ -672,7 +864,10 @@
     "question": "How do open-source AI models compare with closed ones on performance?",
     "answerable": true,
     "aspect": "performance differences",
-    "expected_answer": null
+    "expected_answer": "Open models reach about 90% of closed-model performance at release (89.6% on average in benchmarks) and typically close the gap within 13 weeks of a closed model's launch, down from 27 weeks a year earlier.",
+    "expected_sections": [
+      "s3"
+    ]
   },
   {
     "id": "q89",
@@ -680,7 +875,10 @@
     "question": "What are the safety concerns about open-source AI models?",
     "answerable": true,
     "aspect": "safety and misuse concerns",
-    "expected_answer": null
+    "expected_answer": "Once released, an open model cannot be rolled back or patched, safeguards can be bypassed and models fine-tuned without oversight, licence breaches are hard to enforce and weights can be leaked untraceably; DeepSeek's open models were shown to be fully jailbreakable.",
+    "expected_sections": [
+      "s4"
+    ]
   },
   {
     "id": "q90",
