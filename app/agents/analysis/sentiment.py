@@ -1,8 +1,9 @@
-"""D3 (A2) and D4 (A3): sentiment per section and per source, judged by the AI with rules in code around it.
+"""D3 (A2), D4 (A3) and D5 (A4): sentiment per section, per source and overall, with rules in code around the AI.
 
     results = section_sentiments(views, report.topic, warnings=warnings)   # one SectionSentiment per view, in order
     one = section_sentiment(view, report.topic)                            # a single section
     sources = source_sentiment(report, views, section_results=results, warnings=warnings)  # one per report source
+    overall = overall_sentiment(results, views, warnings=warnings)                         # section_id "overall"
 
 Rules (in code, whatever the AI says):
 - an empty section (one of the fixed texts) is "insufficient", confidence 0, and makes no AI call;
@@ -18,6 +19,11 @@ Per source (D4): the sentences citing each source (input.sentences_citing) are j
 with the same labels. In code: a source never cited, or cited only in empty or "insufficient" sections, is
 "insufficient" and is not sent to the AI; only sources in the report's `sources` list are analysed; section_ids lists
 every section citing the source; an invalid answer is retried once, then the sources are "insufficient" with a warning.
+
+Overall (D5): the label is decided in code. Each section's label is weighted by its word count ("insufficient" counts
+0); a label holding at least 60% of the weight wins, otherwise "mixed"; no weight at all gives "insufficient" with no AI
+call. Then ONE AI call writes only the justification from the per-section results; it cannot change the label. If
+that call fails, a sentence built in code is used and a warning added.
 """
 
 from __future__ import annotations
@@ -32,7 +38,13 @@ from pydantic import BaseModel, Field, field_validator
 from app.agents.analysis import prompts
 from app.agents.analysis.input import SectionView, sentences_citing
 from app.agents.analysis.llm import CallInfo, LLMOutputError, LLMUnavailable, structured_call
-from app.agents.analysis.schema import MAX_JUSTIFICATION_CHARS, VERDICT_LABELS, SectionSentiment, SourceSentiment
+from app.agents.analysis.schema import (
+    MAX_JUSTIFICATION_CHARS,
+    OVERALL_ID,
+    VERDICT_LABELS,
+    SectionSentiment,
+    SourceSentiment,
+)
 from app.chatbot.kb.schema import Report
 
 logger = logging.getLogger(__name__)
@@ -47,10 +59,19 @@ FAILED_REASON = "The sentiment of this section could not be judged."
 NOT_CITED_REASON = "The report does not cite this source."
 ONLY_UNJUDGED_REASON = "Cited only in sections without enough content to judge."
 SOURCE_FAILED_REASON = "The use of this source could not be judged."
+NOTHING_JUDGED_REASON = "No section of the report has enough content to judge."
+WINNING_SHARE = 0.6  # a label holding at least this share of the judged words is the overall label
 
 JudgeLabel = Literal["positive", "neutral", "negative", "mixed"]
 
-__all__ = ["MIN_JUDGED_WORDS", "section_sentiment", "section_sentiments", "shorten", "source_sentiment"]
+__all__ = [
+    "MIN_JUDGED_WORDS",
+    "overall_sentiment",
+    "section_sentiment",
+    "section_sentiments",
+    "shorten",
+    "source_sentiment",
+]
 
 
 def shorten(text: str, limit: int = MAX_JUSTIFICATION_CHARS) -> str:
@@ -103,6 +124,20 @@ class SourcesJudgement(BaseModel):
     """What the AI answers for all sources of a report."""
 
     sources: list[SourceJudgement]
+
+
+class OverallJustification(BaseModel):
+    """What the AI answers for the overall sentiment: the justification only (any label it adds is ignored)."""
+
+    justification: str
+
+    @field_validator("justification")
+    @classmethod
+    def _fit(cls, value: str) -> str:
+        value = shorten(value)
+        if not value:
+            raise ValueError("the justification is empty")
+        return value
 
 
 def section_sentiment(
@@ -186,6 +221,43 @@ def source_sentiment(
     return [results[source_id] for source_id in sorted(results)]
 
 
+def overall_sentiment(
+    section_results: Sequence[SectionSentiment],
+    views: Sequence[SectionView],
+    llm: Runnable | None = None,
+    *,
+    warnings: list[str] | None = None,
+    info: CallInfo | None = None,
+) -> SectionSentiment:
+    """The overall sentiment (section_id "overall"): label decided in code, justification from at most ONE AI call."""
+    view_by_id = {v.section_id: v for v in views}
+    judged = [r for r in section_results if r.label != "insufficient" and _weight(r, view_by_id) > 0]
+    total = sum(_weight(r, view_by_id) for r in judged)
+    if total == 0:
+        return insufficient(OVERALL_ID, NOTHING_JUDGED_REASON)
+    weights: dict[str, int] = {}
+    for result in judged:
+        weights[result.label] = weights.get(result.label, 0) + _weight(result, view_by_id)
+    top_label = max(weights, key=lambda label: weights[label])  # on a tie: the label met first, in section order
+    top_share = weights[top_label] / total
+    if weights[top_label] * 10 >= total * round(WINNING_SHARE * 10):  # integer maths: exactly 60% wins
+        label, confidence = top_label, top_share
+        backing = [r for r in judged if r.label == top_label]
+    else:
+        label, confidence = "mixed", 1 - top_share  # the more evenly split, the more clearly mixed
+        backing = judged
+    evidence = list(dict.fromkeys(n for r in backing for n in r.evidence_source_ids))
+    fallback = _overall_sentence(label, judged, weights, total, len(section_results))
+    justification = _overall_justification(label, judged, view_by_id, total, fallback, llm, warnings, info)
+    return SectionSentiment(
+        section_id=OVERALL_ID,
+        label=label,
+        confidence=round(confidence, 2),
+        justification=justification,
+        evidence_source_ids=evidence,
+    )
+
+
 def apply_rules(view: SectionView, judgement: SectionJudgement, warnings: list[str] | None) -> SectionSentiment:
     """The code rules on top of the AI's judgement: short sections, evidence only from this section."""
     if view.word_count < MIN_JUDGED_WORDS and judgement.label != "neutral":
@@ -248,6 +320,58 @@ def _judge_batch(
         else:
             results[view.section_id] = apply_rules(view, item, warnings)
     return results
+
+
+def _weight(result: SectionSentiment, view_by_id: dict[str, SectionView]) -> int:
+    view = view_by_id.get(result.section_id)
+    return 0 if view is None else view.word_count  # callers pass judged sections only ("insufficient" counts 0)
+
+
+def _overall_justification(
+    label: str,
+    judged: list[SectionSentiment],
+    view_by_id: dict[str, SectionView],
+    total: int,
+    fallback: str,
+    llm: Runnable | None,
+    warnings: list[str] | None,
+    info: CallInfo | None,
+) -> str:
+    items = "\n".join(
+        prompts.OVERALL_ITEM.format(
+            section_id=quote(r.section_id),
+            title=quote(view_by_id[r.section_id].title),
+            label=r.label,
+            share=round(100 * _weight(r, view_by_id) / total),
+            justification=quote(r.justification),
+        )
+        for r in judged
+    )
+    prompt = prompts.OVERALL_JUSTIFICATION_PROMPT.format(label=label, sections=items)
+    try:
+        return structured_call(prompt, OverallJustification, llm=llm, info=info).justification
+    except AI_ERRORS as exc:
+        _warn(warnings, f"Overall sentiment: justification not written ({exc.message}); a plain summary is used.")
+        return fallback
+
+
+def _overall_sentence(label: str, judged: list[SectionSentiment], weights: dict[str, int], total: int, n: int) -> str:
+    """A plain justification built in code, e.g. "3 of 4 sections are positive." """
+    counts: dict[str, int] = {}
+    for result in judged:
+        counts[result.label] = counts.get(result.label, 0) + 1
+    if label == "mixed" and counts.get("mixed", 0) != len(judged):
+        parts = ", ".join(f"{counts[lab]} {lab}" for lab in sorted(counts, key=lambda lab: -weights[lab]))
+        sentence = f"The sections disagree: {parts}."
+    else:
+        verb = "is" if counts[label] == 1 else "are"
+        sentence = f"{counts[label]} of {n} sections {verb} {label}."
+        if counts[label] * 2 <= len(judged):  # won by length, not by number: say so
+            holds = "It holds" if counts[label] == 1 else "They hold"
+            sentence += f" {holds} {round(100 * weights[label] / total)}% of the judged text."
+    if len(judged) < n:
+        sentence += f" {n - len(judged)} could not be judged."
+    return shorten(sentence)
 
 
 def _judge_sources(
