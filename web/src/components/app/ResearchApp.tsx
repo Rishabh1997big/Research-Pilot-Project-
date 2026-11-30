@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AccountMenu } from "@/components/account/AccountKit";
+import AnalysisPanel from "@/components/app/AnalysisPanel";
 import LiveDesk from "@/components/app/LiveDesk";
 import {
   ApiError,
@@ -612,8 +613,9 @@ function ReportStep({
           {report.title}
         </h1>
         <Downloads runId={runId} />
+        <AnalysisPanel reportId={runId} sections={report.sections} />
         {report.sections.map((s) => (
-          <section key={s.section_id} className="mt-16 border-t border-ink/15 pt-8">
+          <section key={s.section_id} id={`section-${s.section_id}`} className="mt-16 scroll-mt-24 border-t border-ink/15 pt-8">
             <h2 className="display text-[clamp(1.6rem,2.6vw,2.4rem)]">
               <span className="mr-4 text-ember">{String(s.index).padStart(2, "0")}</span>
               {s.title}

@@ -116,6 +116,47 @@ export async function downloadReport(runId: string, format: DownloadFormat): Pro
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
+/* ---- D9: the analysis (sentiment and recommendations; format in docs/ANALYSIS.md) ---- */
+
+export type SentimentLabel = "positive" | "neutral" | "negative" | "mixed" | "insufficient";
+export type SectionSentiment = {
+  section_id: string;
+  label: SentimentLabel;
+  confidence: number;
+  justification: string;
+  evidence_source_ids: number[];
+};
+export type SourceSentiment = { source_id: number; label: SentimentLabel; justification: string; section_ids: string[] };
+export type RecommendationKind = "takeaway" | "opportunity" | "risk" | "next_step";
+export type Recommendation = { kind: RecommendationKind; text: string; section_ids: string[]; source_ids: number[] };
+export type Analysis = {
+  report_id: string;
+  report_version: number | null;
+  report_hash: string;
+  overall: SectionSentiment;
+  sections: SectionSentiment[];
+  sources: SourceSentiment[];
+  recommendations: Recommendation[];
+  warnings: string[];
+  model: string;
+  created_at: string;
+};
+export type AnalysisStatus = { status: "running" | "done" | "failed"; analysis: Analysis | null; stale: boolean; message: string | null };
+
+/** Starts an analysis in the background (owner-only when accounts are on). */
+export const runAnalysis = (reportId: string): Promise<{ status: string }> =>
+  request("POST", `/analysis/${encodeURIComponent(reportId)}`);
+
+/** The analysis of a report and whether it is still running; null when the report has never been analysed. */
+export async function getAnalysis(reportId: string): Promise<AnalysisStatus | null> {
+  try {
+    return await request("GET", `/analysis/${encodeURIComponent(reportId)}`);
+  } catch (error) {
+    if (error instanceof ApiError && error.code === "E_ANALYSIS_NOT_FOUND") return null;
+    throw error;
+  }
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const toSection = (item: any): Section => ({
   id: item.section_id,

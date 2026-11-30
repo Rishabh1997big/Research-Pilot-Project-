@@ -11,6 +11,28 @@ source and overall, plus recommendations. This page describes that JSON. The web
   `positive`, `negative` and `mixed` name at least one evidence source; `overall` has the section id `"overall"`, and
   no section may use that id.
 
+## How it runs (D3 to D9)
+
+| Step | Code | What it does | AI calls |
+| --- | --- | --- | --- |
+| Sections | `sentiment.section_sentiment` | One label per section; empty sections need no AI; under 25 words only "neutral" stands | 1 per section with content |
+| Sources | `sentiment.source_sentiment` | How each source is used, from the sentences that cite it | 1 for all sources |
+| Overall | `sentiment.overall_sentiment` | Label decided in code (word-weighted, 60% wins, else mixed); the AI only writes the reason | 1 |
+| Recommendations | `recommendations.recommendations` | 2 to 5 of each kind; items not linked to real sections and sources are dropped | 1 (+1 retry when no takeaway) |
+
+- The flow is its own LangGraph graph (`graph.py`): load -> sections in parallel -> sources -> overall ->
+  recommendations -> finalize. Every step fails soft: a warning, and the next steps still run.
+- A normal report takes about 8 AI calls and 15 to 50 seconds (measured on two real reports; target under 60 s and
+  15 calls). Very long sections are cut before the AI sees them, with a warning.
+- **API** (owner-only when accounts are on): `POST /api/analysis/{report_id}` starts it in the background (202);
+  `GET /api/analysis/{report_id}` gives `{"status": "running" | "done" | "failed", "analysis", "stale", "message"}`.
+  Results are saved in `data/analysis/<report_id>.json`. A run that could not reach the AI at all is "failed" and
+  keeps the last good analysis.
+- **Stale:** when a section of the report changes after the analysis, `stale` is true and the web app offers to run it
+  again. Downloads include the analysis only while it is not stale.
+- **Web app:** the "Analysis" row under the download buttons on the report page (`web/src/components/app/AnalysisPanel.tsx`).
+- **Real check:** `uv run python scripts/analysis_smoke.py --report <id>` (costs AI calls; saves nothing unless `--save`).
+
 ## Labels
 
 | Label | Meaning |
