@@ -20,17 +20,25 @@ from typing import Any
 from pydantic import BaseModel
 
 from app.agents.research.prompts import FIXED_TEXTS
+from app.chatbot.kb.schema import _MARKER as MARKER  # the chatbot's own citation pattern, shared so both agree
 from app.chatbot.kb.schema import Report, ReportSection, cited_source_ids, parse_report
 
-# The same marker syntax as app.chatbot.kb.schema (tests check that no marker survives in text_plain).
-MARKER = re.compile(r"\[(\d{1,3}(?:\s*,\s*\d{1,3})*)\]")
-_LEADING_MARKERS = re.compile(r"^(?:\s*\[\d{1,3}(?:\s*,\s*\d{1,3})*\])+")
+_MARKERS = rf"(?:{MARKER.pattern}\s*)+"  # one or more markers in a row: "[1]", "[2, 5]", "[1][4]", "[1] [4]"
+_LEADING_MARKERS = re.compile(rf"^\s*{_MARKERS}")
+_MARKERS_IN_PARENS = re.compile(
+    rf"\(\s*{_MARKERS}(?:[,;]\s*{_MARKERS})*\)"
+)  # "([1])", "([1], [2])": the brackets go too
 _SPACES = re.compile(r"[ \t\f\v]+")
 _SPACE_BEFORE_PUNCT = re.compile(r" +([.,;:!?)])")
 _BLANK_LINES = re.compile(r"\n{3,}")
-# A sentence ends at . ! ? (also "..."), followed by space and something that can start a sentence. "6.1" and
-# "U.S. market" are not split; a marker after the full stop ("... [1] Next") is moved back to its sentence below.
+# A possible sentence end: . ! ? (also "..."), then space and something that can start a sentence. "6.1" is never a
+# candidate; a candidate after an abbreviation ("Dr.", "e.g.") or an initial ("U.S.", "J.") is skipped below.
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\[\"'(“‘A-Z0-9])")
+_LAST_WORD = re.compile(r"(\S+)\.$")
+ABBREVIATIONS = frozenset(
+    "mr mrs ms dr prof sr jr st mt no nos vs etc inc ltd co corp dept est approx fig figs al ca cf "
+    "jan feb mar apr jun jul aug sep sept oct nov dec e.g i.e".split()
+)
 
 __all__ = ["SectionView", "citation_warnings", "load_report", "section_views", "sentences_citing"]
 
@@ -59,7 +67,7 @@ def is_fixed_text(text: str) -> bool:
 
 def plain_text(text: str) -> str:
     """`text` without citation markers, with spaces tidied ("in 2025 [1]." -> "in 2025.")."""
-    text = MARKER.sub(" ", text)
+    text = MARKER.sub(" ", _MARKERS_IN_PARENS.sub(" ", text))
     lines = [_SPACE_BEFORE_PUNCT.sub(r"\1", _SPACES.sub(" ", line)).strip() for line in text.splitlines()]
     return _BLANK_LINES.sub("\n\n", "\n".join(lines)).strip()
 
@@ -96,19 +104,43 @@ def citation_warnings(report: Report) -> list[str]:
 
 
 def split_sentences(text: str) -> list[str]:
-    """The sentences of `text`. Each line (paragraph, list item) is split on its own; markers that follow a full
-    stop belong to the sentence before them."""
+    """The sentences of `text`. Each line (paragraph, list item) is split on its own. Markers right after a full stop
+    on the same line ("... growth. [1] Next") belong to the sentence before them; markers at the start of a line stay
+    with that line's first sentence (they never move to a claim they were not written after)."""
     sentences: list[str] = []
     for line in text.splitlines():
-        for part in _SENTENCE_END.split(line.strip()):
+        line_sentences: list[str] = []
+        for part in _split_line(line.strip()):
             lead = _LEADING_MARKERS.match(part)
-            if lead and sentences:
-                sentences[-1] = f"{sentences[-1]} {lead.group().strip()}"
+            if lead and line_sentences:
+                line_sentences[-1] = f"{line_sentences[-1]} {lead.group().strip()}"
                 part = part[lead.end() :]
             part = part.strip()
             if part:
-                sentences.append(part)
+                line_sentences.append(part)
+        sentences += line_sentences
     return sentences
+
+
+def _split_line(line: str) -> list[str]:
+    parts, start = [], 0
+    for end in _SENTENCE_END.finditer(line):
+        if _ends_with_abbreviation(line[start : end.start()]):
+            continue
+        parts.append(line[start : end.start()])
+        start = end.end()
+    parts.append(line[start:])
+    return parts
+
+
+def _ends_with_abbreviation(text: str) -> bool:
+    """True for text ending in "Dr.", "e.g.", "etc." or an initial ("U.S.", "J."): no sentence ends there."""
+    word = _LAST_WORD.search(text)
+    if not word:
+        return False
+    token = word.group(1).lower().lstrip("([\"'“‘")
+    last = token.rsplit(".", 1)[-1]
+    return token in ABBREVIATIONS or (len(last) == 1 and last.isalpha())
 
 
 def _view(section: ReportSection, known: set[int]) -> SectionView:

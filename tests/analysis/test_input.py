@@ -24,14 +24,17 @@ FOLDERS = [ROOT / "eval/fixtures/reports", ROOT / "eval/fixtures/real_reports", 
 REPORT_FILES = sorted(path for folder in FOLDERS for path in folder.glob("*.json"))
 IDS = [path.stem for path in REPORT_FILES]
 
-SECTION_COUNTS = {
-    "synthetic-ai-coding": 4, "synthetic-ev-2w": 5, "synthetic-remote-work": 5,
-    "0a645c7e21fd": 5, "1e5bb89f92de": 5, "3a361795012c": 5, "666e0edbbee4": 5, "85c24f78f5a5": 5, "cb2fee7f87ad": 5,
-    "edge_25_sources": 5, "edge_one_source": 3, "research_broken_source": 3, "research_no_info_section": 3,
-    "research_normal": 3, "sample_report": 5,
-}  # fmt: skip
-# Every section that holds one of the three fixed texts, across all fixture reports.
-EMPTY_SECTIONS = {("research_no_info_section", "s2"), ("sample_report", "s1"), ("synthetic-remote-work", "s5")}
+# Known empty sections (a fixed text) in reports that exist today. New reports in the folders are tested by the rules
+# below without being listed here, so adding a report never breaks these tests.
+KNOWN_EMPTY = {
+    "research_no_info_section": {"s2"},
+    "sample_report": {"s1"},
+    "synthetic-remote-work": {"s5"},
+}
+
+
+def raw(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def load(path: Path):
@@ -51,15 +54,16 @@ def report(*texts: str, sources: int = 5, **extra) -> dict:
     } | extra
 
 
-def test_every_fixture_report_is_covered():
-    assert {path.stem for path in REPORT_FILES} == set(SECTION_COUNTS)
+def test_every_folder_has_reports():
+    for folder in FOLDERS:
+        assert list(folder.glob("*.json")), f"no reports in {folder}"
 
 
 @pytest.mark.parametrize("path", REPORT_FILES, ids=IDS)
 def test_section_counts_and_order(path):
     rep = load(path)
     views = section_views(rep)
-    assert len(views) == SECTION_COUNTS[path.stem]
+    assert len(views) == len(raw(path)["sections"])
     assert all(isinstance(v, SectionView) for v in views)
     assert [v.index for v in views] == sorted(s.index for s in rep.sections)
     for view in views:
@@ -67,13 +71,19 @@ def test_section_counts_and_order(path):
         assert (view.title, view.text) == (section.title, section.text)
 
 
-def test_is_empty_only_for_the_fixed_text_sections():
-    found = {(path.stem, v.section_id) for path in REPORT_FILES for v in section_views(load(path)) if v.is_empty}
-    assert found == EMPTY_SECTIONS
-    no_info = {
-        v.section_id: v.is_empty for v in section_views(load(ROOT / "contracts/samples/research_no_info_section.json"))
-    }
-    assert no_info == {"s1": False, "s2": True, "s3": False}
+@pytest.mark.parametrize("path", REPORT_FILES, ids=IDS)
+def test_is_empty_exactly_for_fixed_text_sections(path):
+    fixed = {NO_INFO_TEXT, FAILED_TEXT, SKIPPED_TEXT}
+    expected = {s["section_id"] for s in raw(path)["sections"] if s["text"].strip() in fixed}
+    assert {v.section_id for v in section_views(load(path)) if v.is_empty} == expected
+
+
+@pytest.mark.parametrize("name, empty", sorted(KNOWN_EMPTY.items()))
+def test_known_empty_sections(name, empty):
+    path = next(p for p in REPORT_FILES if p.stem == name)
+    views = section_views(load(path))
+    assert {v.section_id for v in views if v.is_empty} == empty
+    assert len(views) > len(empty)  # the other sections are not empty
 
 
 @pytest.mark.parametrize("path", REPORT_FILES, ids=IDS)
@@ -229,3 +239,59 @@ def test_plain_text(text, plain):
 )
 def test_split_sentences(text, sentences):
     assert split_sentences(text) == sentences
+
+
+# Review fixes: abbreviations, markers at the start of a line, markers in parentheses, one shared pattern.
+
+
+@pytest.mark.parametrize(
+    "text, sentences",
+    [
+        ("Dr. Smith said prices rose [2].", ["Dr. Smith said prices rose [2]."]),
+        ("The U.S. Senate agreed [3].", ["The U.S. Senate agreed [3]."]),
+        ("The U.K. and the E.U. agreed [1]. Talks end [2].", ["The U.K. and the E.U. agreed [1].", "Talks end [2]."]),
+        ("J. Smith and Mr. Lee wrote it [1]. It sold [2].", ["J. Smith and Mr. Lee wrote it [1].", "It sold [2]."]),
+        ("Costs fell, e.g. Delhi [1]. Prices rose [2].", ["Costs fell, e.g. Delhi [1].", "Prices rose [2]."]),
+        ("See Fig. 3 for details [1]. It fell.", ["See Fig. 3 for details [1].", "It fell."]),
+        ("Acme Inc. Grew fast [1].", ["Acme Inc. Grew fast [1]."]),
+        ("Sales rose in 2025. Prices fell [1].", ["Sales rose in 2025.", "Prices fell [1]."]),
+    ],
+)
+def test_abbreviations_and_initials_do_not_end_a_sentence(text, sentences):
+    assert split_sentences(text) == sentences
+
+
+def test_marker_at_the_start_of_a_line_stays_on_its_line():
+    assert split_sentences("Sales rose.\n[2] A note on method.") == ["Sales rose.", "[2] A note on method."]
+    cited = sentences_citing(load_report(report("Sales rose.\n[2] A note on method.")))
+    assert cited[2] == [("s1", "[2] A note on method.")]  # never credited to "Sales rose."
+    assert split_sentences("Sales rose.\n\n[1][2] Method note. More [3].") == [
+        "Sales rose.",
+        "[1][2] Method note.",
+        "More [3].",
+    ]
+
+
+def test_marker_after_a_full_stop_on_the_same_line_still_joins_its_sentence():
+    assert split_sentences("Sales rose. [1] Prices fell [2].") == ["Sales rose. [1]", "Prices fell [2]."]
+
+
+@pytest.mark.parametrize(
+    "text, plain",
+    [
+        ("Sales rose sharply ([1]).", "Sales rose sharply."),
+        ("Sales rose ( [1][2] ) last year.", "Sales rose last year."),
+        ("Sales rose ([1, 2], [3]).", "Sales rose."),
+        ("Sales rose (see [3]).", "Sales rose (see)."),
+        ("Call f() here [1].", "Call f() here."),
+    ],
+)
+def test_markers_in_parentheses_leave_no_empty_brackets(text, plain):
+    assert plain_text(text) == plain
+
+
+def test_marker_pattern_is_the_chatbots_own():
+    from app.agents.analysis import input as analysis_input
+    from app.chatbot.kb import schema
+
+    assert analysis_input.MARKER is schema._MARKER
