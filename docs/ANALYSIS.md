@@ -11,6 +11,35 @@ source and overall, plus recommendations. This page describes that JSON. The web
   `positive`, `negative` and `mixed` name at least one evidence source; `overall` has the section id `"overall"`, and
   no section may use that id.
 
+## How it runs (D3 to D9)
+
+| Step | Code | AI calls |
+| --- | --- | --- |
+| Read the report into plain sections | `app/agents/analysis/input.py` | 0 |
+| Sentiment per section (short sections up to 6 per call, groups in parallel) | `sentiment.py` | 1 per long section or group |
+| Sentiment per source (all sources at once) | `sentiment.py` | 1 |
+| Overall sentiment (label decided in code, the AI writes the reason) | `sentiment.py` | 1 |
+| Recommendations (checked item by item in code) | `recommendations.py` | 1 |
+| The flow (its own LangGraph graph), saving, staleness | `graph.py`, `store.py` | |
+
+- A step that fails adds a warning and marks its results "insufficient"; the analysis still finishes.
+- A section longer than 6,000 characters is cut (at a sentence end) before any AI call, with a warning.
+- `uv run python scripts/analysis_smoke.py --report <id>` (or `--file <report.json>`) runs the real analysis with a cap of
+  15 AI calls and prints the time, the calls and a summary. Target: under 60 seconds, at most 15 calls.
+
+### API (owner-only when `ACCOUNTS_REQUIRED=true`)
+
+- `POST /api/analysis/{report_id}`: starts the analysis in the background, `202 {"status": "running"}`;
+  `409 E_ANALYSIS_RUNNING` when one is already running.
+- `GET /api/analysis/{report_id}`: `{"status": "running" | "done" | "failed", "analysis": {...} | null, "stale": bool,
+  "message": "..."}`. `404 E_REPORT_NOT_FOUND` for an unknown report, `404 E_ANALYSIS_NOT_FOUND` when there is none yet.
+- Saved as one JSON file per report under `data/analysis/` (`ANALYSIS_DIR`).
+- Deleting a report (by itself or with its account) deletes its analysis too.
+- A run in which the AI never answered (an outage, a missing key) saves nothing and ends "failed": an earlier good
+  analysis is kept. A run where only some steps failed is saved, with warnings.
+- The report downloads (PDF, Word, Markdown) add an "Analysis" part when a fresh (not stale) analysis exists.
+- The web app shows it under each report ("Analysis", above the sources).
+
 ## Labels
 
 | Label | Meaning |

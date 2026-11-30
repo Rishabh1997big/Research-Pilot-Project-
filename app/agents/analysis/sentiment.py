@@ -75,6 +75,8 @@ JudgeLabel = Literal["positive", "neutral", "negative", "mixed"]
 
 __all__ = [
     "MIN_JUDGED_WORDS",
+    "judge_section_group",
+    "plan_section_groups",
     "overall_sentiment",
     "report_topic",
     "section_sentiment",
@@ -211,20 +213,33 @@ def section_sentiments(
 ) -> list[SectionSentiment]:
     """One SectionSentiment per view, in the same order. Short sections are judged up to BATCH_SIZE per call."""
     results: dict[str, SectionSentiment] = {}
-    for view in views:
-        if view.is_empty:
-            results[view.section_id] = insufficient(view.section_id, EMPTY_REASON)
-    short = [v for v in views if not v.is_empty and v.word_count <= BATCH_MAX_WORDS]
-    for start in range(0, len(short), BATCH_SIZE):
-        group = short[start : start + BATCH_SIZE]
-        if len(group) == 1:
-            results[group[0].section_id] = section_sentiment(group[0], topic, llm, warnings=warnings, info=info)
-        else:
-            results.update(_judge_batch(group, topic, llm, warnings, info))
-    for view in views:
-        if view.section_id not in results:
-            results[view.section_id] = section_sentiment(view, topic, llm, warnings=warnings, info=info)
+    for group in plan_section_groups(views):
+        results.update(judge_section_group(group, topic, llm, warnings=warnings, info=info))
     return [results[view.section_id] for view in views]
+
+
+def plan_section_groups(views: Sequence[SectionView]) -> list[list[SectionView]]:
+    """How the sections are judged: empty ones alone (no AI call), short ones up to BATCH_SIZE per call, long ones
+    alone. Groups are independent, so they may run in parallel (the analysis graph does)."""
+    groups: list[list[SectionView]] = [[v] for v in views if v.is_empty]
+    short = [v for v in views if not v.is_empty and v.word_count <= BATCH_MAX_WORDS]
+    groups += [short[start : start + BATCH_SIZE] for start in range(0, len(short), BATCH_SIZE)]
+    groups += [[v] for v in views if not v.is_empty and v.word_count > BATCH_MAX_WORDS]
+    return groups
+
+
+def judge_section_group(
+    group: Sequence[SectionView],
+    topic: str,
+    llm: Runnable | None = None,
+    *,
+    warnings: list[str] | None = None,
+    info: CallInfo | None = None,
+) -> dict[str, SectionSentiment]:
+    """The results for one group from plan_section_groups, by section id."""
+    if len(group) == 1:
+        return {group[0].section_id: section_sentiment(group[0], topic, llm, warnings=warnings, info=info)}
+    return _judge_batch(list(group), topic, llm, warnings, info)
 
 
 def source_sentiment(
