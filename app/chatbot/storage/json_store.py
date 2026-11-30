@@ -40,14 +40,25 @@ class SessionStore:
             json.dump(session.model_dump(), fh, indent=2, ensure_ascii=False)
         os.replace(tmp, path)  # atomic: readers never see a half-written file
 
+    def _read(self, session_id: str) -> Session:
+        # Call with self._lock held. On Windows a file that is open for reading cannot be replaced (and the other way
+        # round): both fail with PermissionError, so reads and writes must never overlap.
+        path = self._path(session_id)
+        if not path.exists():
+            raise SessionNotFoundError(session_id)
+        return Session.model_validate_json(path.read_text(encoding="utf-8"))
+
     # ------------------------------------------------------------------ API
     def list(self) -> list[SessionSummary]:
         summaries = []
-        for path in self.directory.glob("*.json"):
-            try:
-                session = Session.model_validate_json(path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                continue
+        with self._lock:
+            sessions = []
+            for path in self.directory.glob("*.json"):
+                try:
+                    sessions.append(Session.model_validate_json(path.read_text(encoding="utf-8")))
+                except (OSError, ValueError):
+                    continue
+        for session in sessions:
             summaries.append(
                 SessionSummary(
                     id=session.id,
@@ -66,14 +77,12 @@ class SessionStore:
         return session
 
     def get(self, session_id: str) -> Session:
-        path = self._path(session_id)
-        if not path.exists():
-            raise SessionNotFoundError(session_id)
-        return Session.model_validate_json(path.read_text(encoding="utf-8"))
+        with self._lock:
+            return self._read(session_id)
 
     def rename(self, session_id: str, title: str) -> Session:
         with self._lock:
-            session = self.get(session_id)
+            session = self._read(session_id)
             session.title = title.strip() or DEFAULT_TITLE
             session.updated_at = utc_now()
             self._write(session)
@@ -88,7 +97,7 @@ class SessionStore:
 
     def append_messages(self, session_id: str, *messages: Message) -> Session:
         with self._lock:
-            session = self.get(session_id)
+            session = self._read(session_id)
             session.messages.extend(messages)
             if session.title == DEFAULT_TITLE:
                 first_user = next((m for m in session.messages if m.role == "user"), None)

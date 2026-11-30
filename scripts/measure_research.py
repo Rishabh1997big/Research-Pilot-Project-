@@ -181,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", default="", help='one "provider/model" for every research role, e.g. '
                         '"gemini/gemini-3.5-flash-lite" (default: the RA_LLM_* roles from .env)')
     args = parser.parse_args(argv)
-    topics = {t["id"]: t for t in json.loads((ROOT / "eval" / "topics.json").read_text())}
+    topics = {t["id"]: t for t in json.loads((ROOT / "eval" / "topics.json").read_text(encoding="utf-8"))}
     runs = []
     for topic_id in [t.strip() for t in args.topics.split(",") if t.strip()]:
         topic = topics[topic_id]
@@ -192,9 +192,9 @@ def main(argv: list[str] | None = None) -> int:
         runs.append(run)
     RESULTS.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    (RESULTS / f"research_{stamp}.json").write_text(json.dumps(runs, indent=2, default=str))
+    (RESULTS / f"research_{stamp}.json").write_text(json.dumps(runs, indent=2, default=str), encoding="utf-8")
     table = markdown(runs)
-    (RESULTS / f"research_{stamp}.md").write_text(table)
+    (RESULTS / f"research_{stamp}.md").write_text(table, encoding="utf-8")
     print("\n" + table)
     print(f"Saved eval/results/research_{stamp}.json and .md")
     return 0 if all(r["status"].startswith("completed") for r in runs) else 1

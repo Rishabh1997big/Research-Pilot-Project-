@@ -15,13 +15,14 @@ def test_real_topics_are_valid():
 
 
 def test_every_topic_has_a_kind_and_the_kinds_are_varied():
-    kinds = json.loads((EVAL_DIR / "topic_kinds.json").read_text())
+    kinds = json.loads((EVAL_DIR / "topic_kinds.json").read_text(encoding="utf-8"))
     assert set(kinds) == {t.id for t in load_topics()}
     assert len(set(kinds.values())) >= 15  # not just market-size topics
 
 
 def test_bad_topics_say_what_the_topic_check_should_do():
-    bad = json.loads((EVAL_DIR / "bad_topics.json").read_text())
+    # utf-8 explicitly: the file has a non-English topic, and Windows reads files as cp1252 by default
+    bad = json.loads((EVAL_DIR / "bad_topics.json").read_text(encoding="utf-8"))
     assert len(bad) >= 5
     assert all(b["expected"] in {"needs_clarification", "refused"} and b["topic"] and b["why"] for b in bad)
 
