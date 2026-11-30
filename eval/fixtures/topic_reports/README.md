@@ -34,8 +34,8 @@ q70, which quotes the one species named before the cut-off in t24.
 
 | Report | Section | Defect |
 | --- | --- | --- |
-| t29 | s2 | internal passage ids in the text, e.g. `(source_ids: ["P23"])`, instead of `[n]` citations |
-| t30 | s4 | the whole section cites internal passage ids (`source_ids: ["P43"]` and so on, 24 times) and has no `[n]` citation |
+| t29 | s2 | internal passage ids in the text, e.g. `(source_ids: ["P23"])`, before each valid `[n]` citation |
+| t30 | s4 | every sentence also carries internal passage ids (`source_ids: ["P43"]` and so on, 13 of them), next to its valid `[n]` citation |
 | t11 | s5 | sources cited as text ("according to S10", 6 times) instead of `[n]` |
 | t10 | s2, s5 | stray `[` before valid markers, 7 in each section |
 | t28 | s4, s5 | the same "$400 million a year from fees on American exports" passage in both sections; both cut off ("impact the profits of U.S.") |
