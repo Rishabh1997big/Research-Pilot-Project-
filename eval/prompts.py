@@ -92,6 +92,27 @@ CITATION_SUPPORT = register(
 )
 
 
+CLAIM_GROUNDING = register(
+    JudgePrompt(
+        kind="claim_grounding",
+        version="claim-grounding-v1",
+        template=(
+            "You check whether one claim from a research report is supported by the pages it cites, read together.\n"
+            + INJECTION_GUARD
+            + "\n\nClaim:\n{claim}\n\n"
+            "Text from the cited pages (excerpts, each headed by its source number; they may be cut at both ends):\n"
+            "{pages}\n\n"
+            "Answer with JSON only: "
+            "{{\"verdict\": \"supported\" | \"partly\" | \"unsupported\", \"reason\": \"...\"}}\n"
+            "- supported: the pages together state everything the claim says (numbers, names, dates, direction).\n"
+            "- partly: the pages support part of the claim, or support it only loosely or with other numbers.\n"
+            "- unsupported: the pages do not support the claim, or contradict it.\n"
+            "The reason is one short sentence (at most 300 characters) that names what matches or what is missing."
+        ),
+    )
+)
+
+
 def prompt_versions() -> dict[str, str]:
     """kind -> version of every registered prompt (saved in RunResult.prompt_versions)."""
     return {kind: prompt.version for kind, prompt in sorted(PROMPTS.items())}
