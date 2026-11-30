@@ -284,7 +284,13 @@ def test_the_route_sends_the_file_with_its_name_and_type(client: TestClient, run
     expected_name = filename_for(runner.reports[run_id], fmt)
     assert response.headers["content-disposition"] == f'attachment; filename="{expected_name}"'
     assert response.headers["cache-control"] == "no-store"
-    assert response.content == export_report(runner.reports[run_id], fmt)
+    assert without_creation_time(response.content) == without_creation_time(export_report(runner.reports[run_id], fmt))
+
+
+def without_creation_time(data: bytes) -> bytes:
+    """A PDF records the second it was made (and a file ID made from it); two PDFs of the same report made a second
+    apart differ only there. Word and Markdown files have no such stamp and pass through unchanged."""
+    return re.sub(rb"/CreationDate \(D:\d{14}Z?\)|/ID \[<[0-9A-Fa-f]+><[0-9A-Fa-f]+>\]", b"", data)
 
 
 def test_pdf_is_the_default_and_the_format_is_not_case_sensitive(client: TestClient) -> None:
