@@ -119,12 +119,23 @@ def test_evidence_ids_are_filtered_to_ids_cited_in_the_section():
     assert result.evidence_source_ids == [2, 1]
 
 
-def test_verdict_without_any_cited_evidence_uses_the_sections_sources_and_warns():
+def test_verdict_without_cited_evidence_is_asked_again_never_filled_in():
+    """Review fix: the code no longer lists every source of the section as evidence; the AI is asked again."""
+    replies = iter([judgement("negative", evidence=[42]), judgement("negative", evidence=[2])])
+    model = JudgeModel(respond=lambda p: next(replies))
     warnings: list[str] = []
-    model = JudgeModel(respond=lambda p: judgement("negative", evidence=[42]))
     result = section_sentiment(view(cited_source_ids=[1, 2]), "t", model, warnings=warnings)
-    assert result.label == "negative" and result.evidence_source_ids == [1, 2]
-    assert len(warnings) == 1
+    assert result.label == "negative" and result.evidence_source_ids == [2]
+    assert len(model.calls) == 2 and warnings == []
+    assert "evidence_source_ids from the ids cited in this section: [1, 2]" in str(model.calls[1][-1].content)
+
+
+def test_verdict_that_stays_without_evidence_is_insufficient_not_filled_in():
+    warnings: list[str] = []
+    model = JudgeModel(respond=lambda p: judgement("negative", evidence=[]))
+    result = section_sentiment(view(cited_source_ids=[1, 2]), "t", model, warnings=warnings)
+    assert result.label == "insufficient" and result.evidence_source_ids == []
+    assert len(model.calls) == 2 and len(warnings) == 1
 
 
 def test_verdict_in_a_section_citing_nothing_is_insufficient():
@@ -132,6 +143,7 @@ def test_verdict_in_a_section_citing_nothing_is_insufficient():
     model = JudgeModel(respond=lambda p: judgement("positive", evidence=[1]))
     result = section_sentiment(view(text=WORDS_30, cited_source_ids=[]), "t", model, warnings=warnings)
     assert result.label == "insufficient" and len(warnings) == 1
+    assert 'use "neutral"' in str(model.calls[1][-1].content)
 
 
 def test_neutral_may_have_no_evidence():
