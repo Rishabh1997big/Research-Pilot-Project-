@@ -1,0 +1,249 @@
+{
+  "topic_id": "t21",
+  "topic": "Central bank interest rate decisions in 2026",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T09:01:02+00:00",
+  "metrics": {
+    "llm_calls": 17.0,
+    "input_tokens": 18827.0,
+    "output_tokens": 4891.0,
+    "claims_total": 35.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 35.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 21.0,
+    "pages_ok": 23.0,
+    "pages_failed": 5.0,
+    "pages_failed.too_large": 4.0,
+    "sources": 17.0,
+    "passages": 47.0,
+    "pages_from_search_text": 7.0,
+    "pages_failed.robots": 1.0,
+    "latency_s": 43.89,
+    "seconds": 46.5
+  },
+  "report": {
+    "report_id": "6c7fffd3810c",
+    "title": "Central Bank Interest Rate Decisions in 2026",
+    "topic": "Central bank interest rate decisions in 2026",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T09:01:02+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Global Economic Context",
+        "text": "The global economic landscape in 2026 is characterized by technological innovation, demographic shifts, and geopolitical tensions, with growth rates varying significantly by region and sector [1]. The United States is forecast to experience 2.1% GDP growth, supported by services and AI investment [1]. While central banks previously engaged in a synchronized monetary policy easing phase as inflation retreated, they are now charting different courses based on local macroeconomic conditions [2]. This divergence is expected to influence short-term rate behavior through 2026, although geopolitical risks and economic data surprises remain potential disruptors [2].\n\nIn several developed markets, central banks raised interest rates in 2026 as higher energy prices and persistent core inflation complicated their inflation outlooks [3]. The Bank of England, for instance, cited higher global energy prices and inflationary pressure as reasons for rate increases, with staff forecasting CPI inflation to reach around 5% in Q2 2027, exceeding the 2% medium-term target [4]. Meanwhile, the Asia-Pacific region maintains a positive outlook supported by easier monetary policy and strong export demand, though policymakers there face increasing complexity due to the waning influence of Federal Reserve policy and de-dollarization [2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "1824141508b6be0c1b3a4c0d86225a1ca51ebcca175051122a3c1feec4a98f9b",
+        "word_count": 188
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Monetary Policy Players",
+        "text": "Major central banks, including the Federal Reserve and the European Central Bank, utilize systematic and transparent monetary policy frameworks to achieve clearly defined goals [5]. These institutions often rely on committee deliberations to set policy, though the size and composition of these committees vary; for example, the Bank of England's Monetary Policy Committee consists of 9 members, while the Fed's committee includes the Board of Governors and a rotating selection of Reserve Bank presidents [5]. Monetary policy frameworks are generally categorized into inflation targeting, exchange rate anchors, or other approaches such as monetary aggregate targeting [6].\n\nThe Federal Reserve's mandate includes promoting maximum employment, stable prices, and moderate long-term interest rates, with a specific inflation objective of 2 percent [5]. Central banks increasingly emphasize transparency and communication to enhance policy effectiveness and accountability, though recent years have seen a shift toward meeting-by-meeting strategies and a decline in descriptive forward guidance in favor of data-dependent approaches [5][6][7][8]. This transition reflects a broader effort to communicate under uncertainty, with central banks incorporating scenarios and published rate projections into their public statements [7][8]. Additionally, some central banks have begun integrating climate risk considerations into their monetary policy strategies to support price and financial stability [6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "ced279ac9e1f444a12136e7ed1a6a6bcb9b496b43b9669e8e6cbbe4fa9ffb228",
+        "word_count": 202
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Primary Drivers of Rate Decisions",
+        "text": "Monetary policy decisions are influenced by the need to contain second-round effects of inflationary shocks, such as those from tariffs and energy costs, which the policy cannot directly offset [9]. While the U.S. labor market has stabilized, persistent inflation pressures and renewed oil-price pressure have shifted the policy outlook toward additional rate increases [3][9].\n\nFiscal pressures and the evolution of borrowing costs are key factors for interest rate trajectories, as interest payments as a share of GDP have risen across many countries [10]. The structural demand for government bonds, determined by demographic trends, productivity growth, household saving behavior, and public pension systems, remains a critical driver of these costs [10]. Additionally, the financial system's capacity to intermediate demand for government debt can shift rapidly in response to shocks, potentially compressing fiscal space [10].\n\nIn specific sectors, higher interest rates are impacting economic activity, as they appear to be holding back investment and purchasing decisions among newer and medium-sized firms in AI-intensive sectors [9]. Conversely, increased investment in and use of artificial intelligence are currently boosting economic growth and productivity [9].",
+        "status": "written",
+        "warnings": [
+          "repeated_facts_removed:1",
+          "weak_support"
+        ],
+        "content_hash": "e5ca655038618b65008119e01937669e99946ddf7b0c1f5c8e1a9e1116daff07",
+        "word_count": 180
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges and Risks",
+        "text": "Central bank divergence is expected to remain a dominant market theme as global economies face varying inflation and growth challenges [11]. Debt markets face growing pressure that continues to test their resilience, with borrowing by governments and companies rising from USD 27 trillion in 2025 to a projected USD 29 trillion in 2026 [12]. Developing countries face uneven capacity to meet debt servicing challenges amid sustained higher interest rates and subdued economic growth [13].\n\nWhile domestic borrowing has grown as an alternative to external financing, it carries higher costs and may create new fragilities in domestic financial markets [13]. The first half of 2026 was marked by heightened geopolitical risks from the conflict in the Persian Gulf, leading to energy supply disruptions, inflationary pressures, and volatility in bond, equity, and currency markets [13]. Furthermore, developing countries face increased risks of capital outflows in 2026 as investors shift toward assets perceived as safer [13].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "496ebe0b965da4e15c560f435acd283b94f2a32fef6e5bfe1936a43edc2eb691",
+        "word_count": 153
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Policy Outlook",
+        "text": "The future path of the federal funds rate is subject to considerable uncertainty because assessments of the appropriate monetary policy stance depend on the evolution of real activity and inflation over time [14]. Participants in the Federal Open Market Committee consider the most likely economic outcomes alongside alternative possibilities and potential costs to the economy when setting policy [14]. Future decisions will be guided by incoming information on inflation dynamics [15].\n\nFor the Bank of Japan, the base case projects the policy rate reaching 1.0% by the end of 2026, supported by inflation around 2% and GDP growth above potential [16]. However, if political considerations influence monetary decisions, policy changes may proceed at a slower pace [16].\n\nIn the United States, the economy is projected to expand by 2.4 percent in 2026, supported by fiscal policy and a lower policy rate [17]. Economic policy uncertainty is assumed to remain elevated through 2026 [17].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "b32dde2efccd0bb4ea4f8d7cc2e740f3c9daa9fe814f76019f56c9fb9caace81",
+        "word_count": 153
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://trends-ten-alpha.vercel.app/international/global-economic-outlook-2026",
+        "title": "Global Economic Outlook 2026: Key Trends and Forecasts",
+        "domain": "trends-ten-alpha.vercel.app",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://am.jpmorgan.com/us/en/asset-management/liq/insights/liquidity-insights/updates/policy-divergence-reshapes-the-front-end-implication-for-global-liquidity",
+        "title": "Policy divergence reshapes the front end: Implications for Global Liquidity in 2026",
+        "domain": "am.jpmorgan.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.usbank.com/investing/financial-perspectives/market-news/federal-reserve-tapering-asset-purchases.html",
+        "title": "Federal Reserve Monetary Policy",
+        "domain": "usbank.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://commonslibrary.parliament.uk/research-briefings/sn02802",
+        "title": "Interest rates and monetary policy: Economic indicators",
+        "domain": "commonslibrary.parliament.uk",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.federalreserve.gov/monetarypolicy/monetary-policy-strategies-of-major-central-banks.htm",
+        "title": "Monetary Policy Strategies of Major Central Banks",
+        "domain": "federalreserve.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.elibrary.imf.org/view/journals/087/2026/009/article-A001-en.xml",
+        "title": "Central Bank Independence and Monetary Policy Effectiveness in the Middle East, Central Asia and Caucasus in: Departmental Papers Volume 2026 Issue 009 (2026)",
+        "domain": "elibrary.imf.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.europarl.europa.eu/RegData/etudes/BRIE/2026/795832/ECTI_BRI(2026)795832_EN.pdf",
+        "title": "The evolution of central banks' communication - European Parliament",
+        "domain": "europarl.europa.eu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.bis.org/publications/qr-202603/evolving-approaches-monetary-policy-communication-face-uncertainty-fan-charts-scenarios-and-guidance",
+        "title": "Evolving approaches to monetary policy communication in the face of uncertainty: fan charts, scenarios and guidance",
+        "domain": "bis.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.bis.org/speeches/20261112-us-economy-and-considerations-monetary-policy",
+        "title": "The US economy and considerations for monetary policy",
+        "domain": "bis.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.bis.org/publications/aer-2026.pdf",
+        "title": "Annual Economic Report 2026 - the BIS",
+        "domain": "bis.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://trustcapital.com/blog/what-happens-to-your-trades-when-central-banks-disagree",
+        "title": "What Happens to Your Trades When Central Banks Disagree?",
+        "domain": "trustcapital.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.oecd.org/en/publications/2026/03/global-debt-report-2026_59d2d627.html",
+        "title": "Global Debt Report 2026",
+        "domain": "oecd.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://unctad.org/system/files/official-document/a_81_258_en.pdf",
+        "title": "External debt sustainability and development (2026) Report of the United Nations Secretary-General",
+        "domain": "unctad.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
+        "title": "September 16, 2026: FOMC Projections materials, accessible version",
+        "domain": "federalreserve.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://www.europarl.europa.eu/RegData/etudes/STUD/2026/779874/ECTI_STU(2026)779874_EN.pdf",
+        "title": "Macroeconomic Uncertainty, the ECB Monetary Policy Stance and their Communication",
+        "domain": "europarl.europa.eu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 16,
+        "url": "https://think.ing.com/articles/central-banks-predictions-for-2026",
+        "title": "Central banks in 2026: our predictions for interest rate moves",
+        "domain": "think.ing.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 17,
+        "url": "https://www.imf.org/-/media/files/publications/weo/2026/january/english/text.pdf",
+        "title": "World Economic Outlook Update, January 2026: Global Economy: Steady amid Divergent Forces; World Economic Outlook 2026/003",
+        "domain": "imf.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 34,
+      "supported": 33,
+      "partial": 1,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s3: repeated facts removed",
+      "section s3: some claims are only partly supported by their sources"
+    ],
+    "metrics": {
+      "latency_s": 43.89,
+      "llm_calls": 17,
+      "input_tokens": 18827,
+      "output_tokens": 4891,
+      "searches": 15,
+      "fetches": 35,
+      "pages_ok": 23
+    }
+  }
+}

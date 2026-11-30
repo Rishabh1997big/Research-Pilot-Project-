@@ -1,0 +1,212 @@
+{
+  "topic_id": "t01",
+  "topic": "State of electric two-wheelers in India",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:33:44+00:00",
+  "metrics": {
+    "llm_calls": 17.0,
+    "input_tokens": 16667.0,
+    "output_tokens": 5269.0,
+    "claims_total": 35.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 32.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 28.0,
+    "pages_ok": 24.0,
+    "sources": 16.0,
+    "passages": 48.0,
+    "pages_failed": 8.0,
+    "pages_failed.too_large": 6.0,
+    "pages_failed.blocked": 1.0,
+    "pages_failed.empty": 1.0,
+    "pages_from_search_text": 3.0,
+    "latency_s": 60.542,
+    "seconds": 64.7
+  },
+  "report": {
+    "report_id": "2356dce8e4ad",
+    "title": "The State of Electric Two-Wheelers in India",
+    "topic": "State of electric two-wheelers in India",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:33:44+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Market Landscape and Evolution",
+        "text": "The Indian electric two-wheeler market, which reached an annual volume of over 1.4 million units by 2026, is currently at a defining inflection point [1]. Electric scooters dominate this sector, accounting for over 85% of retail volume, while electric motorcycles represent a smaller but rapidly growing premium sub-segment [1]. In 2024, electric motorcycles accounted for approximately 1.15 million units, representing roughly 5% of the total 21 million unit motorcycle market in India [2].\n\nThe market is moderately concentrated at the top and highly fragmented at the long tail, with legacy two-wheeler OEMs having reclaimed leadership from EV pure-plays [1]. In FY 2025-26, TVS Motor Company held the top position with a 24.4% market share, followed by Bajaj Auto at 20.6%, Ather Energy at 17.1%, Ola Electric at 11.7%, and Hero MotoCorp VIDA at 10.3% [1]. Available products span a mass market price band of INR 80,000–1,60,000 and a premium band of INR 1,60,000–3,50,000 [1].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "da6c1170e294a55da85056a3275f88f661a1c82342908bdbbdfa788251ff9edc",
+        "word_count": 154
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers of Adoption",
+        "text": "Adoption is being propelled by manufacturers’ focus on meeting mainstream consumer expectations for performance, reliability, convenience and ownership experience, while addressing battery life, resale value, charging and service concerns (source_ids: [\"P25\",\"P26\"]) [3]. These product-level drivers are complemented by the need for differentiated battery technology, robust charging infrastructure, connected experiences and favourable economics of ownership, which together shape consumer confidence and accelerate uptake (source_ids: [\"P27\"]) [3]. Government incentives reinforce these market forces; the PM E-Drive scheme extends demand subsidies for electric two-wheelers to 31 March 2028, providing Rs 2,500 per kWh of battery capacity (capped at Rs 5,000 per vehicle) and maintaining a maximum ex-factory price eligibility of Rs 1.5 lakh (source_ids: [\"P38\",\"P39\"]) [4]. The subsidy allocation has been raised to Rs 2,767 crore, and the eligible vehicle quota increased to 45,79,120 units (source_ids: [\"P40\"]) [4]. State-level policies add further pull, such as Uttar Pradesh’s ₹5,000 subsidy per two-wheeler battery capacity and 100 % waiver of road tax and registration fees (source_ids: [\"P21\"]) [5]. Nationally, the Faster Adoption and Manufacturing of Electric Vehicles (FAME) scheme, launched in 2015, continues to provide financial subsidies that lower upfront costs for e-scooters (source_ids: [\"P24\"])) [5].\n\nPolicy support also targets infrastructure; the government earmarked $140 million for charging network development and stipulated a charging station every 25 km of road, creating the ecosystem needed for broader consumer acceptance (source_ids: [\"P22\"]) [5]. Additional state initiatives, such as the 2025 draft EV Policy 2.0 proposing up to ₹30,000 subsidies for two-wheelers and mandates for converting government fleets, further stimulate demand (source_ids: [\"P23\"]) [5]. Collectively, product improvements, targeted subsidies, and infrastructure commitments constitute the primary drivers shaping the next phase of electric two-wheeler adoption in India (source_ids: [\"P25\",\"P26\",\"P27\",\"P38\",\"P39\",\"P40\",\"P41\"]) [3][4][6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "f76e1cfc07ba566162b2d470a9403e01c2ea06c46ae860435488b7f583abeb6e",
+        "word_count": 281
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Infrastructure and Ecosystem Requirements",
+        "text": "The government of India has earmarked $140 million for the development of charging infrastructure to support the transition to electric vehicles [5]. Guidelines released on 14 December 2018 require a charging station for every 25 kilometres (16 mi) of road or highway [5]. The Bureau of Energy Efficiency leads national implementation, while states appoint State Nodal Agencies to handle public charging infrastructure and battery swapping rollout [7].\n\nBattery swapping allows for the exchange of a drained battery for a fully charged one at a dedicated station in about the time it takes to refill a petrol tank [7]. In 2022, NITI Aayog released a draft Battery Swapping Policy focused on two-wheelers and three-wheelers to address upfront costs, charging anxiety, and limited parking space [7]. Because swap batteries generate concentrated volumes of cobalt, nickel, manganese, and lithium waste at the end of their life, a robust Extended Producer Responsibility and recycling ecosystem is essential [7].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "c7f596d11dd3c92ef4d9dae0a6a29eb7767905d598dffb6bd3867a9efdbaed2b",
+        "word_count": 154
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges and Operational Risks",
+        "text": "India's transition to electric mobility faces significant barriers, with the lack of ubiquitous charging infrastructure identified as the most critical practical obstacle to mass adoption [8]. National studies indicate that the electric vehicle ecosystem remains in a formative stage, characterized by persistent gaps in charging-station density, spatial accessibility, and economic viability across various states and urban centers [9]. The Global EV Outlook 2025 notes that India faces distinct challenges regarding infrastructure readiness, grid integration, and regional deployment disparities [9].\n\nThe rapid increase in electric vehicle demand creates pressure to deploy infrastructure faster than traditional distribution networks can be upgraded [9]. Experts warn that large-scale adoption risks stressing local distribution networks, particularly if charging occurs randomly during peak electricity demand hours, which could lead to grid instability [10]. Consequently, the adoption rate of electric vehicles risks outpacing network expansion, potentially resulting in future congestion [10]. Beyond infrastructure, consumer trust remains a challenge that requires concerted effort from both public and private sectors to address [8].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "a3b7bfe6200a061b4012b4ca23a38cf5985ce18e3d837662215a6924a3b1b882",
+        "word_count": 164
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Strategic Trajectory",
+        "text": "The India electric two-wheeler market is projected to experience a sharp acceleration phase between 2020 and 2034, with volumes expanding nearly tenfold over this period [11]. Between 2026 and 2031, the market is expected to grow at a compound annual growth rate of 10.4% [12]. This growth rate of 10.4% exceeds the global average CAGR of 7.6%, positioning India as a key growth engine for the industry [12].\n\nBy 2031, electric two-wheelers are expected to capture a larger share of the Indian transportation sector, supported by favorable regulatory frameworks and a consumer shift toward sustainable mobility [12]. India is transitioning from an import-dependent market into a hub for EV production, aligning with strategic priorities of energy security, reduced oil imports, and the 2070 net-zero vision [13]. Growth in the sector is driven by government incentives, falling battery prices, and urban mobility electrification [11]. Lithium-ion batteries are projected to be the leading battery type, accounting for 82.7% of the market in 2025 [11].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "15281d360dd96e8b92d077df281994b39aba84f9f327b1b6fe670db22fb413fe",
+        "word_count": 162
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://marqstats.com/reports/india-electric-scooter-motorcycle-market",
+        "title": "India Electric Scooter & Motorcycle Market: 1.4 Mn Units FY26",
+        "domain": "marqstats.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://techtimes.dexerials.jp/en/electronics/india-e-bike-surface-mount-fuse",
+        "title": "Protecting Lithium-ion Battery Safety: Self Control Protectors in a Growing Indian Electric Two-Wheeler Market and the Move Toward Battery Passports — Technical information media for engineers",
+        "domain": "techtimes.dexerials.jp",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.frost.com/growth-opportunity-news/from-early-adoption-to-everyday-mobility-how-ather-energy-is-building-the-next-phase-of-electric-scooters-mob11_tg41_ms_atherenergy_pfvd_nov26_cim-sg",
+        "title": "From Early Adoption to Everyday Mobility: How Ather Energy Is Building the Next Phase of Electric Scooters",
+        "domain": "frost.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.autocarindia.com/industry/pm-e-drive-subsidy-for-electric-two-wheelers-extended-to-march-2028-440459",
+        "title": "PM E-Drive subsidy for electric two-wheelers extended to March 2028",
+        "domain": "autocarindia.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://en.wikipedia.org/wiki/Plug-in_electric_vehicles_in_India",
+        "title": "Plug-in electric vehicles in India",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.marketresearchfuture.com/reports/india-electric-scooter-market-12441",
+        "title": "India Electric Scooter Market Size, Share, Forecast 2035 | MRFR",
+        "domain": "marketresearchfuture.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://anantamias.com/battery-swapping-policy",
+        "title": "Battery Swapping Policy in India: A UPSC Explainer (Economy)",
+        "domain": "anantamias.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://gyroorboard.com/blogs/learn-with-gyroor/future-of-electric-scooters-in-india-trends-challenges-and-opportunities",
+        "title": "Future of Electric Scooters in India: Trends, Challenges, and Opportunities",
+        "domain": "gyroorboard.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12910034",
+        "title": "Techno economic integrated planning of solar integrated electric vehicle charging infrastructure in India using an AI enabled multi objective planning framework",
+        "domain": "pmc.ncbi.nlm.nih.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://en.wikipedia.org/wiki/Electric_vehicle",
+        "title": "Electric vehicle",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.imarcgroup.com/india-electric-two-wheeler-market",
+        "title": "India Electric Two-Wheeler Market Size, Share Analysis 2034",
+        "domain": "imarcgroup.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.marketsandmarkets.com/Market-Reports/geography/electric-scooter-motorcycle-market/India",
+        "title": "India Electric Two-Wheeler Market Size, Share,Trends, Growth Analysis Report, 2031",
+        "domain": "marketsandmarkets.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2294688&lang=1&reg=48",
+        "title": "Press Release Page | Press Information Bureau",
+        "domain": "pib.gov.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 35,
+      "supported": 35,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 60.542,
+      "llm_calls": 17,
+      "input_tokens": 16667,
+      "output_tokens": 5269,
+      "searches": 15,
+      "fetches": 32,
+      "pages_ok": 24
+    }
+  }
+}

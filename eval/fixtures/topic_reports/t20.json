@@ -1,0 +1,231 @@
+{
+  "topic_id": "t20",
+  "topic": "History of India's Green Revolution",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T09:00:16+00:00",
+  "metrics": {
+    "llm_calls": 18.0,
+    "input_tokens": 18950.0,
+    "output_tokens": 5762.0,
+    "claims_total": 38.0,
+    "claims_dropped": 4.0,
+    "searches": 15.0,
+    "fetches": 30.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 22.0,
+    "pages_ok": 21.0,
+    "sources": 16.0,
+    "passages": 52.0,
+    "pages_failed": 5.0,
+    "pages_failed.robots": 1.0,
+    "pages_failed.too_large": 3.0,
+    "pages_from_search_text": 5.0,
+    "pages_failed.empty": 1.0,
+    "latency_s": 48.642,
+    "seconds": 52.4
+  },
+  "report": {
+    "report_id": "bae1b85c8943",
+    "title": "The History and Evolution of India's Green Revolution",
+    "topic": "History of India's Green Revolution",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T09:00:16+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Pre-Revolution Agricultural Landscape",
+        "text": "Prior to the 1960s, Indian agriculture was characterized by subsistence-based farming with a low level of technological development [1]. In the pre-World War II period, agricultural productivity was limited, with yields of most principal crops showing a decline [1]. A large portion of the country's gross cropped area relied on rain-fed agriculture, leaving production vulnerable to the monsoon, while irrigation remained available only in limited areas [1]. Farmers often shifted crops to earn better income, such as moving from paddy to jute in Bengal or wheat to cotton in Punjab [1].\n\nBefore the Green Revolution, fragmented landholdings hindered the implementation of efficient farming techniques and the achievement of economies of scale [2]. Although production increased in the early 1950s due to improved planning and an increase in net sown area, this growth decelerated, and the country experienced two severe droughts in the mid-1960s [1]. By the 1960s, India relied on wheat imports to feed its population [3].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "a1ba292c8ccc9fb49adc20b0511c927ebd386ca95bfa0a6f1b0c456b3dcfc302",
+        "word_count": 157
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Catalysts and Key Stakeholders",
+        "text": "The transition to high-yield agriculture in India began in the 1960s and 1970s, driven by the need to address food shortages and reduce reliance on food imports under the US PL-480 programme [4]. The movement was formally introduced in Punjab in late 1966-67 as part of a development program issued by the Government of India and international donor agencies [5]. Agricultural scientist M. S. Swaminathan is credited as the architect of the Green Revolution in India for his work in agricultural research and policy advocacy [4][5]. This effort was part of a larger endeavour initiated by Norman Borlaug, which utilized agricultural research and technology to increase productivity in the developing world [5].\n\nInstitutional support for these agricultural advancements included the Indian Agricultural Research Institute (IARI) [5][6]. India's agricultural research system also collaborates with international organizations such as the International Crops Research Institute for the Semi-Arid Tropics (ICRISAT), the International Rice Research Institute (IRRI), and the International Food Policy Research Institute (IFPRI) [6]. The term Green Revolution was first used by William S. Gaud in 1968 to describe the adoption of high-yielding varieties of seeds, chemical fertilizers, pesticides, and modern irrigation techniques [4].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "e1d860f31f3a8f9fd6f13c4a8857a74104b53aa7bfe9ccda38b75f69998b6bf8",
+        "word_count": 192
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Technological and Biological Innovations",
+        "text": "The increase in crop production in India was driven by the expansion of irrigated area, which accounted for roughly one-third of output growth, while yield advancements and a shift to high-value commodities accounted for the remainder [7]. Technological advancements centered on the development of high-yielding varieties (HYVs) of wheat and rice, particularly during the 1960s [8]. These new wheat varieties were developed in Mexico, while rice varieties were developed in the Philippines [8].\n\nThe implementation of these high-yielding varieties required a system of inputs including synthetic fertilizers, pesticides, and controlled irrigation infrastructure [9]. As selective breeding reached its maximum potential, genetic modification technologies were introduced to allow for continued agricultural improvement [9].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:4",
+          "drop_reasons:no_source=4"
+        ],
+        "content_hash": "30556f0f3f762f4cd1e30dd559f844e84eeaec59872dfaafaebfa336c98238b5",
+        "word_count": 112
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Socio-Economic and Environmental Impacts",
+        "text": "The Green Revolution in India achieved food self-sufficiency but resulted in significant environmental degradation, including the decline of soil organic matter and the contamination of water by nitrate and phosphate [10]. Intensive farming practices and the heavy use of chemical fertilizers have led to soil quality deterioration in many areas [11]. Approximately 60% of the geographical area faces soil degradation, such as waterlogging, salinity, and alkalinity, while the water table has risen more than 1 m annually since 1985 [10]. The IPCC reports that intensive agriculture during the second half of the 20th century contributed to climate change, soil degradation, and the loss of natural resources [9].\n\nThe reliance on monocultures, mechanization, and chemical plant protection has reduced crop, plant, and animal diversity [9][10]. This agricultural system disrupted carbon, nitrogen, and phosphorus cycles by displacing regenerative farming practices in favor of fossil fuel-based machines and chemical inputs [9]. Economically, the revolution caused uneven regional impacts, where states like Punjab, Haryana, and western Uttar Pradesh experienced dramatic increases in productivity and income, while many other regions saw limited benefits [11]. This transformation reshaped rural societies and economies, leaving the country to address the dual challenge of sustaining productivity while managing environmental degradation and persistent rural inequality [11].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "d5830f9fd45027db6e126552056d23b81264cd6f859074c23c3b7ee34e6b992d",
+        "word_count": 206
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Sustainable Transitions",
+        "text": "Future food security in India requires a transition toward sustainable and resilient agricultural paradigms to address challenges like climate change, water scarcity, and soil degradation [12]. Approaches such as agroecology, organic farming, conservation agriculture, and precision agriculture are being adopted to prioritize ecological integrity and biodiversity [12]. Regenerative agriculture is also emerging as a vital practice to restore degraded farmland, improve soil moisture retention, and increase crop resilience against climate-induced droughts and floods [13][14].\n\nThe agricultural sector is shifting toward sustainability, driven by domestic demand for healthier food, export opportunities, and policy incentives for resilient supply chains [15]. Scaling these sustainable systems requires addressing infrastructure gaps, such as inadequate cold-chain capacity and inconsistent aggregation systems, while fostering farmer-producer organizations [15]. Balancing growth with sustainability necessitates the adoption of green technologies, such as renewable energy-based cold systems and biodegradable packaging, to mitigate the environmental impacts of modernizing value chains [15]. Collaboration between government agencies, researchers, and farmers remains essential to navigate these complexities and ensure long-term agricultural prosperity [12].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "067be5bd012e7d538c3a604f1d3fa3af1c5fe01e0824f93ae7dd4248ec635728",
+        "word_count": 168
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "title": "16 Green Revolution I",
+        "domain": "ebooks.inflibnet.ac.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://buddingsociologist.in/green-revolution",
+        "title": "Green Revolution",
+        "domain": "buddingsociologist.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://worldtimelinehub.com/agriculture/green-revolution-timeline.html",
+        "title": "Green Revolution & Food Security Timeline of India",
+        "domain": "worldtimelinehub.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+        "title": "GREEN REVOLUTION IN INDIA",
+        "domain": "99notes.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://en.wikipedia.org/wiki/Green_Revolution_in_India",
+        "title": "Green Revolution in India",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://agriculture.institute/indian-agricultural-development/major-agricultural-research-organisations-india",
+        "title": "Major Agricultural Research Organisations in India",
+        "domain": "agriculture.institute",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.ers.usda.gov/amber-waves/2016/april/india-s-agricultural-growth-propellers",
+        "title": "India’s Agricultural Growth Propellers",
+        "domain": "ers.usda.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.sciencedirect.com/topics/earth-and-planetary-sciences/green-revolution",
+        "title": "Green Revolution - an overview | ScienceDirect Topics",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://en.wikipedia.org/wiki/Green_Revolution",
+        "title": "Green Revolution",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.sciencedirect.com/science/article/pii/S016788090000219X",
+        "title": "Environmental consequences of agricultural development: a case study from the Green Revolution state of Haryana, India - ScienceDirect",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://banotes.org/indian-economy-ii/green-revolution-impact-indian-agriculture",
+        "title": "Green Revolution's Economic and Social Impact on Indian Agriculture",
+        "domain": "banotes.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://actascientific.com/ASAG/pdf/ASAG-08-1390.pdf",
+        "title": "actascientific.com",
+        "domain": "actascientific.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://netzeroindia.org/regenerative-agriculture-practices-india",
+        "title": "Regenerative Agriculture Practices India: The Future of Sustainable Farming! - NetZero India",
+        "domain": "netzeroindia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://netzeroindia.org/regenerative-farming-in-india",
+        "title": "Shocking Truth: How Regenerative Farming in India is Outpacing Modern Agriculture in 2025 - NetZero India",
+        "domain": "netzeroindia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://acr-journal.com/article/an-empirical-study-on-supply-chain-management-of-green-edible-agricultural-products-insights-from-indian-agricultural-practices-1868",
+        "title": "An Empirical Study on Supply Chain Management of Green Edible Agricultural Products: Insights from Indian Agricultural Practices",
+        "domain": "acr-journal.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 34,
+      "supported": 34,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 48.642,
+      "llm_calls": 18,
+      "input_tokens": 18950,
+      "output_tokens": 5762,
+      "searches": 15,
+      "fetches": 30,
+      "pages_ok": 21
+    }
+  }
+}

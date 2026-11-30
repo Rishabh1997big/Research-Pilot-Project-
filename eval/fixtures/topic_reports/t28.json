@@ -1,0 +1,208 @@
+{
+  "topic_id": "t28",
+  "topic": "EU carbon border adjustment mechanism and exporters",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T10:01:40+00:00",
+  "metrics": {
+    "llm_calls": 13.0,
+    "input_tokens": 12549.0,
+    "output_tokens": 3739.0,
+    "claims_total": 29.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 28.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 20.0,
+    "pages_ok": 19.0,
+    "sources": 13.0,
+    "passages": 51.0,
+    "pages_failed": 1.0,
+    "pages_failed.empty": 1.0,
+    "pages_from_search_text": 4.0,
+    "latency_s": 181.068,
+    "seconds": 185.4
+  },
+  "report": {
+    "report_id": "76c56ea8ea31",
+    "title": "Impact of the EU Carbon Border Adjustment Mechanism on Exporters",
+    "topic": "EU Carbon Border Adjustment Mechanism (CBAM) and its impact on exporters",
+    "version": 1,
+    "status": "completed_with_warnings",
+    "updated_at": "2026-11-30T10:01:40+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Overview of the CBAM Framework",
+        "text": "The EU Carbon Border Adjustment Mechanism (CBAM), formally established as EU Regulation 2023/956, is a climate policy instrument designed to apply a carbon price to specific goods imported into the European Union [1]. The primary regulatory purpose of the mechanism is to prevent carbon leakage, a scenario where production and associated emissions shift to countries with lower decarbonisation efforts, resulting in a loss of competitiveness for EU industries without climate benefits [1][2]. To achieve this, the CBAM ensures that imported goods face carbon emissions-related costs equivalent to those imposed on internal producers under the EU Emissions Trading System (EU ETS) [1][2].\n\nThe scope of the mechanism covers specific sectors, including iron and steel, aluminium, cement, fertilisers, and hydrogen [1]. As of January 1, 2026, the CBAM entered its definitive phase, transitioning from a reporting-only period to a financially binding regime that requires importers to purchase CBAM certificates at EU ETS carbon prices [3]. Furthermore, on December 17, 2025, the EU Commission published a proposal to strengthen the existing regulation, and there are plans to expand the mechanism to include 180 additional steel-intensive downstream products starting in 2028 [1][3].",
+        "status": "written",
+        "warnings": [
+          "verification_incomplete"
+        ],
+        "content_hash": "b7a4091ae4d534c5e794f97a8ea4b8f287b89365112e5e1c2208e29bf6489df8",
+        "word_count": 188
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Stakeholders and Market Dynamics",
+        "text": "The European Union's Carbon Border Adjustment Mechanism (CBAM) requires EU importers of specific carbon-intensive goods to pay for embedded emissions, effectively placing non-EU suppliers within the commercial scope of the policy because importers must obtain emissions data from them to fulfill reporting obligations [4]. Countries in the European neighborhood, specifically Russia, Turkey, and Ukraine, are the most affected in absolute terms due to their status as major exporters of iron, steel, cement, aluminium, fertilizer, and electricity to the EU [2].\n\nMarket dynamics are shifting as the mechanism reshapes competition within sectors based on relative emissions intensity rather than acting as a blanket trade barrier [5]. Analysis of India’s iron and steel exporters indicates that high-emission firms significantly reduced export quantities and revenues to the EU during the reporting phase, while low-emission firms maintained their export levels [5]. These supply chain adjustments align with EU policy intentions to reduce reliance on high-emission suppliers while creating opportunities for low-emission producers [5].",
+        "status": "written",
+        "warnings": [
+          "verification_incomplete"
+        ],
+        "content_hash": "7f4f5d44d111527420f4a7db20759c6cb658c8a6f95667da2e2bd8cba6c4ad92",
+        "word_count": 159
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Operational and Compliance Challenges",
+        "text": "CBAM compliance is fundamentally a data problem because the EU importer must report facility-level production emissions, indirect electricity emissions where required, and the calculation methodology, yet the necessary emissions data can only be supplied by the foreign producer [4]. The legal reporting obligation rests with the EU importer while the emissions data originates abroad, creating a split between legal responsibility and data provision [6].\n\nImporters that bring more than 50 tonnes of CBAM-covered goods into the EU must be registered as authorized CBAM declarants and purchase certificates from national authorities [4]. Although non-EU exporters are not directly subject to EU law, they become commercially subject to CBAM requirements because the EU importer needs their emissions data for reporting [4].\n\nMeeting the legal obligation and the associated financial exposure tied to the ETS carbon price requires importers to gather reliable data from potentially dozens of foreign suppliers, prompting the need for cross-functional ownership across customs, trade, finance, legal, environmental health and safety, and sustainability reporting teams [4].\n\nTechnical complexities further burden exporters and importers, including a shortage of accredited emission verifiers and capacity constraints in the verification process [7]. The first reporting cycle experienced significant challenges, with technical difficulties in the reporting infrastructure prompting a deadline extension and only a small fraction of expected reports submitted by the initial deadline, indicating extensive under-reporting [7].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "c1c16555739d6c64ddbe69644065507e550586189aac9bbef9eab3bf7b19e0b7",
+        "word_count": 223
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Economic and Competitive Risks",
+        "text": "The introduction of the EU CBAM has generated debate regarding its impact on emission-intensive exporters, with a common assumption that firms in affected countries will face higher costs and lose competitiveness [8]. In the EU-India steel sector, high-emission firms reduced shipment sizes and prices to the EU, while low-emission firms maintained or increased trade and gained pricing power [8]. These adjustments suggest that CBAM rewards cleaner producers while carbon-intensive firms face increasing pressure to adapt [8].\n\nExport carbon leakage risk may arise when EU producers export CBAM goods to extra-EU markets where competing goods do not face a carbon price comparable to the EU ETS [9]. In 2024, approximately one-quarter of Romania's CBAM goods exports, valued at EUR 1.7 billion out of EUR 6.5 billion, went to extra-EU countries, with iron and steel accounting for EUR 1.1 billion of that total [9]. To mitigate these risks, the EU ETS Directive 2003/87/EC mobilizes Innovation Fund support for CBAM sectors, and in December 2025, the European Commission proposed a Temporary Decarbonisation Fund to provide financial support to EU producers [9].",
+        "status": "written",
+        "warnings": [
+          "verification_incomplete"
+        ],
+        "content_hash": "c3905e840af79ccb0f96f80188505079cd1a9554c8b66f78fb879a43b9f6503e",
+        "word_count": 178
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Strategic Adaptation",
+        "text": "Thai exporters exposed to the CBAM have begun reshaping their market orientation by shifting some sales toward non-CBAM-covered products and targeting destinations outside the European Union, a response documented in micro-level export transaction analyses (source_ids: [\"S13\"]) [10]. The same studies report that this diversification effort remains limited, as firms only modestly increase exports of non-CBAM goods and do not fully offset the revenue losses caused by the policy (source_ids: [\"S13\"]) [10]. Small and medium-sized enterprises are especially vulnerable, experiencing a sharper decline in export revenue after the CBAM announcement and its 2023 implementation, highlighting the need for targeted support mechanisms (source_ids: [\"S13\"]) [10].\n\nEvidence from difference-in-differences regressions shows that exposure to the CBAM leads to a significant drop in EU-bound export volumes, prompting firms to explore alternative supply chains and product lines as a strategic adaptation (source_ids: [\"S13\"]) [10]. While the EU may allocate a portion of CBAM revenues to a Temporary Decarbonization Fund to bolster European producers, the prospect of such funds underscores the competitive pressure on foreign exporters to enhance carbon efficiency or seek markets with lower carbon pricing (source_ids: [\"S11\"]) [11].",
+        "status": "written",
+        "warnings": [
+          "verification_incomplete"
+        ],
+        "content_hash": "a624ad48ecd867f7eeadd8ea5a75574be779fe91f54d463312ce9a0a2984e463",
+        "word_count": 184
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://www.business.gov.uk/campaign/europe/european-union-eu-regulations/eu-carbon-border-adjustment-mechanism-eu-cbam",
+        "title": "EU Carbon Border Adjustment Mechanism (EU CBAM)",
+        "domain": "business.gov.uk",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 2,
+        "url": "https://en.wikipedia.org/wiki/EU_Carbon_Border_Adjustment_Mechanism",
+        "title": "EU Carbon Border Adjustment Mechanism",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 3,
+        "url": "https://ifactoryapp.com/industries/steel-plant/eu-cbam-compliance-guide-steel-exporters-2026",
+        "title": "EU CBAM Compliance Guide for Steel Exporters: 2026 Definitive Period",
+        "domain": "ifactoryapp.com",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 4,
+        "url": "https://ccc.bc.edu/content/bc-ccc/news/blogs/carbon-border-adjustment-mechanism.html",
+        "title": "The EU's Carbon Border Adjustment Mechanism: What It Is and Why It Matters",
+        "domain": "ccc.bc.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.nature.com/articles/s41558-026-02607-y",
+        "title": "Early signs that the EU carbon border adjustment mechanism is reshaping EU–India steel trade",
+        "domain": "nature.com",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.scsglobalservices.com/blog/what-eu-importers-and-non-eu-manufacturers-need-to-understand-about-cbam-verification",
+        "title": "What EU Importers and Non-EU Manufacturers Need to Understand About CBAM Verification",
+        "domain": "scsglobalservices.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.tandfonline.com/doi/full/10.1080/1523908X.2025.2591794",
+        "title": "Full article: The European Union’s CBAM: averting emissions leakage or promoting the diffusion of carbon pricing?",
+        "domain": "tandfonline.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://bccas.business-school.ed.ac.uk/research/carbon-border-adjustment-mechanism-reshaping-eu-india-steel-trade",
+        "title": "Carbon Border Adjustment Mechanism reshaping EU-India steel trade",
+        "domain": "bccas.business-school.ed.ac.uk",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.oecd.org/en/publications/advancing-the-implementation-of-the-eu-carbon-border-adjustment-mechanism_3ff6655c-en/full-report/exposure-to-cbam-s-impact-a-case-study-of-romania_bb029ddb.html",
+        "title": "Exposure to CBAM’s impact: a case study of Romania: Advancing the Implementation of the EU Carbon Border Adjustment Mechanism | OECD",
+        "domain": "oecd.org",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.pier.or.th/files/dp/pier_dp_243.pdf",
+        "title": "pier.or.th",
+        "domain": "pier.or.th",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.brookings.edu/articles/a-voluntary-pollution-fee-on-exports-recovering-foreign-tax-revenue-to-support-us-clean-manufacturing",
+        "title": "A voluntary export fee (VEF) on pollution: Recovering foreign tax revenue to support US clean manufacturing",
+        "domain": "brookings.edu",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 29,
+      "supported": 7,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s1: verification incomplete",
+      "section s2: verification incomplete",
+      "section s4: verification incomplete",
+      "section s5: verification incomplete",
+      "verification_incomplete"
+    ],
+    "metrics": {
+      "latency_s": 181.068,
+      "llm_calls": 13,
+      "input_tokens": 12549,
+      "output_tokens": 3739,
+      "searches": 15,
+      "fetches": 28,
+      "pages_ok": 19
+    }
+  }
+}

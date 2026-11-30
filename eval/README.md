@@ -9,7 +9,7 @@ Load the files with `eval/datasets.py`; it checks them every time, so a typo fai
     topics = load_topics()
     qa = load_qa_set(require_answers=True)   # use this in evaluation runs
 
-## `topics.json`: 15 test topics
+## `topics.json`: 30 test topics
 
 One object per topic. `expected_aspects` are what a good report on the topic must cover; the coverage metric checks
 the report against them.
@@ -20,7 +20,7 @@ The topics are spread across India-specific and global subjects, technology, pol
 and across likely sentiment (mostly positive, mixed, mostly negative), so the metrics are not tuned to one kind of
 topic.
 
-## `qa_set.json`: 45 chatbot questions
+## `qa_set.json`: 90 chatbot questions
 
 Three per topic: two the report should answer, and one it should refuse ("I don't know" handling).
 
@@ -31,14 +31,16 @@ Three per topic: two the report should answer, and one it should refuse ("I don'
 - An **unanswerable** question is close to the topic, so a careless chatbot is tempted to make something up, but its
   answer is something no report on the topic would contain. `reason` says why.
 
-## Filling in the expected answers (after the reports are frozen)
+## Expected answers (filled on 30 Nov 2026 from the frozen reports)
 
-The chatbot answers from the report, so an expected answer must come from the report, not from general knowledge.
-Every `expected_answer` is null until then.
+The chatbot answers from the report, so an expected answer comes from the report, not from general knowledge.
 
-1. Generate the 15 reports once and save them (the frozen reports). Every chatbot evaluation uses these, so a change
-   to the research agent does not change the chatbot scores.
-2. For each answerable question, write `expected_answer` from its topic's frozen report, in one or two sentences.
-3. If the report does not answer it, rewrite the question for something the report does say. Do not just flip
-   `answerable` to false: unanswerable questions are meant to be unanswerable for every report on the topic.
-4. Check: `uv run pytest tests/test_eval_datasets.py`, then `load_qa_set(require_answers=True)` must pass.
+1. The 30 reports are frozen in `fixtures/topic_reports/` (see its README). Every chatbot evaluation uses these, so a
+   change to the research agent does not change the chatbot scores.
+2. Every answerable question has `expected_answer` (one or two sentences from its topic's frozen report) and
+   `expected_sections` (the report sections it comes from).
+3. Where a report did not answer a question, the question was rewritten for something the report does say, keeping
+   one of the topic's expected aspects (15 of 60). Unanswerable questions stayed unanswerable; each was checked
+   against its frozen report.
+4. Check: `uv run pytest tests/test_eval_datasets.py` (every answer present, every expected section exists in its
+   frozen report).

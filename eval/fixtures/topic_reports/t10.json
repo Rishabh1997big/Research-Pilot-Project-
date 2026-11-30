@@ -1,0 +1,241 @@
+{
+  "topic_id": "t10",
+  "topic": "Small modular nuclear reactors",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:48:19+00:00",
+  "metrics": {
+    "llm_calls": 17.0,
+    "input_tokens": 24465.0,
+    "output_tokens": 7123.0,
+    "claims_total": 43.0,
+    "claims_dropped": 0.0,
+    "searches": 13.0,
+    "fetches": 27.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 27.0,
+    "pages_from_search_text": 6.0,
+    "pages_ok": 23.0,
+    "passages": 73.0,
+    "sources": 18.0,
+    "pages_failed": 5.0,
+    "pages_failed.blocked": 1.0,
+    "pages_failed.timeout": 1.0,
+    "pages_failed.too_large": 2.0,
+    "pages_failed.empty": 1.0,
+    "latency_s": 119.222,
+    "seconds": 155.9
+  },
+  "report": {
+    "report_id": "bcb1188ffd25",
+    "title": "Small Modular Nuclear Reactors",
+    "topic": "Small modular nuclear reactors",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:48:19+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Evolution of Small Modular Reactors",
+        "text": "The idea of compact, factory-built nuclear reactors dates back to the 1950s, when early designs such as SIR and PIUS were integrated reactor concepts that later informed SMR development【P8】 [1]. Although small or modular reactor concepts existed from the 1950s, the specific term “small modular reactor” entered common usage only in the late 1970s【P10】 [1]. The International Atomic Energy Agency defines SMRs as reactors with power output under 300 MWe, contrasting with the majority of the existing fleet that exceeds 500 MWe per unit【P12】 [2]. Early commercial reactors of the 1950s produced 10–100 MWe, and by the 1960s outputs rose to 100–300 MWe, but the 1970s saw a shift toward gigawatt-scale plants of 1000 MWe and higher【P12】 [2].\n\nSMRs are distinguished by a modular construction approach in which major components are prefabricated in factories and shipped to the site for assembly, a practice argued to reduce construction time and cost【P11】 [1]. Their smaller electrical capacity (under 300 MWe) enables flexible siting, including remote locations or areas with limited grid infrastructure【P20】 [3]. The modular design also allows incremental capacity additions, potentially lowering financial risk compared with building a single large-scale plant【P20】 [3].\n\nGlobally, more than 80 SMR designs are currently in various stages of design, development, demonstration, and deployment, reflecting a resurgence of interest in the concept despite its historical roots【P13】【P14】 [2]. The renewed focus emphasizes optimized economic scaling and rapid deployment, while also addressing regulatory, supply-chain, and financial challenges unique to the smaller, modular format【P13】 [2].\n\nOverall, SMRs represent an evolution from early low-power reactors to a modern vision that combines historic size advantages with contemporary modular manufacturing and safety enhancements【P21】【P22】 [3].",
+        "status": "written",
+        "warnings": [
+          "weak_support"
+        ],
+        "content_hash": "edd0ed16ddf81b273c8943f269b1778e80a1780512ca068ef002800bfd0f7239",
+        "word_count": 272
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers and Stakeholders",
+        "text": "Technological innovation is a primary driver of SMR development, with advances in safety features, modular construction, and fuel cycles making SMRs more efficient and safer than traditional reactors (source_ids: [\"P5\"]) [4]. Policy emphasis on decarbonization further fuels market growth by creating demand for low-carbon, reliable energy across utilities, industry, and remote applications (source_ids: [\"P6\"]) [4]. Government funding and collaboration, exemplified by the U.S. Department of Energy’s support for SMR projects, represent a key stakeholder activity accelerating development (source_ids: [\"P7\"]) [4].\n\nRegional governments are major stakeholders, with Brazil and Mexico investing heavily in SMRs to enhance energy security and cut greenhouse-gas emissions (source_ids: [\"P2\"]) [5]. In Europe, Germany, the United Kingdom, and France benefit from robust regulatory bodies and the European Commission’s emphasis on nuclear energy for carbon-neutrality by 2050, shaping a supportive policy environment (source_ids: [\"P3\"]) [5]. Saudi Arabia’s emerging companies and governmental interest illustrate expanding stakeholder engagement in the Middle East (source_ids: [\"P4\"]) [5].\n\nPrivate industry aligns its strategies with decarbonization goals, as seen in Canada’s regulatory and financial backing of Terrestrial Energy’s Integral Molten Salt Reactor project (source_ids: [\"P7\"]) [4]. These combined drivers—technological progress, decarbonization policies, and active government and industry participation—constitute the principal forces and actors influencing SMR development and adoption (source_ids: [\"P5\", \"P6\", \"P7\", \"P2\", \"P3\", \"P4\"]) [4][5].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "094813e1a9087ceb5cc3151d8ca706bafef3f10fd031256347b258c662aba1b9",
+        "word_count": 212
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Technical Approaches and Design Variants",
+        "text": "SMR concepts span a wide range of reactor technologies, including generation IV, thermal-neutron, fast-neutron, molten-salt, gas-cooled, and liquid-metal designs (source_ids: [\"P45\"]) [1]. Cooling approaches vary, with some designs using conventional light water, while others employ gas, liquid metal such as sodium, or molten salts as coolant (source_ids: [\"P41\", \"P42\", \"P43\", \"P44\"]) [6]. Several SMRs adopt high-assay low-enriched uranium (HALEU) fuel enriched between 5 % and under 20 % U-235, which can increase burnup, reduce reactor footprint, and lower spent-fuel waste (source_ids: [\"P41\"]) [6]. A subset of designs feature integral vessels that combine the core, steam generator, and pressurizer within a sealed reactor vessel, enhancing containment and enabling underground burial of the reactor and spent-fuel pools at end of life (source_ids: [\"P40\"]) [7]. One-time-fueling concepts seal the fuel inside the reactor for multi-decade operation, improving proliferation resistance but requiring larger fuel inventories, such as a 200 MWe, 30-year core that could contain about 2.5 tonnes of plutonium at end of life (source_ids: [\"P39\"]) [7].\n\nPassive safety is a common design goal, eliminating the need for active pressure-injection or emergency feedwater systems and allowing core cooling by natural circulation without external power (source_ids: [\"P37\", \"P46\"]) [1][7]. Modular construction, with factory-fabricated modules shipped to site, supports rapid production, incremental capacity addition, and stringent quality control, as demonstrated by the DOE’s PRISM program that planned nine 160 MW modules per 1400 MW plant (source_ids: [\"P48\", \"P57\", \"P49\"]) [1][8][9]. Smaller reactor size also reduces the amount of radioactive material on site, lowering the potential consequences of severe accidents (source_ids: [\"P49\"]) [8].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "138b9785d1ece82aa02aed70e4261e30e5e4453ada6eb7361815dd8668bdbf9d",
+        "word_count": 256
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges, Risks, and Public Perception",
+        "text": "Licensing obstacles for SMRs include regulator fees, capability gaps, and lengthy licensing durations, which increase project timelines and costs (source_ids: [\"P24\"], \"is_claim\": true) [10]. Additional licensing problems are high regulatory costs, agencies’ lack of competency, and protracted licensing processes that affect capital expenditures and economic feasibility (source_ids: [\"P31\"], \"is_claim\": true) [11]. Long-term licensing barriers identified are an existing legal and regulatory framework, prescriptive regulations, technological novelty, regulatory fragmentation, and the absence of in-factory certification (source_ids: [\"P25\", \"P32\"], \"is_claim\": true) [10][11]. These barriers are expected to persist for more than a decade and require coordinated action by multiple organisations (source_ids: [\"P25\", \"P32\"], \"is_claim\": true) [10][11].\n\nThe literature on community acceptance of SMRs is sparse, often assuming acceptance because of safety and low-carbon benefits, but evidence from controversial facility siting suggests such assumptions are unwarranted (source_ids: [\"P27\"], \"is_claim\": true) [12]. Reviews show that community acceptance has received little attention, a neglect that could become critical in democratic societies where local support is pivotal (source_ids: [\"P29\"], \"is_claim\": true) [12]. An energy-justice perspective stresses the need for transparent engagement, protection of property rights, equitable resource distribution, and avoidance of community displacement to foster acceptance (source_ids: [\"P28\"], \"is_claim\": true) [12]. Successful SMR deployment therefore requires a shift from top-down implementation to models that empower local stakeholders and ensure fair benefit sharing (source_ids: [\"P30\"], \"is_claim\": true) [12].\n\nEconomic risks are highlighted by Natixis, which reported that in 2026 the SMR sector remained far from commercial reality and faced regulatory complexity, financing realities, and industrial execution challenges (source_ids: [\"P35\"], \"is_claim\": true) [1]. During 2026 three U.S. SMR companies lost more than two-thirds of their share value and a planned IPO was cancelled, underscoring market uncertainty (source_ids: [\"P35\"], \"is_claim\": true) [1]. Analysts note that SMRs may lack economies of scale, potentially resulting in higher electricity costs per kilowatt-hour, and no empirical data yet confirm lower capital costs or shorter construction timelines (source_ids: [\"P36\"], \"is_claim\": true) [13].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "6fcc7f2b785f143aec0c466ea14362cbc627aaeced50189240991cbe73e690af",
+        "word_count": 318
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Strategic Recommendations",
+        "text": "Small modular reactors are designed to improve sustainability, economics, safety, and security while delivering clean power and heat [14]. For widespread adoption, these reactors must reach price and performance parity with conventional energy sources, particularly fossil fuels, which requires achieving scale [15]. The U.S. Department of Energy has selected the Tennessee Valley Authority and Holtec Government Services to support early deployments of advanced light-water SMRs, which remain the leading near-term benchmark for utility-scale deployment in North America [16].\n\nStrategic readiness can be advanced on a technology-agnostic basis, allowing states to improve siting, workforce capability, and regulatory modernization without needing to select a winning vendor [16]. While U.S. companies are at the forefront of development, international competition from China, Russia, South Korea, and European firms is intensifying [15]. The role of the state as a strategic backer is expected to grow, as China and Russia actively support their national reactor vendors in international markets, with Rosatom offering advantageous financing terms [15].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "be6fa91520f32cf196e88e37090afd04e098845d5f41fd5e74d78cb537b808f0",
+        "word_count": 160
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://en.wikipedia.org/wiki/Small_modular_reactor",
+        "title": "Small modular reactor",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_139727.pdf",
+        "title": "SMR Current Status: Development Needs and Global Perspectives",
+        "domain": "inldigitallibrary.inl.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.reuter-stokes.com/what-is-a-small-modular-reactor",
+        "title": "What is a Small Modular Reactor?",
+        "domain": "reuter-stokes.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://bisresearch.com/industry-report/small-modular-reactor-market.html",
+        "title": "Small Modular Reactor Market - A Global and Regional Analysis: Focus on Application Type, Product Type, and Region - Analysis and Forecast, 2025-2035",
+        "domain": "bisresearch.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.precedenceresearch.com/small-modular-reactor-market",
+        "title": "Small Modular Reactor Market Companies, Size & Trends 2026-2035",
+        "domain": "precedenceresearch.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=67584",
+        "title": "Small modular reactors and microreactors under development in the United States",
+        "domain": "eia.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://en.wikipedia.org/wiki/User:Chen782/Small_modular_reactor",
+        "title": "User:Chen782/Small modular reactor",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://small-modular-reactors.org/smr-safety",
+        "title": "SMR safety | small-modular-reactors.org",
+        "domain": "small-modular-reactors.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.elconprecision.com/smr-manufacturing-precision-for-subsystems-ensuring-reliability-in-thermal-structural-and-flow-critical-components",
+        "title": "SMR Manufacturing Methods for Precision Nuclear Reactor Components",
+        "domain": "elconprecision.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0149197023002949?via%3Dihub=",
+        "title": "Licensing small modular reactors: A state-of-the-art review of the challenges and barriers - ScienceDirect",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6336002",
+        "title": "Finding Licensing Obstacles and Difficulties for the Deployment of Small Modular Reactors: A Comprehensive Review of the Literature by Zhao Qiang Qiang :: SSRN",
+        "domain": "papers.ssrn.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2214629624004225",
+        "title": "The challenge of community acceptance of small nuclear reactors",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_the_United_States",
+        "title": "Nuclear power in the United States",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://joint-research-centre.ec.europa.eu/what-we-do/scientific-portfolios/small-modular-reactors_mt",
+        "title": "Small modular reactors - Joint Research Centre - European Commission",
+        "domain": "joint-research-centre.ec.europa.eu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://itif.org/publications/2025/04/14/small-modular-reactors-a-realist-approach-to-the-future-of-nuclear-power",
+        "title": "Small Modular Reactors: A Realist Approach to the Future of Nuclear Power",
+        "domain": "itif.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 16,
+        "url": "https://ndlegis.gov/sites/default/files/pdf/committees/69-2025/27.5153.02000-nucleon-small-modular-reactor-technology-assessment-report.pdf",
+        "title": "ndlegis.gov",
+        "domain": "ndlegis.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 43,
+      "supported": 42,
+      "partial": 1,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s1: some claims are only partly supported by their sources"
+    ],
+    "metrics": {
+      "latency_s": 119.222,
+      "llm_calls": 17,
+      "input_tokens": 24465,
+      "output_tokens": 7123,
+      "searches": 13,
+      "fetches": 27,
+      "pages_ok": 23
+    }
+  }
+}

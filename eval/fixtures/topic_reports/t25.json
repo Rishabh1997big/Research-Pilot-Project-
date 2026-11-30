@@ -1,0 +1,241 @@
+{
+  "topic_id": "t25",
+  "topic": "Zepto's business model",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T09:04:16+00:00",
+  "metrics": {
+    "llm_calls": 15.0,
+    "input_tokens": 14742.0,
+    "output_tokens": 4296.0,
+    "claims_total": 36.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 29.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 22.0,
+    "pages_ok": 21.0,
+    "sources": 18.0,
+    "passages": 54.0,
+    "pages_failed": 1.0,
+    "pages_failed.empty": 1.0,
+    "latency_s": 90.558,
+    "seconds": 95.1
+  },
+  "report": {
+    "report_id": "80c2718ee6e7",
+    "title": "Analysis of Zepto's Business Model",
+    "topic": "Zepto's business model",
+    "version": 1,
+    "status": "completed_with_warnings",
+    "updated_at": "2026-11-30T09:04:16+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Foundations of Quick Commerce",
+        "text": "Zepto operates as a vertical quick-commerce platform utilizing a first-party inventory model rather than a marketplace [1]. The company buys inventory directly from FMCG brands and producers, storing it in its own dark stores for direct sale to consumers [1]. Founded in July 2021 by Aadit Palicha and Kaivalya Vohra, the company pivoted from an earlier model that partnered with existing kirana stores to a vertically integrated dark store architecture to ensure operational consistency and speed [2].\n\nZepto's core positioning is based on a behaviour change thesis that instant grocery availability generates new consumer behaviours, such as impulse purchases and micro-mission shopping [2]. This strategy aligns with findings that approximately two-thirds of urban Indian consumer purchases are unplanned and of low-to-moderate value [2]. While Zepto's co-founder argues that this growth is additive to the Indian consumption base, the Confederation of All India Traders disputes this position [2]. As a focused quick-commerce company, Zepto maintains its own merchant and fulfilment ecosystem, distinguishing it from competitors like Blinkit, which is part of Eternal’s broader consumer internet portfolio, and Swiggy Instamart, which leverages Swiggy’s existing platform and delivery experience [3].",
+        "status": "written",
+        "warnings": [
+          "verification_incomplete"
+        ],
+        "content_hash": "c20eace02fe5a7691f0ab309759d740d951b867e7cd69839b834b50f2bcadef0",
+        "word_count": 187
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Operational Infrastructure",
+        "text": "Zepto operates as a logistics infrastructure platform where the supply chain functions as the primary product, supported by a network of over 1,100 dark stores as of early 2026 [4]. These micro-fulfilment centres are positioned within one and a half to two kilometres of high-density residential areas, with locations determined by geospatial analytics rather than traditional foot traffic requirements [5][6]. Each store typically employs 17-20 frontline associates focused on fulfilment efficiency, inventory management, and dispatch coordination [5].\n\nThe technology stack serves as an invisible infrastructure layer, utilizing AI systems for demand forecasting, inventory replenishment, and real-time route optimisation to ensure delivery speed [4][6]. Zepto has completed the automation of its backend supply chain nationwide, currently processing 25 lakh FMCG units daily through automated systems to improve operational efficiency and reduce costs [7]. This operational architecture has contributed to improved order-level economics, with the adjusted EBITDA loss per order decreasing from 142.68 rupees in Q4 FY25 to 59.40 rupees in Q4 FY26 [6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "1fdb7b0525cc089598185150cc60a28af47340989f223b89c46bfae790971546",
+        "word_count": 162
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Revenue and Growth Drivers",
+        "text": "Zepto utilizes an Everyday Low Prices (EDLP) strategy to maintain attractive pricing, which supports higher customer usage and kept gross profit stable at 18.56% of net receivables in FY26 [8]. To drive order volume and frequency, the company has integrated a native Buy Now, Pay Later (BNPL) product with a ₹10,000 limit and a 15-day cycle [9]. This payment integration reduces per-transaction gateway costs and increases average revenue per user (ARPU) by encouraging the consolidation of micro-purchases [9].\n\nBeyond core delivery, Zepto is scaling an advertising business that grew 33x within two years [8]. While Zepto's overall operating revenue doubled between FY25 and FY26, advertising revenue grew 2.5 times faster, reaching ₹1,635.7 crore in FY26 [8]. This advertising revenue now accounts for 7.78% of total receipts [8].\n\nSubscription mechanisms, such as the Zepto Pass, have been deployed by major players including Blinkit, Instamart, and Zepto [10]. However, the net effect of these memberships on relative market share is difficult to isolate from other variables like dark-store density and delivery speed [10].",
+        "status": "written",
+        "warnings": [
+          "verification_incomplete"
+        ],
+        "content_hash": "65ac1a358aee3c6a6a0a9dad3506fe02b2113a032129d8d1525cc392b90930a4",
+        "word_count": 171
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Competitive Landscape and Risks",
+        "text": "The quick commerce market in India is dominated by Blinkit, Swiggy Instamart, and Zepto, which together control the large majority of the category [11]. New entrants such as Amazon Now and Flipkart Minutes are also emerging as challengers in the sector [11][12].\n\nIntense competition among these players increases pressure on pricing, customer acquisition costs, and service differentiation [12]. Aggressive investment for market share and the need for improved profitability create ongoing margin pressure [12]. The business model remains capital-intensive with persistent profitability challenges [12].\n\nRegulatory and legal risks represent significant threats to operators, including concerns regarding antitrust, consumer protection, labour regulation, food safety, and FDI compliance [13][14]. The Competition Commission of India has scrutinized dominant players like Zomato, Swiggy, and Zepto for potential abuse of dominance, predatory pricing, exclusive agreements, and preferential treatment of partners [14]. Additionally, regulatory developments concerning gig workers and dark-store operations are identified as key operational risks [12].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "a0e9c3d165f1959f97ba68bd21d0bb2416e12cbbc6c686e505b23e95d609b84b",
+        "word_count": 152
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Strategic Outlook",
+        "text": "Zepto's long-term viability depends on balancing aggressive expansion with the profitability requirements of public market investors as it approaches its IPO [15][16]. While the company grew revenue by 150% year-on-year, its FY25 net losses widened to approximately ₹3,367 crore [16]. To achieve sustainable returns, the firm must manage the transition from subsidized convenience to sustainable operations without eroding its brand equity, which is currently tied to 10-minute delivery and Every Day Low Pricing [15][16].\n\nA key strategic shift involves evolving into a media and commerce hybrid, with its retail advertising platform crossing ₹1,000 crore in annualized revenue [16]. Industry analysts cited in Storyboard18 estimate advertising margins at 90–95%, which could alter unit economics and accelerate profitability timelines [16]. Unlike competitors such as Blinkit, which operates as an inventory-led marketplace, Zepto functions as both a wholesaler and marketplace, providing greater supply chain control but requiring heavier investments [15].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "c031304ac27973bddedb9d0de65efa2685479d5e5ae1ec007870024e50d31bda",
+        "word_count": 147
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://www.brineweb.com/blog/zepto-business-model-how-zepto-works-and-makes-money-2026",
+        "title": "Zepto Business Model: How Zepto Works and Makes Money (2026)",
+        "domain": "brineweb.com",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.markhub24.com/post/zepto-s-micro-warehouse-model-in-quick-commerce",
+        "title": "Zepto's Micro-Warehouse Model in Quick Commerce",
+        "domain": "markhub24.com",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.irejournals.com/paperhtml/1725371/1725371.html",
+        "title": "A Case Study on Comparison of Blinkit, Zepto and Swiggy Instamart: Business Models, Competitive Strategies and Operational Challenges",
+        "domain": "irejournals.com",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.markhub24.com/post/delivery-as-a-product-how-zepto-s-dark-store-model-engineered-india-s-quick-commerce-category",
+        "title": "Delivery as a Product: How Zepto's Dark-Store Model Engineered India's Quick Commerce Category",
+        "domain": "markhub24.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://cmr.berkeley.edu/2026/01/the-dark-store-revolution-how-indias-10-minute-economy-is-redefining-retail-infrastructure",
+        "title": "The Dark Store Revolution: How India’s 10-Minute Economy is Redefining Retail Infrastructure",
+        "domain": "cmr.berkeley.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://cognitute.org/case-study/zepto-ai-driven-quick-commerce",
+        "title": "How Zepto Built India's Most AI-Driven Q-Commerce Model",
+        "domain": "cognitute.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.cioinsiderindia.com/news/zepto-launches-panindia-supply-chain-automation-nwid-7881.html",
+        "title": "Zepto Launches Pan-India Supply Chain Automation",
+        "domain": "cioinsiderindia.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.indmoney.com/blog/ipo/zepto-advertising-business-analysis",
+        "title": "How Zepto Is Building a High-Margin Advertising Business",
+        "domain": "indmoney.com",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 9,
+        "url": "https://startupfox.in/article/zepto-launches-pay-later-10000-credit-limit",
+        "title": "Zepto Launches In-House Pay Later Facility With ₹10,000 Credit Limit",
+        "domain": "startupfox.in",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.markhub24.com/post/zepto-pass-a-membership-strategy-for-customer-retention-in-indian-quick-commerce",
+        "title": "Zepto Pass: A Membership Strategy for Customer Retention in Indian Quick Commerce",
+        "domain": "markhub24.com",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 11,
+        "url": "https://upriver.in/blinkit-vs-zepto-vs-swiggy-instamart-which-is-best-for-your-brand",
+        "title": "Blinkit vs Zepto vs Swiggy Instamart: Which Is Best for Your Brand?",
+        "domain": "upriver.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.livemint.com/market/ipo/zepto-swot-analysis-what-does-the-updated-drhp-reveal-about-its-key-strengths-weaknesses-opportunities-and-threats-11781002816891.html",
+        "title": "Zepto SWOT analysis: What does the updated DRHP reveal about its key strengths, weaknesses, opportunities, and threats?",
+        "domain": "livemint.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://www.sansalegal.com/post/quick-commerce-in-india-regulatory-challenges-and-legal-compliance-in-2026",
+        "title": "Quick Commerce in India: Regulatory Challenges and Legal Compliance in 2026",
+        "domain": "sansalegal.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://www.legal500.com/intelligence/india/corporate-commercial-law/strategic-legal-risk-mapping-for-indias-quick-commerce-industry-antitrust-zoning-and-esg-imperatives",
+        "title": "Strategic Legal Risk Mapping For India’s Quick Commerce Industry: Antitrust, Zoning, And ESG Imperatives",
+        "domain": "legal500.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://www.forbesindia.com/article/enterprise/startups/zeptos-ipo-rests-on-quick-commerces-ability-to-beat-modern-retail/2998229/1",
+        "title": "Zepto’s Road to IPO: From 10-Minute Deliveries to Public Markets",
+        "domain": "forbesindia.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 16,
+        "url": "https://www.markhub24.com/post/zepto-s-brand-strategy-targeting-urban-convenience-consumers",
+        "title": "Zepto's Brand Strategy Targeting Urban Convenience Consumers",
+        "domain": "markhub24.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 36,
+      "supported": 20,
+      "partial": 0,
+      "dropped": 1,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s1: verification incomplete",
+      "section s3: verification incomplete",
+      "verification_incomplete"
+    ],
+    "metrics": {
+      "latency_s": 90.558,
+      "llm_calls": 15,
+      "input_tokens": 14742,
+      "output_tokens": 4296,
+      "searches": 15,
+      "fetches": 29,
+      "pages_ok": 21
+    }
+  }
+}

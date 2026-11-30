@@ -1,0 +1,239 @@
+{
+  "topic_id": "t14",
+  "topic": "Mental health apps and digital therapeutics",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:54:44+00:00",
+  "metrics": {
+    "llm_calls": 17.0,
+    "input_tokens": 21497.0,
+    "output_tokens": 5688.0,
+    "claims_total": 39.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 30.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 27.0,
+    "pages_from_search_text": 2.0,
+    "pages_ok": 25.0,
+    "sources": 20.0,
+    "passages": 68.0,
+    "pages_failed": 5.0,
+    "pages_failed.empty": 4.0,
+    "pages_failed.too_large": 1.0,
+    "latency_s": 84.048,
+    "seconds": 87.7
+  },
+  "report": {
+    "report_id": "e28001e33c51",
+    "title": "The Landscape of Mental Health Apps and Digital Therapeutics",
+    "topic": "Mental health apps and digital therapeutics",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:54:44+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Foundations of Digital Mental Health",
+        "text": "Digital mental health tools have evolved into specialized applications designed to address distinct emotional, cognitive, and behavioral needs, including stress, anxiety, depression, and sleep disorders [1]. These platforms leverage evidence-based techniques, AI-driven interactions, and user-centric design to provide accessible support [1]. The National Institute of Mental Health identifies six categories of mental health apps, which are segmented into areas such as meditation, therapy, mood tracking, and cognitive behavioral therapy [1][2].\n\nThe development of these tools has progressed from 1980s expert systems like MYCIN and INTERNIST-I, which served as decision support for clinicians, to sophisticated AI-driven solutions [3]. Digital technologies now provide opportunities for online care delivery, with research showing that computerized cognitive behavioral therapy can achieve outcomes comparable to traditional therapy for mild-to-moderate conditions [1][4]. Mindfulness-based online interventions have also demonstrated small to moderate benefits for mental health, with the greatest effect size observed in the reduction of psychological stress [4].",
+        "status": "written",
+        "warnings": [
+          "weak_support"
+        ],
+        "content_hash": "fabc0dd56c7e7dd081e7bce569dbb924c4539864b12275778b234dfe1d35add9",
+        "word_count": 151
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Market Drivers and Stakeholders",
+        "text": "The digital therapeutics market for mental health is expanding rapidly, with the shift toward digital solutions identified as a primary growth driver (source_ids: [\"P3\"]) [5]. Forecasts project the market to increase from US$3.67 billion in 2025 to US$27.00 billion by 2035, reflecting sustained investment (source_ids: [\"P4\"]) [5]. North America, especially the United States, contributes a strong driver through its advanced healthcare system, widespread internet access, high smartphone penetration, and a tech-savvy population that facilitates adoption (source_ids: [\"P5\"]) [5]. The growing recognition of mental health issues and a shortage of mental-health professionals further increase reliance on scalable digital platforms (source_ids: [\"P6\"]) [5].\n\nIn Europe, government-led digital health initiatives such as Germany’s DiGA framework enable physicians to prescribe and insurers to reimburse approved mental-health apps, driving market uptake (source_ids: [\"P40\"]) [6]. Key stakeholders include hybrid companies that combine medical expertise with digital engineering, competing on regulatory milestones, clinical validation, and advanced features like AI and real-time monitoring (source_ids: [\"P41\"]) [6]. Regulatory authorization and clinical validation are strategic priorities for market participants, with approvals from agencies such as the U.S. FDA or inclusion in national programs like DiGA enhancing credibility and reimbursement eligibility (source_ids: [\"P42\"]) [6].\n\nPatients are emerging as the fastest-growing end-user segment, projected to expand at a CAGR of 30.1% due to consumerization of mental-health care and widespread mobile app availability (source_ids: [\"P43\"]) [6]. Collaborations between digital-therapeutics firms, healthcare providers, and insurers facilitate integration into traditional care pathways and enable reimbursement, reducing financial barriers and enhancing adherence (source_ids: [\"P45\"]) [7]. Asia-Pacific is expected to be the fastest-growing region, driven by rising mental-health awareness, advocacy, education initiatives, and increasing smartphone penetration that supports accessible, affordable solutions (source_ids: [\"P46\"]) [7]. Regulatory and reimbursement challenges, including time-consuming approval processes and insurer reluctance, remain significant barriers that can slow product launches and limit market penetration (source_ids: [\"P47\"]) [7].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "196a15aad5d2b61ff7f33bac0b60e77ecce6fd75b3599854648220e3ce986b15",
+        "word_count": 303
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Clinical Efficacy and Validation",
+        "text": "Achieving regulatory approval for digital mental health interventions, such as the MHRA Notification of No Objection, requires demonstrating existing safety through literature reviews, feasibility or pilot data, and a risk management plan [8][9]. Researchers must also provide a detailed plan to further evaluate safety, which may include frameworks for categorizing adverse events and tools for data collection [8][9]. For instance, the STOP trial addressed 26 possible hazards and utilized 6-point scales to quantify the probability and severity of risks for psychiatric populations using digital interventions without direct therapist support [8][9]. This trial also employed an Adverse Event Category Framework for Digital Therapeutic Devices and an Adverse Events Checklist that assesses 15 different categories of adverse events [8][9].\n\nDespite the proliferation of mental health applications, there is no equivalent proliferation of scientific evidence regarding their effectiveness [4]. User engagement with digital mental health interventions remains consistently low, presenting a challenge for tools designed to support mental health [10]. Potential solutions to improve the quality of research include the standardization of frameworks for reporting engagement metrics and optimal doses, as well as defining standards for user involvement [10].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "d2c68904867e31ca8d1e5ee1a808d7e3f4c6aa924a552fa76f8114071e1c03d2",
+        "word_count": 186
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges and Ethical Risks",
+        "text": "Engagement with mental health services remains a persistent challenge across both traditional and computerized therapies, but mobile applications face particularly low retention rates [11][12]. Market research indicates that 74 percent of users discontinue app usage after only 10 sessions [12]. While developers explore strategies like short-term challenges to improve adherence, there is a tension between using persuasive design to boost retention and the ethical requirements of mental health support [11][13].\n\nThe use of persuasive design tactics in apps intended for individuals in psychological distress can be potentially damaging, as these methods may exploit clinical vulnerabilities rather than supporting well-being [13]. Furthermore, concerns regarding data privacy pose a significant risk, as fears that intimate disclosures might be utilized for ad targeting or engagement optimization can undermine the psychological safety essential to the therapeutic process [13]. To address these barriers, experts suggest that apps should ideally strengthen the therapeutic relationship by incorporating clinician or peer support, rather than disrupting it [11]. Evidence suggests that increasing therapist support may be more effective for user engagement than focusing solely on the visual appeal of the technology platform [11].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "d6ad5eaa1d7541d8259ca74d3e1632877dc31e696508d633b7a5fde4e7f2367c",
+        "word_count": 184
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Strategic Directions",
+        "text": "Digital therapeutics are expected to become an integral component of standard treatment protocols, functioning alongside traditional interventions to provide personalized care [14]. The future of medicine is anticipated to be defined by a hybrid model where digital therapeutics serve as a cornerstone of personalized treatment plans [15]. Clinicians are expected to increasingly prescribe software alongside traditional medication, leading to combination therapies that monitor drug efficacy, manage symptoms, and provide cognitive support simultaneously [15]. This integrated approach is projected to reduce the total cost of care while improving patient experiences by addressing both physiological and psychological facets of illness [15].\n\nBy 2030, digital therapeutics are expected to redefine the global healthcare landscape by making care proactive, accessible, and personalized [16]. The success of these platforms will depend on continued innovation, regulatory adaptation, and healthcare system integration [14]. Widespread adoption will require ongoing collaboration between tech developers, healthcare professionals, and insurance providers to ensure reimbursement structures align with the value provided [15]. As infrastructure evolves, digital therapeutics will likely become a primary component of the healthcare delivery system [15].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "e1ba34005568b1ff5fe1974e614814564d62fefabe3711f0e8fc6918567acb80",
+        "word_count": 177
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://bookings.hants.gov.uk/digital-therapy-tools",
+        "title": "Exploring Best Mental Health Apps For Effective Wellbeing Support",
+        "domain": "bookings.hants.gov.uk",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://onlinedegrees.bradley.edu/blog/mental-wellness-apps",
+        "title": "15 Mental Wellness Apps That Can Help Every Day",
+        "domain": "onlinedegrees.bradley.edu",
+        "accessed_at": "2026-11-30",
+        "status": "unverified"
+      },
+      {
+        "id": 3,
+        "url": "https://timelycare.com/blog/the-evolution-of-chatbots-in-mental-health-therapy",
+        "title": "The Evolution of Chatbots in Mental Health Therapy",
+        "domain": "timelycare.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://en.wikipedia.org/wiki/Digital_media_use_and_mental_health",
+        "title": "Digital media use and mental health",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.datamintelligence.com/research-report/digital-therapeutics-in-mental-health-market",
+        "title": "Digital Therapeutics in Mental Health Market Forecast 2035",
+        "domain": "datamintelligence.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.marketdataforecast.com/market-reports/mental-health-software-market",
+        "title": "Global Mental Health Software Market Size & Forecast to 2034",
+        "domain": "marketdataforecast.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.databridgemarketresearch.com/reports/global-digital-therapeutics-in-mental-health-market",
+        "title": "Digital Therapeutics in Mental Health Market Size, Trends, Growth Report 2032",
+        "domain": "databridgemarketresearch.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://researchportal.bath.ac.uk/en/publications/developing-a-process-for-assessing-the-safety-of-a-digital-mental",
+        "title": "Developing a process for assessing the safety of a digital mental health intervention and gaining regulatory approval: A case study and academic’s guide",
+        "domain": "researchportal.bath.ac.uk",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://kclpure.kcl.ac.uk/portal/en/publications/developing-a-process-for-assessing-the-safety-of-a-digital-mental-2",
+        "title": "Developing a process for assessing the safety of a digital mental health intervention and gaining regulatory approval: a case study and academic’s guide",
+        "domain": "kclpure.kcl.ac.uk",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://ora.ox.ac.uk/objects/uuid:c0e81c5d-9b1d-4ad3-b995-725336e84b6c/files/rdv13zv904",
+        "title": "Engagement and attrition in digital mental health: current challenges and potential solutions",
+        "domain": "ora.ox.ac.uk",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://mentalhealth.bmj.com/content/21/3/116",
+        "title": "Clinical review of user engagement with mental health smartphone apps: evidence, theory and improvements",
+        "domain": "mentalhealth.bmj.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.mobihealthnews.com/news/mental-health-apps-helpful-poor-design-privacy-concerns-contribute-low-engagement",
+        "title": "Mental health apps helpful but poor design, privacy concerns contribute to low engagement | MobiHealthNews",
+        "domain": "mobihealthnews.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://uxpamagazine.org/ethical-ux-patterns-building-trust-without-manipulation",
+        "title": "Ethical UX Patterns: Building Trust Without Manipulation",
+        "domain": "uxpamagazine.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://tomorrowdesk.com/disruptive-technology/digital-therapeutics",
+        "title": "Digital Therapeutics: Software for Mental and Physical Health",
+        "domain": "tomorrowdesk.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://stuartpiltch.org/healthcare-insurance/digital-therapeutics-when-apps-become-medicine",
+        "title": "Digital Therapeutics: When Apps Become Medicine",
+        "domain": "stuartpiltch.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 16,
+        "url": "https://hyscaler.com/insights/digital-therapeutics-2030-dynamic-innovation",
+        "title": "Digital Therapeutics 2030: Dynamic Innovation for Global Wellness",
+        "domain": "hyscaler.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 39,
+      "supported": 38,
+      "partial": 1,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s1: some claims are only partly supported by their sources"
+    ],
+    "metrics": {
+      "latency_s": 84.048,
+      "llm_calls": 17,
+      "input_tokens": 21497,
+      "output_tokens": 5688,
+      "searches": 15,
+      "fetches": 30,
+      "pages_ok": 25
+    }
+  }
+}

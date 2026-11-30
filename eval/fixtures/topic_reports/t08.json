@@ -1,0 +1,238 @@
+{
+  "topic_id": "t08",
+  "topic": "Lithium-ion battery recycling",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:42:08+00:00",
+  "metrics": {
+    "llm_calls": 17.0,
+    "input_tokens": 22966.0,
+    "output_tokens": 6205.0,
+    "claims_total": 42.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 33.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 27.0,
+    "pages_from_search_text": 6.0,
+    "pages_ok": 25.0,
+    "pages_failed": 7.0,
+    "pages_failed.robots": 1.0,
+    "pages_failed.empty": 1.0,
+    "sources": 19.0,
+    "passages": 74.0,
+    "pages_failed.blocked": 1.0,
+    "pages_failed.too_large": 3.0,
+    "pages_failed.http_error": 1.0,
+    "latency_s": 67.643,
+    "seconds": 71.4
+  },
+  "report": {
+    "report_id": "4476943e136a",
+    "title": "Strategic Overview of Lithium-ion Battery Recycling",
+    "topic": "Lithium-ion battery recycling",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:42:08+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Lifecycle Fundamentals",
+        "text": "The current linear model of lithium-ion battery production, which spans from resource extraction to disposal, poses significant environmental consequences as production volumes rise [1]. To address this, circular economy principles propose a model that mimics nature by reusing or recycling materials at the end of their useful lives [1]. This framework prioritizes reuse in original or less demanding applications over recycling, while favoring recycling over disposal [1]. Circular economy concepts also apply to product design, aiming for longer service lives or easier refurbishment to reduce the need for new material and energy inputs [1].\n\nThe feasibility of these circular pathways depends on existing technologies, systems, and markets [1]. In some cases, the energy required for collection and recycling may exceed that used to produce virgin materials, or costs may be prohibitive compared to disposal [1]. Life-cycle analysis serves as a tool to identify these challenges and opportunities, helping to inform more effective markets and improved technologies [1]. Current constraints within the lithium-ion battery value chain have prompted new programs, such as the U.S. Energy Storage Association's Corporate Responsibility Initiative launched in April 2019, to address lifecycle management barriers [1].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "b9d6fa54952509fb820280333c95f3d220e9a81ddc156291c2c095b449b87a65",
+        "word_count": 189
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Market Drivers and Key Stakeholders",
+        "text": "The Li-ion battery recycling market was valued at USD 8.2 billion in 2024 and is projected to reach USD 23.8 billion by 2034, growing at a CAGR of 11.2% [2]. This growth is primarily driven by the exponential increase in electric vehicle adoption, which saw global sales reach 14.1 million units in 2023, a 35% increase from the previous year [2]. As first-generation electric vehicles reach end-of-life status, the resulting increase in battery waste volumes creates a strategic business advantage for recycling operations [2][3]. Recycling is further motivated by the need to secure supply chains for lithium, cobalt, nickel, and manganese, as these materials are costly to extract from raw ore and subject to price volatility [2][3][4]. Industry data indicates that used batteries contain materials with up to 10 times higher economic value compared to processing virgin materials through traditional mining [3].\n\nRegulatory frameworks are a significant driver, with the EU implementing mandates for battery carbon footprints, collection targets, and minimum recycled content requirements [5]. In the United States, advisory groups in California and Texas have provided recommendations expected to influence future regulatory measures [5]. Governments also support the sector through subsidies and tax incentives, which encourage job creation and economic growth [4]. Key market players are responding by investing in advanced technologies and forming strategic partnerships with battery manufacturers and automotive companies to secure long-term supply agreements [2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "9f08c45e73e583cfad26a2caf5497aefdd9f611fcaea64d7572a149fa7514f50",
+        "word_count": 229
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Technological Approaches to Recovery",
+        "text": "Technological approaches to battery recycling include pyrometallurgical, hydrometallurgical, and direct recycling methods, each involving distinct trade-offs regarding energy consumption, material recovery, and environmental impact [6][7]. Pyrometallurgy is a commercially established, straightforward process that uses high-temperature smelting to recover metals like nickel, cobalt, and copper, but it results in the loss of lithium, electrolytes, and plastics [6][8]. To address lithium loss, researchers have explored combining pyrometallurgy with hydrometallurgical techniques, such as vacuum evaporation or inert atmosphere roasting, to enable later recovery of lithium compounds [8].\n\nHydrometallurgical processes involve leaching valuable metals using chemical reagents, such as fumaric acid, to dissolve transition metals from cathode materials [9]. Some hydrometallurgical approaches incorporate microwave carbothermic reduction to reduce metals to lower valence states, which improves the leaching efficiency of transition metals like nickel, cobalt, and manganese [9]. Direct recycling, which includes methods like hydrothermal re-lithiation, aims to regenerate degraded cathode materials without compromising their original structure [10]. This approach is noted for its low energy footprint, with hydrothermal re-lithiation consuming approximately 4–5 MJ per kg of cathode, which is roughly 15% of the energy demand of hydrometallurgical processing [10].\n\nElectrolyte recycling remains challenging due to the volatility and flammability of the materials, leading many current pyrometallurgical methods to forgo recovery entirely [6]. When electrolyte recovery is performed, it involves collection through mechanical processes, distillation, or solvent extraction, followed by separation or regeneration to remove impurities [6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "92781aaa3779acb8345a30088bfdff89a6caabca6a1453b89cc7bb7e7dd561be",
+        "word_count": 232
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Operational Challenges and Safety Risks",
+        "text": "The recycling of lithium-ion batteries faces significant logistical and economic hurdles, primarily because transportation costs represent a major portion of total recycling expenses [11][12]. In the U.S., collection and transportation can account for nearly half of recycling costs, while some studies estimate these logistics represent about 40% of the total cost of recycling spent EV batteries [11]. Other operational expenses include battery disassembly and sorting, which contribute 15-25% to total processing costs, and compliance requirements such as tracking systems and certification processes [13]. Because the value of recovered materials like nickel, cobalt, or lithium often fails to cover these logistical and processing costs, recycling operations face break-even difficulties, particularly when lithium prices fall below $15,000 per ton [11][13].\n\nSafety and environmental risks are exacerbated by unregulated recycling processes that lack adequate infrastructure [11]. Mishandled batteries can release contents into the ground, leading to groundwater contamination through leachate infiltration and surface water runoff [11]. Specific components pose further hazards; for instance, copper can cause DNA damage through bioaccumulation and toxicity, while nickel accumulation in soil inhibits plant growth and causes health issues in humans, including lung fibrosis and cardiovascular diseases [11]. Furthermore, transporting spent EV batteries is complex because they are classified as Class 9 hazardous materials by the U.S. Department of Transportation, requiring specialized freight handling for 1,000-pound modules [12]. Additional regulatory layers from the EPA under the Resource Conservation and Recovery Act further complicate the management of these batteries as universal waste [12].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "d12438316527dc9263e8e37f410c5327527d6d48137ca64d55c5f0e52aac413e",
+        "word_count": 244
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Industry Evolution",
+        "text": "The battery recycling industry is transitioning toward hydrometallurgical and direct recycling technologies to achieve higher recovery efficiency, with hydrometallurgical methods reported to reach 75-95% recovery rates [14][15]. Operational efficiency is being improved through AI-enabled sorting systems, automated dismantling lines, and robotic systems, which are essential for managing the projected exponential growth in battery waste [14][15]. Future industry evolution includes the development of decentralized recycling hubs near EV manufacturing clusters and the integration of renewable-powered recycling plants to enhance sustainability [14].\n\nClosing the loop is considered critical due to predicted future supply shortages of nickel, cobalt, and lithium, as Xu et al. projected that these materials could reach or surpass known reserves without recycling [7]. Furthermore, Ciez and Whitacre found that battery recycling can avoid greenhouse gas emissions associated with mining [7]. Strategic partnerships between automakers and recycling firms, alongside government-backed initiatives, are funding large-scale infrastructure to support this circular economy model [14]. As battery technology continues to evolve with new chemistries and form factors, the industry faces the challenge of balancing standardization with the need to avoid stifling innovation [16].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "86beabfb6ff09856700ce1cca87fda3c6415c8574930046aa2addf35e8799bb2",
+        "word_count": 180
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://energystorageassociationarchive.org/wp-content/uploads/2020/04/ESA-End-of-Life-White-Paper-CRI.pdf",
+        "title": "End-of-Life Management of",
+        "domain": "energystorageassociationarchive.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.emergenresearch.com/industry-report/li-ion-battery-recycling-market",
+        "title": "Li-ion Battery Recycling Market Size, Growth Outlook 2034",
+        "domain": "emergenresearch.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.greenli-ion.com/post/battery-recycling-economics-modern-industry",
+        "title": "Economic Benefits of Battery Recycling for Modern Industry",
+        "domain": "greenli-ion.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://energy.sustainability-directory.com/question/what-economic-benefits-offer-battery-recycling",
+        "title": "What Economic Benefits Offer Battery Recycling? → Question",
+        "domain": "energy.sustainability-directory.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.mckinsey.com.br/en/industries/automotive-and-assembly/our-insights/battery-recycling-takes-the-drivers-seat",
+        "title": "Battery recycling takes the driver’s seat | McKinsey",
+        "domain": "mckinsey.com.br",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+        "title": "Lithium-ion battery",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://en.wikipedia.org/wiki/Electric_vehicle_battery",
+        "title": "Electric vehicle battery",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://sciencedirect.com/topics/materials-science/pyrometallurgy",
+        "title": "Pyrometallurgy - an overview | ScienceDirect Topics",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.sciencedirect.com/science/article/pii/S092583882032853X",
+        "title": "Improved hydrometallurgical extraction of valuable metals from spent lithium-ion batteries via a closed-loop process - ScienceDirect",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.nature.com/articles/s41598-026-41973-7",
+        "title": "Direct recycling of end-of-life lithium-ion batteries cathode active materials by hydrothermal route",
+        "domain": "nature.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.no-burn.org/wp-content/uploads/2025/02/06-Battery-Infosheet-Collection-and-Transportation-Logistics-of-Electric-Vehicle-Battery-Recycling.pdf",
+        "title": "[PDF] a Key Barrier to Electric Vehicle Battery Recycling",
+        "domain": "no-burn.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://cxtms.com/blog/lithium-ion-battery-recycling-logistics-ev-reverse-supply-chain-freight-2026",
+        "title": "Lithium-Ion Battery Recycling Logistics: How EV Battery Reverse Supply Chains Are Creating a $15 Billion Freight Category",
+        "domain": "cxtms.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://eureka.patsnap.com/report-optimize-lithium-battery-recycling-for-cost-efficiency",
+        "title": "Optimize Lithium Battery Recycling for Cost Efficiency",
+        "domain": "eureka.patsnap.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://www.htfmarketinsights.com/report/4441698-lithium-ion-battery-recovery-market",
+        "title": "Lithium Ion Battery Recovery Industry Growth & Trend Analysis",
+        "domain": "htfmarketinsights.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://www.greenli-ion.com/post/scaling-up-battery-recycling-infrastructure-globally",
+        "title": "Scaling Up Battery Recycling Infrastructure Globally",
+        "domain": "greenli-ion.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 16,
+        "url": "https://energy.sustainability-directory.com/term/battery-standardization",
+        "title": "Battery Standardization → Term",
+        "domain": "energy.sustainability-directory.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 42,
+      "supported": 42,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 67.643,
+      "llm_calls": 17,
+      "input_tokens": 22966,
+      "output_tokens": 6205,
+      "searches": 15,
+      "fetches": 33,
+      "pages_ok": 25
+    }
+  }
+}

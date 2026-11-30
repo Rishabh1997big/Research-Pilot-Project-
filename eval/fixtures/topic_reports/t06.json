@@ -1,0 +1,174 @@
+{
+  "topic_id": "t06",
+  "topic": "Plant-based and cultivated meat",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:40:57+00:00",
+  "metrics": {
+    "llm_calls": 17.0,
+    "input_tokens": 12600.0,
+    "output_tokens": 4898.0,
+    "claims_total": 27.0,
+    "claims_dropped": 0.0,
+    "searches": 21.0,
+    "fetches": 50.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 23.0,
+    "pages_from_search_text": 8.0,
+    "pages_ok": 37.0,
+    "sources": 10.0,
+    "passages": 25.0,
+    "pages_failed": 7.0,
+    "pages_failed.error": 1.0,
+    "pages_failed.empty": 4.0,
+    "pages_failed.too_large": 1.0,
+    "pages_failed.robots": 1.0,
+    "latency_s": 106.878,
+    "seconds": 145.0
+  },
+  "report": {
+    "report_id": "6d7df631a038",
+    "title": "Plant-Based and Cultivated Meat",
+    "topic": "Plant-based and cultivated meat",
+    "version": 1,
+    "status": "completed_with_warnings",
+    "updated_at": "2026-11-30T08:40:57+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Market Landscape",
+        "text": "The cultivated meat sector is still in its early commercial phase, with the first wave of products concentrating on formats where the technology is most mature, such as ground-type and specialty items (source_ids: [\"P13\"]) [1]. Industry activity is expanding rapidly, as more than 100 companies are now working on cultivated meat or supporting technologies (source_ids: [\"P14\"]) [1]. Globally, the plant-based meat market was valued at USD 10.24 billion in 2025 and grew to USD 12.24 billion in 2026, with projections of around USD 60.81 billion by 2035, reflecting a compound annual growth rate of 19.5% from 2026 to 2035 (source_ids: [\"P10\"]) [2].\n\nConsumer preferences have shifted noticeably toward plant-based and cultivated proteins, driven by health consciousness, environmental concerns, and animal welfare issues, which has steadily increased demand and created a new market segment in the food industry (source_ids: [\"P4\"]) [3]. This rising demand is prompting broader distribution, with plant-based meats moving from specialty stores into mainstream grocery chains, fast-food outlets, and online platforms, further accelerating market growth (source_ids: [\"P5\"]) [3]. Innovation in product development and industry collaborations with food scientists, research institutions, and government agencies are enhancing taste, texture, and sustainability of both plant-based and cultivated meats, supporting their emergence in mainstream markets (source_ids: [\"P6\", \"P7\"]) [3].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "806e1ec5f342c4a4e70dac40f16595dee2126f5b2f4c505ca5a72c94c939defb",
+        "word_count": 207
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers and Major Players",
+        "text": "The cultivated meat sector has expanded from a small group of academic visionaries to a competitive landscape comprising 174 publicly announced companies worldwide by 2023 [4]. These firms are categorized into dedicated cultivated meat producers and technology providers that specialize in areas such as scaffolds, cell lines, bioreactor technology, or media [4]. Companies in this sector focus on a variety of species including beef, chicken, pork, fish, crustaceans, and exotic meats [4].\n\nFood security and sovereignty serve as primary geopolitical drivers for the growth of the cultivated meat industry [4]. Singapore has proactively approved cultivated meat to increase domestic food production, as the country imports over 90% of its food [4]. Middle Eastern countries and China are investing in cellular agriculture to reduce reliance on imports and mitigate vulnerabilities to trade disruptions or livestock diseases [4]. China has included cultivated meat in its national science and technology plan, signaling a priority that is expected to accelerate research funding and potentially expedite regulatory approval [4].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "8f33de909e8c49965085b21aaab2c27f3016078097ac23bdbbf3a159c6b6af3d",
+        "word_count": 164
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Production Challenges and Risk Factors",
+        "text": "The scaling of cultivated meat is hindered by significant technical hurdles, including the establishment of stable, high-yield cell lines, the development of cost-efficient serum-free media, functional scaffolds, and scalable bioreactors [5]. According to 79% of articles, the technical feasibility of cultivated meat is challenged by the difficulty of scaling production while simultaneously reducing costs [6]. Beyond technical barriers, the industry faces economic and industrial constraints, specifically high production costs and fragile supply chains [5].\n\nConsumer uptake is constrained by food neophobia, divergent dietary norms, and concerns regarding affordability, taste, and texture [5]. These factors, combined with entrenched competition from conventional meat, contribute to low consumer willingness to adopt these products [5]. Regulatory and labelling challenges, including the need for risk assessment frameworks and harmonised nomenclature, further slow the diffusion of these technologies [5]. While federal clearances for GOOD Meat and UPSIDE Foods in 2023 demonstrated technical feasibility, the path to scale remains non-trivial due to these collective obstacles [5].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "b62ae6281adaee149d56c5da6ecff40e631589ad50ba8ec139981a0d45e22d75",
+        "word_count": 159
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Policy, Ethical, and Sustainability Considerations",
+        "text": "Policy uncertainty surrounds cultivated meat commercialization, with the regulatory landscape described as leaving significant uncertainty around its socio-economic consequences (source_ids: [\"P24\"], \"is_claim\": true) [7]. In response, scholars advocate broader stakeholder inclusion and transparent reporting through comprehensive social life-cycle assessment (S-LCA) to capture environmental, economic, and social impacts (source_ids: [\"P23\"], \"is_claim\": true) [7].\n\nEthical debates focus on animal welfare and the reduction of animal suffering, which are highlighted as important themes in the literature (source_ids: [\"P23\"], \"is_claim\": true) [7]. Consumer recognition of the meat sector’s negative environmental and health impacts is expected to drive shifts toward more ethical options (source_ids: [\"P24\"], \"is_claim\": true) [7]. At the same time, scholars warn that cultivated meat could contribute to unemployment and poverty in agriculture-dependent countries and raise concerns about global justice across economic strata (source_ids: [\"P24\"], \"is_claim\": true) [7].\n\nSustainability metrics are expanding beyond environmental footprints to include social dimensions, with calls for systematic reviews that integrate ethical perspectives alongside life-cycle-based assessments (source_ids: [\"P23\"], \"is_claim\": true) [7]. Over a quarter of the reviewed studies identify consumers as pivotal stakeholders in cultivated meat adoption, underscoring the link between ethical preferences and market uptake (source_ids: [\"P24\"], \"is_claim\": true) [7].",
+        "status": "written",
+        "warnings": [
+          "single_source",
+          "weak_support"
+        ],
+        "content_hash": "04bb72f2656abfa0169487ad42af02e51ec5ceea413d396b33e8e03e8987c881",
+        "word_count": 193
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Strategic Recommendations",
+        "text": "No reliable information found for this section.",
+        "status": "no_info",
+        "warnings": [
+          "no_reliable_information"
+        ],
+        "content_hash": "07d60b6f081cce56d2320906fbb36f923500bba47f8dfb40a505b0e1ce5bae69",
+        "word_count": 7
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://cultivatedmeat.co.uk/pages/the-future-of-food-timeline-and-roadmap-for-cultivated-meat",
+        "title": "Future of Food",
+        "domain": "cultivatedmeat.co.uk",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.towardsfnb.com/insights/plant-based-meat-market",
+        "title": "Plant-Based Meat Market Size to Hit USD 12.24 Bn in 2026",
+        "domain": "towardsfnb.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://essfeed.com/top-10-consumer-trends-in-plant-based-cultivated-meat-demand",
+        "title": "https://essfeed.com/top-10-consumer-trends-in-plant-based-cultivated-meat-demand/",
+        "domain": "essfeed.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.cellcorpaffairs.eu/projects-reports/macro-analysis-of-cbm",
+        "title": "Macroeconomic analysis of Cell-Based Meat (CBM)",
+        "domain": "cellcorpaffairs.eu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "http://www.foodandnutritionjournal.org/volume14number1/global-outlook-on-the-meat-market-and-alternatives-plant-based-and-cultivated-meat-challenges-developments-and-opportunities",
+        "title": "Global Outlook on the Meat Market and Alternatives: Plant-Based and Cultivated Meat Challenges, Developments, and Opportunities",
+        "domain": "foodandnutritionjournal.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.greenqueen.com.hk/us-lab-grown-cultivated-meat-regulatory-approval-media-coverage",
+        "title": "Media Coverage of US Cultivated Meat Approval Caused Regulatory 'Slowdown': Study",
+        "domain": "greenqueen.com.hk",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://edepot.wur.nl/720325",
+        "title": "Scoping the environmental, economic, and social sustainability of cultured meat to inform life cycle-based methodologies",
+        "domain": "edepot.wur.nl",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 27,
+      "supported": 26,
+      "partial": 1,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s4: based on a single source",
+      "section s4: some claims are only partly supported by their sources",
+      "section s5: no reliable information found"
+    ],
+    "metrics": {
+      "latency_s": 106.878,
+      "llm_calls": 17,
+      "input_tokens": 12600,
+      "output_tokens": 4898,
+      "searches": 21,
+      "fetches": 50,
+      "pages_ok": 37
+    }
+  }
+}
