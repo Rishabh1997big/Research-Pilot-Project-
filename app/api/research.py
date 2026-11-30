@@ -23,12 +23,15 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.agents.analysis.export import download_sections
+from app.agents.analysis.store import AnalysisStore, is_stale
 from app.agents.research import errors
 from app.agents.research.errors import ResearchError, public_message
 from app.agents.research.events import TERMINAL_TYPES
 from app.agents.research.runner import ResearchRunner
 from app.api.access import REPORT, Viewer, guard, record, visible
-from app.export import FORMATS, export_report, filename_for
+from app.api.analysis import get_store as get_analysis_store
+from app.export import FORMATS, Section, export_report, filename_for
 
 logger = logging.getLogger(__name__)
 
@@ -214,16 +217,22 @@ def report(run_id: str, runner: ResearchRunner = Depends(get_runner)) -> dict[st
 
 @router.get("/{run_id}/report/download")
 def download(
-    run_id: str, fmt: str = Query(default="pdf", alias="format"), runner: ResearchRunner = Depends(get_runner)
+    run_id: str,
+    fmt: str = Query(default="pdf", alias="format"),
+    runner: ResearchRunner = Depends(get_runner),
+    store: AnalysisStore = Depends(get_analysis_store),
 ) -> Response:
-    """H1 to H4: the report as a file (pdf, docx or md). Like every route here it is owner-only when accounts are on."""
+    """H1 to H5: the report as a file (pdf, docx or md). Like every route here it is owner-only when accounts are on.
+    H5: when a fresh (not stale) analysis of the report exists, it is added as an "Analysis" part; without one the
+    file is exactly as before."""
     fmt = fmt.strip().lower()
     if fmt not in FORMATS:
         message = "Choose a download format: pdf, docx or md."
         raise HTTPException(422, detail={"code": "E_INVALID_INPUT", "message": message})
     result = report(run_id, runner)
+    analysis = fresh_analysis_sections(run_id, result, store)
     try:
-        body = export_report(result, fmt)
+        body = export_report(result, fmt, analysis=analysis) if analysis else export_report(result, fmt)
     except Exception:
         logger.exception("Could not make the %s download of run %s", fmt, run_id)
         message = "The file could not be made. Please try another format."
@@ -234,6 +243,19 @@ def download(
         "X-Content-Type-Options": "nosniff",
     }
     return Response(content=body, media_type=FORMATS[fmt], headers=headers)
+
+
+def fresh_analysis_sections(run_id: str, report_json: dict[str, Any], store: AnalysisStore) -> list[Section]:
+    """The saved analysis of this report as download sections, or [] when there is none or the report changed since
+    (stale). A problem here never stops a download: it only leaves the analysis out (logged)."""
+    try:
+        analysis = store.load(run_id)
+        if analysis is None or is_stale(analysis, report_json):
+            return []
+        return download_sections(analysis, report_json)
+    except Exception:
+        logger.exception("Could not add the analysis to the download of run %s", run_id)
+        return []
 
 
 @router.get("/{run_id}/report/versions")

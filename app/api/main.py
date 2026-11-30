@@ -1,5 +1,5 @@
 """FastAPI app. The research routes (RA15) are mounted under /api/research. The chatbot (sessions, chat, documents,
-reports) is mounted by app.chatbot.main.mount_chatbot; T24 adds the analysis routes here.
+reports) is mounted by app.chatbot.main.mount_chatbot; the analysis routes (D7) are in app/api/analysis.py.
 
 Run:  uv run uvicorn app.api.main:app
 
@@ -10,7 +10,7 @@ and unexpected exceptions are turned into that shape here, so no traceback or ex
 import logging
 from typing import Any
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -23,7 +23,10 @@ from app.agents.research.errors import (
     new_ref,
     public_message,
 )
+from app.api.access import guard
 from app.api.account import router as account_router
+from app.api.analysis import forget_analysis
+from app.api.analysis import router as analysis_router
 from app.api.auth import router as auth_router
 from app.api.research import router as research_router
 from app.chatbot.main import mount_chatbot
@@ -39,6 +42,9 @@ app.include_router(research_router)
 app.include_router(auth_router)  # accounts: sign up, sign in, sign out, me
 app.include_router(account_router)  # accounts: my reports & chats, delete the account (G9)
 mount_chatbot(app)  # chat sessions, report chat, company documents and /api/reports (the report knowledge base)
+app.include_router(analysis_router, dependencies=[Depends(guard)])  # D7: owner-only when ACCOUNTS_REQUIRED is on
+# Deleting a report (by itself, or with its account) also deletes its analysis: it summarises the report's text.
+app.state.report_registry.on_delete(forget_analysis)
 
 
 @app.get("/health")
@@ -68,7 +74,9 @@ def ai_health() -> dict[str, Any]:
 @app.exception_handler(RequestValidationError)
 def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
     path = request.url.path
-    if path.startswith(("/api/sessions", "/api/reports", "/api/documents", "/api/auth", "/api/account")):
+    if path.startswith(
+        ("/api/sessions", "/api/reports", "/api/documents", "/api/auth", "/api/account", "/api/analysis")
+    ):
         code = "E_INVALID_INPUT"
     elif path.endswith("/outline"):
         code = E_OUTLINE_INVALID

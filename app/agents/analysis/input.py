@@ -33,7 +33,11 @@ _SPACE_BEFORE_PUNCT = re.compile(r" +([.,;:!?)])")
 _BLANK_LINES = re.compile(r"\n{3,}")
 # A possible sentence end: . ! ? (also "..."), then space and something that can start a sentence. "6.1" is never a
 # candidate; a candidate after an abbreviation ("Dr.", "e.g.") or an initial ("U.S.", "J.") is skipped below.
-_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\[\"'(“‘A-Z0-9])")
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\[\"'(“‘A-Z0-9])|(?<=[。！？])\s*(?=\S)")  # D8: also 。！？ (no space)
+# D8: Chinese and Japanese are written without spaces; each character counts as one word (close to real word counts,
+# and far better than one "word" for a whole paragraph, which made such sections "too short to judge").
+_CJK_CHAR = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_CJK_PUNCT = re.compile(r"[\u3000-\u303f\uff01-\uff0f\uff1a-\uff20]")
 _LAST_WORD = re.compile(r"(\S+)\.$")
 ABBREVIATIONS = frozenset(
     "mr mrs ms dr prof sr jr st mt no nos vs etc inc ltd co corp dept est approx fig figs al ca cf "
@@ -122,6 +126,13 @@ def split_sentences(text: str) -> list[str]:
     return sentences
 
 
+def count_words(text: str) -> int:
+    """Words in `text`: space-separated words, with every Chinese or Japanese character counted as one word."""
+    cjk = len(_CJK_CHAR.findall(text))
+    rest = _CJK_PUNCT.sub(" ", _CJK_CHAR.sub(" ", text))
+    return cjk + len(rest.split())
+
+
 def _split_line(line: str) -> list[str]:
     parts, start = [], 0
     for end in _SENTENCE_END.finditer(line):
@@ -153,6 +164,6 @@ def _view(section: ReportSection, known: set[int]) -> SectionView:
         text=section.text,
         text_plain=text_plain,
         cited_source_ids=[] if empty else [n for n in cited_source_ids(section.text) if n in known],
-        word_count=len(text_plain.split()),
+        word_count=count_words(text_plain),
         is_empty=empty,
     )
