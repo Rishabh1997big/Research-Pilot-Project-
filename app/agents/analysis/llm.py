@@ -1,80 +1,168 @@
 """D1 (A0): the analysis agent's one way to call the AI, over the team layer (app.llm.provider.get_llm).
 
-    from app.agents.analysis.llm import structured_call
+    from app.agents.analysis.llm import CallInfo, structured_call
 
-    result = structured_call(prompt, SectionSentiment)   # a validated SectionSentiment
+    info = CallInfo()
+    result = structured_call(prompt, SectionSentiment, info=info)   # a validated SectionSentiment
+    info.model                                                       # "provider/model" that really answered
 
-Same pattern as the research agent's structured_call (app/agents/research/llm.py), kept small:
+Same pattern as the research agent's structured_call (app/agents/research/llm.py), and the same helpers (JSON
+extraction, parse errors, the retry note), imported, not copied:
 1. temperature 0, the system prompt from prompts.py, then `prompt`;
-2. the JSON object is taken from the reply (code fences and text around it are ignored) and validated with `schema`;
-3. an invalid reply is retried once with "Your last reply was invalid: <why>";
-4. still invalid -> LLMOutputError; provider down or rate limited -> LLMUnavailable. Both carry a public code and
-   message (E_LLM_UNAVAILABLE) and never the provider's own text. Callers fail soft: they catch these and add a warning.
+2. before every call: the research agent's process-wide throttle (RA_LLM_RPM, 0 = off), and, when no spare provider
+   stands behind the model (the spare wrapper paces itself), the team pacer's per-provider limits (GROQ_RPM/TPM,
+   GEMINI_RPM/TPM; app.llm.pacing), so analysis and research share the same free-tier budget;
+3. the JSON object is taken from the reply and validated with `schema`; an invalid reply is retried once;
+4. failures raise one of two families, which callers catch to fail soft (a warning, never a crash):
+   - LLMUnavailable: the provider is down or rate limited ("try again later"), or, as LLMNotConfigured, no AI model
+     is set up (missing key);
+   - LLMOutputError: the reply stayed invalid, or, as LLMRequestRejected, the provider refused the request itself
+     (for example a section that is too long), which retrying later does not fix.
+   Messages are fixed public texts; the provider's own error text is only logged by type, never shown.
 """
 
 from __future__ import annotations
 
 import logging
-from typing import TypeVar
+from dataclasses import dataclass
+from typing import Any, TypeVar
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langchain_core.runnables import Runnable
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 
-from app.agents.analysis.prompts import RETRY_PROMPT, SYSTEM_PROMPT
+from app.agents.analysis.prompts import SYSTEM_PROMPT
+from app.agents.research.config import ResearchConfig
 from app.agents.research.errors import LLMOutputError, LLMUnavailable
-from app.agents.research.llm import extract_json
+from app.agents.research.llm import PARSE_ERRORS, Throttle, extract_json, shared_throttle
+from app.agents.research.llm import _retry_note as retry_note  # the same retry wording as the research agent
 from app.llm import provider
+from app.llm.health import is_provider_error
+from app.llm.pacing import PACER, estimate_tokens
 
 logger = logging.getLogger(__name__)
 
 RETRIES = 1
-PARSE_ERRORS = (ValidationError, ValueError, KeyError, TypeError)
+E_LLM_NOT_CONFIGURED = "E_LLM_NOT_CONFIGURED"
+E_LLM_REJECTED = "E_LLM_REJECTED"
 
 M = TypeVar("M", bound=BaseModel)
 
-__all__ = ["LLMOutputError", "LLMUnavailable", "model_name", "structured_call"]
+__all__ = [
+    "CallInfo",
+    "LLMNotConfigured",
+    "LLMOutputError",
+    "LLMRequestRejected",
+    "LLMUnavailable",
+    "model_name",
+    "structured_call",
+]
 
 
-def structured_call(prompt: str, schema: type[M], *, llm: Runnable | None = None, retries: int = RETRIES) -> M:
+class LLMNotConfigured(LLMUnavailable):
+    """No AI model is set up on this server (for example a missing API key). Caught as LLMUnavailable."""
+
+    code = E_LLM_NOT_CONFIGURED
+
+    def __init__(self) -> None:
+        super().__init__(message="The AI model is not set up on this server, so the analysis cannot run.")
+
+
+class LLMRequestRejected(LLMOutputError):
+    """The provider refused the request itself (too long, not allowed). Caught as LLMOutputError."""
+
+    code = E_LLM_REJECTED
+
+    def __init__(self) -> None:
+        super().__init__(message="The AI model could not process this text (for example, it is too long).")
+
+
+@dataclass
+class CallInfo:
+    """Filled in by structured_call: the model that really answered ("provider/model"), the spare one included."""
+
+    model: str = ""
+
+
+def structured_call(
+    prompt: str,
+    schema: type[M],
+    *,
+    llm: Runnable | None = None,
+    retries: int = RETRIES,
+    info: CallInfo | None = None,
+    throttle: Throttle | None = None,
+) -> M:
     """Ask the model with `prompt` and return its reply as a validated `schema` object.
 
-    `llm` is for tests (a fake model); by default the team layer's model at temperature 0 is used.
-    """
-    model = llm if llm is not None else provider.get_llm(temperature=0.0)
+    `llm` and `throttle` are for tests; by default the team layer's model at temperature 0 and the research agent's
+    shared RA_LLM_RPM throttle are used."""
+    model = llm if llm is not None else _default_model()
+    throttle = throttle or _default_throttle()
     history: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT), HumanMessage(prompt)]
     last_error: Exception | None = None
     for _ in range(retries + 1):
+        _wait_for_room(model, throttle, history)
         try:
             reply = model.invoke(history)
         except Exception as exc:
             logger.warning("Analysis LLM call failed: %s", type(exc).__name__)
-            raise LLMUnavailable() from exc
+            if is_provider_error(exc):
+                raise LLMUnavailable() from exc
+            raise LLMRequestRejected() from exc
+        if info is not None:
+            info.model = answered_by(reply) or info.model or model_name(model)
         text = getattr(reply, "text", None)
         text = text if isinstance(text, str) else str(getattr(reply, "content", reply))
         try:
             return schema.model_validate(extract_json(text))
         except PARSE_ERRORS as exc:
             last_error = exc
-            note = HumanMessage(RETRY_PROMPT.format(problem=_summary(exc)))
-            history += [reply, note] if isinstance(reply, BaseMessage) else [note]
-    raise LLMOutputError(message="The language model did not return a usable answer.") from last_error
+            history += [reply, *retry_note(exc)] if isinstance(reply, BaseMessage) else retry_note(exc)
+    raise LLMOutputError(message="The AI model did not return a usable answer.") from last_error
+
+
+def answered_by(reply: Any) -> str:
+    """ "provider/model" read from a reply's metadata ("" when the reply does not say)."""
+    meta = getattr(reply, "response_metadata", None) or {}
+    name = str(meta.get("model_name") or meta.get("model") or "").removeprefix("models/")
+    if not name:
+        return ""
+    vendor = str(meta.get("model_provider") or ("gemini" if name.startswith("gemini") else ""))
+    if vendor == "google_genai":
+        vendor = "gemini"
+    return f"{vendor}/{name}" if vendor else name
 
 
 def model_name(llm: Runnable | None = None) -> str:
-    """Analysis.model as "provider/model": of `llm` when given, else the team layer's primary model."""
+    """The configured model as "provider/model": of `llm` when given, else the team layer's primary model. Only a
+    label for when no reply said which model answered; prefer CallInfo.model."""
     try:
         if isinstance(llm, BaseChatModel):
             return provider.model_key(llm)
-        primary = provider.active_provider()
-        return provider.model_key_for(primary)
+        return provider.model_key_for(provider.active_provider())
     except Exception:  # an unconfigured provider must not break an analysis; the name is only a label
         return "unknown"
 
 
-def _summary(exc: Exception) -> str:
-    if isinstance(exc, ValidationError):
-        parts = [f"{'.'.join(str(p) for p in e['loc']) or 'reply'}: {e['msg']}" for e in exc.errors()[:3]]
-        return "; ".join(parts)
-    return str(exc)[:200] or type(exc).__name__
+def _default_model() -> Runnable:
+    try:
+        return provider.get_llm(temperature=0.0)
+    except Exception as exc:  # LLMConfigError (no key or model) and anything else while building the model
+        logger.warning("Analysis LLM not available: %s", type(exc).__name__)
+        raise LLMNotConfigured() from exc
+
+
+def _default_throttle() -> Throttle:
+    try:
+        rpm = ResearchConfig.from_env().llm_rpm
+    except ValueError:  # a broken RA_* setting must not stop the analysis; the provider limits still apply
+        rpm = 0
+    return shared_throttle(rpm)
+
+
+def _wait_for_room(model: Runnable, throttle: Throttle, history: list[BaseMessage]) -> None:
+    throttle.acquire()
+    if isinstance(model, BaseChatModel):  # a bare model: nothing else paces it (a spare wrapper paces itself)
+        PACER.take(provider.model_key(model), estimate_tokens(history))

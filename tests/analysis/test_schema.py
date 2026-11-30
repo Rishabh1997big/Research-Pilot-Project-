@@ -174,3 +174,63 @@ def test_doc_example_ids_exist_in_the_report():
     for item in example.recommendations:
         assert set(item.section_ids) <= set(cited)
         assert set(item.source_ids) <= set().union(*(cited[sid] for sid in item.section_ids))
+
+
+# Review fixes: the rules the docs promise, verdicts with evidence, real source ids, no duplicates.
+
+
+def test_insufficient_means_confidence_zero():
+    assert SectionSentiment.model_validate(section(label="insufficient", confidence=0, evidence_source_ids=[]))
+    with pytest.raises(ValidationError, match="confidence 0"):
+        SectionSentiment.model_validate(section(label="insufficient", confidence=0.4))
+
+
+@pytest.mark.parametrize("label", ["positive", "negative", "mixed"])
+def test_verdict_needs_evidence(label):
+    with pytest.raises(ValidationError, match="evidence"):
+        SectionSentiment.model_validate(section(label=label, evidence_source_ids=[]))
+    assert SectionSentiment.model_validate(section(label=label, evidence_source_ids=[2])).label == label
+
+
+@pytest.mark.parametrize("label", ["neutral", "insufficient"])
+def test_neutral_and_insufficient_may_have_no_evidence(label):
+    item = SectionSentiment.model_validate(section(label=label, confidence=0, evidence_source_ids=[]))
+    assert item.evidence_source_ids == []
+
+
+def test_overall_must_be_called_overall():
+    with pytest.raises(ValidationError, match="overall"):
+        Analysis.model_validate(analysis(overall=section(section_id="s1")))
+
+
+def test_a_section_cannot_be_called_overall():
+    with pytest.raises(ValidationError, match="reserved"):
+        Analysis.model_validate(analysis(sections=[section(section_id="overall")]))
+
+
+def test_duplicate_sections_or_sources_in_analysis_rejected():
+    with pytest.raises(ValidationError, match="sections has duplicates: s1"):
+        Analysis.model_validate(analysis(sections=[section(), section()]))
+    with pytest.raises(ValidationError, match="sources has duplicates: 1"):
+        Analysis.model_validate(analysis(sources=[source(), source()]))
+
+
+@pytest.mark.parametrize("bad", [0, -1])
+def test_source_ids_start_at_one(bad):
+    with pytest.raises(ValidationError):
+        SectionSentiment.model_validate(section(evidence_source_ids=[bad]))
+    with pytest.raises(ValidationError):
+        SourceSentiment.model_validate(source(source_id=bad))
+    with pytest.raises(ValidationError):
+        Recommendation.model_validate(recommendation(source_ids=[1, bad]))
+
+
+def test_duplicate_ids_in_lists_rejected():
+    with pytest.raises(ValidationError, match="evidence_source_ids has duplicates: 1"):
+        SectionSentiment.model_validate(section(evidence_source_ids=[1, 2, 1]))
+    with pytest.raises(ValidationError, match="section_ids has duplicates: s1"):
+        SourceSentiment.model_validate(source(section_ids=["s1", "s1"]))
+    with pytest.raises(ValidationError, match="section_ids has duplicates: s2"):
+        Recommendation.model_validate(recommendation(section_ids=["s2", "s1", "s2"]))
+    with pytest.raises(ValidationError, match="source_ids has duplicates: 3"):
+        Recommendation.model_validate(recommendation(source_ids=[3, 3]))

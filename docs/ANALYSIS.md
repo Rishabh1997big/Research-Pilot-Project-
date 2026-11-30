@@ -7,6 +7,9 @@ source and overall, plus recommendations. This page describes that JSON. The web
 - The analysis runs only when someone asks for it, never inside report writing or a chat answer (D7 / A6).
 - **Nothing is invented.** Every section id (`"s3"`) and source id (`3`) in an analysis exists in the report it
   analyses. A recommendation without a section link is dropped, not shown.
+- **Checked by the models:** source ids run from 1 up and no list repeats an id; `insufficient` has confidence 0;
+  `positive`, `negative` and `mixed` name at least one evidence source; `overall` has the section id `"overall"`, and
+  no section may use that id.
 
 ## Labels
 
@@ -32,7 +35,7 @@ source and overall, plus recommendations. This page describes that JSON. The web
 | `sources` | list of SourceSentiment | One entry per analysed source. Broken sources are not in the report, so not here. |
 | `recommendations` | list of Recommendation | Takeaways, opportunities, risks and next steps. |
 | `warnings` | list of strings | Plain-English notes on steps that failed or were skipped. The analysis is still usable. |
-| `model` | string | The AI model that did the judging, as `"provider/model"`. |
+| `model` | string | The AI model that really answered, as `"provider/model"` (the backup provider's model when the backup answered). |
 | `created_at` | string | When the analysis was made (ISO 8601, UTC). |
 
 ### `SectionSentiment`
@@ -43,7 +46,7 @@ source and overall, plus recommendations. This page describes that JSON. The web
 | `label` | Label | See the table above. |
 | `confidence` | number 0 to 1 | How sure the judge is; 0 for `insufficient`. |
 | `justification` | string, at most 240 characters | Why this label, in plain English. |
-| `evidence_source_ids` | list of integers | Report sources behind the judgement, only ids cited in that section (may be empty for `neutral`). |
+| `evidence_source_ids` | list of integers | Report sources behind the judgement, only ids cited in that section. At least one for `positive`, `negative` and `mixed`; may be empty for `neutral` and `insufficient`. |
 
 ### `SourceSentiment`
 
