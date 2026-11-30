@@ -8,7 +8,8 @@
     judge.stats            # calls, cache hits, failures
 
 - The cache key is sha256 of kind + prompt version + model name + prompt text, so a changed prompt (a new version) or
-  another judge model never reuses an old answer. Only valid answers are cached.
+  another judge model never reuses an old answer. Only valid answers are cached, each with the prompt it answered, so
+  a person can later check what the judge saw (E8).
 - An invalid answer is retried once (told what was wrong), then the verdict has no value and a reason; the run goes on.
 - Two things STOP a run instead (JudgeStop), so a resumable runner can save and exit cleanly: the call cap
   (JudgeLimitReached) and the AI being down or rate limited (JudgeUnavailable). Filling a run with nulls because the
@@ -122,9 +123,8 @@ class Judge:
                 history += [reply, *retry_note(exc)] if isinstance(reply, BaseMessage) else retry_note(exc)
                 continue
             answered = _answered_by(reply) or self.model_name
-            self._cache.put(
-                key, {"answer": value.model_dump(), "model": answered, "kind": kind, "version": prompt_version}
-            )
+            entry = {"answer": value.model_dump(), "model": answered, "kind": kind, "version": prompt_version}
+            self._cache.put(key, entry | {"prompt": prompt})  # the prompt is kept for the hand check (E8)
             return Verdict(value, model=answered)
         with self._lock:
             self.stats.failures += 1
