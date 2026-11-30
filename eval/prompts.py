@@ -73,6 +73,25 @@ def register(prompt: JudgePrompt) -> JudgePrompt:
     return prompt
 
 
+CITATION_SUPPORT = register(
+    JudgePrompt(
+        kind="citation_support",
+        version="citation-support-v1",
+        template=(
+            "You check whether a web page supports one sentence from a research report that cites it.\n"
+            + INJECTION_GUARD
+            + "\n\nSentence:\n{sentence}\n\n"
+            "Text from the cited page (an excerpt; it may be cut at both ends):\n{page}\n\n"
+            "Answer with JSON only: {{\"verdict\": \"yes\" | \"partial\" | \"no\", \"reason\": \"...\"}}\n"
+            "- yes: the page states everything the sentence claims (numbers, names, dates and direction all match).\n"
+            "- partial: the page supports part of the sentence, or supports it only loosely or with other numbers.\n"
+            "- no: the page does not support the sentence, or the excerpt is unrelated.\n"
+            "The reason is one short sentence (at most 300 characters) that names what matches or what is missing."
+        ),
+    )
+)
+
+
 def prompt_versions() -> dict[str, str]:
     """kind -> version of every registered prompt (saved in RunResult.prompt_versions)."""
     return {kind: prompt.version for kind, prompt in sorted(PROMPTS.items())}
