@@ -34,19 +34,26 @@ have no saved pages and are left out. One topic per kind where possible:
   the self-check, so both versions continue on a day with fresh quotas.
 - Errors: none. Every null in the run file has its reason (searches/fetches not reported for a topic read fully from
   the saved pages; cost: "price unknown").
+- **Superseded.** Reading the results showed a flaw in the citation judge: long pages were cut to their first 12,000
+  characters, so evidence further down (for example the "62% to 37%" figure at character 27,882 of the Wikipedia
+  "Remote work" page) was never seen and correct citations were judged "no" or "partial". Fixed (the judge now gets
+  the parts of a long page that match the sentences; prompt version citation-v2), and run files now keep each
+  topic's report. The file `v2-2026-11-30.json` stays as a record; its citation numbers are too low and are not used.
 
 ## Next sessions (fresh quotas; nobody using the app)
 
-1. Re-run t05 for version 2 if its report is still thin: delete t05 from the run file, then the command below.
-2. Version 2, the remaining topics:
-   `uv run python -m eval.run_eval --version v2 --topics t01,t04,t05,t09,t10,t12,t16,t20,t21,t22 --run-name
-   v2-2026-11-30 --max-llm-calls 250 --max-judge-calls 250 --resume`
-3. Version 1, all ten (same pages, same models):
-   `uv run python -m eval.run_eval --version v1 --topics t01,t04,t05,t09,t10,t12,t16,t20,t21,t22 --run-name
-   v1-2026-11-30 --max-llm-calls 250 --max-judge-calls 250 --resume`
-4. Repeat each command with `--resume` until it ends without "Stopped early", then
-   `uv run python scripts/compare_runs.py v1-2026-11-30 v2-2026-11-30 --markdown docs/eval_comparison.md` and
-   `uv run python scripts/make_eval_charts.py v1-2026-11-30 v2-2026-11-30`.
+Both versions start fresh, with the fixed judge, under new run names:
+
+1. Version 2, all ten:
+   `uv run python -m eval.run_eval --version v2 --topics t01,t04,t05,t09,t10,t12,t16,t20,t21,t22 --run-name v2-final
+   --max-llm-calls 250 --max-judge-calls 250` (later sessions: the same command with `--resume`)
+2. Version 1, all ten (same pages, same models):
+   `uv run python -m eval.run_eval --version v1 --topics t01,t04,t05,t09,t10,t12,t16,t20,t21,t22 --run-name v1-final
+   --max-llm-calls 250 --max-judge-calls 250` (then `--resume`)
+3. When both end without "Stopped early":
+   `uv run python scripts/compare_runs.py v1-final v2-final --markdown docs/eval_comparison.md` and
+   `uv run python scripts/make_eval_charts.py v1-final v2-final`, then a new judge-check round (E8):
+   `uv run python scripts/judge_sample.py pick --seed 11`.
 
 About 40 AI calls per topic and version (research 17, judge about 18, chat about 5): 10 topics x 2 versions is about
 800 calls, so two days on the free tiers.

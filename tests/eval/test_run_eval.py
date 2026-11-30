@@ -64,6 +64,7 @@ def test_a_run_scores_every_topic_and_saves_it(tmp_path):
     assert first.system_metrics["research_cost_usd"] is None
     assert "system_metrics.research_cost_usd: price unknown" in first.errors  # never a guessed price
     assert saved.summary["done"] == 3
+    assert first.details["report"]["report_id"] == "r-t01"  # the report itself is kept for re-scoring
 
 
 def test_a_price_table_gives_a_cost(tmp_path):

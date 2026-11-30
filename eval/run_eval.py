@@ -153,6 +153,7 @@ def evaluate_topic(topic_id: str, topic: str, version: str, tools: Tools) -> Top
     price = (tools.prices or {}).get("research")
     need("system_metrics", sm, "research_cost_usd", round(tokens / 1000 * price, 4) if price else None, "price unknown")
     sm["eval_seconds"] = round(time.perf_counter() - started, 1)
+    details["report"] = report  # kept, so the metrics can be recomputed later without researching again
     return TopicResult(topic_id=topic_id, topic=topic, status="done", report_id=report.get("report_id"),
                        report_metrics=rm, chatbot_metrics=cm, system_metrics=sm, errors=errors,
                        details=details)  # fmt: skip

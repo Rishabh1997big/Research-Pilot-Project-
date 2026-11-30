@@ -89,3 +89,14 @@ def test_a_checker_failure_is_an_unconfirmed_link(tmp_path):
 
     result = run(tmp_path, RuleModel(rule=all_yes), check=broken)
     assert result["links_ok"] == 0 and result["failed"] == 4
+
+
+def test_a_long_page_keeps_its_opening_and_the_parts_that_match():
+    from eval.metrics.citations import MAX_PAGE_CHARS, PART_CHARS, relevant_parts
+
+    filler = "Unrelated history of the topic. " * 2000  # about 64,000 characters
+    page = "Opening paragraph. " + filler + " Fully on-site work fell from 62% to 37% after the pandemic. " + filler
+    kept = relevant_parts(page, ["On-site work fell from 62% to 37%."])
+    assert "62% to 37%" in kept and kept.startswith("Opening paragraph.")
+    assert len(kept) <= MAX_PAGE_CHARS + PART_CHARS and " [...] " in kept
+    assert relevant_parts("Short page.", ["anything"]) == "Short page."

@@ -11,7 +11,7 @@ Per kind: citation 80%, coverage 100%, structure 100%
 
 Checked by: (not yet)
 
-Notes: Claude's first reading, 30 Nov 2026, from the v2 run of t01, t04 and t05 (judge: gemini/groq). Watch point: the structure judge gave t05 'no repetition' 5 while the free count found 2 repeated sentences, and it graded only the 2 sections that were written; structure scores may be lenient.
+Notes: Claude's first reading, 30 Nov 2026, from the v2 run of t01, t04 and t05 (judge: gemini/groq). Watch point: the structure judge gave t05 'no repetition' 5 while the free count found 2 repeated sentences, and it graded only the 2 sections that were written; structure scores may be lenient. Round 1 judged citations with prompt citation-v1, which cut long pages to their first 12,000 characters; that flaw is fixed (citation-v2). Pick round 2 from the final runs.
 
 | # | kind | item | judge | Claude | person | agrees |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -9,12 +9,15 @@ A citation is one (sentence, source) pair: a sentence citing [2, 5] gives two. I
 and the judge says the page supports the sentence ("yes"; "partial" does not pass). Counted apart, never as a
 failure of the report: a link the site refuses to robots ("blocked"), a page with no text to judge ("no page") and a
 judge answer that could not be used ("unjudged"). The judge sees each cited page ONCE with all the sentences citing
-it (one AI call per cited page, cached), the page cut to MAX_PAGE_CHARS. Links are checked once per run with the
-app's own checker (app/tools/urlcheck.check_url: private addresses refused) and cached in eval/cache/urls.
+it (one AI call per cited page, cached). A long page is not simply cut: the judge gets the parts of it that best match
+the sentences being judged (relevant_parts), at most MAX_PAGE_CHARS in page order, so evidence deep in a long page
+(a 100,000-character Wikipedia article) is still seen. Links are checked once per run with the app's own checker
+(app/tools/urlcheck.check_url: private addresses refused) and cached in eval/cache/urls.
 """
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from collections.abc import Callable
 from typing import Any, Literal
@@ -29,12 +32,17 @@ from eval.pages import PageTexts
 from eval.prompts import CITATION_PROMPT, CITATION_VERSION
 
 MAX_PAGE_CHARS = 12000
+PART_CHARS = 1500  # a long page is split into parts of about this size, the best-matching ones are kept
+_TOKEN = re.compile(r"[a-z0-9]+(?:[.,%][0-9]+)?%?")
+_STOP = frozenset(
+    "the and for with that this from are was were has have its into over than which their about while".split()
+)
 MAX_SENTENCES_PER_CALL = 25
 URL_CACHE_HOURS = 24 * 7
 
 LinkCheck = Callable[[str], str]  # url -> "ok" | "broken" | "blocked" | "timeout"
 
-__all__ = ["citation_validity", "citations_of", "link_checker"]
+__all__ = ["citation_validity", "citations_of", "link_checker", "relevant_parts"]
 
 
 class SupportItem(BaseModel):
@@ -114,7 +122,7 @@ def citation_validity(report: dict[str, Any], judge: Judge, pages: PageTexts, ch
 
 
 def _judge_page(judge: Judge, source: dict[str, Any], text: str, cited: list[dict[str, Any]]) -> None:
-    page = text[:MAX_PAGE_CHARS]
+    page = relevant_parts(text, [row["sentence"] for row in cited])
     title = " ".join(str(source.get("title", "")).split()).replace('"', "'")
     for start in range(0, len(cited), MAX_SENTENCES_PER_CALL):
         chunk = cited[start : start + MAX_SENTENCES_PER_CALL]
@@ -129,6 +137,24 @@ def _judge_page(judge: Judge, source: dict[str, Any], text: str, cited: list[dic
                 row["reason"] = verdict.error or "the judge left this sentence out"
             else:
                 row["verdict"], row["reason"] = item.verdict, item.reason[:200]
+
+
+def relevant_parts(text: str, sentences: list[str], limit: int = MAX_PAGE_CHARS) -> str:
+    """The page as it is when short enough; otherwise its opening part plus the parts sharing the most words with the
+    sentences (numbers count three times), up to `limit` characters, in page order, joined by " [...] ".
+    Deterministic, no AI."""
+    if len(text) <= limit:
+        return text
+    wanted = {t for s in sentences for t in _TOKEN.findall(s.lower()) if t not in _STOP and len(t) > 2}
+    parts = [text[i : i + PART_CHARS] for i in range(0, len(text), PART_CHARS)]
+
+    def score(n: int) -> int:
+        found = set(_TOKEN.findall(parts[n].lower())) & wanted
+        return sum(3 if any(c.isdigit() for c in t) else 1 for t in found)
+
+    budget = max(1, limit // PART_CHARS)
+    best = sorted(range(1, len(parts)), key=lambda n: (-score(n), n))[: budget - 1]
+    return " [...] ".join(parts[n] for n in sorted([0, *best]))
 
 
 def _status(row: dict[str, Any]) -> str:
