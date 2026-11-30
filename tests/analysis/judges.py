@@ -55,3 +55,17 @@ def section_judge(label_for: Callable[[str], str] | None = None, evidence: list[
         return judgement(pick(title.group(1) if title else ""), evidence=evidence)
 
     return JudgeModel(respond=respond)
+
+
+SOURCE_ID = re.compile(r'^Source (\d+) "', re.M)
+
+
+def source_judge(label_for: Callable[[int], str] | None = None) -> JudgeModel:
+    """Answers the per-source prompt: one entry for every "Source N" in it; `label_for(N)` picks the label."""
+
+    def respond(prompt: str) -> dict:
+        pick = label_for or (lambda _n: "neutral")
+        ids = [int(n) for n in SOURCE_ID.findall(prompt)]
+        return {"sources": [{"source_id": n, "label": pick(n), "justification": f"Source {n}."} for n in ids]}
+
+    return JudgeModel(respond=respond)
