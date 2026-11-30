@@ -45,3 +45,23 @@ STRUCTURE_PROMPT = (
 
 # E5: the coverage check of eval/metrics/report_metrics.py (its prompt, unchanged), cached through the judge.
 COVERAGE_VERSION = "coverage-v1"
+
+# E6: the four chat-quality measures (RAGAS definitions) for one answered question, in ONE call.
+CHAT_QUALITY_VERSION = "chat-quality-v1"
+CHAT_QUALITY_PROMPT = (
+    "You evaluate one answer of a chatbot that must answer ONLY from report excerpts.\n"
+    "1. answer_claims: split the answer into its factual claims; for each, supported = true only if the numbered "
+    "excerpts state it.\n"
+    "2. relevancy: 1 to 5, how directly and completely the answer addresses the question (5 = fully, 1 = not at all).\n"
+    "3. excerpts: for each numbered excerpt, useful = true if it helps answer the question (use the reference answer, "
+    "when given, to decide).\n"
+    "4. reference_statements: split the reference answer into statements; for each, in_excerpts = true if the "
+    "excerpts contain it. Empty list when there is no reference.\n"
+    'Reply with JSON only: {{"answer_claims": [{{"claim": "...", "supported": true}}], "relevancy": 5, '
+    '"excerpts": [{{"n": 1, "useful": true}}], '
+    '"reference_statements": [{{"statement": "...", "in_excerpts": true}}]}}\n'
+    "Question: <<<{question}>>>\n"
+    "Answer: <<<{answer}>>>\n"
+    "Reference answer: <<<{reference}>>>\n"
+    "Excerpts:\n{excerpts}"
+)
