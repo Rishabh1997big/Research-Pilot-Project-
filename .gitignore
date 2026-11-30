@@ -29,3 +29,7 @@ eval/results/*
 
 # Personal Claude Code settings (never commit)
 .claude/settings.local.json
+
+# Evaluation caches (judge answers, link checks, saved pages); run files in eval/results/runs/ are kept
+eval/cache/
+!eval/results/runs/
