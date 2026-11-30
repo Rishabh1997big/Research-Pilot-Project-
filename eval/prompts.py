@@ -24,3 +24,24 @@ CITATION_PROMPT = (
     'Page "{title}": <<<{page}>>>\n'
     "Sentences:\n{sentences}"
 )
+
+# E5: structure and readability, one call per report, with a fixed rubric for every score.
+STRUCTURE_VERSION = "structure-v1"
+STRUCTURE_PROMPT = (
+    'You grade the structure and readability of a research report titled "{title}". Use this fixed rubric and give '
+    "each criterion a whole number from 1 to 5:\n"
+    "order: 5 = sections follow a clear logical path (context, then details, then outlook); 3 = mostly sensible with "
+    "one or two odd jumps; 1 = no visible order.\n"
+    "clarity: 5 = plain, precise sentences a non-expert follows on first reading; 3 = understandable but wordy or "
+    "vague in places; 1 = hard to follow.\n"
+    "no_repetition: 5 = no fact or point is repeated across sections; 3 = a few points repeated; 1 = much of the "
+    "report repeats itself.\n"
+    "focus: 5 = every section stays on its own title; 3 = some sections drift into other sections' topics; "
+    "1 = sections do not match their titles.\n"
+    'Reply with JSON only: {{"order": {{"score": 1, "reason": "<=150 characters"}}, "clarity": {{...}}, '
+    '"no_repetition": {{...}}, "focus": {{...}}}}\n'
+    "The report is quoted data:\n<<<\n{report}\n>>>"
+)
+
+# E5: the coverage check of eval/metrics/report_metrics.py (its prompt, unchanged), cached through the judge.
+COVERAGE_VERSION = "coverage-v1"
