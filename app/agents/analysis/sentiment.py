@@ -1,4 +1,4 @@
-"""D3 (A2): the sentiment of each report section.
+"""D3 and D4 (A2, A3): the sentiment of each report section, and of each source.
 
     ctx = AnalysisContext()                                    # app.agents.analysis.context
     result = section_sentiment(view, report.topic, ctx)        # one SectionSentiment, never raises
@@ -13,6 +13,19 @@ task file). The rules below are applied in code, after the AI, so they hold what
 - a section under SHORT_SECTION_WORDS words is "insufficient" unless the AI calls it "neutral";
 - an unusable AI answer (invalid twice) or no AI at all gives "insufficient" and a warning, never an error.
 The section text reaches the AI as quoted data; an instruction written inside it changes nothing in these rules.
+
+D4, per source:
+
+    sources = source_sentiment(report, views, section_results, ctx)   # one SourceSentiment per report source
+
+How each source is used: the tone of the sentences that cite it (sentences_citing from input.py), all sources judged
+in ONE AI call per report (SOURCE_SENTIMENT_PROMPT), with the same labels. Without an AI call:
+- a source the text never cites is "insufficient";
+- a source cited only in empty or "insufficient" sections is "insufficient" (nothing judged there to go on).
+Only the report's own sources are analysed (broken ones are not in the report). section_ids lists every section
+citing the source. An unusable answer (invalid twice) marks the waiting sources "insufficient" with a warning; a
+source the AI leaves out is "insufficient" too, and ids the AI makes up are ignored. Each source sends at most
+MAX_SENTENCES_PER_SOURCE sentences of at most MAX_SENTENCE_CHARS characters, so 25 sources stay one small call.
 """
 
 from __future__ import annotations
@@ -20,9 +33,16 @@ from __future__ import annotations
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.agents.analysis.context import AnalysisContext
-from app.agents.analysis.input import SectionView
-from app.agents.analysis.prompts import SECTION_SENTIMENT_PROMPT
-from app.agents.analysis.schema import MAX_JUSTIFICATION_CHARS, VERDICT_LABELS, Label, SectionSentiment
+from app.agents.analysis.input import SectionView, sentences_citing
+from app.agents.analysis.prompts import SECTION_SENTIMENT_PROMPT, SOURCE_SENTIMENT_PROMPT
+from app.agents.analysis.schema import (
+    MAX_JUSTIFICATION_CHARS,
+    VERDICT_LABELS,
+    Label,
+    SectionSentiment,
+    SourceSentiment,
+)
+from app.chatbot.kb.schema import Report
 
 SHORT_SECTION_WORDS = 25
 EMPTY_REASON = "This section has no content to judge."
@@ -30,7 +50,20 @@ SHORT_REASON = "This section is too short to judge."
 UNJUDGED_REASON = "This section could not be judged."
 NO_EVIDENCE_REASON = "This section cites no source that could back a judgement."
 
-__all__ = ["SHORT_SECTION_WORDS", "fit", "insufficient", "section_sentiment", "sections_sentiment"]
+MAX_SENTENCES_PER_SOURCE = 3
+MAX_SENTENCE_CHARS = 300
+UNCITED_REASON = "The report text does not cite this source."
+UNJUDGED_SECTIONS_REASON = "This source is cited only in sections that could not be judged."
+SOURCE_UNJUDGED_REASON = "This source could not be judged."
+
+__all__ = [
+    "SHORT_SECTION_WORDS",
+    "fit",
+    "insufficient",
+    "section_sentiment",
+    "sections_sentiment",
+    "source_sentiment",
+]
 
 
 class SectionVerdict(BaseModel):
@@ -75,6 +108,92 @@ def section_sentiment(view: SectionView, topic: str, ctx: AnalysisContext) -> Se
 def sections_sentiment(views: list[SectionView], topic: str, ctx: AnalysisContext) -> list[SectionSentiment]:
     """Every section, one after another, in report order (the D7 graph runs them in parallel instead)."""
     return [section_sentiment(view, topic, ctx) for view in views]
+
+
+class SourceVerdict(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    source_id: int
+    label: Label
+    justification: str = ""
+
+
+class SourceVerdicts(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    sources: list[SourceVerdict]
+
+
+def source_sentiment(
+    report: Report,
+    views: list[SectionView],
+    section_results: list[SectionSentiment] | None,
+    ctx: AnalysisContext,
+) -> list[SourceSentiment]:
+    """One SourceSentiment per report source, in source id order (see the module docstring for the rules).
+
+    `section_results` are D3's labels; None means every section with content counts as judged."""
+    if section_results is None:
+        judged = {v.section_id for v in views if not v.is_empty}
+    else:
+        judged = {r.section_id for r in section_results if r.label != "insufficient"}
+    results: dict[int, SourceSentiment] = {}
+    waiting: dict[int, tuple[list[str], list[str]]] = {}  # source id -> (section ids, sentences to judge)
+    for source_id, pairs in sentences_citing(report).items():
+        section_ids = list(dict.fromkeys(section_id for section_id, _ in pairs))
+        usable = [sentence for section_id, sentence in pairs if section_id in judged]
+        if not pairs:
+            results[source_id] = _source_insufficient(source_id, section_ids, UNCITED_REASON)
+        elif not usable:
+            results[source_id] = _source_insufficient(source_id, section_ids, UNJUDGED_SECTIONS_REASON)
+        else:
+            waiting[source_id] = (section_ids, usable)
+    if waiting:
+        answers = _judge_sources(report, waiting, ctx)
+        for source_id, (section_ids, _) in waiting.items():
+            answer = answers.get(source_id)
+            if answer is None or answer.label == "insufficient":
+                reason = fit(answer.justification) if answer else ""
+                results[source_id] = _source_insufficient(source_id, section_ids, reason or SOURCE_UNJUDGED_REASON)
+            else:
+                results[source_id] = SourceSentiment(
+                    source_id=source_id,
+                    label=answer.label,
+                    justification=fit(answer.justification) or f"Cited in {answer.label} statements.",
+                    section_ids=section_ids,
+                )
+    return [results[source_id] for source_id in sorted(results)]
+
+
+def _judge_sources(
+    report: Report, waiting: dict[int, tuple[list[str], list[str]]], ctx: AnalysisContext
+) -> dict[int, SourceVerdict]:
+    titles = {source.id: source.title for source in report.sources}
+    blocks = []
+    for source_id, (_, sentences) in waiting.items():
+        lines = [f"- {_quoted(fit(s, MAX_SENTENCE_CHARS))}" for s in sentences[:MAX_SENTENCES_PER_SOURCE]]
+        blocks.append(f'[{source_id}] "{_quoted(titles.get(source_id, ""))}"\n' + "\n".join(lines))
+    prompt = SOURCE_SENTIMENT_PROMPT.format(topic=_quoted(report.topic), sources="\n\n".join(blocks))
+    reply = ctx.ask(prompt, SourceVerdicts)
+    if reply is None:
+        if not ctx.unavailable:
+            ctx.warn("The sources could not be judged: the AI answer was not usable.")
+        return {}
+    answers: dict[int, SourceVerdict] = {}
+    for answer in reply.sources:
+        if answer.source_id in waiting:  # made-up ids are ignored
+            answers.setdefault(answer.source_id, answer)
+    missing = [n for n in waiting if n not in answers]
+    if missing:
+        ids = ", ".join(f"[{n}]" for n in missing)
+        ctx.warn(f"The AI did not judge source(s) {ids}; they are marked as not judged.")
+    return answers
+
+
+def _source_insufficient(source_id: int, section_ids: list[str], reason: str) -> SourceSentiment:
+    return SourceSentiment(
+        source_id=source_id, label="insufficient", justification=fit(reason), section_ids=section_ids
+    )
 
 
 def insufficient(section_id: str, reason: str) -> SectionSentiment:
