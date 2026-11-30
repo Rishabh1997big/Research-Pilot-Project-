@@ -78,7 +78,6 @@ class Judge:
     sleep: Callable[[float], None] = time.sleep
     stats: JudgeStats = field(default_factory=JudgeStats)
     failures: list[JudgeFailure] = field(default_factory=list)
-    last_error: str | None = None
 
     def __post_init__(self) -> None:
         if not self.model_name.strip():
@@ -86,14 +85,28 @@ class Judge:
         self.cache_dir = Path(self.cache_dir)
         self._next_call_at = 0.0
         self._lock = threading.Lock()
+        self._local = threading.local()
+
+    @property
+    def last_error(self) -> str | None:
+        """Why this thread's last ask() returned None (per thread: parallel callers never see each other's reason)."""
+        return getattr(self._local, "last_error", None)
+
+    @last_error.setter
+    def last_error(self, value: str | None) -> None:
+        self._local.last_error = value
 
     @classmethod
-    def from_provider(cls, **kwargs: Any) -> Judge:
-        """A judge on the team's default model (app.llm, temperature 0). Needs keys: scripts only, never tests."""
+    def from_provider(cls, provider_name: str | None = None, **kwargs: Any) -> Judge:
+        """A judge on ONE model (temperature 0), with no fallback to the other provider: every answer must come from
+        the model whose name is saved with the scores. The default is the app's active provider (LLM_PROVIDER). When
+        that model fails, the question fails soft and a later run asks again. Needs keys: scripts only, never tests."""
+        from app.config import settings
         from app.llm import provider
 
-        llm = provider.get_llm(temperature=0.0)
-        return cls(llm=llm, model_name=provider.model_key(llm), **kwargs)
+        name = provider_name or provider.active_provider(settings)
+        llm = provider.get_chat_model(name, temperature=0.0, cfg=settings)
+        return cls(llm=llm, model_name=provider.model_key_for(name, settings), **kwargs)
 
     # ---- the one public call ----
 
@@ -121,6 +134,11 @@ class Judge:
             except Exception as exc:  # the provider layer already retried rate limits and timeouts
                 logger.warning("Judge %s call failed: %s", kind, type(exc).__name__)
                 reason = f"AI call failed ({type(exc).__name__})"
+                break
+            answered_by = reply_model(reply)
+            if answered_by and not same_model(answered_by, self.model_name):
+                # e.g. a fallback model answered: its verdict must not be saved under the judge's name
+                reason = f"answered by {answered_by}, not the judge model {self.model_name}"
                 break
             text = _reply_text(reply)
             try:
@@ -189,6 +207,20 @@ class Judge:
 def cache_key(kind: str, prompt_version: str, model_name: str, prompt: str) -> str:
     joined = "\x1f".join([kind, prompt_version, model_name, prompt])  # a separator no prompt part contains
     return hashlib.sha256(joined.encode("utf-8")).hexdigest()
+
+
+def reply_model(reply: Any) -> str:
+    """The model a reply says it came from (LangChain's response_metadata), or "" when it does not say."""
+    meta = getattr(reply, "response_metadata", None) or {}
+    name = meta.get("model_name") or meta.get("model") or ""
+    return str(name).removeprefix("models/")
+
+
+def same_model(answered_by: str, model_name: str) -> bool:
+    """True when the reply's model is the judge's model ("provider/model" or just "model" on either side)."""
+    reported = answered_by.split("/", 1)[-1] if answered_by.startswith(("groq/", "gemini/")) else answered_by
+    expected = model_name.split("/", 1)[-1] if model_name.startswith(("groq/", "gemini/")) else model_name
+    return reported == expected
 
 
 def _reply_text(reply: Any) -> str:

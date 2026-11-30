@@ -170,3 +170,50 @@ def test_version_configs():
         version_config("v3")
     with pytest.raises(ValueError):
         version_config("v1", cache_mode="sometimes")
+
+
+# ---- review fixes (PR #23) ----
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])
+def test_nan_and_infinity_are_refused_as_metric_values(bad):
+    with pytest.raises(ValidationError):
+        TopicResult(topic_id="t01", topic="x", status="done", chatbot_metrics={"faithfulness": bad})
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf")])
+def test_set_metric_turns_nan_into_a_null_with_a_reason_and_the_file_loads(tmp_path, bad):
+    run = make_run()
+    run.topics[0].set_metric("chatbot_metrics", "faithfulness", bad)  # what RAGAS returns for an unscorable row
+    save_run(run, tmp_path)
+
+    loaded = load_run("v1-test", tmp_path)
+    topic = loaded.topics[0]
+    assert topic.chatbot_metrics["faithfulness"] is None
+    assert any(e.metric == "chatbot_metrics.faithfulness" and "not a number" in e.reason for e in topic.errors)
+
+
+def test_a_nan_written_in_place_never_reaches_the_file(tmp_path):
+    run = make_run()
+    save_run(run, tmp_path)
+    before = run_path("v1-test", tmp_path).read_bytes()
+
+    run.summary["coverage_mean"] = float("nan")  # bypasses set_metric
+    with pytest.raises(ValidationError):
+        save_run(run, tmp_path)
+    assert run_path("v1-test", tmp_path).read_bytes() == before
+    load_run("v1-test", tmp_path)  # still loads
+
+
+def test_resuming_with_other_models_or_prompt_versions_is_refused(tmp_path):
+    save_run(make_run(), tmp_path)  # saved with judge fake/judge-model and coverage-v1
+
+    with pytest.raises(ValueError, match="other models"):
+        load_or_new("v1-test", version_tag="v1", models={"judge": "fake/other-model"}, results_dir=tmp_path)
+    with pytest.raises(ValueError, match="other prompt versions"):
+        load_or_new("v1-test", version_tag="v1", prompt_versions={"coverage": "coverage-v2"}, results_dir=tmp_path)
+
+    same = load_or_new("v1-test", version_tag="v1", models={"judge": "fake/judge-model"},
+                       prompt_versions={"coverage": "coverage-v1"}, results_dir=tmp_path)  # fmt: skip
+    assert same.models == {"judge": "fake/judge-model"}
+    assert load_or_new("v1-test", version_tag="v1", results_dir=tmp_path).run_name == "v1-test"  # names not given
