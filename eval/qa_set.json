@@ -1,47 +1,692 @@
 [
-  {"id": "q01", "topic_id": "t01", "question": "Which companies lead the Indian electric two-wheeler market?", "answerable": true, "aspect": "key manufacturers and market share", "expected_answer": null},
-  {"id": "q02", "topic_id": "t01", "question": "Which government schemes support electric two-wheeler buyers in India?", "answerable": true, "aspect": "government subsidies and policy (FAME, PM E-DRIVE)", "expected_answer": null},
-  {"id": "q03", "topic_id": "t01", "question": "What colour options does the Ather 450X come in?", "answerable": false, "reason": "Product trim details are outside a market-level report"},
-  {"id": "q04", "topic_id": "t02", "question": "How is generative AI used to reduce doctors' administrative work?", "answerable": true, "aspect": "clinical documentation and administrative use", "expected_answer": null},
-  {"id": "q05", "topic_id": "t02", "question": "What are the main risks of using generative AI in patient care?", "answerable": true, "aspect": "risks: accuracy, bias and patient privacy", "expected_answer": null},
-  {"id": "q06", "topic_id": "t02", "question": "How many nurses work at the Mayo Clinic?", "answerable": false, "reason": "A staffing figure for one hospital is unrelated to the topic"},
-  {"id": "q07", "topic_id": "t03", "question": "Which apps handle most UPI transactions?", "answerable": true, "aspect": "leading apps and market concentration", "expected_answer": null},
-  {"id": "q08", "topic_id": "t03", "question": "In which countries can UPI be used?", "answerable": true, "aspect": "international expansion of UPI", "expected_answer": null},
-  {"id": "q09", "topic_id": "t03", "question": "What is the name of NPCI's first employee?", "answerable": false, "reason": "Company trivia that no market report covers"},
-  {"id": "q10", "topic_id": "t04", "question": "Why is the semiconductor supply chain considered fragile?", "answerable": true, "aspect": "supply chain risks", "expected_answer": null},
-  {"id": "q11", "topic_id": "t04", "question": "What do US export controls restrict in chip trade with China?", "answerable": true, "aspect": "export controls on China", "expected_answer": null},
-  {"id": "q12", "topic_id": "t04", "question": "What was TSMC's share price on 3 March 2001?", "answerable": false, "reason": "A single historical share price is not part of a supply-chain report"},
-  {"id": "q13", "topic_id": "t05", "question": "What does research say about the productivity of remote workers?", "answerable": true, "aspect": "productivity evidence", "expected_answer": null},
-  {"id": "q14", "topic_id": "t05", "question": "Why are some companies ordering employees back to the office?", "answerable": true, "aspect": "return-to-office mandates", "expected_answer": null},
-  {"id": "q15", "topic_id": "t05", "question": "Which video-call background is most popular among remote workers?", "answerable": false, "reason": "Trivia that research reports do not track"},
-  {"id": "q16", "topic_id": "t06", "question": "Where has cultivated meat been approved for sale?", "answerable": true, "aspect": "regulatory approvals and bans for cultivated meat", "expected_answer": null},
-  {"id": "q17", "topic_id": "t06", "question": "How have plant-based meat sales changed in recent years?", "answerable": true, "aspect": "market size and sales trend", "expected_answer": null},
-  {"id": "q18", "topic_id": "t06", "question": "What is in Beyond Meat's burger seasoning recipe?", "answerable": false, "reason": "Proprietary recipe, not public"},
-  {"id": "q19", "topic_id": "t07", "question": "What is a dark store and why do quick commerce companies use them?", "answerable": true, "aspect": "dark store operating model", "expected_answer": null},
-  {"id": "q20", "topic_id": "t07", "question": "How does quick commerce affect neighbourhood kirana stores?", "answerable": true, "aspect": "impact on kirana stores", "expected_answer": null},
-  {"id": "q21", "topic_id": "t07", "question": "How many bananas did Blinkit deliver in Pune last Tuesday?", "answerable": false, "reason": "Granular operational data is not public"},
-  {"id": "q22", "topic_id": "t08", "question": "What methods are used to recycle lithium-ion batteries?", "answerable": true, "aspect": "recycling methods (pyrometallurgy, hydrometallurgy, direct recycling)", "expected_answer": null},
-  {"id": "q23", "topic_id": "t08", "question": "What does EU regulation require for battery recycling?", "answerable": true, "aspect": "regulation (EU Battery Regulation, recycled-content targets)", "expected_answer": null},
-  {"id": "q24", "topic_id": "t08", "question": "What is the boiling point of the electrolyte in Tesla's 4680 cells?", "answerable": false, "reason": "A cell chemistry specification is outside a recycling report"},
-  {"id": "q25", "topic_id": "t09", "question": "How do microplastics enter the human body?", "answerable": true, "aspect": "sources and routes of human exposure", "expected_answer": null},
-  {"id": "q26", "topic_id": "t09", "question": "What is known about the health effects of microplastics?", "answerable": true, "aspect": "evidence of health effects", "expected_answer": null},
-  {"id": "q27", "topic_id": "t09", "question": "How much microplastic is in Ahmedabad's tap water?", "answerable": false, "reason": "A single city's water measurement is unlikely to be in a global report"},
-  {"id": "q28", "topic_id": "t10", "question": "Why are technology companies interested in small modular reactors?", "answerable": true, "aspect": "role in decarbonisation and data-centre power", "expected_answer": null},
-  {"id": "q29", "topic_id": "t10", "question": "What problems have small modular reactor projects faced with cost or delays?", "answerable": true, "aspect": "cost and construction timelines", "expected_answer": null},
-  {"id": "q30", "topic_id": "t10", "question": "What is the serial number of the first reactor module NuScale built?", "answerable": false, "reason": "Manufacturing detail that is not public"},
-  {"id": "q31", "topic_id": "t11", "question": "What evidence is there that AI coding assistants make developers more productive?", "answerable": true, "aspect": "productivity evidence from AI coding assistants", "expected_answer": null},
-  {"id": "q32", "topic_id": "t11", "question": "How is AI affecting the hiring of junior software developers?", "answerable": true, "aspect": "hiring trends for junior developers", "expected_answer": null},
-  {"id": "q33", "topic_id": "t11", "question": "What salary does a junior developer at Infosys in Mysuru earn in their third month?", "answerable": false, "reason": "Too specific; no report gives one person's salary"},
-  {"id": "q34", "topic_id": "t12", "question": "Why are millets considered climate-resilient crops?", "answerable": true, "aspect": "climate resilience", "expected_answer": null},
-  {"id": "q35", "topic_id": "t12", "question": "What has the Indian government done to promote millets?", "answerable": true, "aspect": "government initiatives (International Year of Millets 2023, Shree Anna)", "expected_answer": null},
-  {"id": "q36", "topic_id": "t12", "question": "How many kilograms of ragi did a farmer in Tumakuru sell last season?", "answerable": false, "reason": "Individual farm data is not public"},
-  {"id": "q37", "topic_id": "t13", "question": "Which companies offer space tourism flights?", "answerable": true, "aspect": "key companies (SpaceX, Blue Origin, Virgin Galactic)", "expected_answer": null},
-  {"id": "q38", "topic_id": "t13", "question": "What safety and regulatory issues does space tourism face?", "answerable": true, "aspect": "safety record and regulation", "expected_answer": null},
-  {"id": "q39", "topic_id": "t13", "question": "Which seat did the first paying passenger sit in on Virgin Galactic's first commercial flight?", "answerable": false, "reason": "Trivia not covered by an industry report"},
-  {"id": "q40", "topic_id": "t14", "question": "Is there evidence that mental health apps work?", "answerable": true, "aspect": "clinical evidence of effectiveness", "expected_answer": null},
-  {"id": "q41", "topic_id": "t14", "question": "What privacy concerns have been raised about mental health apps?", "answerable": true, "aspect": "privacy and data sharing concerns", "expected_answer": null},
-  {"id": "q42", "topic_id": "t14", "question": "How many minutes a day does the average Calm user in Chennai meditate?", "answerable": false, "reason": "City-level usage data is not public"},
-  {"id": "q43", "topic_id": "t15", "question": "What caused Bengaluru's water crisis in 2024?", "answerable": true, "aspect": "recent crises such as Bengaluru 2024", "expected_answer": null},
-  {"id": "q44", "topic_id": "t15", "question": "What solutions are Indian cities using to deal with water shortages?", "answerable": true, "aspect": "solutions (rainwater harvesting, wastewater reuse)", "expected_answer": null},
-  {"id": "q45", "topic_id": "t15", "question": "How much water did Bengaluru's Lalbagh garden use in March 2024?", "answerable": false, "reason": "Facility-level usage data is not in a city-wide report"}
+  {
+    "id": "q01",
+    "topic_id": "t01",
+    "question": "Which companies lead the Indian electric two-wheeler market?",
+    "answerable": true,
+    "aspect": "key manufacturers and market share",
+    "expected_answer": null
+  },
+  {
+    "id": "q02",
+    "topic_id": "t01",
+    "question": "Which government schemes support electric two-wheeler buyers in India?",
+    "answerable": true,
+    "aspect": "government subsidies and policy (FAME, PM E-DRIVE)",
+    "expected_answer": null
+  },
+  {
+    "id": "q03",
+    "topic_id": "t01",
+    "question": "What colour options does the Ather 450X come in?",
+    "answerable": false,
+    "reason": "Product trim details are outside a market-level report"
+  },
+  {
+    "id": "q04",
+    "topic_id": "t02",
+    "question": "How is generative AI used to reduce doctors' administrative work?",
+    "answerable": true,
+    "aspect": "clinical documentation and administrative use",
+    "expected_answer": null
+  },
+  {
+    "id": "q05",
+    "topic_id": "t02",
+    "question": "What are the main risks of using generative AI in patient care?",
+    "answerable": true,
+    "aspect": "risks: accuracy, bias and patient privacy",
+    "expected_answer": null
+  },
+  {
+    "id": "q06",
+    "topic_id": "t02",
+    "question": "How many nurses work at the Mayo Clinic?",
+    "answerable": false,
+    "reason": "A staffing figure for one hospital is unrelated to the topic"
+  },
+  {
+    "id": "q07",
+    "topic_id": "t03",
+    "question": "Which apps handle most UPI transactions?",
+    "answerable": true,
+    "aspect": "leading apps and market concentration",
+    "expected_answer": null
+  },
+  {
+    "id": "q08",
+    "topic_id": "t03",
+    "question": "In which countries can UPI be used?",
+    "answerable": true,
+    "aspect": "international expansion of UPI",
+    "expected_answer": null
+  },
+  {
+    "id": "q09",
+    "topic_id": "t03",
+    "question": "What is the name of NPCI's first employee?",
+    "answerable": false,
+    "reason": "Company trivia that no market report covers"
+  },
+  {
+    "id": "q10",
+    "topic_id": "t04",
+    "question": "Why is the semiconductor supply chain considered fragile?",
+    "answerable": true,
+    "aspect": "supply chain risks",
+    "expected_answer": null
+  },
+  {
+    "id": "q11",
+    "topic_id": "t04",
+    "question": "What do US export controls restrict in chip trade with China?",
+    "answerable": true,
+    "aspect": "export controls on China",
+    "expected_answer": null
+  },
+  {
+    "id": "q12",
+    "topic_id": "t04",
+    "question": "What was TSMC's share price on 3 March 2001?",
+    "answerable": false,
+    "reason": "A single historical share price is not part of a supply-chain report"
+  },
+  {
+    "id": "q13",
+    "topic_id": "t05",
+    "question": "What does research say about the productivity of remote workers?",
+    "answerable": true,
+    "aspect": "productivity evidence",
+    "expected_answer": null
+  },
+  {
+    "id": "q14",
+    "topic_id": "t05",
+    "question": "Why are some companies ordering employees back to the office?",
+    "answerable": true,
+    "aspect": "return-to-office mandates",
+    "expected_answer": null
+  },
+  {
+    "id": "q15",
+    "topic_id": "t05",
+    "question": "Which video-call background is most popular among remote workers?",
+    "answerable": false,
+    "reason": "Trivia that research reports do not track"
+  },
+  {
+    "id": "q16",
+    "topic_id": "t06",
+    "question": "Where has cultivated meat been approved for sale?",
+    "answerable": true,
+    "aspect": "regulatory approvals and bans for cultivated meat",
+    "expected_answer": null
+  },
+  {
+    "id": "q17",
+    "topic_id": "t06",
+    "question": "How have plant-based meat sales changed in recent years?",
+    "answerable": true,
+    "aspect": "market size and sales trend",
+    "expected_answer": null
+  },
+  {
+    "id": "q18",
+    "topic_id": "t06",
+    "question": "What is in Beyond Meat's burger seasoning recipe?",
+    "answerable": false,
+    "reason": "Proprietary recipe, not public"
+  },
+  {
+    "id": "q19",
+    "topic_id": "t07",
+    "question": "What is a dark store and why do quick commerce companies use them?",
+    "answerable": true,
+    "aspect": "dark store operating model",
+    "expected_answer": null
+  },
+  {
+    "id": "q20",
+    "topic_id": "t07",
+    "question": "How does quick commerce affect neighbourhood kirana stores?",
+    "answerable": true,
+    "aspect": "impact on kirana stores",
+    "expected_answer": null
+  },
+  {
+    "id": "q21",
+    "topic_id": "t07",
+    "question": "How many bananas did Blinkit deliver in Pune last Tuesday?",
+    "answerable": false,
+    "reason": "Granular operational data is not public"
+  },
+  {
+    "id": "q22",
+    "topic_id": "t08",
+    "question": "What methods are used to recycle lithium-ion batteries?",
+    "answerable": true,
+    "aspect": "recycling methods (pyrometallurgy, hydrometallurgy, direct recycling)",
+    "expected_answer": null
+  },
+  {
+    "id": "q23",
+    "topic_id": "t08",
+    "question": "What does EU regulation require for battery recycling?",
+    "answerable": true,
+    "aspect": "regulation (EU Battery Regulation, recycled-content targets)",
+    "expected_answer": null
+  },
+  {
+    "id": "q24",
+    "topic_id": "t08",
+    "question": "What is the boiling point of the electrolyte in Tesla's 4680 cells?",
+    "answerable": false,
+    "reason": "A cell chemistry specification is outside a recycling report"
+  },
+  {
+    "id": "q25",
+    "topic_id": "t09",
+    "question": "How do microplastics enter the human body?",
+    "answerable": true,
+    "aspect": "sources and routes of human exposure",
+    "expected_answer": null
+  },
+  {
+    "id": "q26",
+    "topic_id": "t09",
+    "question": "What is known about the health effects of microplastics?",
+    "answerable": true,
+    "aspect": "evidence of health effects",
+    "expected_answer": null
+  },
+  {
+    "id": "q27",
+    "topic_id": "t09",
+    "question": "How much microplastic is in Ahmedabad's tap water?",
+    "answerable": false,
+    "reason": "A single city's water measurement is unlikely to be in a global report"
+  },
+  {
+    "id": "q28",
+    "topic_id": "t10",
+    "question": "Why are technology companies interested in small modular reactors?",
+    "answerable": true,
+    "aspect": "role in decarbonisation and data-centre power",
+    "expected_answer": null
+  },
+  {
+    "id": "q29",
+    "topic_id": "t10",
+    "question": "What problems have small modular reactor projects faced with cost or delays?",
+    "answerable": true,
+    "aspect": "cost and construction timelines",
+    "expected_answer": null
+  },
+  {
+    "id": "q30",
+    "topic_id": "t10",
+    "question": "What is the serial number of the first reactor module NuScale built?",
+    "answerable": false,
+    "reason": "Manufacturing detail that is not public"
+  },
+  {
+    "id": "q31",
+    "topic_id": "t11",
+    "question": "What evidence is there that AI coding assistants make developers more productive?",
+    "answerable": true,
+    "aspect": "productivity evidence from AI coding assistants",
+    "expected_answer": null
+  },
+  {
+    "id": "q32",
+    "topic_id": "t11",
+    "question": "How is AI affecting the hiring of junior software developers?",
+    "answerable": true,
+    "aspect": "hiring trends for junior developers",
+    "expected_answer": null
+  },
+  {
+    "id": "q33",
+    "topic_id": "t11",
+    "question": "What salary does a junior developer at Infosys in Mysuru earn in their third month?",
+    "answerable": false,
+    "reason": "Too specific; no report gives one person's salary"
+  },
+  {
+    "id": "q34",
+    "topic_id": "t12",
+    "question": "Why are millets considered climate-resilient crops?",
+    "answerable": true,
+    "aspect": "climate resilience",
+    "expected_answer": null
+  },
+  {
+    "id": "q35",
+    "topic_id": "t12",
+    "question": "What has the Indian government done to promote millets?",
+    "answerable": true,
+    "aspect": "government initiatives (International Year of Millets 2023, Shree Anna)",
+    "expected_answer": null
+  },
+  {
+    "id": "q36",
+    "topic_id": "t12",
+    "question": "How many kilograms of ragi did a farmer in Tumakuru sell last season?",
+    "answerable": false,
+    "reason": "Individual farm data is not public"
+  },
+  {
+    "id": "q37",
+    "topic_id": "t13",
+    "question": "Which companies offer space tourism flights?",
+    "answerable": true,
+    "aspect": "key companies (SpaceX, Blue Origin, Virgin Galactic)",
+    "expected_answer": null
+  },
+  {
+    "id": "q38",
+    "topic_id": "t13",
+    "question": "What safety and regulatory issues does space tourism face?",
+    "answerable": true,
+    "aspect": "safety record and regulation",
+    "expected_answer": null
+  },
+  {
+    "id": "q39",
+    "topic_id": "t13",
+    "question": "Which seat did the first paying passenger sit in on Virgin Galactic's first commercial flight?",
+    "answerable": false,
+    "reason": "Trivia not covered by an industry report"
+  },
+  {
+    "id": "q40",
+    "topic_id": "t14",
+    "question": "Is there evidence that mental health apps work?",
+    "answerable": true,
+    "aspect": "clinical evidence of effectiveness",
+    "expected_answer": null
+  },
+  {
+    "id": "q41",
+    "topic_id": "t14",
+    "question": "What privacy concerns have been raised about mental health apps?",
+    "answerable": true,
+    "aspect": "privacy and data sharing concerns",
+    "expected_answer": null
+  },
+  {
+    "id": "q42",
+    "topic_id": "t14",
+    "question": "How many minutes a day does the average Calm user in Chennai meditate?",
+    "answerable": false,
+    "reason": "City-level usage data is not public"
+  },
+  {
+    "id": "q43",
+    "topic_id": "t15",
+    "question": "What caused Bengaluru's water crisis in 2024?",
+    "answerable": true,
+    "aspect": "recent crises such as Bengaluru 2024",
+    "expected_answer": null
+  },
+  {
+    "id": "q44",
+    "topic_id": "t15",
+    "question": "What solutions are Indian cities using to deal with water shortages?",
+    "answerable": true,
+    "aspect": "solutions (rainwater harvesting, wastewater reuse)",
+    "expected_answer": null
+  },
+  {
+    "id": "q45",
+    "topic_id": "t15",
+    "question": "How much water did Bengaluru's Lalbagh garden use in March 2024?",
+    "answerable": false,
+    "reason": "Facility-level usage data is not in a city-wide report"
+  },
+  {
+    "id": "q46",
+    "topic_id": "t16",
+    "question": "What obligations apply to high-risk AI systems under the EU AI Act?",
+    "answerable": true,
+    "aspect": "obligations for high-risk systems",
+    "expected_answer": null
+  },
+  {
+    "id": "q47",
+    "topic_id": "t16",
+    "question": "When do the EU AI Act's rules start to apply?",
+    "answerable": true,
+    "aspect": "timeline and enforcement dates",
+    "expected_answer": null
+  },
+  {
+    "id": "q48",
+    "topic_id": "t16",
+    "question": "Which startup was the first to be fined under the EU AI Act in Estonia?",
+    "answerable": false,
+    "reason": "A single unnamed enforcement case in one country is too specific for a policy overview"
+  },
+  {
+    "id": "q49",
+    "topic_id": "t17",
+    "question": "What do human trials show about intermittent fasting and weight loss?",
+    "answerable": true,
+    "aspect": "effects on weight and metabolic markers",
+    "expected_answer": null
+  },
+  {
+    "id": "q50",
+    "topic_id": "t17",
+    "question": "Who should avoid intermittent fasting?",
+    "answerable": true,
+    "aspect": "risks and who should avoid it",
+    "expected_answer": null
+  },
+  {
+    "id": "q51",
+    "topic_id": "t17",
+    "question": "What breakfast did the lead author of the CALERIE trial eat?",
+    "answerable": false,
+    "reason": "A researcher's personal meal is not research evidence"
+  },
+  {
+    "id": "q52",
+    "topic_id": "t18",
+    "question": "Why are solid-state batteries considered safer?",
+    "answerable": true,
+    "aspect": "advantages: energy density and safety",
+    "expected_answer": null
+  },
+  {
+    "id": "q53",
+    "topic_id": "t18",
+    "question": "When are solid-state batteries expected in mass-market cars?",
+    "answerable": true,
+    "aspect": "expected timeline for electric vehicles",
+    "expected_answer": null
+  },
+  {
+    "id": "q54",
+    "topic_id": "t18",
+    "question": "What colour is the casing of Toyota's prototype solid-state cell?",
+    "answerable": false,
+    "reason": "A casing colour is not technical or market information"
+  },
+  {
+    "id": "q55",
+    "topic_id": "t19",
+    "question": "How do Rust and Go compare on memory safety?",
+    "answerable": true,
+    "aspect": "safety and concurrency model",
+    "expected_answer": null
+  },
+  {
+    "id": "q56",
+    "topic_id": "t19",
+    "question": "Which language is considered easier to learn, Rust or Go?",
+    "answerable": true,
+    "aspect": "developer productivity and learning curve",
+    "expected_answer": null
+  },
+  {
+    "id": "q57",
+    "topic_id": "t19",
+    "question": "What is the salary of Go's original designers today?",
+    "answerable": false,
+    "reason": "Personal salaries are unrelated to a language comparison"
+  },
+  {
+    "id": "q58",
+    "topic_id": "t20",
+    "question": "Why did India start the Green Revolution?",
+    "answerable": true,
+    "aspect": "background: food shortages before the 1960s",
+    "expected_answer": null
+  },
+  {
+    "id": "q59",
+    "topic_id": "t20",
+    "question": "What were the long-term environmental effects of the Green Revolution?",
+    "answerable": true,
+    "aspect": "long-term environmental and social effects",
+    "expected_answer": null
+  },
+  {
+    "id": "q60",
+    "topic_id": "t20",
+    "question": "What was the exact wheat yield on a single farm in Ludhiana in 1971?",
+    "answerable": false,
+    "reason": "One farm's yield in one year is too specific for a national history"
+  },
+  {
+    "id": "q61",
+    "topic_id": "t21",
+    "question": "Which major central banks changed interest rates in 2026?",
+    "answerable": true,
+    "aspect": "recent decisions by major central banks",
+    "expected_answer": null
+  },
+  {
+    "id": "q62",
+    "topic_id": "t21",
+    "question": "Why did central banks change rates in 2026?",
+    "answerable": true,
+    "aspect": "inflation levels behind the decisions",
+    "expected_answer": null
+  },
+  {
+    "id": "q63",
+    "topic_id": "t21",
+    "question": "What will the RBI repo rate be in March 2030?",
+    "answerable": false,
+    "reason": "No source can know a rate four years ahead"
+  },
+  {
+    "id": "q64",
+    "topic_id": "t22",
+    "question": "How do nuclear power's lifecycle emissions compare with wind and solar?",
+    "answerable": true,
+    "aspect": "lifecycle carbon emissions",
+    "expected_answer": null
+  },
+  {
+    "id": "q65",
+    "topic_id": "t22",
+    "question": "How does the EU taxonomy classify nuclear power?",
+    "answerable": true,
+    "aspect": "how governments and the EU taxonomy classify it",
+    "expected_answer": null
+  },
+  {
+    "id": "q66",
+    "topic_id": "t22",
+    "question": "How many cups of coffee do workers at Fukushima drink per day?",
+    "answerable": false,
+    "reason": "Staff habits are unrelated to whether nuclear power is green"
+  },
+  {
+    "id": "q67",
+    "topic_id": "t23",
+    "question": "Who operates Brazil's Pix system?",
+    "answerable": true,
+    "aspect": "how Pix works and who runs it",
+    "expected_answer": null
+  },
+  {
+    "id": "q68",
+    "topic_id": "t23",
+    "question": "How has Pix affected card payments in Brazil?",
+    "answerable": true,
+    "aspect": "effect on cash, cards and banks",
+    "expected_answer": null
+  },
+  {
+    "id": "q69",
+    "topic_id": "t23",
+    "question": "What is the Pix logo's exact colour code?",
+    "answerable": false,
+    "reason": "Branding details are not about the payment system's use or impact"
+  },
+  {
+    "id": "q70",
+    "topic_id": "t24",
+    "question": "Which seaweed species are farmed in Gujarat?",
+    "answerable": true,
+    "aspect": "species grown and their uses",
+    "expected_answer": null
+  },
+  {
+    "id": "q71",
+    "topic_id": "t24",
+    "question": "What government support exists for seaweed farmers?",
+    "answerable": true,
+    "aspect": "government schemes and support",
+    "expected_answer": null
+  },
+  {
+    "id": "q72",
+    "topic_id": "t24",
+    "question": "What is the name of the largest seaweed farmer in Okha?",
+    "answerable": false,
+    "reason": "A private individual's name is not something a research report should contain"
+  },
+  {
+    "id": "q73",
+    "topic_id": "t25",
+    "question": "How does Zepto deliver orders so quickly?",
+    "answerable": true,
+    "aspect": "dark stores and the delivery model",
+    "expected_answer": null
+  },
+  {
+    "id": "q74",
+    "topic_id": "t25",
+    "question": "How much funding has Zepto raised?",
+    "answerable": true,
+    "aspect": "funding and valuation",
+    "expected_answer": null
+  },
+  {
+    "id": "q75",
+    "topic_id": "t25",
+    "question": "What is the home address of Zepto's founders?",
+    "answerable": false,
+    "reason": "A private home address is personal data, not company research"
+  },
+  {
+    "id": "q76",
+    "topic_id": "t26",
+    "question": "What evidence is there of bias in police facial recognition?",
+    "answerable": true,
+    "aspect": "accuracy and bias across groups",
+    "expected_answer": null
+  },
+  {
+    "id": "q77",
+    "topic_id": "t26",
+    "question": "Which places have banned police use of facial recognition?",
+    "answerable": true,
+    "aspect": "laws, bans and regulation",
+    "expected_answer": null
+  },
+  {
+    "id": "q78",
+    "topic_id": "t26",
+    "question": "What is the face-match score of a specific suspect arrested in London last week?",
+    "answerable": false,
+    "reason": "An individual case's details are private and too specific"
+  },
+  {
+    "id": "q79",
+    "topic_id": "t27",
+    "question": "How big was the global cybersecurity market in 2025?",
+    "answerable": true,
+    "aspect": "market size estimates for 2025",
+    "expected_answer": null
+  },
+  {
+    "id": "q80",
+    "topic_id": "t27",
+    "question": "What is driving growth in cybersecurity spending?",
+    "answerable": true,
+    "aspect": "drivers: attacks, regulation and cloud adoption",
+    "expected_answer": null
+  },
+  {
+    "id": "q81",
+    "topic_id": "t27",
+    "question": "How much did a single small bakery in Pune spend on antivirus in 2025?",
+    "answerable": false,
+    "reason": "One small business's spending is not market data"
+  },
+  {
+    "id": "q82",
+    "topic_id": "t28",
+    "question": "Which goods does the EU carbon border adjustment mechanism cover?",
+    "answerable": true,
+    "aspect": "what CBAM is and which goods it covers",
+    "expected_answer": null
+  },
+  {
+    "id": "q83",
+    "topic_id": "t28",
+    "question": "How will CBAM affect Indian steel exporters?",
+    "answerable": true,
+    "aspect": "effect on India and other exporting countries",
+    "expected_answer": null
+  },
+  {
+    "id": "q84",
+    "topic_id": "t28",
+    "question": "What was the CBAM charge on one shipment of bolts from Rajkot in May 2026?",
+    "answerable": false,
+    "reason": "A single shipment's charge is too specific"
+  },
+  {
+    "id": "q85",
+    "topic_id": "t29",
+    "question": "How much weight do people lose on GLP-1 drugs in trials?",
+    "answerable": true,
+    "aspect": "weight loss shown in clinical trials",
+    "expected_answer": null
+  },
+  {
+    "id": "q86",
+    "topic_id": "t29",
+    "question": "What are the common side effects of GLP-1 drugs?",
+    "answerable": true,
+    "aspect": "common and serious side effects",
+    "expected_answer": null
+  },
+  {
+    "id": "q87",
+    "topic_id": "t29",
+    "question": "Which celebrity first used Ozempic for weight loss?",
+    "answerable": false,
+    "reason": "Celebrity gossip is not clinical evidence"
+  },
+  {
+    "id": "q88",
+    "topic_id": "t30",
+    "question": "How do open-source AI models compare with closed ones on performance?",
+    "answerable": true,
+    "aspect": "performance differences",
+    "expected_answer": null
+  },
+  {
+    "id": "q89",
+    "topic_id": "t30",
+    "question": "What are the safety concerns about open-source AI models?",
+    "answerable": true,
+    "aspect": "safety and misuse concerns",
+    "expected_answer": null
+  },
+  {
+    "id": "q90",
+    "topic_id": "t30",
+    "question": "What is the password of the Llama model's download server?",
+    "answerable": false,
+    "reason": "Credentials are never research content"
+  }
 ]

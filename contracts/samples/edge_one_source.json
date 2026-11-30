@@ -1,0 +1,68 @@
+{
+  "report_id": "edge-one-source",
+  "title": "Scooters in Testland (one source)",
+  "topic": "Scooters in Testland (one source)",
+  "version": 1,
+  "status": "completed",
+  "updated_at": "2026-12-01T10:00:00+00:00",
+  "sections": [
+    {
+      "section_id": "s1",
+      "index": 1,
+      "title": "Market size",
+      "text": "In Testland, 4200 scooters were sold in 2025 [1]. Sales grew 12 percent on 2024 [1].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "6d1af6ccb05606388b73ef6612b111cb329af5e0c96c9d1decf103b7ad5c0438",
+      "word_count": 16
+    },
+    {
+      "section_id": "s2",
+      "index": 2,
+      "title": "Charging network",
+      "text": "Testland had 310 public chargers at the end of 2025 [1].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "ee05b24a30ce44d7984004ff355a482734d37eda81db978d358f4cf0b19c602f",
+      "word_count": 11
+    },
+    {
+      "section_id": "s3",
+      "index": 3,
+      "title": "Outlook",
+      "text": "The single source expects sales to pass 5000 scooters in 2026 [1].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "1afb34efca6cacaefc52bc09e67274e2f4a2cb5df4c20da505578404de3a0eb7",
+      "word_count": 12
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://scooter-survey-1.example.org/article",
+      "title": "Scooter-Survey report 1",
+      "domain": "scooter-survey-1.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    }
+  ],
+  "removed_sources": [],
+  "verification": {
+    "enabled": true,
+    "claims_total": 0,
+    "supported": 0,
+    "partial": 0,
+    "dropped": 0
+  },
+  "warnings": [],
+  "metrics": {
+    "latency_s": 0.0,
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "searches": 0,
+    "fetches": 0,
+    "pages_ok": 1
+  }
+}

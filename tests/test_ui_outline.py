@@ -1,6 +1,7 @@
 """T10: the topic and outline screens, driven with Streamlit's AppTest and the mock API (no network, no keys)."""
 
 import os
+import sys
 from pathlib import Path
 
 import httpx
@@ -8,11 +9,15 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 APP = str(Path(__file__).resolve().parent.parent / "ui" / "streamlit_app.py")
+sys.path.insert(0, str(Path(APP).parent))
+
+import api_client  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
 def mock_api(monkeypatch):
     monkeypatch.setenv("UI_USE_MOCK", "1")
+    api_client._MOCK_POLLS.clear()  # mock progress is counted per run id: start every test from zero
 
 
 def button(at: AppTest, label: str):

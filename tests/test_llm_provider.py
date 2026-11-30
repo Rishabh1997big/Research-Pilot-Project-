@@ -54,9 +54,18 @@ def test_gemini_can_be_primary():
     assert isinstance(llm.fallbacks[0], ChatGroq)
 
 
-def test_missing_key_for_primary_provider_gives_a_clear_error():
+def test_only_the_other_provider_configured_uses_it():
+    # LLM_PROVIDER still says groq (the example .env), but only the Gemini key is filled in
+    assert isinstance(get_llm(cfg=make_settings(**GEMINI)), ChatGoogleGenerativeAI)
+
+
+def test_no_provider_configured_gives_a_clear_error():
     with pytest.raises(LLMConfigError, match="GROQ_API_KEY"):
-        get_llm(cfg=make_settings(**GEMINI))
+        get_llm(cfg=make_settings())
+
+
+def test_the_provider_name_is_not_case_sensitive():
+    assert make_settings(llm_provider=" Gemini ").llm_provider == "gemini"
 
 
 class Answer(BaseModel):
@@ -110,3 +119,30 @@ def test_extra_metadata_cannot_overwrite_version():
     config = run_config("chatbot", cfg=make_settings(run_version="v2"), version="v1", user="u1")
 
     assert config["metadata"] == {"user": "u1", "module": "chatbot", "version": "v2"}
+
+
+
+def test_gpt_oss_on_groq_thinks_less_by_default_and_other_models_are_untouched():
+    low = get_chat_model("groq", cfg=make_settings(**{**GROQ, "groq_model": "openai/gpt-oss-20b"}))
+    assert low.reasoning_effort == "low"
+    off = get_chat_model("groq", cfg=make_settings(**{**GROQ, "groq_model": "openai/gpt-oss-20b"},
+                                                   groq_reasoning_effort=""))  # fmt: skip
+    assert off.reasoning_effort is None
+    other = get_chat_model("groq", cfg=make_settings(**{**GROQ, "groq_model": "llama-3.1-8b-instant"}))
+    assert other.reasoning_effort is None
+
+
+def test_with_a_spare_the_primary_retries_once_then_hands_over():
+    from app.llm.provider import SPARE_RETRIES
+
+    llm = get_llm(cfg=make_settings(**GROQ, **GEMINI))
+    assert llm.runnable.bound.max_retries == SPARE_RETRIES  # the primary, behind the fallback wrapper
+    assert get_llm(cfg=make_settings(**GROQ)).max_retries == 3  # alone: the full retries
+
+
+def test_model_specs_are_parsed_and_checked():
+    from app.llm.provider import parse_model_spec
+
+    assert parse_model_spec("groq/openai/gpt-oss-20b", "CHAT_LLM") == ("groq", "openai/gpt-oss-20b")
+    with pytest.raises(ValueError, match="CHAT_LLM"):
+        parse_model_spec("openai-only", "CHAT_LLM")

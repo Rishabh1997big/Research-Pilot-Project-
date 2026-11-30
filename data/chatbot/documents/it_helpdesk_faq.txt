@@ -1,0 +1,17 @@
+Q: How do I reset my laptop password?
+A: Open the self-service portal at reset.acmecloud.example and verify with your phone. The new password must be at least 14 characters long. If the portal is down, call the helpdesk on extension 4400.
+
+Q: How long does it take to get a new laptop?
+A: A standard laptop is delivered within 5 working days of approval. Developer machines with extra memory take up to 10 working days.
+
+Q: Can I install my own software?
+A: Only software from the approved catalogue can be installed. For anything else, file a request in the helpdesk portal and the security team replies within 3 working days.
+
+Q: What is the Wi-Fi password for guests?
+A: Guests use the network named AcmeGuest. The guest password changes every Monday and is posted at the front desk.
+
+Q: How do I connect to the VPN?
+A: Install the company VPN client from the catalogue, sign in with your work email and approve the prompt on your phone. The VPN disconnects automatically after 12 hours.
+
+Q: Who do I call when the office printer jams?
+A: Facilities handles printers. Call extension 4410 or email facilities@acmecloud.example. Do not open the back panel yourself.

@@ -1,0 +1,88 @@
+{
+  "report_id": "1e5bb89f92de",
+  "title": "Global Healthcare AI Market Size in 2025",
+  "topic": "Global healthcare AI market size in 2025",
+  "sections": [
+    {
+      "section_id": "s1",
+      "index": 1,
+      "title": "Market Introduction and Scope",
+      "text": "The artificial intelligence in healthcare market encompasses all revenue earned worldwide from software, hardware, and service solutions that apply machine learning, computer vision, natural language... [1] The market scope includes both on-premise and cloud deployments while tracking vendor income originating from new sales, licensing, subscription, and related implementation services [1].\n\nThe artificial intelligence in healthcare market size is projected by the study to expand from USD 40.14 billion in 2025 and USD 53.61 billion in 2026 to USD 251.36 billion by 2031 [1]. The market is expected to register a compound annual growth rate of 36.21% between 2026 to 2031 [1]."
+    },
+    {
+      "section_id": "s2",
+      "index": 2,
+      "title": "Growth Drivers and Market Segments",
+      "text": "Current projections estimate the healthcare artificial intelligence (AI) market will expand from USD 26.6 billion in 2024 to USD 187.7 billion by 2030 [2]. This growth correlates with widespread integration, as approximately 80% of organizations now utilize AI applications [2].\n\nThe driving force behind this growth is the massive volume of medical data generated from electronic health records and imaging scans to genomic tests and continuous monitoring [2]. Modern research suggests that only about 30% of health outcomes are determined by genetics, while roughly 60% come from lifestyle and environmental factors, highlighting how much information resides outside the clinic that AI could analyze [2]. By finding subtle patterns across these data sources, AI promises opportunities to assist clinicians and reduce errors [2]."
+    },
+    {
+      "section_id": "s3",
+      "index": 3,
+      "title": "Key Industry Players",
+      "text": "The first quarter of 2026 has witnessed a structural realignment of the healthcare sector, driven by the simultaneous and aggressive entry of the world's dominant technology firms into consumer health artificial intelligence [3]. This period, characterised by the launch and expansion of platforms from Microsoft, Amazon, OpenAI and Anthropic, marks the transition from \"passive informatics\", where AI simply retrieved or summarised health information, to \"agentic health stewardship\" [3]."
+    },
+    {
+      "section_id": "s4",
+      "index": 4,
+      "title": "Challenges and Regulatory Risks",
+      "text": "The rapid iteration of AI medical device algorithms, coupled with challenges in interpretability and transparency, presents novel challenges to traditional medical device regulatory frameworks [4]. When significant changes occur in AI medical devices, such as software version updates, manufacturers must submit new 510(k) applications or PMA supplemental submissions and obtain FDA approval prior to market release [4]. Current regulatory approaches demand substantial human and material resources for comprehensive safety and efficacy reviews, and lengthy approval cycles hinder the emergence of new AI medical devices and impede software version updates [4].\n\nIn December 2025, the HHS published a request for information asking for public feedback on the adoption and use of AI in healthcare, with comments closed in February 2026 [5]. The inquiry addressed barriers healthcare organizations face in adopting AI, including regulatory and reimbursement hurdles, as well as governance, liability, and privacy concerns [5]. Input was also requested on how AI tools should be evaluated and governed throughout the generative AI lifecycle [5]. If organizations treat AI adoption as optional or ignore associated risks regarding compliance and governance, they leave themselves vulnerable [6]."
+    },
+    {
+      "section_id": "s5",
+      "index": 5,
+      "title": "Future Outlook and Projections",
+      "text": "Grand View Research projects that the healthcare artificial intelligence market will expand from USD 26.6 billion in 2024 to USD 187.7 billion by 2030 [2]. Million Insights estimated that the global artificial intelligence in the healthcare market would register a 41.5% CAGR from 2019 to 2025, following a revenue generation of USD 2.5 billion in 2018 [7]. Artificial intelligence offers the potential to transform healthcare by enabling care that is inherently safe, personalized, and continuously monitored, while integrating diverse clinical, behavioral, environmental, and experiential information in real time [8]."
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.mordorintelligence.com/industry-reports/artificial-intelligence-in-healthcare-market",
+      "title": "Artificial Intelligence in Healthcare Market Trends 2031",
+      "status": "verified"
+    },
+    {
+      "id": 2,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12764347",
+      "title": "Artificial Intelligence in Healthcare: A Narrative Review of Recent Clinical Applications, Implementation Strategies, and Challenges",
+      "status": "verified"
+    },
+    {
+      "id": 3,
+      "url": "https://www.healthcare.digital/single-post/the-2026-convergence-big-tech-agentic-ai-and-the-restructuring-of-the-global-healthtech-ecosystem",
+      "title": "The 2026 Convergence: Big Tech, Agentic AI and the Restructuring of the Global HealthTech Ecosystem",
+      "status": "verified"
+    },
+    {
+      "id": 4,
+      "url": "https://www.nature.com/articles/s41746-026-02712-4",
+      "title": "The absence of full lifecycle risk management for AI-based medical devices in radiology",
+      "status": "verified"
+    },
+    {
+      "id": 5,
+      "url": "https://privaplan.com/how-state-ai-laws-are-reshaping-healthcare-compliance",
+      "title": "How State AI Laws Are Reshaping Healthcare Compliance",
+      "status": "verified"
+    },
+    {
+      "id": 6,
+      "url": "https://www.halock.com/whats-new-in-healthcare-risk-and-ai",
+      "title": "What’s New in Healthcare Risk and AI?",
+      "status": "verified"
+    },
+    {
+      "id": 7,
+      "url": "https://www.millioninsights.com/industry-reports/artificial-intelligence-ai-in-healthcare-market",
+      "title": "Artificial Intelligence (AI) in Healthcare Market Size Report, 2025",
+      "status": "verified"
+    },
+    {
+      "id": 8,
+      "url": "https://nam.edu/perspectives/patient-safety-in-the-era-of-ai-draft-conditions-for-the-design-of-safe-care",
+      "title": "Patient Safety in the Era of AI: Draft Conditions for the Design of Safe Care",
+      "status": "verified"
+    }
+  ],
+  "updated_at": "2026-11-27T11:44:28+00:00"
+}

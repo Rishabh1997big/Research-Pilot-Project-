@@ -1,0 +1,112 @@
+{
+  "report_id": "sample-no-info",
+  "title": "Electric scooters in Testland",
+  "topic": "Electric scooters in Testland",
+  "version": 1,
+  "status": "completed_with_warnings",
+  "updated_at": "2026-12-01T10:00:00+00:00",
+  "sections": [
+    {
+      "section_id": "s1",
+      "index": 1,
+      "title": "Market size",
+      "text": "In Testland the market size figure in report 1 part 0 was 100 units [1]. In Testland the market size figure in report 2 part 0 was 200 units [2]. In Testland the market size figure in report 3 part 0 was 300 units [3].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "cae13a9e85f10a3e65600b85dd0384d33646394d235d90316ce1705d55ee402c",
+      "word_count": 45
+    },
+    {
+      "section_id": "s2",
+      "index": 2,
+      "title": "Key players",
+      "text": "No reliable information found for this section.",
+      "status": "no_info",
+      "warnings": [
+        "no_reliable_information"
+      ],
+      "content_hash": "07d60b6f081cce56d2320906fbb36f923500bba47f8dfb40a505b0e1ce5bae69",
+      "word_count": 7
+    },
+    {
+      "section_id": "s3",
+      "index": 3,
+      "title": "Charging network",
+      "text": "In Testland the charging network figure in report 1 part 0 was 100 units [4]. In Testland the charging network figure in report 2 part 0 was 200 units [5]. In Testland the charging network figure in report 3 part 0 was 300 units [6].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "2914ee2c989e0c1176d29e54c11372b4efa28fd1a122ca2f9986ac34989b949b",
+      "word_count": 45
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://market-size-1.example.org/article",
+      "title": "Market size report 1",
+      "domain": "market-size-1.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 2,
+      "url": "https://market-size-2.example.org/article",
+      "title": "Market size report 2",
+      "domain": "market-size-2.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 3,
+      "url": "https://market-size-3.example.org/article",
+      "title": "Market size report 3",
+      "domain": "market-size-3.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 4,
+      "url": "https://charging-network-1.example.org/article",
+      "title": "Charging network report 1",
+      "domain": "charging-network-1.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 5,
+      "url": "https://charging-network-2.example.org/article",
+      "title": "Charging network report 2",
+      "domain": "charging-network-2.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 6,
+      "url": "https://charging-network-3.example.org/article",
+      "title": "Charging network report 3",
+      "domain": "charging-network-3.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    }
+  ],
+  "removed_sources": [],
+  "verification": {
+    "enabled": true,
+    "claims_total": 6,
+    "supported": 6,
+    "partial": 0,
+    "dropped": 0
+  },
+  "warnings": [
+    "section s2: no reliable information found"
+  ],
+  "metrics": {
+    "latency_s": 0.0,
+    "llm_calls": 11,
+    "input_tokens": 1100,
+    "output_tokens": 220,
+    "searches": 11,
+    "fetches": 9,
+    "pages_ok": 6
+  }
+}

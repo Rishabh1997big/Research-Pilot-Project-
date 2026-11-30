@@ -1,0 +1,62 @@
+[
+  {
+    "id": "par01",
+    "type": "answerable",
+    "question": "What sort of things can these content-generating tools produce for clinics?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s1"
+    ],
+    "expected_facts": [
+      "molecular structures"
+    ]
+  },
+  {
+    "id": "par02",
+    "type": "answerable",
+    "question": "What yearly growth is expected through 2034?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s2"
+    ],
+    "expected_facts": [
+      "45.3%"
+    ]
+  },
+  {
+    "id": "par03",
+    "type": "answerable",
+    "question": "How do these tools cut down doctors' paperwork?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s3"
+    ],
+    "expected_facts": [
+      "administrative burden"
+    ]
+  },
+  {
+    "id": "par04",
+    "type": "answerable",
+    "question": "Are the rules around this tech getting tougher?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s5"
+    ],
+    "expected_facts": [
+      "stricter regulations"
+    ]
+  },
+  {
+    "id": "par05",
+    "type": "answerable",
+    "question": "Will future systems handle pictures and genetic data together?",
+    "must_refuse": false,
+    "expected_sections": [
+      "s5"
+    ],
+    "expected_facts": [
+      "multimodal"
+    ]
+  }
+]

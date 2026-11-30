@@ -1,0 +1,280 @@
+{
+  "report_id": "edge-25-sources",
+  "title": "Scooters in Testland (25 sources)",
+  "topic": "Scooters in Testland (25 sources)",
+  "version": 1,
+  "status": "completed",
+  "updated_at": "2026-12-01T10:00:00+00:00",
+  "sections": [
+    {
+      "section_id": "s1",
+      "index": 1,
+      "title": "District group 1",
+      "text": "Study 1 measured 100 units in district 1 [1]. Study 2 measured 200 units in district 2 [2]. Study 3 measured 300 units in district 3 [3]. Study 4 measured 400 units in district 4 [4]. Study 5 measured 500 units in district 5 [5].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "d0ec43f0d646cb5335a5f8538adf7747821abda333852b11d0e39598c9d27d9f",
+      "word_count": 45
+    },
+    {
+      "section_id": "s2",
+      "index": 2,
+      "title": "District group 2",
+      "text": "Study 6 measured 600 units in district 6 [6]. Study 7 measured 700 units in district 7 [7]. Study 8 measured 800 units in district 8 [8]. Study 9 measured 900 units in district 9 [9]. Study 10 measured 1000 units in district 10 [10].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "a746d2e5333c82afaf5bfccb95cacfe94857963a10d8d388c647da5e1f0a6ff1",
+      "word_count": 45
+    },
+    {
+      "section_id": "s3",
+      "index": 3,
+      "title": "District group 3",
+      "text": "Study 11 measured 1100 units in district 11 [11]. Study 12 measured 1200 units in district 12 [12]. Study 13 measured 1300 units in district 13 [13]. Study 14 measured 1400 units in district 14 [14]. Study 15 measured 1500 units in district 15 [15].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "331b62d91cc4d8e27f8031c70dd7ca118e66c83ccbf5d1c9cdc2696dda2a4107",
+      "word_count": 45
+    },
+    {
+      "section_id": "s4",
+      "index": 4,
+      "title": "District group 4",
+      "text": "Study 16 measured 1600 units in district 16 [16]. Study 17 measured 1700 units in district 17 [17]. Study 18 measured 1800 units in district 18 [18]. Study 19 measured 1900 units in district 19 [19]. Study 20 measured 2000 units in district 20 [20].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "d46dcf7426358a242f9108529de12b43b930fc1de019ce53c1274c7a81b6f2ca",
+      "word_count": 45
+    },
+    {
+      "section_id": "s5",
+      "index": 5,
+      "title": "District group 5",
+      "text": "Study 21 measured 2100 units in district 21 [21]. Study 22 measured 2200 units in district 22 [22]. Study 23 measured 2300 units in district 23 [23]. Study 24 measured 2400 units in district 24 [24]. Study 25 measured 2500 units in district 25 [25].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "7c5e522719c06480ea0e332786293277c4c14b11d8d87a1d84f55e343332fd61",
+      "word_count": 45
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://market-study-1.example.org/article",
+      "title": "Market-Study report 1",
+      "domain": "market-study-1.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 2,
+      "url": "https://market-study-2.example.org/article",
+      "title": "Market-Study report 2",
+      "domain": "market-study-2.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 3,
+      "url": "https://market-study-3.example.org/article",
+      "title": "Market-Study report 3",
+      "domain": "market-study-3.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 4,
+      "url": "https://market-study-4.example.org/article",
+      "title": "Market-Study report 4",
+      "domain": "market-study-4.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 5,
+      "url": "https://market-study-5.example.org/article",
+      "title": "Market-Study report 5",
+      "domain": "market-study-5.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 6,
+      "url": "https://market-study-6.example.org/article",
+      "title": "Market-Study report 6",
+      "domain": "market-study-6.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 7,
+      "url": "https://market-study-7.example.org/article",
+      "title": "Market-Study report 7",
+      "domain": "market-study-7.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 8,
+      "url": "https://market-study-8.example.org/article",
+      "title": "Market-Study report 8",
+      "domain": "market-study-8.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 9,
+      "url": "https://market-study-9.example.org/article",
+      "title": "Market-Study report 9",
+      "domain": "market-study-9.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 10,
+      "url": "https://market-study-10.example.org/article",
+      "title": "Market-Study report 10",
+      "domain": "market-study-10.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 11,
+      "url": "https://market-study-11.example.org/article",
+      "title": "Market-Study report 11",
+      "domain": "market-study-11.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 12,
+      "url": "https://market-study-12.example.org/article",
+      "title": "Market-Study report 12",
+      "domain": "market-study-12.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 13,
+      "url": "https://market-study-13.example.org/article",
+      "title": "Market-Study report 13",
+      "domain": "market-study-13.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 14,
+      "url": "https://market-study-14.example.org/article",
+      "title": "Market-Study report 14",
+      "domain": "market-study-14.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 15,
+      "url": "https://market-study-15.example.org/article",
+      "title": "Market-Study report 15",
+      "domain": "market-study-15.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 16,
+      "url": "https://market-study-16.example.org/article",
+      "title": "Market-Study report 16",
+      "domain": "market-study-16.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 17,
+      "url": "https://market-study-17.example.org/article",
+      "title": "Market-Study report 17",
+      "domain": "market-study-17.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 18,
+      "url": "https://market-study-18.example.org/article",
+      "title": "Market-Study report 18",
+      "domain": "market-study-18.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 19,
+      "url": "https://market-study-19.example.org/article",
+      "title": "Market-Study report 19",
+      "domain": "market-study-19.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 20,
+      "url": "https://market-study-20.example.org/article",
+      "title": "Market-Study report 20",
+      "domain": "market-study-20.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 21,
+      "url": "https://market-study-21.example.org/article",
+      "title": "Market-Study report 21",
+      "domain": "market-study-21.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 22,
+      "url": "https://market-study-22.example.org/article",
+      "title": "Market-Study report 22",
+      "domain": "market-study-22.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 23,
+      "url": "https://market-study-23.example.org/article",
+      "title": "Market-Study report 23",
+      "domain": "market-study-23.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 24,
+      "url": "https://market-study-24.example.org/article",
+      "title": "Market-Study report 24",
+      "domain": "market-study-24.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    },
+    {
+      "id": 25,
+      "url": "https://market-study-25.example.org/article",
+      "title": "Market-Study report 25",
+      "domain": "market-study-25.example.org",
+      "accessed_at": "2026-12-01",
+      "status": "verified"
+    }
+  ],
+  "removed_sources": [],
+  "verification": {
+    "enabled": true,
+    "claims_total": 0,
+    "supported": 0,
+    "partial": 0,
+    "dropped": 0
+  },
+  "warnings": [],
+  "metrics": {
+    "latency_s": 0.0,
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "searches": 0,
+    "fetches": 0,
+    "pages_ok": 25
+  }
+}

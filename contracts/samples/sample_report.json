@@ -1,0 +1,163 @@
+{
+  "report_id": "8de61c69e6e6",
+  "title": "State of Electric Two-Wheelers in India",
+  "topic": "State of electric two-wheelers in India",
+  "version": 1,
+  "status": "completed_with_warnings",
+  "updated_at": "2026-11-27T07:26:35+00:00",
+  "sections": [
+    {
+      "section_id": "s1",
+      "index": 1,
+      "title": "Policy and Market Landscape",
+      "text": "This section could not be written. Please try a change request for this section.",
+      "status": "failed",
+      "warnings": [
+        "dropped_claims:12",
+        "writer_failed"
+      ],
+      "content_hash": "8e0f8536d4d3f6872e8819e350923b2ff0deb050dca41c52004c4ae87f2a5215",
+      "word_count": 14
+    },
+    {
+      "section_id": "s2",
+      "index": 2,
+      "title": "Key Industry Players",
+      "text": "The Indian electric two-wheeler market shows moderate concentration, with the top five players—TVS Motor Company, Bajaj Auto Ltd, Hero MotoCorp Ltd, Ather Energy, and Ola Electric Mobility Ltd—collectively accounting for roughly 78-82 % of registered electric two-wheeler volumes in 2025 [1]. TVS Motor Company and Bajaj Auto Ltd are among the leading manufacturers contributing to this share [1]. Hero MotoCorp Ltd, founded in 1984 and headquartered in New Delhi, markets its VIDA electric scooters through an extensive two-wheeler distribution infrastructure [2]. Ather Energy Ltd, based in Bengaluru and established in 2013, focuses on connected electric scooters, family mobility solutions, and a charging ecosystem [2]. Ola Electric Mobility Ltd also ranks within the top five volume contributors [1]. The remaining market share is held by Ampere, Hero Electric, Okinawa, Revolt, Pure EV, and a long tail of regional players [1].\n\nAdditional notable players shaping the sector include Greaves Electric Mobility Limited, Okinawa Autotech, and Revolt Intellicorp Private Limited [1]. These companies, together with the top five, formed the core of the ecosystem that drove electric two-wheelers to achieve about 6.1 % penetration of total Indian two-wheeler sales in 2025, up sharply from under 1 % in 2021 [1]. Structured interviews with OEM product managers, battery cell suppliers, dealership operators, fleet procurement leads, charging infrastructure providers, and policy experts were conducted in 2024-2025 to validate market insights [1].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "3af8a6b19b2d91cc67660e9cc7a4497ea9df0e616e562a794a120ef3edb70d6d",
+      "word_count": 226
+    },
+    {
+      "section_id": "s3",
+      "index": 3,
+      "title": "Technology and Innovation Drivers",
+      "text": "Compact battery designs are crucial for electric two‑wheelers, enabling the lightweight form factor required for scooters and motorcycles [3]. Indian‑made EV battery technology now delivers longer driving ranges, faster charging, enhanced safety, improved thermal management, and smarter battery monitoring, all of which accelerate two‑wheel adoption [3]. Charging speed has become a key factor for EV uptake, with recent battery advances supporting quicker recharge times [3].\n\nPolicy incentives, fuel‑cost arbitrage, and rapid technology localisation are identified as primary market drivers for electric two‑wheelers in India [1]. The Production‑Linked Incentive (PLI) scheme will boost local cell manufacturing, cutting battery import dependence to below 50 % by 2028 [1]. Battery‑swap and battery‑as‑a‑service models are projected to lower upfront vehicle prices by 30‑40 %, facilitating mass‑market and rural adoption [1]. Smart‑connectivity and over‑the‑air software updates are turning scooters into platform‑style mobility devices with annual feature releases that drive consumer engagement [1].\n\nImprovements in battery technology and motor efficiency are extending range and enabling faster acceleration, strengthening the value proposition of premium electric two‑wheelers [4]. The premium segment above INR 200,000 is expected to grow at a 14.1 % CAGR from 2026 to 2033, fueled by higher performance, longer range, advanced connectivity, and better batteries [4]. Overall, these technological advances and innovation models are driving faster adoption of electric two‑wheelers across urban and rural India [1][3][4]. Rapid technology localisation is reducing component costs and supporting domestic battery production, further encouraging two‑wheel uptake [1].",
+      "status": "written",
+      "warnings": [
+        "weak_support"
+      ],
+      "content_hash": "476940af24963a3a1a58e16371c2b3c88b435d959449248cef5c4bb0be37e73f",
+      "word_count": 238
+    },
+    {
+      "section_id": "s4",
+      "index": 4,
+      "title": "Challenges and Risks",
+      "text": "A primary obstacle to electric two‑wheeler growth in India is the pricing dynamics, where manufacturers must balance affordability with sustainability across the product lifecycle [5]. Manufacturing costs, driven by battery technology advancements, economies of scale, and supply‑chain efficiencies, heavily influence the final purchase price of these vehicles [5]. Raw material price volatility and the need to incorporate government incentives further complicate cost structures, making competitive pricing difficult [5]. Consumer affordability and willingness to pay a premium for eco‑friendly features vary by income, urbanisation, and environmental awareness, affecting market penetration rates [5]. Range anxiety and concerns about charging infrastructure remain significant consumer barriers, with many potential buyers still uncertain about the reliability and accessibility of charging networks [6]. Limited public charging stations and uneven regional networks exacerbate these concerns, especially in areas where charging infrastructure is sparse [7]. Although battery‑swapping stations and smart‑charging apps are emerging to reduce charging time and improve station visibility, their rollout is still nascent and does not yet fully alleviate the infrastructure risk [6]. Higher initial purchase prices combined with maintenance challenges add financial risk for buyers, even though easy financing options through two‑wheeler loan providers are becoming more available [6][7].",
+      "status": "written",
+      "warnings": [
+        "weak_support"
+      ],
+      "content_hash": "b68595b07134f8960221ca8ee0a26af05b6b5ea5bdaa0a02c80a162ff26eeab8",
+      "word_count": 195
+    },
+    {
+      "section_id": "s5",
+      "index": 5,
+      "title": "Future Outlook and Opportunities",
+      "text": "The electric two-wheeler market is expected to evolve through three structural shifts that will reshape the Indian market through 2034 [1]. Local cell manufacturing under PLI will reduce import dependence below 50% by 2028 [1]. Additionally, battery-swap and battery-as-a-service models will lower upfront vehicle prices by 30-40%, accelerating mass-market and rural adoption [1]. Smart-connectivity and OTA software updates will mature scooters into platform-style mobility devices, with annual feature releases driving consumer engagement [1].\n\nThe market is set for robust expansion with a projected compound annual growth rate of 22.4% from 2026 to 2033 [8]. This growth is supported by strategic investments and substantial shifts in consumer behavior [8]. Potential bullish scenarios involve accelerated adoption rates driven by advancements in battery technology and charging infrastructure improvements, whereas bearish scenarios arise from regulatory delays or economic downturns impacting consumer purchasing power [8].\n\nOpportunities also arise from the growing EV ecosystem in India, which promises a greener future as well as new employment opportunities for rural communities [9]. New income sources can be generated through establishing public EV charging stations, while manufacturing, maintenance, and sales present opportunities to generate additional employment across various skill levels [9].",
+      "status": "written",
+      "warnings": [],
+      "content_hash": "29242338c32fd1471e809b26daa163acecae61f47856f2e192614f19f766b7dc",
+      "word_count": 193
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://imarcgroup.com/india-electric-two-wheeler-market",
+      "title": "India Electric Two-Wheeler Market Size, Share Analysis 2034",
+      "domain": "imarcgroup.com",
+      "accessed_at": "2026-11-27",
+      "status": "verified"
+    },
+    {
+      "id": 2,
+      "url": "https://kenresearch.com/industry-reports/india-electric-two-wheeler-market",
+      "title": "India Electric Two-Wheeler Market Share, Companies & Trends Report 2026-2032",
+      "domain": "kenresearch.com",
+      "accessed_at": "2026-11-27",
+      "status": "verified"
+    },
+    {
+      "id": 3,
+      "url": "https://kushmandapower.com/what-are-the-latest-advancements-in-indian-made-ev-battery-technology-for-two-wheelers-and-four-wheelers",
+      "title": "Latest Indian EV Battery Technology Advancements",
+      "domain": "kushmandapower.com",
+      "accessed_at": "2026-11-27",
+      "status": "verified"
+    },
+    {
+      "id": 4,
+      "url": "https://persistencemarketresearch.com/market-research/india-electric-two-wheeler-market.asp",
+      "title": "India Electric Two Wheeler Market Size & Forecast - 2033",
+      "domain": "persistencemarketresearch.com",
+      "accessed_at": "2026-11-27",
+      "status": "verified"
+    },
+    {
+      "id": 5,
+      "url": "https://forum4researchers.com/cw_admin/docs/IJIRP-JUNE-24-11.pdf",
+      "title": "forum4researchers.com",
+      "domain": "forum4researchers.com",
+      "accessed_at": "2026-11-27",
+      "status": "verified"
+    },
+    {
+      "id": 6,
+      "url": "https://risewisecapital.com/charging-stations-for-2-wheeler-ev",
+      "title": "Charging Stations for 2-Wheeler EVs",
+      "domain": "risewisecapital.com",
+      "accessed_at": "2026-11-27",
+      "status": "verified"
+    },
+    {
+      "id": 7,
+      "url": "https://finance.yahoo.com/sectors/technology/articles/1228-93-mn-electric-two-122800573.html",
+      "title": "$1228.93+ MN Electric Two-wheeler Market Forecasts to 2034: Growing Launch of New & Affordable Electric Two-Wheelers and Rising Investments in Charging Infrastructure",
+      "domain": "finance.yahoo.com",
+      "accessed_at": "2026-11-27",
+      "status": "verified"
+    },
+    {
+      "id": 8,
+      "url": "https://metastatinsight.com/report/india-electric-two-wheeler-e2w-market-report",
+      "title": "India Electric Two-Wheeler (E2W) Market Size & Trends, 2033",
+      "domain": "metastatinsight.com",
+      "accessed_at": "2026-11-27",
+      "status": "verified"
+    },
+    {
+      "id": 9,
+      "url": "https://cleanmobilityshift.com/policy-regulation/the-power-of-electric-two-wheelers-empowering-rural-and-remote-areas",
+      "title": "The Power of Electric Two-Wheelers: Empowering Rural and Remote Areas",
+      "domain": "cleanmobilityshift.com",
+      "accessed_at": "2026-11-27",
+      "status": "verified"
+    }
+  ],
+  "removed_sources": [],
+  "verification": {
+    "enabled": true,
+    "claims_total": 37,
+    "supported": 34,
+    "partial": 3,
+    "dropped": 0
+  },
+  "warnings": [
+    "section s1: the section could not be written",
+    "section s3: some claims are only partly supported by their sources",
+    "section s4: some claims are only partly supported by their sources"
+  ],
+  "metrics": {
+    "latency_s": 216.234,
+    "llm_calls": 18,
+    "input_tokens": 20522,
+    "output_tokens": 21679,
+    "searches": 15,
+    "fetches": 20,
+    "pages_ok": 17
+  }
+}

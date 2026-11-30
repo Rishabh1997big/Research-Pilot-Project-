@@ -1,41 +1,50 @@
-"""T11: the SQLite checkpointer for the research graph.
+"""RA7 (tracker T11): the SQLite checkpointer. A run paused for outline approval or change confirmation survives a
+restart of the API process, because LangGraph saves its state after every step (thread_id = run_id).
 
-A run that pauses for outline approval has to survive the API process restarting, so its state is saved to a file
-(CHECKPOINT_DB in .env, default data/checkpoints.sqlite). One run is one thread: use the run ID as `thread_id`.
+    saver = make_checkpointer(config.checkpoint_db)    # RA_CHECKPOINT_DB, default data/research_checkpoints.sqlite
+    graph = build_graph(config, checkpointer=saver)
 
-    from app.agents.research.checkpoint import open_checkpointer
-
-    with open_checkpointer() as saver:
-        graph = build_research_graph(saver)
-        graph.invoke(initial_state(topic), config=run_config("research", topic=topic, thread_id=run_id))
-        # ... the run is now paused at "approve_outline"; later, even in another process:
-        graph.invoke(Command(resume={"sections": [...]}), config=run_config("research", thread_id=run_id))
-
-Open it once when the API starts and keep it open (for example in FastAPI's lifespan), not once per request: the saver
-holds one SQLite connection and a lock, and a graph built from it can be shared by every request.
-
-This saver is synchronous only. Write the API endpoints that touch the graph as plain `def` (FastAPI runs them in a
-thread pool, and the saver's lock makes that safe). Do NOT use it from `async def` endpoints:
-- `graph.ainvoke`, `astream` and `aget_state` raise NotImplementedError with this saver (checked), and
-- a blocking `graph.invoke` inside an `async def` works but freezes the whole server while a run is going.
-If the API has to be async, use `AsyncSqliteSaver` (langgraph.checkpoint.sqlite.aio) with `ainvoke` throughout instead.
+The connection is opened with check_same_thread=False (runs execute in worker threads; the saver has its own lock)
+and in WAL mode, so readers do not block the writer. This saver is synchronous: call the graph with invoke(), from
+plain `def` code or worker threads, not with ainvoke().
 """
 
-from collections.abc import Iterator
-from contextlib import contextmanager
+from __future__ import annotations
+
+import sqlite3
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 
-from app.config import settings
 
-
-@contextmanager
-def open_checkpointer(path: Path | str | None = None) -> Iterator[SqliteSaver]:
-    """A SqliteSaver on `path` (default: settings.checkpoint_db). The folder is created if it does not exist.
-    Pass ":memory:" for a throwaway saver in tests."""
-    target = str(path if path is not None else settings.checkpoint_db)
+def make_checkpointer(path: Path | str) -> SqliteSaver:
+    target = str(path)
     if target != ":memory:":
         Path(target).parent.mkdir(parents=True, exist_ok=True)
-    with SqliteSaver.from_conn_string(target) as saver:
-        yield saver
+    connection = sqlite3.connect(target, check_same_thread=False)
+    if target != ":memory:":
+        connection.execute("PRAGMA journal_mode=WAL")
+    saver = SqliteSaver(connection)
+    saver.setup()
+    return saver
+
+
+def purge_stale(runs_db: Path | str, saver: SqliteSaver, days: int = 7) -> list[str]:
+    """Delete the checkpoints of runs that have waited in awaiting_outline for more than `days` days and mark them
+    cancelled in the runs database. Returns their run ids. Not scheduled anywhere: call it from an admin task."""
+    cutoff = (datetime.now(UTC) - timedelta(days=days)).isoformat(timespec="seconds")
+    with sqlite3.connect(str(runs_db)) as db:
+        stale = [
+            row[0]
+            for row in db.execute(
+                "SELECT run_id FROM runs WHERE status = 'awaiting_outline' AND updated_at < ?", (cutoff,)
+            )
+        ]
+        for run_id in stale:
+            saver.delete_thread(run_id)
+            db.execute(
+                "UPDATE runs SET status = 'cancelled', updated_at = ? WHERE run_id = ?",
+                (datetime.now(UTC).isoformat(timespec="seconds"), run_id),
+            )
+    return stale

@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from eval.datasets import DatasetError, load_qa_set, load_topics, pending_answers
+from eval.datasets import EVAL_DIR, DatasetError, load_qa_set, load_topics, pending_answers
 
 # ---- the real files ----
 
@@ -10,22 +10,34 @@ from eval.datasets import DatasetError, load_qa_set, load_topics, pending_answer
 def test_real_topics_are_valid():
     topics = load_topics()
 
-    assert len(topics) == 15
+    assert len(topics) == 30  # 15 original + 15 of other kinds (policy, science, comparison, history, news, ...)
     assert all(len(t.expected_aspects) >= 5 for t in topics)
+
+
+def test_every_topic_has_a_kind_and_the_kinds_are_varied():
+    kinds = json.loads((EVAL_DIR / "topic_kinds.json").read_text())
+    assert set(kinds) == {t.id for t in load_topics()}
+    assert len(set(kinds.values())) >= 15  # not just market-size topics
+
+
+def test_bad_topics_say_what_the_topic_check_should_do():
+    bad = json.loads((EVAL_DIR / "bad_topics.json").read_text())
+    assert len(bad) >= 5
+    assert all(b["expected"] in {"needs_clarification", "refused"} and b["topic"] and b["why"] for b in bad)
 
 
 def test_real_qa_set_is_valid_and_balanced():
     qa = load_qa_set()
 
-    assert len(qa) == 45
-    assert sum(q.answerable for q in qa) == 30
-    assert sum(not q.answerable for q in qa) == 15
+    assert len(qa) == 90
+    assert sum(q.answerable for q in qa) == 60
+    assert sum(not q.answerable for q in qa) == 30
 
 
 def test_expected_answers_are_still_pending_until_reports_are_frozen():
     qa = load_qa_set()
 
-    assert len(pending_answers(qa)) == 30
+    assert len(pending_answers(qa)) == 60
     with pytest.raises(DatasetError, match="expected_answer still missing"):
         load_qa_set(require_answers=True)
 

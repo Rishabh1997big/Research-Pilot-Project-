@@ -19,17 +19,17 @@ SAMPLE = json.loads((Path(__file__).parent / "fixtures" / "sample_report.json").
 def client(tmp_path_factory):
     path = tmp_path_factory.mktemp("chroma")
     client = chromadb.PersistentClient(path=str(path), settings=ChromaSettings(anonymized_telemetry=False))
-    ingest_report(SAMPLE, "live-sample", client=client)
+    ingest_report({**SAMPLE, "report_id": "live-sample"}, client=client)
     return client
 
 
 @pytest.mark.parametrize(
     ("question", "section_id"),
     [
-        ("How fast is quick commerce growing?", "sec-1"),
-        ("What is a dark store?", "sec-2"),
-        ("Which platform has the biggest share?", "sec-2"),
-        ("Do delivery partners get any welfare benefits?", "sec-3"),
+        ("How fast is quick commerce growing?", "s1"),
+        ("What is a dark store?", "s2"),
+        ("Which platform has the biggest share?", "s2"),
+        ("Do delivery partners get any welfare benefits?", "s3"),
     ],
 )
 def test_questions_find_the_right_section(client, question, section_id):

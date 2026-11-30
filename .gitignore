@@ -12,6 +12,10 @@ __pycache__/
 # Local data (Chroma DB, LangGraph checkpoints, generated reports)
 data/*
 !data/.gitkeep
+!data/chatbot/
+data/chatbot/*
+!data/chatbot/documents/
+!data/chatbot/chunking_samples/
 *.sqlite
 *.sqlite3
 
@@ -20,3 +24,8 @@ data/*
 .idea/
 .DS_Store
 Thumbs.db
+eval/results/*
+!eval/results/.gitkeep
+
+# Personal Claude Code settings (never commit)
+.claude/settings.local.json

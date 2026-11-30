@@ -1,96 +1,29 @@
-"""T03 (Rishabh): LangGraph state for the research agent.
+"""RA1: the LangGraph state of the research agent and its reducers.
 
-Design rules (see docs/architecture.md, "State design"):
+Values are plain dicts, lists, strings and numbers: a section is SectionState.model_dump(), a source is
+Source.model_dump(), an outline item is OutlineItem.model_dump(). The SQLite checkpointer can then save and restore a
+run without knowing our classes. Nodes validate what they read with the Pydantic models in schemas.py.
 
-1. Each section carries its own queries, passages, sources, draft, citations and status. A change request can then
-   re-run one section without touching the others.
-2. Sources live in one registry keyed by a short ID ("S1", "S2"...). Passages and citations point at these IDs from
-   the moment a page is read, so a citation is never added after the fact.
-3. `sections` and `sources` are dicts keyed by ID, merged by a reducer. Parallel nodes (one per section) can each
-   return only the section they changed, and setting a key to None removes it (a section deleted in outline review).
-4. `section_order` is the outline order. The report contains exactly the sections listed there, in that order.
-5. Everything in the state is plain dicts, lists and strings (TypedDict), so the SQLite checkpointer can save and
-   restore it without registering custom classes. Pydantic models are used only for LLM structured output and are
-   converted to these dicts before they enter the state.
-6. Source IDs must be assigned in one sequential step (T07), never inside parallel per-section nodes, or two
-   sections could hand out the same ID.
-7. New IDs come from next_section_id() and next_source_id(), and [S#] citation marks are read with
-   cited_source_ids(), so the writer, compiler, verifier and evaluation all agree on the formats.
+Reducers decide how updates from parallel nodes (one Send branch per section) are combined:
+- merge_sections / merge_dicts: per key, the last writer wins for that key, so branches that each return only
+  their own section never overwrite each other. A value of None removes the key (a removed section).
+- add_unique: appends only strings that are not there yet (warnings).
+- add_numbers: sums numbers per key (metrics, e.g. {"searches": 3}).
+- keep_max: id counters only ever go up.
 """
 
+from __future__ import annotations
+
+import hashlib
 import re
-from collections.abc import Iterable
-from typing import Annotated, Literal, Required, TypedDict, TypeVar
+from typing import Annotated, Any, TypedDict
 
-T = TypeVar("T")
+from app.agents.research.schemas import SectionState
 
-SECTION_ID_PREFIX = "sec-"  # sec-1, sec-2...
-SOURCE_ID_PREFIX = "S"  # S1, S2...
-# How the writer cites sources in a draft: [S1], or several in one mark: [S1, S3]
-CITATION_MARK = re.compile(r"\[(S\d+(?:\s*,\s*S\d+)*)\]")
-
-SectionStatus = Literal["planned", "researching", "drafted", "verified", "needs_revision"]
-FeedbackKind = Literal["add_subtopic", "expand_section", "replace_sources", "other"]
+CITATION = re.compile(r"\[(S\d+)\]")  # raw section text carries [S1][S3] markers
 
 
-class Source(TypedDict):
-    id: str  # "S1", "S2"... written in drafts as [S1]
-    url: str
-    title: str
-    domain: str  # used by the source diversity metric
-
-
-class Passage(TypedDict):
-    source_id: str
-    text: str
-
-
-class Citation(TypedDict):
-    claim: str
-    source_ids: list[str]
-    supported: bool | None  # None until the verifier has checked the claim
-    note: str  # verifier's reason when a claim is not supported
-
-
-class Section(TypedDict):
-    id: str  # "sec-1", "sec-2"...
-    title: str
-    subtopics: list[str]
-    queries: list[str]
-    passages: list[Passage]
-    source_ids: list[str]
-    draft: str
-    citations: list[Citation]
-    status: SectionStatus
-    revision: int  # how many times this section has been rewritten after feedback
-
-
-class Feedback(TypedDict):
-    request: str  # the user's words, e.g. "Make section 3 more detailed"
-    kind: FeedbackKind
-    # Sections the request applies to. Empty for "add_subtopic" means the topic gets a new section of its own
-    # ("Add a subtopic on government policy"). For "replace_sources", the weak sources of a section are the ones
-    # that no supported citation uses (see the verifier results in Section.citations).
-    section_ids: list[str]
-
-
-class SearchHit(TypedDict):
-    """A page the search found for a section, waiting to be read. It gets a source ID only once it has been read."""
-
-    url: str
-    title: str
-
-
-class RunMetrics(TypedDict):
-    llm_calls: int
-    search_calls: int
-    pages_fetched: int
-    input_tokens: int
-    output_tokens: int
-
-
-def merge_by_id(left: dict[str, T] | None, right: dict[str, T | None] | None) -> dict[str, T]:
-    """Reducer for ID-keyed dicts: entries in `right` replace entries in `left`; a None value removes the entry."""
+def merge_sections(left: dict[str, Any] | None, right: dict[str, Any] | None) -> dict[str, Any]:
     merged = dict(left or {})
     for key, value in (right or {}).items():
         if value is None:
@@ -100,104 +33,129 @@ def merge_by_id(left: dict[str, T] | None, right: dict[str, T | None] | None) ->
     return merged
 
 
-def add_metrics(left: RunMetrics | None, right: dict[str, int] | None) -> RunMetrics:
-    """Reducer for metrics: nodes return only the counts they add, e.g. {"llm_calls": 1}.
+merge_dicts = merge_sections
 
-    An unknown name raises, so a typo such as "llm_call" fails the run instead of being silently dropped from the
-    totals.
-    """
-    total = empty_metrics()
-    for part in (left or {}, right or {}):
-        for name, count in part.items():
-            if name not in total:
-                raise ValueError(f"Unknown metric {name!r}; RunMetrics has: {', '.join(total)}")
-            total[name] += count  # type: ignore[literal-required]
-    return total
+
+def add_unique(left: list[str] | None, right: list[str] | None) -> list[str]:
+    """Appends new items. An item "-code" removes "code", and "-prefix*" removes every item starting with "prefix":
+    a new pass clears the warnings of the previous one (they used to stick to every later report version)."""
+    merged = list(left or [])
+    for item in right or []:
+        if item.startswith("-") and item.endswith("*"):
+            merged = [m for m in merged if not m.startswith(item[1:-1])]
+        elif item.startswith("-"):
+            merged = [m for m in merged if m != item[1:]]
+        elif item not in merged:
+            merged.append(item)
+    return merged
+
+
+# Warnings that describe one research pass; dispatch clears them before the next pass.
+PASS_WARNINGS_RESET = ["-budget_*", "-verification_*", "-change_not_applied"]
+
+
+def add_numbers(left: dict[str, float] | None, right: dict[str, float] | None) -> dict[str, float]:
+    merged = dict(left or {})
+    for key, value in (right or {}).items():
+        merged[key] = merged.get(key, 0) + value
+    return merged
+
+
+def keep_max(left: int | None, right: int | None) -> int:
+    return max(left or 0, right or 0)
 
 
 class ResearchState(TypedDict, total=False):
-    topic: Required[str]
-    section_order: list[str]
-    sections: Annotated[dict[str, Section], merge_by_id]
-    sources: Annotated[dict[str, Source], merge_by_id]
+    run_id: str
+    topic: str
+    clean_topic: str
+    time_sensitive: bool
+    status: str
+    title: str  # the report title from the planner
+    triage: dict  # TriageResult.model_dump() when triage did not say ok
+    error: dict | None  # {"code", "message", "ref"} when the run failed or was refused
+
+    outline: list[dict]  # OutlineItem dicts, in report order
     outline_approved: bool
-    feedback: list[Feedback]
-    sections_to_run: list[str]  # sections the next search, write and verify pass works on
-    # Search results per section, from the search step to the read step; the read step empties it again.
-    search_results: dict[str, list[SearchHit]]
-    report: str  # final Markdown with numbered citations and a reference list
-    metrics: Annotated[RunMetrics, add_metrics]
+    outline_revisions: int
+    outline_errors: list[str]  # shown with the next outline review
+    revision_note: str  # what the planner is asked to change
+    section_id_counter: Annotated[int, keep_max]  # the highest section number ever used in this run
+
+    sections: Annotated[dict[str, dict], merge_sections]  # section_id -> SectionState dict
+    sources: Annotated[dict[str, dict], merge_dicts]  # source_id -> Source dict
+    passages_counter: Annotated[int, keep_max]
+    sources_counter: Annotated[int, keep_max]
+    sections_to_run: list[str]  # sections the next research pass works on
+    sections_to_verify: list[str]  # sections the next verification pass checks
+    section_plans: dict[str, dict]  # per section, how the next pass runs, e.g. {"s3": {"extra_rounds": 1}}
+
+    report: dict | None  # the exported report JSON (spec 3.6)
+    version: int
+    removed_sources: list[dict]  # {"url", "reason"}
+    verification: dict  # summary counts of the last verification
+
+    change_text: str  # a change request waiting to be classified
+    change_requests: list[dict]  # every request, with its plan and outcome
+    pending_plan: dict | None  # ChangePlan dict waiting for confirmation, or {"type": "clarify", "message"}
+    versions: list[dict]  # one record per applied change (RA13)
+    change_record: dict | None  # the change being applied: request, affected sections, hashes before
+
+    warnings: Annotated[list[str], add_unique]
+    metrics: Annotated[dict[str, float], add_numbers]
+    started_at: float
+    cancelled: bool
 
 
-def empty_metrics() -> RunMetrics:
-    return {"llm_calls": 0, "search_calls": 0, "pages_fetched": 0, "input_tokens": 0, "output_tokens": 0}
-
-
-def new_section(
-    section_id: str, title: str, subtopics: list[str] | None = None, queries: list[str] | None = None
-) -> Section:
+def new_state(topic: str, run_id: str) -> ResearchState:
+    """Input for a new run."""
     return {
-        "id": section_id,
-        "title": title,
-        "subtopics": list(subtopics or []),
-        "queries": list(queries or []),
-        "passages": [],
-        "source_ids": [],
-        "draft": "",
-        "citations": [],
-        "status": "planned",
-        "revision": 0,
-    }
-
-
-def initial_state(topic: str) -> ResearchState:
-    """Input for a new research run."""
-    return {
-        "topic": topic.strip(),
-        "section_order": [],
+        "run_id": run_id,
+        "topic": topic,
+        "clean_topic": "",
+        "time_sensitive": False,
+        "status": "queued",
+        "outline": [],
+        "outline_approved": False,
+        "outline_revisions": 0,
+        "outline_errors": [],
+        "revision_note": "",
+        "section_id_counter": 0,
         "sections": {},
         "sources": {},
-        "outline_approved": False,
-        "feedback": [],
+        "passages_counter": 0,
+        "sources_counter": 0,
         "sections_to_run": [],
-        "search_results": {},
-        "report": "",
-        "metrics": empty_metrics(),
+        "sections_to_verify": [],
+        "section_plans": {},
+        "report": None,
+        "version": 0,
+        "removed_sources": [],
+        "verification": {},
+        "change_text": "",
+        "change_requests": [],
+        "pending_plan": None,
+        "versions": [],
+        "warnings": [],
+        "metrics": {},
+        "cancelled": False,
     }
 
 
-def ordered_sections(state: ResearchState) -> list[Section]:
-    """Sections in outline order, skipping IDs that are no longer in `sections`."""
-    sections = state.get("sections", {})
-    return [sections[sid] for sid in state.get("section_order", []) if sid in sections]
+def section_state(state: ResearchState, section_id: str) -> SectionState:
+    """The section as a model (a fresh pending one if the state has none yet)."""
+    raw = state.get("sections", {}).get(section_id)
+    return SectionState.model_validate(raw) if raw else SectionState(section_id=section_id)
 
 
-def next_id(prefix: str, existing: Iterable[str]) -> str:
-    """One more than the highest ID in use: next_id("S", ["S1", "S3"]) == "S4". Gaps are never filled."""
-    pattern = re.compile(rf"{re.escape(prefix)}(\d+)")
-    numbers = [int(match.group(1)) for key in existing if (match := pattern.fullmatch(key))]
-    return f"{prefix}{max(numbers, default=0) + 1}"
+def outline_ids(state: ResearchState) -> list[str]:
+    return [item["section_id"] for item in state.get("outline", [])]
 
 
-def next_section_id(state: ResearchState) -> str:
-    """ID for a new section (outline edit, or a change request that adds a section)."""
-    return next_id(SECTION_ID_PREFIX, [*state.get("sections", {}), *state.get("section_order", [])])
+def text_hash(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def next_source_id(state: ResearchState) -> str:
-    """ID for a new source. Sources are never removed, so a source ID is never reused within a run.
-
-    Only call this from the one sequential registry step (rule 6). To register several sources in that step, use
-    next_id(SOURCE_ID_PREFIX, ...) on the IDs you have handed out so far.
-    """
-    return next_id(SOURCE_ID_PREFIX, state.get("sources", {}))
-
-
-def cited_source_ids(text: str) -> list[str]:
-    """Source IDs cited in a draft, in order of first use. Accepts [S1], [S1][S2] and [S1, S2]."""
-    found: list[str] = []
-    for group in CITATION_MARK.findall(text):
-        for source_id in re.split(r"\s*,\s*", group):
-            if source_id not in found:
-                found.append(source_id)
-    return found
+def cited_ids(raw_text: str) -> list[str]:
+    """[S#] ids in order of first appearance."""
+    return list(dict.fromkeys(CITATION.findall(raw_text)))

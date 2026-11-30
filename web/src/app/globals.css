@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+/* ResearchPilot: "the reading room at dusk". Warm paper, cool ink, one ember accent. No gradients. */
+:root {
+  --paper: #f2ede4;
+  --paper-deep: #e8e1d4; /* the same paper in shade, for surfaces */
+  --ink: #14181f;
+  --slate: #5b6672;
+  --ember: #e4572e;
+  --ember-text: #a93b1a; /* the same ember, deepened for small text on paper (5.4:1; the bright one is 3.2:1) */
+
+  /* layers: one documented scale instead of magic numbers */
+  --z-raised: 10;
+  --z-nav: 50;
+  --z-curtain: 95;
+  --z-cursor: 100;
+
+  /* the scroll-world animates these two */
+  --scene-bg: var(--paper);
+  --scene-ink: var(--ink);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-ember: var(--ember);
+  --color-ember-text: var(--ember-text);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-instrument);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--paper);
+}
+
+/* ---- type ---- */
+.display {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  font-weight: 340;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+.display em {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ---- links and buttons: every clickable element has a deliberate hover ---- */
+.link-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out), background-color 0.3s;
+}
+.link-line:hover::after,
+.link-line:focus-visible::after {
+  transform: scaleX(1);
+  background: var(--ember);
+}
+.link-line .arrow {
+  transition: transform 0.5s var(--ease-out);
+}
+.link-line:hover .arrow,
+.link-line:focus-visible .arrow {
+  transform: translateX(0.35em);
+}
+
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s;
+}
+.btn-ink:hover,
+.btn-ink:focus-visible {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--ink);
+}
+.btn-ink:active,
+.btn-ghost:active {
+  transform: scale(0.97); /* tactile press */
+}
+.btn-ink,
+.btn-ghost {
+  transition-property: background-color, color, border-color, transform;
+}
+.btn-ink:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid currentColor;
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+}
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+/* ---- custom cursor (only for a fine pointer with motion allowed; the native one stays otherwise) ---- */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: none;
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  border-radius: 9999px;
+}
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--ember);
+}
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid var(--ink);
+  mix-blend-mode: difference;
+  border-color: #f2ede4;
+  transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out), margin 0.4s var(--ease-out);
+}
+.cursor-ring.is-hover {
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+}
+
+/* ---- Lenis ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---- reduced motion: content stays, movement goes ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- live research desk: new lines and numbers ease in; three lines scan while work is in progress ---- */
+@keyframes desk-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.desk-in {
+  animation: desk-in 0.5s var(--ease-out) both;
+}
+.scan {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  flex-shrink: 0;
+}
+.scan i {
+  display: block;
+  height: 2px;
+  background: var(--ember);
+  transform-origin: left;
+  animation: scan 1.4s var(--ease-out) infinite;
+}
+.scan i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.scan i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+.scan.is-done i {
+  animation: none;
+  transform: scaleX(1);
+}
+@keyframes scan {
+  0% {
+    transform: scaleX(0.15);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.15);
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan i {
+    animation: none;
+    transform: scaleX(0.6);
+  }
+}
