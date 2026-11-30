@@ -1,4 +1,4 @@
-"""D3 and D4 (A2, A3): the sentiment of each report section, and of each source.
+"""D3, D4 and D5 (A2, A3, A4): the sentiment of each report section, of each source, and of the whole report.
 
     ctx = AnalysisContext()                                    # app.agents.analysis.context
     result = section_sentiment(view, report.topic, ctx)        # one SectionSentiment, never raises
@@ -30,13 +30,16 @@ MAX_SENTENCES_PER_SOURCE sentences of at most MAX_SENTENCE_CHARS characters, so 
 
 from __future__ import annotations
 
+from collections import Counter
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.agents.analysis.context import AnalysisContext
 from app.agents.analysis.input import SectionView, sentences_citing
-from app.agents.analysis.prompts import SECTION_SENTIMENT_PROMPT, SOURCE_SENTIMENT_PROMPT
+from app.agents.analysis.prompts import OVERALL_REASON_PROMPT, SECTION_SENTIMENT_PROMPT, SOURCE_SENTIMENT_PROMPT
 from app.agents.analysis.schema import (
     MAX_JUSTIFICATION_CHARS,
+    OVERALL_ID,
     VERDICT_LABELS,
     Label,
     SectionSentiment,
@@ -56,10 +59,15 @@ UNCITED_REASON = "The report text does not cite this source."
 UNJUDGED_SECTIONS_REASON = "This source is cited only in sections that could not be judged."
 SOURCE_UNJUDGED_REASON = "This source could not be judged."
 
+OVERALL_SHARE = 0.6
+NOTHING_JUDGED_REASON = "No section had enough content to judge."
+OVERALL_FALLBACK_WARNING = "The overall reason was written without the AI (its answer was not usable)."
+
 __all__ = [
     "SHORT_SECTION_WORDS",
     "fit",
     "insufficient",
+    "overall_sentiment",
     "section_sentiment",
     "sections_sentiment",
     "source_sentiment",
@@ -188,6 +196,68 @@ def _judge_sources(
         ids = ", ".join(f"[{n}]" for n in missing)
         ctx.warn(f"The AI did not judge source(s) {ids}; they are marked as not judged.")
     return answers
+
+
+class OverallReason(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    justification: str
+
+
+def overall_sentiment(
+    section_results: list[SectionSentiment], views: list[SectionView], ctx: AnalysisContext, topic: str = ""
+) -> SectionSentiment:
+    """The sentiment of the whole report (see the module docstring for the rules)."""
+    words = {v.section_id: max(v.word_count, 1) for v in views}
+    judged = [r for r in section_results if r.label != "insufficient"]
+    weights: Counter[str] = Counter()
+    for result in judged:
+        weights[result.label] += words.get(result.section_id, 1)
+    total = sum(weights.values())
+    if not total:
+        return insufficient(OVERALL_ID, NOTHING_JUDGED_REASON)
+    top_label, top_weight = max(weights.items(), key=lambda item: item[1])  # first of equals, in section order
+    share = top_weight / total
+    split = share < OVERALL_SHARE
+    label = "mixed" if split else top_label
+    backing = [r for r in judged if (r.label in VERDICT_LABELS if split else r.label == label)]
+    evidence = list(dict.fromkeys(n for r in backing for n in r.evidence_source_ids))
+    if label in VERDICT_LABELS and not evidence:  # cannot happen with valid section results; never fail on it
+        evidence = list(dict.fromkeys(n for r in judged for n in r.evidence_source_ids))
+        if not evidence:
+            label = "neutral"
+    reason = _overall_reason(label, section_results, views, ctx, topic)
+    return SectionSentiment(
+        section_id=OVERALL_ID,
+        label=label,
+        confidence=round(share, 2),
+        justification=reason or _plain_reason(label, judged),
+        evidence_source_ids=evidence,
+    )
+
+
+def _overall_reason(
+    label: str, results: list[SectionSentiment], views: list[SectionView], ctx: AnalysisContext, topic: str
+) -> str:
+    titles = {v.section_id: v.title for v in views}
+    lines = [
+        f'{r.section_id} "{_quoted(titles.get(r.section_id, ""))}": {r.label} - {_quoted(r.justification)}'
+        for r in results
+    ]
+    prompt = OVERALL_REASON_PROMPT.format(topic=_quoted(topic), label=label, verdicts="\n".join(lines))
+    reply = ctx.ask(prompt, OverallReason)
+    reason = fit(reply.justification) if reply else ""
+    if not reason and not ctx.unavailable:
+        ctx.warn(OVERALL_FALLBACK_WARNING)
+    return reason
+
+
+def _plain_reason(label: str, judged: list[SectionSentiment]) -> str:
+    counts = Counter(r.label for r in judged)
+    if counts[label]:
+        return f"{counts[label]} of {len(judged)} judged sections are {label}."
+    parts = ", ".join(f"{n} {name}" for name, n in counts.most_common())
+    return fit(f"The sections point different ways: {parts}.")
 
 
 def _source_insufficient(source_id: int, section_ids: list[str], reason: str) -> SourceSentiment:
