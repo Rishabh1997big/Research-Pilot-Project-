@@ -12,13 +12,19 @@ Rules (in code, whatever the AI says):
 - an invalid AI answer is retried once (app.agents.analysis.llm), then the section is "insufficient" with a warning;
   an AI that is down or not set up gives the same result: the analysis goes on (fail soft).
 Short sections (up to BATCH_MAX_WORDS words) are judged up to BATCH_SIZE in one call; results keep section order.
+A positive, negative or mixed answer must name evidence cited in the section; an answer without it is invalid and
+retried, never filled in by code. Labels are read case-insensitively ("Positive" is "positive").
+In a batch, every entry is checked on its own: good entries are kept, and only the entries that are invalid or missing
+are asked again, once, in one call; what still fails is "insufficient" with a warning.
 Section text is passed inside <<< >>> as quoted data; "<<<" and ">>>" inside the text are neutralised so the text
-cannot close the quote and pose as instructions.
+cannot close the quote and pose as instructions. Titles and the topic sit inside "..." in the prompt, so their double
+quotes and line breaks are neutralised too. A blank topic is shown as NO_TOPIC; callers pass report_topic(report).
 
 Per source (D4): the sentences citing each source (input.sentences_citing) are judged for ALL sources in ONE call,
 with the same labels. In code: a source never cited, or cited only in empty or "insufficient" sections, is
 "insufficient" and is not sent to the AI; only sources in the report's `sources` list are analysed; section_ids lists
-every section citing the source; an invalid answer is retried once, then the sources are "insufficient" with a warning.
+every section citing the source; entries are checked one by one as for sections (only invalid or missing ones are
+asked again, once). A source whose sections could not be judged (the AI failed) says so, not "not enough content".
 
 Overall (D5): the label is decided in code. Each section's label is weighted by its word count ("insufficient" counts
 0); a label holding at least 60% of the weight wins, otherwise "mixed"; no weight at all gives "insufficient" with no AI
@@ -29,11 +35,11 @@ that call fails, a sentence built in code is used and a warning added.
 from __future__ import annotations
 
 import logging
-from collections.abc import Sequence
-from typing import Literal
+from collections.abc import Callable, Sequence
+from typing import Any, Literal
 
 from langchain_core.runnables import Runnable
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 
 from app.agents.analysis import prompts
 from app.agents.analysis.input import SectionView, sentences_citing
@@ -60,6 +66,9 @@ NOT_CITED_REASON = "The report does not cite this source."
 ONLY_UNJUDGED_REASON = "Cited only in sections without enough content to judge."
 SOURCE_FAILED_REASON = "The use of this source could not be judged."
 NOTHING_JUDGED_REASON = "No section of the report has enough content to judge."
+SECTIONS_FAILED_REASON = "Could not be judged: the sections citing it could not be judged."
+OVERALL_FAILED_REASON = "The overall sentiment could not be judged: the section judgements failed."
+NO_TOPIC = "(topic not given)"
 WINNING_SHARE = 0.6  # a label holding at least this share of the judged words is the overall label
 
 JudgeLabel = Literal["positive", "neutral", "negative", "mixed"]
@@ -67,6 +76,7 @@ JudgeLabel = Literal["positive", "neutral", "negative", "mixed"]
 __all__ = [
     "MIN_JUDGED_WORDS",
     "overall_sentiment",
+    "report_topic",
     "section_sentiment",
     "section_sentiments",
     "shorten",
@@ -83,6 +93,10 @@ def shorten(text: str, limit: int = MAX_JUSTIFICATION_CHARS) -> str:
     return cut.rstrip(" ,;:") + "..."
 
 
+def _lower_label(value: Any) -> Any:
+    return value.strip().lower() if isinstance(value, str) else value
+
+
 class SectionJudgement(BaseModel):
     """What the AI answers for one section (the prompt's JSON)."""
 
@@ -90,6 +104,8 @@ class SectionJudgement(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     justification: str
     evidence_source_ids: list[int] = Field(default_factory=list)
+
+    _label = field_validator("label", mode="before")(classmethod(lambda cls, v: _lower_label(v)))
 
     @field_validator("justification")
     @classmethod
@@ -102,9 +118,9 @@ class BatchItem(SectionJudgement):
 
 
 class BatchJudgement(BaseModel):
-    """What the AI answers for several sections at once."""
+    """What the AI answers for several sections at once. Entries are checked one by one (see _judge_batch)."""
 
-    sections: list[BatchItem]
+    sections: list[Any]
 
 
 class SourceJudgement(BaseModel):
@@ -114,6 +130,8 @@ class SourceJudgement(BaseModel):
     label: JudgeLabel
     justification: str
 
+    _label = field_validator("label", mode="before")(classmethod(lambda cls, v: _lower_label(v)))
+
     @field_validator("justification")
     @classmethod
     def _fit(cls, value: str) -> str:
@@ -121,9 +139,30 @@ class SourceJudgement(BaseModel):
 
 
 class SourcesJudgement(BaseModel):
-    """What the AI answers for all sources of a report."""
+    """What the AI answers for all sources of a report. Entries are checked one by one (see _judge_sources)."""
 
-    sources: list[SourceJudgement]
+    sources: list[Any]
+
+
+def check_evidence(label: str, evidence: list[int], cited: list[int]) -> None:
+    """Raise ValueError when a positive, negative or mixed answer names no source cited in the section."""
+    if label in VERDICT_LABELS and not any(n in cited for n in evidence):
+        if not cited:
+            raise ValueError(f'this section cites no source, so a "{label}" label has no evidence; use "neutral"')
+        raise ValueError(f'a "{label}" label needs evidence_source_ids from the ids cited in this section: {cited}')
+
+
+def judgement_schema(view: SectionView) -> type[SectionJudgement]:
+    """SectionJudgement that also checks the evidence rule for this section, so a bad answer is retried with why."""
+    cited = list(view.cited_source_ids)
+
+    class SectionJudgementFor(SectionJudgement):
+        @model_validator(mode="after")
+        def _evidence(self) -> SectionJudgementFor:
+            check_evidence(self.label, self.evidence_source_ids, cited)
+            return self
+
+    return SectionJudgementFor
 
 
 class OverallJustification(BaseModel):
@@ -152,10 +191,10 @@ def section_sentiment(
     if view.is_empty:
         return insufficient(view.section_id, EMPTY_REASON)
     prompt = prompts.SECTION_SENTIMENT_PROMPT.format(
-        topic=quote(topic), title=quote(view.title), text_with_markers=quote(view.text)
+        topic=quote_inline(topic) or NO_TOPIC, title=quote_inline(view.title), text_with_markers=quote(view.text)
     )
     try:
-        judgement = structured_call(prompt, SectionJudgement, llm=llm, info=info)
+        judgement = structured_call(prompt, judgement_schema(view), llm=llm, info=info)
     except AI_ERRORS as exc:
         _warn(warnings, f"Section {view.section_id}: sentiment not judged ({exc.message}); marked insufficient.")
         return insufficient(view.section_id, FAILED_REASON)
@@ -203,6 +242,7 @@ def source_sentiment(
     sections count as unjudged."""
     unjudged = {v.section_id for v in views if v.is_empty}
     unjudged |= {r.section_id for r in section_results or () if r.label == "insufficient"}
+    failed = {r.section_id for r in section_results or () if not_judged(r)}
     sentences = sentences_citing(report)
     results: dict[int, SourceSentiment] = {}
     cited_in: dict[int, list[str]] = {}
@@ -213,11 +253,13 @@ def source_sentiment(
         if not section_ids:
             results[source.id] = _insufficient_source(source.id, NOT_CITED_REASON, section_ids)
         elif all(sid in unjudged for sid in section_ids):
-            results[source.id] = _insufficient_source(source.id, ONLY_UNJUDGED_REASON, section_ids)
+            reason = SECTIONS_FAILED_REASON if any(sid in failed for sid in section_ids) else ONLY_UNJUDGED_REASON
+            results[source.id] = _insufficient_source(source.id, reason, section_ids)
         else:
             to_judge.append(source)
     if to_judge:
-        results.update(_judge_sources(report, to_judge, sentences, cited_in, llm, warnings, info))
+        topic = report_topic(report)
+        results.update(_judge_sources(topic, to_judge, sentences, cited_in, llm, warnings, info))
     return [results[source_id] for source_id in sorted(results)]
 
 
@@ -234,7 +276,8 @@ def overall_sentiment(
     judged = [r for r in section_results if r.label != "insufficient" and _weight(r, view_by_id) > 0]
     total = sum(_weight(r, view_by_id) for r in judged)
     if total == 0:
-        return insufficient(OVERALL_ID, NOTHING_JUDGED_REASON)
+        failed = any(not_judged(r) for r in section_results)
+        return insufficient(OVERALL_ID, OVERALL_FAILED_REASON if failed else NOTHING_JUDGED_REASON)
     weights: dict[str, int] = {}
     for result in judged:
         weights[result.label] = weights.get(result.label, 0) + _weight(result, view_by_id)
@@ -264,12 +307,11 @@ def apply_rules(view: SectionView, judgement: SectionJudgement, warnings: list[s
         return insufficient(view.section_id, f"Too short to judge ({view.word_count} words).")
     cited = view.cited_source_ids
     evidence = [n for n in dict.fromkeys(judgement.evidence_source_ids) if n in cited]
-    if judgement.label in VERDICT_LABELS and not evidence:
-        if not cited:
-            _warn(warnings, f"Section {view.section_id}: a {judgement.label} judgement cites no source; insufficient.")
-            return insufficient(view.section_id, "No cited source supports a judgement.")
-        evidence = list(cited)
-        _warn(warnings, f"Section {view.section_id}: the AI named no cited source; all sources of the section used.")
+    if judgement.label in VERDICT_LABELS and not evidence:  # judgements are checked before; never filled in here
+        _warn(
+            warnings, f"Section {view.section_id}: a {judgement.label} judgement without cited evidence; insufficient."
+        )
+        return insufficient(view.section_id, FAILED_REASON)
     return SectionSentiment(
         section_id=view.section_id,
         label=judgement.label,
@@ -283,9 +325,25 @@ def insufficient(section_id: str, reason: str) -> SectionSentiment:
     return SectionSentiment(section_id=section_id, label="insufficient", confidence=0.0, justification=shorten(reason))
 
 
+def not_judged(result: SectionSentiment) -> bool:
+    """True for a section the AI failed to judge (as opposed to one too short or empty to judge)."""
+    return result.label == "insufficient" and result.justification == FAILED_REASON
+
+
+def report_topic(report: Report) -> str:
+    """What the report is about, for the prompts: its topic, else its title (every report has one)."""
+    return (report.topic or "").strip() or report.title.strip() or NO_TOPIC
+
+
 def quote(text: str) -> str:
     """Report text made safe to put inside <<< >>>: it cannot close the quote."""
     return str(text).replace("<<<", "‹‹‹").replace(">>>", "›››")
+
+
+def quote_inline(text: str) -> str:
+    """A title or topic made safe to put inside "..." on one prompt line: no line breaks, no double quotes."""
+    text = " ".join(quote(text).split())
+    return text.replace('"', "'").replace("“", "'").replace("”", "'")
 
 
 def _judge_batch(
@@ -294,32 +352,64 @@ def _judge_batch(
     llm: Runnable | None,
     warnings: list[str] | None,
     info: CallInfo | None,
+    *,
+    second_try: bool = False,
 ) -> dict[str, SectionSentiment]:
     items = "\n".join(
         prompts.SECTION_BATCH_ITEM.format(
-            section_id=quote(v.section_id), title=quote(v.title), text_with_markers=quote(v.text)
+            section_id=quote_inline(v.section_id), title=quote_inline(v.title), text_with_markers=quote(v.text)
         )
         for v in group
     )
-    prompt = prompts.SECTION_SENTIMENT_BATCH_PROMPT.format(topic=quote(topic), sections=items)
+    prompt = prompts.SECTION_SENTIMENT_BATCH_PROMPT.format(topic=quote_inline(topic) or NO_TOPIC, sections=items)
     ids = ", ".join(v.section_id for v in group)
     try:
         batch = structured_call(prompt, BatchJudgement, llm=llm, info=info)
     except AI_ERRORS as exc:
         _warn(warnings, f"Sections {ids}: sentiment not judged ({exc.message}); marked insufficient.")
         return {v.section_id: insufficient(v.section_id, FAILED_REASON) for v in group}
-    answers: dict[str, BatchItem] = {}
-    for item in batch.sections:
-        answers.setdefault(item.section_id, item)  # the first answer for a section counts; unknown ids are ignored
-    results = {}
-    for view in group:
-        item = answers.get(view.section_id)
-        if item is None:
-            _warn(warnings, f"Section {view.section_id}: missing from the AI's answer; marked insufficient.")
-            results[view.section_id] = insufficient(view.section_id, FAILED_REASON)
+    by_id = {v.section_id: v for v in group}
+    answers = _check_entries(
+        batch.sections, "section_id", lambda key: by_id.get(str(key)), lambda raw, v: _section_entry(raw, v)
+    )
+    results = {sid: apply_rules(by_id[sid], item, warnings) for sid, item in answers.items()}
+    redo = [v for v in group if v.section_id not in results]
+    if redo and not second_try:  # ask again, once, only for the entries that were invalid or missing
+        if len(redo) == 1:
+            results[redo[0].section_id] = section_sentiment(redo[0], topic, llm, warnings=warnings, info=info)
         else:
-            results[view.section_id] = apply_rules(view, item, warnings)
+            results.update(_judge_batch(redo, topic, llm, warnings, info, second_try=True))
+    elif redo:
+        for view in redo:
+            _warn(warnings, f"Section {view.section_id}: no valid answer from the AI; marked insufficient.")
+            results[view.section_id] = insufficient(view.section_id, FAILED_REASON)
     return results
+
+
+def _section_entry(raw: Any, view: SectionView) -> BatchItem:
+    item = BatchItem.model_validate(raw)
+    check_evidence(item.label, item.evidence_source_ids, view.cited_source_ids)
+    return item
+
+
+def _check_entries(
+    entries: list[Any], key: str, find: Callable[[Any], Any], parse: Callable[[Any, Any], Any]
+) -> dict[Any, Any]:
+    """The valid entries of a batch answer by id: the first valid entry per asked-for id counts; entries that are
+    invalid or for ids not asked about are skipped (their ids are asked again by the caller)."""
+    valid: dict[Any, Any] = {}
+    for raw in entries:
+        target = find(raw.get(key)) if isinstance(raw, dict) else None
+        if target is None:
+            continue
+        ident = getattr(target, "section_id", None) or getattr(target, "id", None)
+        if ident in valid:
+            continue
+        try:
+            valid[ident] = parse(raw, target)
+        except (ValidationError, ValueError, TypeError):
+            continue
+    return valid
 
 
 def _weight(result: SectionSentiment, view_by_id: dict[str, SectionView]) -> int:
@@ -340,7 +430,7 @@ def _overall_justification(
     items = "\n".join(
         prompts.OVERALL_ITEM.format(
             section_id=quote(r.section_id),
-            title=quote(view_by_id[r.section_id].title),
+            title=quote_inline(view_by_id[r.section_id].title),
             label=r.label,
             share=round(100 * _weight(r, view_by_id) / total),
             justification=quote(r.justification),
@@ -375,47 +465,53 @@ def _overall_sentence(label: str, judged: list[SectionSentiment], weights: dict[
 
 
 def _judge_sources(
-    report: Report,
+    topic: str,
     to_judge: list,
     sentences: dict[int, list[tuple[str, str]]],
     cited_in: dict[int, list[str]],
     llm: Runnable | None,
     warnings: list[str] | None,
     info: CallInfo | None,
+    *,
+    second_try: bool = False,
 ) -> dict[int, SourceSentiment]:
     blocks = []
     for source in to_judge:
-        lines = [prompts.SOURCE_ITEM.format(source_id=source.id, title=quote(source.title or source.url))]
+        lines = [prompts.SOURCE_ITEM.format(source_id=source.id, title=quote_inline(source.title or source.url))]
         lines += [
-            prompts.SOURCE_SENTENCE.format(section_id=quote(section_id), sentence=quote(sentence))
+            prompts.SOURCE_SENTENCE.format(section_id=quote_inline(section_id), sentence=quote(sentence))
             for section_id, sentence in sentences.get(source.id, [])
         ]
         blocks.append("\n".join(lines))
-    prompt = prompts.SOURCE_SENTIMENT_PROMPT.format(
-        topic=quote(report.topic or report.title), sources="\n".join(blocks)
-    )
+    prompt = prompts.SOURCE_SENTIMENT_PROMPT.format(topic=quote_inline(topic), sources="\n".join(blocks))
     ids = ", ".join(str(source.id) for source in to_judge)
     try:
         batch = structured_call(prompt, SourcesJudgement, llm=llm, info=info)
     except AI_ERRORS as exc:
         _warn(warnings, f"Sources {ids}: sentiment not judged ({exc.message}); marked insufficient.")
         return {s.id: _insufficient_source(s.id, SOURCE_FAILED_REASON, cited_in[s.id]) for s in to_judge}
-    answers: dict[int, SourceJudgement] = {}
-    for item in batch.sources:
-        answers.setdefault(item.source_id, item)  # the first answer counts; ids not asked about are ignored
-    results = {}
-    for source in to_judge:
-        item = answers.get(source.id)
-        if item is None:
-            _warn(warnings, f"Source {source.id}: missing from the AI's answer; marked insufficient.")
+    by_id = {s.id: s for s in to_judge}
+
+    def find(key: Any) -> Any:
+        try:
+            return by_id.get(int(key))
+        except (TypeError, ValueError):
+            return None
+
+    answers = _check_entries(batch.sources, "source_id", find, lambda raw, s: SourceJudgement.model_validate(raw))
+    results = {
+        source_id: SourceSentiment(
+            source_id=source_id, label=item.label, justification=item.justification, section_ids=cited_in[source_id]
+        )
+        for source_id, item in answers.items()
+    }
+    redo = [s for s in to_judge if s.id not in results]
+    if redo and not second_try:  # ask again, once, in one call, only for the entries that were invalid or missing
+        results.update(_judge_sources(topic, redo, sentences, cited_in, llm, warnings, info, second_try=True))
+    elif redo:
+        for source in redo:
+            _warn(warnings, f"Source {source.id}: no valid answer from the AI; marked insufficient.")
             results[source.id] = _insufficient_source(source.id, SOURCE_FAILED_REASON, cited_in[source.id])
-        else:
-            results[source.id] = SourceSentiment(
-                source_id=source.id,
-                label=item.label,
-                justification=item.justification,
-                section_ids=cited_in[source.id],
-            )
     return results
 
 
