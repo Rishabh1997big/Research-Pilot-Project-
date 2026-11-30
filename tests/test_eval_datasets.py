@@ -2,7 +2,15 @@ import json
 
 import pytest
 
-from eval.datasets import EVAL_DIR, DatasetError, load_qa_set, load_topics, pending_answers
+from eval.datasets import (
+    EVAL_DIR,
+    DatasetError,
+    check_against_reports,
+    frozen_report,
+    load_qa_set,
+    load_topics,
+    pending_answers,
+)
 
 # ---- the real files ----
 
@@ -34,12 +42,30 @@ def test_real_qa_set_is_valid_and_balanced():
     assert sum(not q.answerable for q in qa) == 30
 
 
-def test_expected_answers_are_still_pending_until_reports_are_frozen():
-    qa = load_qa_set()
+def test_every_answerable_question_has_an_answer_from_its_frozen_report():
+    """E2: the reports are frozen and every answer comes from them, with the sections it uses."""
+    qa = load_qa_set(require_answers=True)
 
-    assert len(pending_answers(qa)) == 60
-    with pytest.raises(DatasetError, match="expected_answer still missing"):
-        load_qa_set(require_answers=True)
+    assert pending_answers(qa) == []
+    check_against_reports(qa)  # every expected section exists in its topic's frozen report
+    assert all(q.expected_sections for q in qa if q.answerable)
+    assert all(not q.expected_sections for q in qa if not q.answerable)
+
+
+def test_every_topic_has_one_frozen_report_with_sources():
+    for topic in load_topics():
+        report = frozen_report(topic.id)
+        assert report is not None, topic.id
+        assert report["sections"] and report["sources"], topic.id
+
+
+def test_a_missing_answer_or_unknown_section_is_reported(tmp_path):
+    (tmp_path / "t01.json").write_text(json.dumps({"report": {"sections": [{"section_id": "s1"}]}}))
+    qa = [q for q in load_qa_set() if q.topic_id == "t01" and q.answerable]
+    bad = [qa[0].model_copy(update={"expected_sections": ["s9"]}), qa[1].model_copy(update={"expected_answer": None})]
+    with pytest.raises(DatasetError) as error:
+        check_against_reports(bad, tmp_path)
+    assert "sections s9 are not in the report of t01" in str(error.value) and "no expected answer" in str(error.value)
 
 
 # ---- the checks catch bad data ----

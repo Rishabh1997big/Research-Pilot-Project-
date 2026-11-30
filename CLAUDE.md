@@ -16,7 +16,8 @@ Read `README.md` for setup (and `docs/EASY_GUIDE.md` for the whole flow in plain
 | `app/export/` | Report downloads: PDF, Word, Markdown (`docs/DOWNLOADS.md`) | `tests/test_export.py` |
 | `app/api/main.py` | The one FastAPI app (research + chatbot routes) | `tests/integration/` |
 | `app/agents/analysis/`, `app/api/analysis.py` | Analysis agent (D1 to D9): sentiment and recommendations, own graph, `/api/analysis` (`docs/ANALYSIS.md`) | `tests/analysis/`, `tests/test_analysis_api.py` |
-| `ui/`, `eval/` | Streamlit UI (replaced by `web/`), evaluation (partly stubs) | |
+| `eval/` | Evaluation (E1 to E10): frozen test set, cached AI judge, report and chat metrics, v1/v2 runner (`docs/EVALUATION_REPORT.md`, `eval/runs_log.md`) | `tests/eval/`, `tests/test_eval_datasets.py` |
+| `ui/` | Streamlit UI (replaced by `web/`) | |
 | `contracts/samples/` | Report exports from the research agent; every file is checked by `tests/test_contract_research_to_kb.py` | |
 | `docs/tasks/` | The three task lists (chatbot, research agent, analysis + evaluation) | |
 

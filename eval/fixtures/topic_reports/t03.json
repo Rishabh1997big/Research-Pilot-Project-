@@ -1,0 +1,210 @@
+{
+  "topic_id": "t03",
+  "topic": "UPI and digital payments in India",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:34:45+00:00",
+  "metrics": {
+    "llm_calls": 17.0,
+    "input_tokens": 21416.0,
+    "output_tokens": 5180.0,
+    "claims_total": 36.0,
+    "claims_dropped": 2.0,
+    "searches": 13.0,
+    "fetches": 30.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 24.0,
+    "pages_from_search_text": 5.0,
+    "pages_ok": 24.0,
+    "passages": 68.0,
+    "sources": 17.0,
+    "pages_failed": 2.0,
+    "pages_failed.robots": 1.0,
+    "pages_failed.blocked": 1.0,
+    "latency_s": 57.143,
+    "seconds": 61.0
+  },
+  "report": {
+    "report_id": "c4a87d4e6ab1",
+    "title": "The Evolution and Future of Digital Payments in India",
+    "topic": "UPI and digital payments in India",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:34:45+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Historical Context of Indian Digital Payments",
+        "text": "India’s financial history has evolved from barter systems and cowrie shells to coins, paper currency, and cheques, with cash remaining the dominant mode of transaction for much of its modern history [1]. While cheques and demand drafts formalised payments, they were slow and limited to urban-centric banking infrastructure, leaving rural and remote populations underserved [1]. The early 2000s marked the beginning of digital transformation, with the Reserve Bank of India introducing systems like Real-Time Gross Settlement in 2004 and Immediate Payment Service in 2010 [1]. These early systems enabled faster transfers, but their reach remained limited to those already within the banking ecosystem [1].\n\nIn 2016, the National Payments Corporation of India launched the Unified Payments Interface, a system designed for real-time, low-cost, and interoperable digital payments [1][2]. This platform simplified money movement by allowing bank accounts to connect through a Virtual Payment Address, removing the need to share detailed banking information [1]. The Government of India has actively promoted a cashless economy through various methods, including mobile banking, NEFT, IMPS, and UPI [1]. Despite the rapid expansion of digital payment usage and advancements in infrastructure, cash remains the most widely used payment method across the country due to challenges such as low digital literacy, infrastructural gaps, and security concerns [1].",
+        "status": "written",
+        "warnings": [
+          "weak_support"
+        ],
+        "content_hash": "3367cd6c8f6975d52fbe0b4c7dea4b16a700d03f929bd4d00bc8759188e0a26d",
+        "word_count": 211
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "The UPI Ecosystem and Key Stakeholders",
+        "text": "The Unified Payments Interface (UPI) was launched on 11 April 2016 by the National Payments Corporation of India (NPCI) under the regulatory oversight of the Reserve Bank of India (RBI) [3][4]. As an instant payment system and protocol, UPI operates as an open source application programming interface (API) on top of the Immediate Payment Service (IMPS) [4]. The system enables any bank account to connect with another through a Virtual Payment Address, facilitating inter-bank peer-to-peer and person-to-merchant transactions on mobile devices without requiring detailed banking information [1][4].\n\nThe network's interoperability allows users to transact regardless of their bank or platform, and its low-cost architecture has reduced barriers for individuals and merchants [1].\n\nBeyond India, UPI is operational or linked with payment systems in the United Arab Emirates, Singapore, Bhutan, Nepal, Sri Lanka, France, Mauritius, and Qatar [4]. The NPCI is also assisting other nations in Africa and South America in developing digital payment systems modeled on UPI, including a deployment agreement signed with the Central Reserve Bank of Peru on 5 June 2024 [4].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:2",
+          "drop_reasons:no_source=2"
+        ],
+        "content_hash": "2905deb390d5abc94038fd265346be8103c5c7ac423935b9635a4d29f6f82608",
+        "word_count": 174
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Drivers of Mass Adoption",
+        "text": "The widespread adoption of digital payment methods in India, particularly the Unified Payments Interface (UPI), has been driven by a combination of technological, economic, and behavioural factors [5][6]. Increased smartphone penetration and the availability of affordable internet services have been fundamental in making these platforms accessible to populations in both urban and rural areas [5][6]. Government initiatives, such as Digital India, alongside policy support from the Government of India and the Reserve Bank of India, have further facilitated this transition [5][6][7]. Events including demonetization and the COVID-19 pandemic acted as catalysts, encouraging a shift toward contactless and cashless transactions [5][6].\n\nTechnological features such as real-time capabilities, interoperability, and user-friendly designs, including QR code-based payments and simple registration processes, have enhanced convenience and ease of use for consumers and merchants [5][6][7]. These factors have influenced consumer behaviour, leading to more frequent digital purchases and a reduced reliance on cash [5][6][7]. While urban centers have embraced these systems rapidly, some researchers note that rural adoption faces barriers such as insufficient digital infrastructure, low-tech gadget penetration, and digital illiteracy [7].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "d6568cce77bb32baf68151fe3866acf4856b3b8e7bf0ca01cb1f885366920a1b",
+        "word_count": 177
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Security Challenges and Systemic Risks",
+        "text": "The rapid expansion of digital payment volumes in India has reached a scale where minor outages now pose systemic risks to the financial environment [8]. In FY 2025-26, India recorded over 200 billion digital payment transactions, with UPI alone exceeding this figure according to the RBI Annual Report 2025-26 [8]. At this volume, even a few minutes of downtime results in millions of failed transactions [8].\n\nCybersecurity is no longer considered solely an IT issue because the interconnection of financial ecosystems means that vulnerabilities at one participant can impact multiple institutions and customers [9]. The scale of UPI has turned cyber attacks and outages into systemic risks, prompting the RBI to increase its focus on fraud intelligence [9]. Fraud prevention challenges include social engineering, account takeovers, mule accounts, and technology-enabled scams, requiring security measures to address both payment infrastructure and customer interactions [9]. Additionally, fintech developments have introduced specific concerns regarding data privacy and cybersecurity [10].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "ec0b8ad9b714bc0d77d0c820c87c192de758351d1a82924aa8b5c7c688b81722",
+        "word_count": 156
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Global Expansion",
+        "text": "As of 2024, India’s Unified Payments Interface (UPI) accounts for nearly 49% of the world’s real-time payment transaction volume, with over 66 crores transactions processed daily. [ [3]. India is also exploring bilateral real-time payment systems, such as the 2023 pilot initiated between Brazil’s Pix and India’s UPI, which could serve as a model for future integrations across Latin America, Europe, the Middle East, Asia, and Africa. [ [11].\n\nFuture expansion faces regulatory complexities, as the Reserve Bank of India mandates that transaction data originating in India be stored only on Indian servers. [ [12]. This requirement may limit the ability to scale fraud prevention efforts and creates potential friction with the DPDP Act’s stance on cross-border data exchange. [ [12]. Sustained international cooperation will be necessary to align regulations, ensure interoperability, and harmonize data-sharing protocols to facilitate the global diffusion of these digital payment models. [ [11].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "846c814e997c6a630d7b996e4ab2166e3a0ee5e187666068113b281e65b35da3",
+        "word_count": 148
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2251058&lang=1&reg=3",
+        "title": "Press Release Page | Press Information Bureau",
+        "domain": "pib.gov.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.ris.org.in/sites/default/files/Publication/DP%20No.%20%23342%20Pankaj%20Vashisht.pdf",
+        "title": "ris.org.in",
+        "domain": "ris.org.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257087",
+        "title": "Press Release Page | Press Information Bureau",
+        "domain": "pib.gov.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://en.wikipedia.org/wiki/Unified_Payments_Interface",
+        "title": "Unified Payments Interface",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://academicjournal.ijraw.com/media/post/IJRAW-5-2-39.1.pdf",
+        "title": "academicjournal.ijraw.com",
+        "domain": "academicjournal.ijraw.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://rjwave.org/jaafr/papers/JAAFR2609036.pdf",
+        "title": "rjwave.org",
+        "domain": "rjwave.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.ijrar.org/papers/IJRAR1EQP013.pdf",
+        "title": "ijrar.org",
+        "domain": "ijrar.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://razorpay.com/blog/payment-gateway-downtime-and-failover-in-2026-india-guide",
+        "title": "Payment Gateway Downtime and Failover in 2026: India Guide",
+        "domain": "razorpay.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://bfsi.economictimes.indiatimes.com/articles/gff-2026-upi-scale-turns-outages-cyber-attacks-into-systemic-risks-rbi-steps-up-fraud-intelligence-shirish-chandra-murmu/134056802",
+        "title": "GFF 2026: UPI scale turns outages, cyber attacks into systemic risks; RBI steps up fraud intelligence: Shirish Chandra Murmu",
+        "domain": "bfsi.economictimes.indiatimes.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://courtkutchehry.com/blog/rbi-role-india-digital-payments-landscape",
+        "title": "RBI's Role in Shaping India's Digital Payments Landscape",
+        "domain": "courtkutchehry.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.orfonline.org/research/digital-public-infrastructure-and-the-future-of-digital-payments-lessons-from-pix-and-upi",
+        "title": "Digital Public Infrastructure and The Future of Digital Payments: Lessons from Pix and UPI",
+        "domain": "orfonline.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.csis.org/blogs/strategic-technologies-blog/ten-years-upi-implications-indias-digital-public-infrastructure",
+        "title": "Ten Years of UPI: Implications of India’s Digital Public Infrastructure for Data Protection",
+        "domain": "csis.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 34,
+      "supported": 31,
+      "partial": 2,
+      "dropped": 1,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s1: some claims are only partly supported by their sources"
+    ],
+    "metrics": {
+      "latency_s": 57.143,
+      "llm_calls": 17,
+      "input_tokens": 21416,
+      "output_tokens": 5180,
+      "searches": 13,
+      "fetches": 30,
+      "pages_ok": 24
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "topic_id": "t12",
+  "topic": "Millets revival in India",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:52:04+00:00",
+  "metrics": {
+    "llm_calls": 18.0,
+    "input_tokens": 24213.0,
+    "output_tokens": 6525.0,
+    "claims_total": 41.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 35.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 24.0,
+    "pages_failed": 7.0,
+    "pages_failed.robots": 1.0,
+    "pages_ok": 23.0,
+    "sources": 19.0,
+    "passages": 63.0,
+    "pages_from_search_text": 5.0,
+    "pages_failed.too_large": 3.0,
+    "pages_failed.blocked": 1.0,
+    "pages_failed.empty": 1.0,
+    "pages_failed.unsupported_type": 1.0,
+    "latency_s": 77.292,
+    "seconds": 100.6
+  },
+  "report": {
+    "report_id": "e0a9e62cfbde",
+    "title": "The Revival of Millets in India",
+    "topic": "Millets revival in India",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:52:04+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Historical Context and Cultural Significance",
+        "text": "Millets have been cultivated in India for thousands of years, serving as a staple food and a central component of the country's agricultural heritage [1][2][3]. For centuries, farmers in dryland regions prioritized crops like bajra, jowar, ragi, kodo, foxtail millet, and little millet because they thrived in poor soils and difficult climates before the advent of modern irrigation [3]. These grains are deeply woven into Indian culinary traditions, rituals, and daily life, acting as symbols of heritage and local identity [1]. Traditional dishes vary by region, such as Ragi Mudde in the South, Bajra Roti in the West, and various preparations like bhakri, dosa, and idli [1][2]. In Rajasthan, Bajra Roti is a dietary staple often served with vegetable curries or Lapsi, a sweet porridge made from cracked wheat and Bajra [1]. Beyond nutrition, millets hold religious significance, appearing in offerings to gods and goddesses during festivals and ceremonies, while farming communities often observe specific rituals during the sowing, harvesting, and processing of these crops [1][2]. While sometimes referred to as \"coarse cereals\" or \"cereals of the poor,\" millets remain vital to the ecological and economic security of India [2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "a69e8a35b0b153dc185be8d7f06685b8b4a03f8d6556c24426cc13a3e24fba10",
+        "word_count": 190
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Drivers of the Modern Millet Movement",
+        "text": "The modern millet movement is driven by a combination of consumer health awareness and strategic government support [4][5][6]. Consumers are increasingly exploring millet-based alternatives due to a growing focus on preventative health, blood sugar management, and balanced nutrition [4][6]. In urban areas, the popularity of foxtail and pearl millet is supported by their nutritional benefits, convenience, and compatibility with modern lifestyles [4]. Food manufacturers are responding to these preferences by incorporating millets into snacks, breakfast cereals, bakery items, beverages, and ready-to-eat meals [6].\n\nGovernment initiatives play a significant role in market growth by promoting cultivation and consumption [5][6][7]. The Indian government launched the National Millet Mission in 2018 to increase production, consumption, and exports through financial assistance and market linkages [5]. Additionally, the Production Linked Incentive Scheme for Millet-Based Products has disbursed Rs3.917 crore to encourage value addition in food products [7]. Beyond health, the adoption of millets is supported by their climate-resilience, as they require less water and fewer agricultural inputs compared to conventional grains [5][6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "894f42373f6075ab9baea70e9181445980fb872f717f0a0839433d42cbc13d29",
+        "word_count": 167
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Key Stakeholders and Market Players",
+        "text": "Rajasthan is the leading producer of millet in India with 4.89 MMT, accounting for nearly 31% of the total output [8]. Karnataka contributes 2.70 MMT or 18% of production, while Maharashtra and Uttar Pradesh contribute 14% and 12% respectively [8]. These four states collectively account for approximately 75% of India's total millet production [8].\n\nFarmer Producer Organizations (FPOs) serve as key enablers in the millet supply chain by addressing challenges related to market access, financial constraints, and collective bargaining power [9]. These organizations facilitate input procurement, financing, processing, quality control, and market facilitation for smallholder farmers [9]. In Andhra Pradesh, the government established Millet Hubs in tribal and rainfed regions through FPOs and partnerships with NGOs, private stakeholders, and support agencies [9].\n\nDeveloping a sustainable supply chain requires creating seed hubs to ensure access to high-quality seeds and establishing buyback agreements between farmers and local processing units [8]. A tripartite strategy for the millet value chain includes crop improvement for high-performing varieties, value addition to improve profitability, and policy support to strengthen market linkages [8].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "008633d9c748b45ed6fed8bcf9a5be43daea27dde452501939364ce5c966fbdd",
+        "word_count": 175
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Barriers to Widespread Adoption",
+        "text": "The widespread adoption of millets in India faces significant barriers related to both supply chain inefficiencies and consumer-level challenges [10][11]. Supply chains are characterized by fragmentation, irregular grain availability, and high post-harvest losses due to inadequate storage and processing infrastructure [11]. Processors often struggle with the limited shelf-life of millet flours, a lack of suitable processing machines, and inconsistent supply throughout the year [11][12]. Furthermore, retailers demand high margins, and the resulting costs often make products unaffordable for low-income consumers [11][12]. Government procurement remains minimal, ranging from 1% to 15% for millets compared with 45% to 70% for rice and wheat, which depresses farmgate prices and undermines farmer incentives [11].\n\nAt the consumer level, barriers to adoption include taste preferences, perceived costs, and limited availability [10]. While health awareness is high, actual consumption is often limited to occasional use rather than daily practice, with culinary habits and cultural attachment to rice and wheat hindering full substitution [10]. Additionally, technology integration in the supply chain remains minimal and fragmented, particularly among smallholders, leading to inefficiencies in tracking, forecasting, and market access [11]. Structural gaps within the system can undermine these efforts, as even tech-savvy farmer producer organizations may struggle with storage and timely market access if technology fails to enhance inventory control and market linkage [11].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "17407777553771a6631a76ccfd5d55941bb4c91f7f8ce30633a6684f908934de",
+        "word_count": 215
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Strategic Recommendations",
+        "text": "The long-term viability of the millet sector depends on a multi-faceted strategy that integrates policy support, research advancements, consumer awareness, and improvements in the value chain [13]. Governments, academic institutions, and other stakeholders can support sustainable expansion by implementing promotion tactics that enhance the social well-being, environmental sustainability, and economic viability of millet crops [14]. To ensure millets evolve into a global dietary staple, collaboration between governments, researchers, and consumers is required to promote production, processing, and consumption [13].\n\nStrengthening post-harvest processing is essential for mainstreaming millets, as current commercial presence remains limited by challenges in dehusking and milling [15]. While traditional methods retain nutrients, they lack scalability, necessitating the adoption of affordable, millet-specific technologies such as compact integrated mills and advanced value-addition processes like extrusion and puffing [15]. Emerging smart milling technologies and decentralized processing infrastructures are expected to strengthen value chains by reducing wastage and maintaining consistent product quality [15].\n\nThe market is transitioning from subsistence farming toward an organized commercial sector characterized by branded product development and international trade [16]. Institutional demand is being bolstered by the inclusion of millets in school feeding and public nutrition programs, which helps normalize consumption among younger demographics [16]. Government initiatives, such as India's Millets Mission, provide structural policy support through production subsidies, processing infrastructure investment, and public procurement to sustain long-term market growth [16].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "921e2fc270b6c67033b8b7e303b69e0684165bd91f5a092c218f2edc315a5265",
+        "word_count": 224
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://www.potsandpans.in/blogs/articles/the-cultural-significance-of-millets-in-different-regions",
+        "title": "The Cultural Significance of Millets in Different Regions",
+        "domain": "potsandpans.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.homesciencejournal.com/archives/2023/vol9issue2/PartB/9-2-9-419.pdf",
+        "title": "From ancient grains to modern solutions: A history of millets and their significance in agriculture and food security",
+        "domain": "homesciencejournal.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://eng.kisanofindia.com/latest-news/the-great-migration-back-to-millets",
+        "title": "The Great Migration Back to Millets",
+        "domain": "eng.kisanofindia.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.agriboz.com/blog/low-glycemic-millet-quick-commerce-boom-india-health-food-trend",
+        "title": "Low-Glycemic Millet Boom: How Quick-Commerce Is Driving India's Health Food Revolution | AgriBoz Intelligence",
+        "domain": "agriboz.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.taxchela.com/post/millets-how-the-indian-government-s-push-and-export-potential-are-reviving-forgotten-grains",
+        "title": "Millets: How the Indian Government's Push and Export Potential are Reviving Forgotten Grains",
+        "domain": "taxchela.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.einpresswire.com/article/917313376/millet-market-set-for-strong-growth-fueled-by-rising-demand-for-nutritious-grains",
+        "title": "Millet Market Set for Strong Growth Fueled by Rising Demand for Nutritious Grains",
+        "domain": "einpresswire.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://theprint.in/economy/governments-production-linked-incentive-scheme-promotes-millet-based-products/2394486",
+        "title": "Government's production-linked incentive scheme promotes millet-based products",
+        "domain": "theprint.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13246393",
+        "title": "Millets for food and nutritional security in semi-arid Bundelkhand, India: historical, scientific, and socio-economic perspectives",
+        "domain": "pmc.ncbi.nlm.nih.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://restpublisher.com/wp-content/uploads/2025/04/Value-Chain-Analysis-of-Millets-Clusters-in-India-through-a-Sustainable-Development-Perspective-a-Narrative-Literature-Review.pdf",
+        "title": "Value Chain Analysis of Millets Clusters in India through a Sustainable Development Perspective - a Narrative Literature Review",
+        "domain": "restpublisher.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.biochemjournal.com/archives/2025/vol9issue9S/PartG/S-9-9-50-366.pdf",
+        "title": "https://www.biochemjournal.com/archives/2025/vol9issue9S/PartG/S-9-9-50-366.pdf",
+        "domain": "biochemjournal.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://jtscm.co.za/index.php/jtscm/article/view/1210/2049",
+        "title": "Configuring lean supply chain performance in Indian millet distribution: A fuzzy-set qualitative comparative analysis approach",
+        "domain": "jtscm.co.za",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://pressroom.icrisat.org/farm-to-fork-an-overview-of-millet-supply-chains-in-india",
+        "title": "Farm to fork: An overview of millet supply chains in India",
+        "domain": "pressroom.icrisat.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://globalmilletsfoundation.org/the-role-of-millets-in-global-and-indian-agriculture",
+        "title": "The Role of Millets in Global and Indian Agriculture – GMF",
+        "domain": "globalmilletsfoundation.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://ageconsearch.umn.edu/nanna/record/367695/files/Dwivedi41102023AJAEES104251.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+        "title": "ageconsearch.umn.edu",
+        "domain": "ageconsearch.umn.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://www.agriculturaljournals.com/archives/2025/vol7issue11/PartH/7-11-102-852.pdf",
+        "title": "[PDF] Post-harvest processing of millets: Challenges, technological ...",
+        "domain": "agriculturaljournals.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 16,
+        "url": "https://gmigreports.com/report/global-millet-market-size-growth-trends-2026",
+        "title": "Global Millet Market Size Growth Trends 2026",
+        "domain": "gmigreports.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 41,
+      "supported": 41,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 77.292,
+      "llm_calls": 18,
+      "input_tokens": 24213,
+      "output_tokens": 6525,
+      "searches": 15,
+      "fetches": 35,
+      "pages_ok": 23
+    }
+  }
+}

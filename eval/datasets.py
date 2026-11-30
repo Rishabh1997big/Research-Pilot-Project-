@@ -10,7 +10,9 @@ unique IDs and questions, every question points at an existing topic, every answ
 topic's expected aspects, every unanswerable question says why, and every topic has both kinds of question.
 
 Expected answers for answerable questions are written after the reports are generated and frozen (see README.md),
-because the chatbot answers from the report. Until then they are null; pending_answers() lists them.
+because the chatbot answers from the report; pending_answers() lists any still missing. E2: each answerable question
+also names the report sections its answer comes from (expected_sections), and check_against_reports() checks those
+sections exist in its topic's frozen report (eval/fixtures/topic_reports/<topic_id>.json).
 """
 
 import json
@@ -25,6 +27,7 @@ M = TypeVar("M", bound=BaseModel)
 EVAL_DIR = Path(__file__).resolve().parent
 TOPICS_FILE = EVAL_DIR / "topics.json"
 QA_FILE = EVAL_DIR / "qa_set.json"
+TOPIC_REPORTS = EVAL_DIR / "fixtures" / "topic_reports"
 
 MIN_TOPICS = 10  # the brief asks for 10 to 15 test topics
 MIN_ASPECTS = 3
@@ -51,6 +54,7 @@ class QAItem(BaseModel):
     answerable: bool
     aspect: str | None = None  # answerable: the expected aspect of the topic this question checks
     expected_answer: str | None = None  # answerable: written from the frozen report
+    expected_sections: list[str] = Field(default_factory=list)  # answerable: the frozen report's sections it uses
     reason: str | None = None  # unanswerable: why the report cannot contain the answer
 
     @model_validator(mode="after")
@@ -63,8 +67,8 @@ class QAItem(BaseModel):
         else:
             if not self.reason:
                 raise ValueError("an unanswerable question needs a reason")
-            if self.aspect or self.expected_answer:
-                raise ValueError("an unanswerable question has no aspect or expected_answer")
+            if self.aspect or self.expected_answer or self.expected_sections:
+                raise ValueError("an unanswerable question has no aspect or expected_answer (nor expected_sections)")
         return self
 
 
@@ -101,6 +105,38 @@ def load_qa_set(path: Path = QA_FILE, topics: list[Topic] | None = None, require
     if require_answers and (pending := pending_answers(items)):
         raise DatasetError(f"{path.name}: expected_answer still missing for {', '.join(pending)}")
     return items
+
+
+def frozen_report(topic_id: str, directory: Path = TOPIC_REPORTS) -> dict | None:
+    """The frozen report of a topic (the "report" part of its file), or None when it has not been frozen."""
+    path = directory / f"{topic_id}.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data.get("report", data)
+
+
+def check_against_reports(items: list[QAItem], directory: Path = TOPIC_REPORTS) -> None:
+    """Every answerable question has an answer and at least one expected section, and every expected section exists
+    in its topic's frozen report. Raises DatasetError listing every problem."""
+    problems = []
+    for item in items:
+        if not item.answerable:
+            continue
+        report = frozen_report(item.topic_id, directory)
+        if report is None:
+            problems.append(f"{item.id}: topic {item.topic_id} has no frozen report")
+            continue
+        sections = {s.get("section_id") for s in report.get("sections", [])}
+        if not (item.expected_answer or "").strip():
+            problems.append(f"{item.id}: no expected answer")
+        if not item.expected_sections:
+            problems.append(f"{item.id}: no expected sections")
+        missing = [s for s in item.expected_sections if s not in sections]
+        if missing:
+            problems.append(f"{item.id}: sections {', '.join(missing)} are not in the report of {item.topic_id}")
+    if problems:
+        raise DatasetError("; ".join(problems))
 
 
 def pending_answers(items: list[QAItem]) -> list[str]:

@@ -1,0 +1,119 @@
+{
+  "topic_id": "t17",
+  "topic": "Intermittent fasting and longevity: what the evidence says",
+  "source": "saved report 0a645c7e21fd",
+  "made_at": "2026-11-30T08:32:33+00:00",
+  "metrics": {},
+  "report": {
+    "report_id": "0a645c7e21fd",
+    "title": "Intermittent fasting and longevity: what the evidence says",
+    "topic": "Intermittent fasting and longevity: what the evidence says",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Defining Intermittent Fasting",
+        "text": "Intermittent fasting is an approach to eating that alternates between periods of fasting and eating, splitting the day or week into eating and fasting periods [1]. Periodic fasting or whole-day fasting involves intermittent periods of water fasting longer than 24 hours [2]. There are multiple methods and proposed protocols of intermittent fasting in practice [2][3]. Alternate day fasting involves fasting for 24 h every other day, and the 5:2 method involves a fast of 24 h twice a week and a very low-calorie diet consumed 2 other days of the week [3]. Time-restricted eating or feeding involves eating only during a certain number of hours each day, often establishing a consistent daily pattern of caloric intake within an 8–12-hour or 6-h time window, allowing for the duration of the fast to be 14–18 h [2][3]. This schedule may align food intake with circadian rhythms by establishing eating windows that begin after sunrise and end around sunset [2]. Although several forms exist, most involve abstaining from food for periods of 16–24 hours at a time [4]."
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Cellular and Molecular Mechanisms",
+        "text": "Nrf2 influences cellular antioxidant responses and the control of inflammatory processes [5]. In Caenorhabditis elegans, a single period of fasting enhances Heat Shock Factor 1 activity, improves stress resistance, and extends lifespan [5]. Intermittent fasting acts as a metabolic stressor that activates adaptive signaling pathways, increasing the body's resilience [5].\n\nThe physiological response phase to intermittent fasting involves acute catabolic processes and the activation of stress-response pathways consistent with a metabolic switch [5]. This response phase is followed by an adaptation phase involving cellular resource allocation and metabolic reprogramming, and a recovery phase marked by anabolic processes during refeeding [5]. Mitochondria play a central role in the recovery phase by determining cellular ATP generation and biosynthetic capacity [5]. William Mair, associate professor of genetics and complex diseases at Harvard Chan School, stated that the plasticity of mitochondria networks is crucial for the benefits of fasting, noting that locking mitochondria in one state completely blocks the effects of fasting or dietary restriction on longevity [6].\n\nThe metabolic switch activates adaptive cellular responses through autophagy, adenosine monophosphate-activated protein kinase signaling pathways, and altered gene expression [5]. According to Mattson, the effects of intermittent fasting are caused by cyclic metabolic switching that leads to the consecutive activation of cellular defense pathways during fasting and growth and recovery pathways during eating, which increases metabolic plasticity and stress resistance [5]."
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Preclinical and Animal Evidence",
+        "text": "Neuroprotective effects are strongly supported by animal studies and preliminary human evidence [7]. Rodent studies represent the predominant preclinical evidence base [7]. Intermittent fasting in rodents reduces adiposity, improves glucose homeostasis, delays tumorigenesis, and extends lifespan in some genetic backgrounds [7]. Studies have identified tissue-specific responses including hepatic ketogenesis, adipose lipolysis, muscle insulin sensitization, and neuronal stress resistance [7].\n\nMutants exhibited reduced lifespan under ad libitum feeding conditions, but demonstrated a notable 57.1% extension in lifespan when subjected to a 24-h fast at Day 1 of adulthood [8]. These fasted mutants also exhibited physiological changes similar to those observed in wild-type fasted animals, including reduced body size and enhanced motility [8]."
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Clinical and Human Research",
+        "text": "A randomized clinical trial demonstrates that a combination therapy of a short intervention of diet, phytonutrient and probiotics supplementation, exercise, relaxation and further lifestyle changes can lead to substantial decrease of the Horvath DNAmAge Epigenetic clock epigenetic aging biomarker in healthy adults [9]. In a human trial, fat mass decreased in males who underwent intermittent fasting along with resistance exercise training [10]. Research has associated intermittent fasting with improved blood fat profiles and weight loss in overweight individuals, which may help to improve mobility and quality of life in overweight or obese adults [10].\n\nAnalysis of blood samples from a randomized clinical trial showed that 3 cycles of a fasting mimicking diet in adult study participants are associated with reduced insulin resistance and other pre-diabetes markers, lower hepatic fat, and an increased lymphoid to myeloid ratio [11]. Three fasting mimicking diet cycles were associated with a decrease of 2.5 years in median biological age, independent of weight loss, based on a validated measure of biological age predictive of morbidity and mortality [11]. Nearly identical findings resulted from a second clinical study [11]. The National Institute on Aging states current human research is limited, inconclusive, and not enough to recommend these diets for the general public [2]."
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Safety and Future Outlook",
+        "text": "Future research should prioritize large-scale, longitudinal studies evaluating the long-term cardiovascular impacts of intermittent fasting, particularly in vulnerable populations such as the elderly or those with preexisting cardiovascular conditions [12]. Further exploration into the comparative effects of different intermittent fasting protocols, such as time-restricted eating and alternate-day fasting, on eating behavior, metabolic health, and circadian alignment is essential to delineate the conditions under which intermittent fasting may pose risks or confer benefits [12]."
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://dietitiansaustralia.org.au/health-advice/intermittent-fasting",
+        "title": "Intermittent fasting",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://en.wikipedia.org/wiki/Intermittent_fasting",
+        "title": "Intermittent fasting",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8839325",
+        "title": "Intermittent Fasting and Metabolic Health",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.healthline.com/nutrition/stages-of-fasting",
+        "title": "What Are the Different Stages of Intermittent Fasting?",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1778896/full",
+        "title": "Nutritional timing and stress biology: intermittent fasting as a hormetic signal for adaptation",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://news.harvard.edu/gazette/story/2017/11/intermittent-fasting-may-be-center-of-increasing-lifespan",
+        "title": "Intermittent fasting may be center of increasing lifespan",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1915344/full",
+        "title": "Intermittent and periodic fasting: molecular mechanisms, health benefits and research challenges",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.nature.com/articles/s41467-026-68764-y",
+        "title": "Silencing lipid catabolism determines longevity in response to fasting",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_aging_research",
+        "title": "Timeline of aging research",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.nmn.com/news/intermittent-fasting-stanfords-andrew-huberman-describes-an-efficient-fat-loss-technique-promoting-healthspan",
+        "title": "Intermittent Fasting: Stanford’s Andrew Huberman Describes an Efficient Fat-Loss Technique Promoting Healthspan",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.nature.com/articles/s41467-024-45260-9",
+        "title": "Fasting-mimicking diet causes hepatic and blood markers changes indicating reduced biological age and disease risk",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1524125/full",
+        "title": "A perspective on intermittent fasting and cardiovascular risk in the era of obesity pharmacotherapy",
+        "status": "verified"
+      }
+    ],
+    "updated_at": "2026-11-28T04:56:59+00:00"
+  }
+}

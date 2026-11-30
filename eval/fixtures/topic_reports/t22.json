@@ -1,0 +1,264 @@
+{
+  "topic_id": "t22",
+  "topic": "Is nuclear power a green energy source?",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T09:02:40+00:00",
+  "metrics": {
+    "llm_calls": 17.0,
+    "input_tokens": 24797.0,
+    "output_tokens": 6430.0,
+    "claims_total": 40.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 29.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 22.0,
+    "pages_from_search_text": 8.0,
+    "pages_ok": 22.0,
+    "sources": 22.0,
+    "passages": 78.0,
+    "latency_s": 95.29,
+    "seconds": 98.4
+  },
+  "report": {
+    "report_id": "8325f65b3920",
+    "title": "Evaluating the Environmental Status of Nuclear Power",
+    "topic": "Is nuclear power a green energy source?",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T09:02:40+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Defining Nuclear Energy in the Green Context",
+        "text": "The environmental dimension of sustainability encompasses greenhouse gas emissions, impacts on biodiversity and ecosystems, hazardous waste and toxic emissions, water consumption, and the depletion of non-renewable resources [1]. Energy sources with low environmental impact are sometimes classified as green or clean energy [1]. Nuclear energy is evaluated within this context based on its low carbon emissions, which help mitigate climate change, compared with the risks of ionizing radiation release, nuclear waste contamination, and potential nuclear weapon proliferation [1][2]. While nuclear power does not produce carbon or air pollution, it requires the management of radioactive waste for thousands of years [1]. Academic surveys indicate that perceived cost, environmental impact, and climate benefits increasingly structure how different energy sources are evaluated [3]. Sustainability also includes an economic dimension, covering economic development, efficient energy use, and energy security, alongside social issues such as access to affordable and reliable energy [1]. Because nuclear energy co-exists with other sources, it is considered important to include other energy options in comparisons to provide context for how nuclear energy is treated [2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "dcc907a3f70da95c93aa50593d1504592cdb35356a386952bb044a7c0ccdfbb4",
+        "word_count": 175
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Mechanisms of Low-Carbon Power Generation",
+        "text": "Nuclear reactors generate power through fission, the splitting of uranium atoms, which releases heat used to produce steam that drives a turbine to generate electricity without the harmful byproducts emitted by fossil fuels [4]. Because the fission process does not involve combustion, the electricity produced is considered carbon-free, meaning it does not directly emit carbon dioxide or other greenhouse gases that contribute to climate change [5]. The only carbon releases associated with nuclear power occur during uranium mining, ore refining, and fuel fabrication, not during the electricity generation itself [6]. Lifecycle analyses show that nuclear electricity emits only about 12 g CO₂-equivalent per kW·h, far lower than coal’s 1011.5 g CO₂-equivalent per kW·h, confirming the absence of direct emissions during operation [6]. Consequently, once the reactor is operating, the generation of electricity proceeds without emitting greenhouse gases, distinguishing nuclear power from coal, natural gas, or oil plants [6].\n\nThe steam-turbine cycle therefore allows nuclear power to supply large amounts of electricity while avoiding the direct release of greenhouse gases that occur in fossil-fuel plants [4]. This mechanism underpins nuclear energy’s role as a major source of low-carbon electricity, accounting for roughly 25 % of global low-carbon power generation [6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "9925f96a2393ea88529690e2dafd472a41f44fd3c82b5797acde3d11fc2f311b",
+        "word_count": 199
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Environmental Challenges and Risks",
+        "text": "Nuclear power operations present significant environmental challenges, primarily through thermal pollution and the management of radioactive waste. Thermal power plants, including nuclear facilities, require large volumes of water for cooling, with the United States Geological Survey estimating that 41% of all freshwater withdrawals in the United States in 2005 were for thermoelectric power operations [7]. While process water operates on a closed loop, cooling water is typically discharged back into natural reservoirs at temperatures between 30°C and 40°C [7]. This thermal discharge can reshape marine ecosystems by promoting thermally tolerant species, potentially leading to the proliferation of harmful algal blooms and pathogenic bacteria like Vibrio species [8]. Furthermore, thermal plumes can extend kilometers downstream, affecting biogeochemical cycles and the energy efficiency of other power plants that utilize the warmed effluent [7].\n\nRadioactive waste management remains a critical environmental concern, involving risks of groundwater contamination and long-term radiation exposure [9]. Historical incidents, such as the 1986 Chernobyl accident, demonstrate how radioactive contamination can settle in groundwater systems, leading to the uptake of radionuclides in plants and animals through the food chain [10]. To manage spent fuel, facilities often use on-site dry casks, which are steel and concrete containers that provide passive cooling for up to 100 years [9]. While these casks are modular and practical, they are not a permanent solution, necessitating ongoing monitoring and eventual relocation of the waste [9].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "cf9e0a8f0ca07fe407db05004021f3f8e055da8241dddfa8ef16a37e87100abd",
+        "word_count": 230
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Resource Requirements and Sustainability",
+        "text": "Every energy source, including nuclear, requires land, water, and natural resources for fuel or manufacturing [11]. Nuclear power is characterized by a low land footprint and has the lowest materials input per unit of energy among energy sources [12]. Nuclear power requires between 0.6 and 1.4 tons of infrastructure raw materials per gigawatt-hour (GWh) of electricity produced [13]. In comparison, utility-scale solar requires 1.8 tons/GWh, while onshore and offshore wind require 7.1 tons/GWh and 2.0 tons/GWh, respectively [13].\n\nRegarding mining footprint, nuclear power requires the excavation of 30% and 23% of the mass of rock and metal needed for utility-scale solar or onshore wind electricity, respectively [13]. The extractive footprint of conventional coal and gas thermal power plants is more than 20 times and 2 times greater, respectively, than that of low-carbon nuclear, wind, or solar power [13]. Nuclear power plants consume 11% to 38% of the mass of critical materials per GWh compared to solar, wind, and battery technologies [13].\n\nThe nuclear fuel cycle involves multiple stages, including uranium mining, which is viable in only a few areas and necessitates the transport of materials, often internationally and over large distances [14][15]. While some consider nuclear power a renewable source, others classify it as nonrenewable because it requires uranium mining [16]. Research into renewable uranium extraction includes exploring the adsorption of uranium from seawater using specific biomass materials [14].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "25940dc5020990bf602fd65259b7718000fedf041f4be1808931ae0594428e0c",
+        "word_count": 229
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Energy Integration",
+        "text": "Advanced nuclear fission designs could contribute to the decarbonization of the United States electricity sector by providing reliable and flexible electricity generation [17][18]. While nuclear energy has historically provided about 20 % of U.S. electricity generation, the Energy Information Administration expects investment in new projects to remain stagnant because they are not currently cost-competitive with other zero-carbon sources [17]. To gain an initial market share in a decarbonized U.S. Eastern Interconnection circa 2050, advanced reactors should cost $5.7–$7.3/W, while those including thermal storage can cost up to $6.0/W–$7.7/W [17].\n\nBeyond electricity, advanced reactors may support the electrification of transportation, buildings, and industry, or produce hydrogen to recover costs [18]. Globally, there is momentum to integrate nuclear power into energy innovation roadmaps as a cornerstone of energy security and emissions reduction [19]. The Global Future Council on Energy Technology Frontiers emphasizes that balancing scalable solutions requires nuclear energy not be relegated to the margins [19]. In the European Union, nuclear energy is included in the European Strategic Energy Technology Plan and is considered to have a place in the future energy mix despite majority opposition among citizens [20]. To compete on an equal footing, nuclear power requires policy parity with other low-carbon sources, including access to tax incentives, export credits, and inclusion in green taxonomies [19].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "513479b548d5711ca262d22d04f9b7e0fe245da2030a10c95b5b132d5d763aec",
+        "word_count": 215
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://en.wikipedia.org/wiki/Sustainable_energy",
+        "title": "Sustainable energy",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.tandfonline.com/doi/full/10.1080/17524032.2019.1603018",
+        "title": "Full article: Environmental Debates over Nuclear Energy: Media, Communication, and the Public",
+        "domain": "tandfonline.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors",
+        "title": "Change in Public Perception of Nuclear Energy Between 1950 and 2025",
+        "domain": "digitalcommons.usu.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.energy.gov/ne/articles/3-reasons-why-nuclear-clean-and-sustainable",
+        "title": "3 Reasons Why Nuclear is Clean and Sustainable",
+        "domain": "energy.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://climate.mit.edu/explainers/nuclear-energy",
+        "title": "Nuclear Energy | MIT Climate Portal",
+        "domain": "climate.mit.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.sciencedirect.com/science/article/pii/S014919702300207X",
+        "title": "The role of nuclear energy in the carbon neutrality goal",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_133/committees/cmte_h_energy_1/meetings/cmte_h_energy_1_2019-05-22-0900_618/testimony/3177/writtentestimonyonly_opponent_michaelj.keegan_dontwastemichigan_org_5.22.2019.pdf",
+        "title": "[PDF] Thermal Water Pollution from Nuclear Power Plants",
+        "domain": "search-prod.lis.state.oh.us",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.2006926/full",
+        "title": "Marine ecological responses to thermal discharge from nuclear and coal-fired power plants: a review focusing on seawater quality, plankton, and microorganisms",
+        "domain": "frontiersin.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://shunwaste.com/article/what-happens-to-nuclear-power-plant-waste",
+        "title": "Nuclear Waste Disposal: Uncovering the Fate of Power Plant Byproducts",
+        "domain": "shunwaste.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://en.wikipedia.org/wiki/Nuclear_and_radiation_accidents_and_incidents",
+        "title": "Nuclear and radiation accidents and incidents",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.weforum.org/stories/energy-transition/energy-electricity-sources-land",
+        "title": "Energy: How much land do energy sources use? | World Economic Forum",
+        "domain": "weforum.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://debateus.org/resolved-the-united-states-ought-to-substantially-increase-incentives-for-nuclear-power-production",
+        "title": "Resolved: The United States federal government should substantially increase its investment in domestic nuclear energy (April PF)",
+        "domain": "debateus.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://thebreakthrough.imgix.net/Updated-Mining-Footprints-and-Raw-Material-Needs-for-Clean-Energy_v3.pdf",
+        "title": "thebreakthrough.imgix.net",
+        "domain": "thebreakthrough.imgix.net",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://en.wikipedia.org/wiki/Nuclear_fuel_cycle",
+        "title": "Nuclear fuel cycle",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://www.numberanalytics.com/blog/nuclear-fuel-cycle-uranium-mining",
+        "title": "The Nuclear Fuel Cycle: Uranium Mining's Role",
+        "domain": "numberanalytics.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 16,
+        "url": "https://en.wikipedia.org/wiki/Renewable_energy",
+        "title": "Renewable energy",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 17,
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0306261925011250",
+        "title": "Evaluating advanced nuclear fission technologies for future decarbonized power grids",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 18,
+        "url": "https://nap.nationalacademies.org/read/26630/chapter/5",
+        "title": "3 The Evolving Electricity System and the Potential Role of Advanced Nuclear Reactors | Laying the Foundation for New and Advanced Nuclear Reactors in the United States | The National Academies Press",
+        "domain": "nap.nationalacademies.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 19,
+        "url": "https://www.weforum.org/stories/2025/10/nuclear-energy-how-finance-policy-and-innovation-can-triple-capacity-by-2050",
+        "title": "Nuclear energy: How the world can triple capacity by 2050 | World Economic Forum",
+        "domain": "weforum.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 20,
+        "url": "https://en.wikipedia.org/wiki/Energy_policy_of_the_European_Union",
+        "title": "Energy policy of the European Union",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 40,
+      "supported": 40,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 95.29,
+      "llm_calls": 17,
+      "input_tokens": 24797,
+      "output_tokens": 6430,
+      "searches": 15,
+      "fetches": 29,
+      "pages_ok": 22
+    }
+  }
+}

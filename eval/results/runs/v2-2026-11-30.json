@@ -1,0 +1,858 @@
+{
+  "run_name": "v2-2026-11-30",
+  "version_tag": "v2",
+  "config": {
+    "research": {
+      "verify_enabled": true,
+      "version_tag": "v2",
+      "kb_mode": "off",
+      "cache_dir": "/Users/bigstep/Downloads/researchpilot_combined/eval/cache/research",
+      "cache_mode": "readonly"
+    },
+    "fake": false
+  },
+  "models": {
+    "research": "gemini/gemini-3.1-flash-lite",
+    "judge": "gemini/gemini-3.1-flash-lite",
+    "chat": "gemini/gemini-3.1-flash-lite"
+  },
+  "started_at": "2026-11-30T10:10:18+00:00",
+  "finished_at": "2026-11-30T15:47:37+0530",
+  "topics": [
+    {
+      "topic_id": "t01",
+      "topic": "State of electric two-wheelers in India",
+      "status": "done",
+      "report_id": "d41a7f3bab6f",
+      "report_metrics": {
+        "words_total": 799,
+        "sections": 5,
+        "empty_sections": 0,
+        "sources": 13,
+        "domains": 12,
+        "invalid_citations": 0,
+        "repeated_sentences": 0,
+        "max_domain_share": 0.154,
+        "citation_validity": 0.6286,
+        "citation_validity_checkable": 0.7097,
+        "hallucination_rate": 0.0714,
+        "structure": 4.75,
+        "coverage": 1.0
+      },
+      "chatbot_metrics": {
+        "refusal_recall": 1.0,
+        "wrong_refusal_rate": 0.0,
+        "retrieval_hit_rate": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.875,
+        "context_precision": 1.0,
+        "context_recall": 0.6666
+      },
+      "system_metrics": {
+        "chat_p50_ms": 2547.4,
+        "chat_p95_ms": 2675.5,
+        "research_seconds": 40.961,
+        "llm_calls": 17.0,
+        "input_tokens": 16344.0,
+        "output_tokens": 4802.0,
+        "searches": null,
+        "fetches": null,
+        "research_cost_usd": null,
+        "eval_seconds": 114.0
+      },
+      "errors": [
+        "system_metrics.searches: not reported by the research run",
+        "system_metrics.fetches: not reported by the research run",
+        "system_metrics.research_cost_usd: price unknown"
+      ],
+      "details": {
+        "citations": {
+          "score": 0.6286,
+          "score_checkable": 0.7097,
+          "citations": 35,
+          "passed": 22,
+          "failed": [
+            {
+              "section_id": "s1",
+              "sentence": "The market is moderately concentrated at the top, with legacy two-wheeler OEMs currently leading over EV pure-plays.",
+              "source_id": 1,
+              "url": "https://marqstats.com/reports/india-electric-scooter-motorcycle-market",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text lists market shares for top OEMs but does not explicitly categorize them as 'legacy' vs 'pure-play'.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s1",
+              "sentence": "The government continues to influence this landscape through policies such as FAME and the PM E-Drive subsidy, which is scheduled to close in July 2026.",
+              "source_id": 1,
+              "url": "https://marqstats.com/reports/india-electric-scooter-motorcycle-market",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions PM E-Drive and its July 2026 end date, but does not mention FAME.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s1",
+              "sentence": "The government continues to influence this landscape through policies such as FAME and the PM E-Drive subsidy, which is scheduled to close in July 2026.",
+              "source_id": 2,
+              "url": "https://techtimes.dexerials.jp/en/electronics/india-e-bike-surface-mount-fuse",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions FAME and PM E-DRIVE, but states PM E-DRIVE runs through March 2028, not July 2026.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s2",
+              "sentence": "The transition to electric mobility in India is driven by a combination of government policy support and evolving consumer expectations as the market moves beyond early adopters.",
+              "source_id": 3,
+              "url": "https://www.frost.com/growth-opportunity-news/from-early-adoption-to-everyday-mobility-how-ather-energy-is-building-the-next-phase-of-electric-scooters-mob11_tg41_ms_atherenergy_pfvd_nov26_cim-sg",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions evolving consumer expectations and moving beyond early adopters, but does not mention government policy.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s2",
+              "sentence": "The transition to electric mobility in India is driven by a combination of government policy support and evolving consumer expectations as the market moves beyond early adopters.",
+              "source_id": 4,
+              "url": "https://www.marketresearchfuture.com/reports/india-electric-scooter-market-12441",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions government policy and consumer expectations, but does not mention the market moving beyond early adopters.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s2",
+              "sentence": "Beyond federal schemes like FAME and PM E-Drive, state-level policies further influence adoption through tax exemptions, registration fee waivers, and additional subsidies, such as the UP government's offer of ₹5,000 for two-wheelers.",
+              "source_id": 4,
+              "url": "https://www.marketresearchfuture.com/reports/india-electric-scooter-market-12441",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions state-level tax exemptions and rebates, but does not mention PM E-Drive or the specific UP government offer.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s2",
+              "sentence": "Beyond federal schemes like FAME and PM E-Drive, state-level policies further influence adoption through tax exemptions, registration fee waivers, and additional subsidies, such as the UP government's offer of ₹5,000 for two-wheelers.",
+              "source_id": 6,
+              "url": "https://en.wikipedia.org/wiki/Plug-in_electric_vehicles_in_India",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions state-level policies, tax exemptions, and registration waivers, but does not mention PM E-Drive or UP.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s4",
+              "sentence": "Experts warn that large-scale adoption risks outpacing network expansion, potentially leading to congestion and grid instability if charging occurs randomly during peak electricity demand hours.",
+              "source_id": 10,
+              "url": "https://en.wikipedia.org/wiki/Electric_vehicle",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "no",
+              "reason": "The provided text does not mention risks of grid instability or congestion due to random charging.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s4",
+              "sentence": "Consequently, utilities must implement proactive management to mitigate the stress placed on local distribution networks.",
+              "source_id": 10,
+              "url": "https://en.wikipedia.org/wiki/Electric_vehicle",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "no",
+              "reason": "The provided text does not mention utilities implementing proactive management for distribution networks.",
+              "status": "fail"
+            }
+          ],
+          "blocked": 0,
+          "no_page": 4,
+          "unjudged": 0,
+          "links_ok": 31,
+          "supported_yes": 22,
+          "supported_partial": 7,
+          "supported_no": 2
+        },
+        "grounding": {
+          "rate": 0.0714,
+          "claims": 32,
+          "judged_claims": 28,
+          "supported": 22,
+          "partly": 4,
+          "unsupported": 2,
+          "unknown": 4,
+          "uncited": 0,
+          "unsupported_claims": [
+            {
+              "section_id": "s4",
+              "sentence": "Experts warn that large-scale adoption risks outpacing network expansion, potentially leading to congestion and grid instability if charging occurs randomly during peak electricity demand hours.",
+              "sources": [
+                10
+              ],
+              "reasons": [
+                "The provided text does not mention risks of grid instability or congestion due to random charging."
+              ]
+            },
+            {
+              "section_id": "s4",
+              "sentence": "Consequently, utilities must implement proactive management to mitigate the stress placed on local distribution networks.",
+              "sources": [
+                10
+              ],
+              "reasons": [
+                "The provided text does not mention utilities implementing proactive management for distribution networks."
+              ]
+            }
+          ]
+        },
+        "structure": {
+          "order": 5,
+          "clarity": 5,
+          "no_repetition": 4,
+          "focus": 5,
+          "mean": 4.75,
+          "reasons": {
+            "order": "The report follows a logical progression from market overview to drivers, infrastructure, challenges, and future outlook.",
+            "clarity": "The language is professional, precise, and accessible, effectively communicating technical and policy-related information.",
+            "no_repetition": "There is minor overlap regarding charging infrastructure mentions between the infrastructure and challenges sections.",
+            "focus": "Each section remains strictly aligned with its heading, maintaining a clear thematic boundary throughout."
+          },
+          "counts": {
+            "repeated_sentences": 0,
+            "cut_off_sentences": 0,
+            "words_per_section": {
+              "s1": 163,
+              "s2": 193,
+              "s3": 148,
+              "s4": 153,
+              "s5": 142
+            }
+          }
+        },
+        "coverage": {
+          "score": 1.0,
+          "covered": [
+            "sales volume and growth",
+            "key manufacturers and market share",
+            "government subsidies and policy (FAME, PM E-DRIVE)",
+            "charging and battery-swapping infrastructure",
+            "barriers to adoption (price, range, safety)",
+            "future outlook and targets"
+          ],
+          "missing": []
+        },
+        "chat": {
+          "answers": [
+            {
+              "id": "q01",
+              "question": "Which companies lead the Indian electric two-wheeler market?",
+              "answer": "The Indian electric two-wheeler market is moderately concentrated at the top, with legacy two-wheeler OEMs currently leading over EV pure-plays [E1]. In FY 2025-26, the market share for the leading companies was as follows: TVS Motor Company held 24.4%, Bajaj Auto held 20.6%, Ather Energy held 17.1%, Ola Electric held 11.7%, and Hero MotoCorp held 10.3% [E1].",
+              "refused": false
+            },
+            {
+              "id": "q02",
+              "question": "Which government schemes support electric two-wheeler buyers in India?",
+              "answer": "The government of India supports electric two-wheeler buyers through the PM E-Drive scheme [E1]. This scheme provides demand incentives that have been extended until March 31, 2028 [E1]. For vehicles registered between April 1, 2025, and March 31, 2028, the subsidy is set at Rs 2,500 per kWh of battery capacity, with a maximum cap of Rs 5,000 per vehicle [E1].",
+              "refused": false
+            },
+            {
+              "id": "q03",
+              "question": "What colour options does the Ather 450X come in?",
+              "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+              "refused": true
+            }
+          ],
+          "quality": [
+            {
+              "id": "q01",
+              "type": "answerable",
+              "question": "Which companies lead the Indian electric two-wheeler market?",
+              "scores": {
+                "faithfulness": 1.0,
+                "answer_relevancy": 1.0,
+                "context_precision": 1.0,
+                "context_recall": 1.0
+              },
+              "reasons": {}
+            },
+            {
+              "id": "q02",
+              "type": "answerable",
+              "question": "Which government schemes support electric two-wheeler buyers in India?",
+              "scores": {
+                "faithfulness": 1.0,
+                "answer_relevancy": 0.75,
+                "context_precision": 1.0,
+                "context_recall": 0.3333
+              },
+              "reasons": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "topic_id": "t04",
+      "topic": "Global semiconductor supply chain",
+      "status": "done",
+      "report_id": "798b8e35dda3",
+      "report_metrics": {
+        "words_total": 880,
+        "sections": 5,
+        "empty_sections": 0,
+        "sources": 15,
+        "domains": 15,
+        "invalid_citations": 0,
+        "repeated_sentences": 0,
+        "max_domain_share": 0.067,
+        "citation_validity": 0.4048,
+        "citation_validity_checkable": 0.5862,
+        "hallucination_rate": 0.0435,
+        "structure": 4.25,
+        "coverage": 0.833
+      },
+      "chatbot_metrics": {
+        "refusal_recall": 1.0,
+        "wrong_refusal_rate": 0.0,
+        "retrieval_hit_rate": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.625,
+        "context_precision": 1.0,
+        "context_recall": 0.4
+      },
+      "system_metrics": {
+        "chat_p50_ms": 3047.5,
+        "chat_p95_ms": 3642.2,
+        "research_seconds": 66.524,
+        "llm_calls": 17.0,
+        "input_tokens": 21011.0,
+        "output_tokens": 4819.0,
+        "searches": 1.0,
+        "fetches": 1.0,
+        "research_cost_usd": null,
+        "eval_seconds": 176.2
+      },
+      "errors": [
+        "system_metrics.research_cost_usd: price unknown"
+      ],
+      "details": {
+        "citations": {
+          "score": 0.4048,
+          "score_checkable": 0.5862,
+          "citations": 42,
+          "passed": 17,
+          "failed": [
+            {
+              "section_id": "s2",
+              "sentence": "Taiwan holds a dominant position in manufacturing, with TSMC producing 90 percent of the world’s most advanced chips and 41 percent of processor chips, while accounting for more than 50 percent of the global market.",
+              "source_id": 3,
+              "url": "https://hir.harvard.edu/silicon-sovereignty-the-rise-of-individualism-in-global-semiconductor-manufacturing/amp",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text supports the 90% and 41% figures, but does not state Taiwan accounts for >50% of the global market.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s2",
+              "sentence": "Taiwan holds a dominant position in manufacturing, with TSMC producing 90 percent of the world’s most advanced chips and 41 percent of processor chips, while accounting for more than 50 percent of the global market.",
+              "source_id": 4,
+              "url": "https://en.wikipedia.org/wiki/Semiconductor_industry_in_Taiwan",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text confirms TSMC produces over 50% of advanced chips and >50% of the global market, but not the 90%/41% figures.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s2",
+              "sentence": "Leading firms are diversifying their manufacturing footprint, with TSMC and Samsung investing in overseas fabs in regions including the United States and Japan to mitigate concentration risks.",
+              "source_id": 4,
+              "url": "https://en.wikipedia.org/wiki/Semiconductor_industry_in_Taiwan",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions TSMC's investments in the US, but does not mention Samsung or Japan-based investments.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s3",
+              "sentence": "While this structure provides efficiency under stable conditions, it creates complex trade-offs between maintaining economies of scale and managing risks associated with geopolitical tensions, shifting trade policies, and potential supply disruptions.",
+              "source_id": 8,
+              "url": "https://www.moodys.com/web/en/us/insights/corporations/semiconductors-in-2026-why-supply-chains-are-a-major-bottleneck.html",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions efficiency under stable conditions and risks from policy/trade, but does not explicitly mention 'economies of scale'.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s4",
+              "sentence": "The semiconductor supply chain faces systemic risks due to extreme market concentration, geographic bottlenecks, and long product qualification cycles, which can cause immediate downstream disruptions in automotive and consumer electronics sectors.",
+              "source_id": 10,
+              "url": "https://informedclearly.com/en/technology/47191/semiconductor-supply-chain-bottlenecks-2026",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "Mentions concentration and structural risks, but does not mention automotive or consumer electronics sectors.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s4",
+              "sentence": "Logistics operations are further strained by air freight dependence, where shipping risks in choke points like the Red Sea have increased costs by 15% to 22%.",
+              "source_id": 9,
+              "url": "https://www.bisinfotech.com/understanding-modern-semiconductor-supply-chain-challenges",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "no",
+              "reason": "The provided text does not mention the Red Sea or specific cost increase percentages.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s4",
+              "sentence": "Geopolitical rivalry, particularly between the US and China, has led to export controls and sanctions that threaten to fragment the global supply chain into competing networks, potentially increasing production costs and reducing operational efficiency.",
+              "source_id": 11,
+              "url": "https://www.examsnap.com/certification/the-worldwide-effects-of-the-chip-shortage-on-supply-chains",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions geopolitical tensions, export restrictions, and tariffs, but does not specifically name the US-China rivalry.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s4",
+              "sentence": "China's control over more than 38% of global assembly, testing, and packaging capacity and 79% of global tungsten production creates strategic dependencies that could be leveraged through retaliatory export restrictions.",
+              "source_id": 10,
+              "url": "https://informedclearly.com/en/technology/47191/semiconductor-supply-chain-bottlenecks-2026",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "Supports the 79% tungsten figure, but does not mention the 38% assembly/testing/packaging capacity figure.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s5",
+              "sentence": "In the United States, the CHIPS and Science Act of 2022 represents a landmark effort to rebuild domestic front-end wafer fabrication capacity, which declined from 37% of global production in 1990 to roughly 12% by 2020.",
+              "source_id": 13,
+              "url": "https://cset.georgetown.edu/wp-content/uploads/CSET-Strengthening-the-U.S.-Semiconductor-Manufacturing-Workforce.pdf",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions the CHIPS Act and rebuilding front-end capacity, but does not state the 37% or 12% statistics.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s5",
+              "sentence": "In the United States, the CHIPS and Science Act of 2022 represents a landmark effort to rebuild domestic front-end wafer fabrication capacity, which declined from 37% of global production in 1990 to roughly 12% by 2020.",
+              "source_id": 14,
+              "url": "https://www.brookings.edu/articles/has-the-chips-act-created-jobs",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "no",
+              "reason": "The text mentions the CHIPS Act as a landmark in industrial policy, but does not provide these specific statistics.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s5",
+              "sentence": "This policy initiative aims to reduce geographic concentration risk and improve supply chain security by pairing industrial incentives with investments in research infrastructure and workforce development.",
+              "source_id": 14,
+              "url": "https://www.brookings.edu/articles/has-the-chips-act-created-jobs",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text mentions supply chain security and job creation, but does not explicitly mention geographic concentration.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s5",
+              "sentence": "This policy initiative aims to reduce geographic concentration risk and improve supply chain security by pairing industrial incentives with investments in research infrastructure and workforce development.",
+              "source_id": 15,
+              "url": "https://www.factorysettings.org/p/did-the-chips-act-trigger-the-manufacturing",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "no",
+              "reason": "The provided text does not mention geographic concentration risk, supply chain security, or workforce development.",
+              "status": "fail"
+            }
+          ],
+          "blocked": 0,
+          "no_page": 13,
+          "unjudged": 0,
+          "links_ok": 29,
+          "supported_yes": 17,
+          "supported_partial": 9,
+          "supported_no": 3
+        },
+        "grounding": {
+          "rate": 0.0435,
+          "claims": 32,
+          "judged_claims": 23,
+          "supported": 17,
+          "partly": 5,
+          "unsupported": 1,
+          "unknown": 9,
+          "uncited": 0,
+          "unsupported_claims": [
+            {
+              "section_id": "s4",
+              "sentence": "Logistics operations are further strained by air freight dependence, where shipping risks in choke points like the Red Sea have increased costs by 15% to 22%.",
+              "sources": [
+                9
+              ],
+              "reasons": [
+                "The provided text does not mention the Red Sea or specific cost increase percentages."
+              ]
+            }
+          ]
+        },
+        "structure": {
+          "order": 5,
+          "clarity": 5,
+          "no_repetition": 3,
+          "focus": 4,
+          "mean": 4.25,
+          "reasons": {
+            "order": "The report follows a logical progression from industry foundations to regional roles, complexity drivers, risks, and future outlook.",
+            "clarity": "The language is professional, precise, and accessible, effectively explaining complex industry dynamics without unnecessary jargon.",
+            "no_repetition": "There is some repetition regarding TSMC's market dominance and the geographic concentration of manufacturing across multiple sections.",
+            "focus": "Sections generally adhere to their titles, though the discussion of regional roles occasionally overlaps with the analysis of supply chain risks."
+          },
+          "counts": {
+            "repeated_sentences": 0,
+            "cut_off_sentences": 0,
+            "words_per_section": {
+              "s1": 105,
+              "s2": 216,
+              "s3": 218,
+              "s4": 176,
+              "s5": 165
+            }
+          }
+        },
+        "coverage": {
+          "score": 0.833,
+          "covered": [
+            "concentration of chip manufacturing (Taiwan, TSMC)",
+            "US CHIPS Act and subsidies",
+            "export controls on China",
+            "new fabs in the US, Europe, Japan and India",
+            "supply chain risks"
+          ],
+          "missing": [
+            "AI chip demand"
+          ]
+        },
+        "chat": {
+          "answers": [
+            {
+              "id": "q10",
+              "question": "Why is the semiconductor supply chain considered fragile?",
+              "answer": "The semiconductor supply chain is considered fragile due to extreme market concentration, geographic bottlenecks, and long product qualification cycles [E1]. Advanced manufacturing is dominated by a small group of firms, such as TSMC, which holds a market share close to 70% [E2]. This concentration in regions susceptible to political instability, climatic pressures, and geological disasters creates significant threats, such as the potential for disruptions in the Taiwan Strait to halt global electronics shipments [E1]. Furthermore, the industry relies on air freight, and shipping risks in choke points like the Red Sea have increased logistics costs by 15% to 22% [E1]. The supply chain also faces risks from shifting trade policies, export controls, and new licensing rules, which can rapidly constrain supply routes [E2]. Additionally, the industry's high capital intensity and the need for billion-dollar investments with multi-year payback periods create substantial barriers to entry and exit, further complicating the supply chain structure [E3].",
+              "refused": false
+            },
+            {
+              "id": "q11",
+              "question": "What do US export controls restrict in chip trade with China?",
+              "answer": "The report does not provide specific details on what US export controls restrict in chip trade with China. It only states that geopolitical rivalry between the US and China has led to export controls and sanctions that threaten to fragment the global supply chain [E1]. Additionally, the report notes that global semiconductor supply chains are shifting toward resilience due to escalating export controls [E2].",
+              "refused": false
+            },
+            {
+              "id": "q12",
+              "question": "What was TSMC's share price on 3 March 2001?",
+              "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+              "refused": true
+            }
+          ],
+          "quality": [
+            {
+              "id": "q10",
+              "type": "answerable",
+              "question": "Why is the semiconductor supply chain considered fragile?",
+              "scores": {
+                "faithfulness": 1.0,
+                "answer_relevancy": 1.0,
+                "context_precision": 1.0,
+                "context_recall": 0.8
+              },
+              "reasons": {}
+            },
+            {
+              "id": "q11",
+              "type": "answerable",
+              "question": "What do US export controls restrict in chip trade with China?",
+              "scores": {
+                "faithfulness": 1.0,
+                "answer_relevancy": 0.25,
+                "context_precision": 1.0,
+                "context_recall": 0.0
+              },
+              "reasons": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "topic_id": "t05",
+      "topic": "Remote and hybrid work after the pandemic",
+      "status": "done",
+      "report_id": "5d315f8aa6f3",
+      "report_metrics": {
+        "words_total": 372,
+        "sections": 5,
+        "empty_sections": 0,
+        "sources": 6,
+        "domains": 6,
+        "invalid_citations": 0,
+        "repeated_sentences": 2,
+        "max_domain_share": 0.167,
+        "citation_validity": 0.2941,
+        "citation_validity_checkable": 0.625,
+        "hallucination_rate": 0.25,
+        "structure": 5.0,
+        "coverage": 0.333
+      },
+      "chatbot_metrics": {
+        "refusal_recall": 1.0,
+        "wrong_refusal_rate": 0.0,
+        "retrieval_hit_rate": 0.5,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.625,
+        "context_precision": 1.0,
+        "context_recall": 0.5
+      },
+      "system_metrics": {
+        "chat_p50_ms": 2448.8,
+        "chat_p95_ms": 3249.1,
+        "research_seconds": 79.055,
+        "llm_calls": 11.0,
+        "input_tokens": 6368.0,
+        "output_tokens": 2437.0,
+        "searches": 3.0,
+        "fetches": 5.0,
+        "research_cost_usd": null,
+        "eval_seconds": 148.3
+      },
+      "errors": [
+        "system_metrics.research_cost_usd: price unknown"
+      ],
+      "details": {
+        "citations": {
+          "score": 0.2941,
+          "score_checkable": 0.625,
+          "citations": 17,
+          "passed": 5,
+          "failed": [
+            {
+              "section_id": "s2",
+              "sentence": "Following the pandemic, the proportion of employees working fully on-site decreased from 62% to 37%, while hybrid work increased from 30% to 52% and remote work rose from 8% to 11%.",
+              "source_id": 2,
+              "url": "https://en.wikipedia.org/wiki/Remote_work",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "no",
+              "reason": "The provided text does not contain these specific statistics regarding the shift in work arrangements.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s3",
+              "sentence": "Organizations face significant operational challenges in maintaining team cohesion and productivity within hybrid and remote work environments.",
+              "source_id": 5,
+              "url": "https://www.analytics-365.com/blog/challenges-when-managing-remote-teams",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "partial",
+              "reason": "The text discusses challenges in communication, collaboration, and productivity, but does not explicitly use the term 'hybrid'.",
+              "status": "fail"
+            },
+            {
+              "section_id": "s3",
+              "sentence": "Effective management in these environments requires adapting approaches to avoid one-size-fits-all policies and ensuring remote workers have access to the same support resources as on-site employees.",
+              "source_id": 6,
+              "url": "https://blog.perceptyx.com/assessing-the-people-cost-of-an-always-on-work-culture",
+              "link": "ok",
+              "page_origin": "eval cache",
+              "verdict": "no",
+              "reason": "The text does not mention one-size-fits-all policies or ensuring remote workers have equal access to resources.",
+              "status": "fail"
+            }
+          ],
+          "blocked": 0,
+          "no_page": 9,
+          "unjudged": 0,
+          "links_ok": 8,
+          "supported_yes": 5,
+          "supported_partial": 1,
+          "supported_no": 2
+        },
+        "grounding": {
+          "rate": 0.25,
+          "claims": 15,
+          "judged_claims": 8,
+          "supported": 5,
+          "partly": 1,
+          "unsupported": 2,
+          "unknown": 7,
+          "uncited": 1,
+          "unsupported_claims": [
+            {
+              "section_id": "s2",
+              "sentence": "Following the pandemic, the proportion of employees working fully on-site decreased from 62% to 37%, while hybrid work increased from 30% to 52% and remote work rose from 8% to 11%.",
+              "sources": [
+                2
+              ],
+              "reasons": [
+                "The provided text does not contain these specific statistics regarding the shift in work arrangements."
+              ]
+            },
+            {
+              "section_id": "s3",
+              "sentence": "Effective management in these environments requires adapting approaches to avoid one-size-fits-all policies and ensuring remote workers have access to the same support resources as on-site employees.",
+              "sources": [
+                4,
+                6
+              ],
+              "reasons": [
+                "The text does not mention one-size-fits-all policies or ensuring remote workers have equal access to resources."
+              ]
+            }
+          ]
+        },
+        "structure": {
+          "order": 5,
+          "clarity": 5,
+          "no_repetition": 5,
+          "focus": 5,
+          "mean": 5.0,
+          "reasons": {
+            "order": "The report follows a logical progression from the drivers of the shift to the subsequent operational and cultural challenges.",
+            "clarity": "The language is precise, professional, and easy to follow for a general audience.",
+            "no_repetition": "Each section addresses distinct themes without overlapping content.",
+            "focus": "Both sections remain strictly aligned with their respective headings."
+          },
+          "counts": {
+            "repeated_sentences": 2,
+            "cut_off_sentences": 0,
+            "words_per_section": {
+              "s1": 14,
+              "s2": 157,
+              "s3": 173,
+              "s4": 14,
+              "s5": 14
+            }
+          }
+        },
+        "coverage": {
+          "score": 0.333,
+          "covered": [
+            "adoption of remote and hybrid work",
+            "employee preferences and wellbeing"
+          ],
+          "missing": [
+            "productivity evidence",
+            "return-to-office mandates",
+            "impact on office real estate",
+            "effects on cities and commuting"
+          ]
+        },
+        "chat": {
+          "answers": [
+            {
+              "id": "q13",
+              "question": "How did the share of fully on-site, hybrid and remote employees change after the pandemic?",
+              "answer": "Following the pandemic, the proportion of employees working fully on-site decreased from 62% to 37% [E1]. During the same period, hybrid work increased from 30% to 52%, and remote work rose from 8% to 11% [E1].",
+              "refused": false
+            },
+            {
+              "id": "q14",
+              "question": "How does remote work affect employees' mental health?",
+              "answer": "The report states that an always-on culture and constant connectivity can create challenges regarding attention management and task-switching, which may diminish work quality [E1]. Remote work can intensify these pressures when the physical boundaries between home and office are blurred, making it more difficult for employees to disconnect [E1]. Additionally, managers are tasked with addressing employee overload and stress in these environments [E1]. The report does not provide further information regarding the specific effects of remote work on mental health.",
+              "refused": false
+            },
+            {
+              "id": "q15",
+              "question": "Which video-call background is most popular among remote workers?",
+              "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+              "refused": true
+            }
+          ],
+          "quality": [
+            {
+              "id": "q13",
+              "type": "answerable",
+              "question": "How did the share of fully on-site, hybrid and remote employees change after the pandemic?",
+              "scores": {
+                "faithfulness": 1.0,
+                "answer_relevancy": 1.0,
+                "context_precision": 1.0,
+                "context_recall": 1.0
+              },
+              "reasons": {}
+            },
+            {
+              "id": "q14",
+              "type": "answerable",
+              "question": "How does remote work affect employees' mental health?",
+              "scores": {
+                "faithfulness": 1.0,
+                "answer_relevancy": 0.25,
+                "context_precision": 1.0,
+                "context_recall": 0.0
+              },
+              "reasons": {}
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "topics": 3,
+    "done": 3,
+    "errors": 0,
+    "skipped": 0,
+    "report_metrics": {
+      "citation_validity": 0.4425,
+      "citation_validity_checkable": 0.6403,
+      "coverage": 0.722,
+      "domains": 11.0,
+      "empty_sections": 0.0,
+      "hallucination_rate": 0.1216,
+      "invalid_citations": 0.0,
+      "max_domain_share": 0.1293,
+      "repeated_sentences": 0.6667,
+      "sections": 5.0,
+      "sources": 11.3333,
+      "structure": 4.6667,
+      "words_total": 683.6667
+    },
+    "chatbot_metrics": {
+      "answer_relevancy": 0.7083,
+      "context_precision": 1.0,
+      "context_recall": 0.5222,
+      "faithfulness": 1.0,
+      "refusal_recall": 1.0,
+      "retrieval_hit_rate": 0.8333,
+      "wrong_refusal_rate": 0.0
+    },
+    "system_metrics": {
+      "chat_p50_ms": 2681.2333,
+      "chat_p95_ms": 3188.9333,
+      "eval_seconds": 146.1667,
+      "fetches": 3.0,
+      "input_tokens": 14574.3333,
+      "llm_calls": 15.0,
+      "output_tokens": 4019.3333,
+      "research_cost_usd": null,
+      "research_seconds": 62.18,
+      "searches": 2.0
+    }
+  }
+}
