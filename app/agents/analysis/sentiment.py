@@ -68,6 +68,7 @@ __all__ = [
     "fit",
     "insufficient",
     "overall_sentiment",
+    "quoted",
     "section_sentiment",
     "sections_sentiment",
     "source_sentiment",
@@ -179,9 +180,9 @@ def _judge_sources(
     titles = {source.id: source.title for source in report.sources}
     blocks = []
     for source_id, (_, sentences) in waiting.items():
-        lines = [f"- {_quoted(fit(s, MAX_SENTENCE_CHARS))}" for s in sentences[:MAX_SENTENCES_PER_SOURCE]]
-        blocks.append(f'[{source_id}] "{_quoted(titles.get(source_id, ""))}"\n' + "\n".join(lines))
-    prompt = SOURCE_SENTIMENT_PROMPT.format(topic=_quoted(report.topic), sources="\n\n".join(blocks))
+        lines = [f"- {quoted(fit(s, MAX_SENTENCE_CHARS))}" for s in sentences[:MAX_SENTENCES_PER_SOURCE]]
+        blocks.append(f'[{source_id}] "{quoted(titles.get(source_id, ""))}"\n' + "\n".join(lines))
+    prompt = SOURCE_SENTIMENT_PROMPT.format(topic=quoted(report.topic), sources="\n\n".join(blocks))
     reply = ctx.ask(prompt, SourceVerdicts)
     if reply is None:
         if not ctx.unavailable:
@@ -241,10 +242,10 @@ def _overall_reason(
 ) -> str:
     titles = {v.section_id: v.title for v in views}
     lines = [
-        f'{r.section_id} "{_quoted(titles.get(r.section_id, ""))}": {r.label} - {_quoted(r.justification)}'
+        f'{r.section_id} "{quoted(titles.get(r.section_id, ""))}": {r.label} - {quoted(r.justification)}'
         for r in results
     ]
-    prompt = OVERALL_REASON_PROMPT.format(topic=_quoted(topic), label=label, verdicts="\n".join(lines))
+    prompt = OVERALL_REASON_PROMPT.format(topic=quoted(topic), label=label, verdicts="\n".join(lines))
     reply = ctx.ask(prompt, OverallReason)
     reason = fit(reply.justification) if reply else ""
     if not reason and not ctx.unavailable:
@@ -281,11 +282,11 @@ def fit(text: str, limit: int = MAX_JUSTIFICATION_CHARS) -> str:
 
 def _prompt(view: SectionView, topic: str) -> str:
     return SECTION_SENTIMENT_PROMPT.format(
-        topic=_quoted(topic), title=_quoted(view.title), text=_quoted(view.text, keep_lines=True)
+        topic=quoted(topic), title=quoted(view.title), text=quoted(view.text, keep_lines=True)
     )
 
 
-def _quoted(text: str, keep_lines: bool = False) -> str:
+def quoted(text: str, keep_lines: bool = False) -> str:
     """Report text for the prompt: the <<< >>> fences cannot be closed from inside it."""
     text = str(text).replace("<<<", "<< <").replace(">>>", "> >>")
     return text.strip() if keep_lines else " ".join(text.split()).replace('"', "'")
