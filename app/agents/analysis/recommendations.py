@@ -12,6 +12,7 @@ and returns 2 to 5 items of each kind. The AI's answer is only a suggestion; the
 - the text is put on one line; an empty one, or one over 300 characters, is dropped; near-duplicates (the same words
   after lower-casing and removing punctuation) are dropped; at most MAX_PER_KIND items of each kind are kept;
 - when no takeaway is left, the AI is asked once more, told what was wrong (RECOMMENDATIONS_RETRY).
+The section texts share TEXT_BUDGET characters in the prompt; a longer section is shortened, with one warning.
 A report with only empty sections makes no AI call: no recommendations and one warning. Items are returned grouped by
 kind (takeaways, opportunities, risks, next steps), in the AI's order within each kind.
 """
@@ -27,13 +28,15 @@ from app.agents.analysis.context import AnalysisContext
 from app.agents.analysis.input import SectionView
 from app.agents.analysis.prompts import RECOMMENDATIONS_PROMPT, RECOMMENDATIONS_RETRY
 from app.agents.analysis.schema import MAX_RECOMMENDATION_CHARS, Recommendation, SectionSentiment
-from app.agents.analysis.sentiment import quoted
+from app.agents.analysis.sentiment import MAX_SECTION_CHARS, quoted, shorten
 from app.chatbot.kb.schema import Report
 
 KINDS = ("takeaway", "opportunity", "risk", "next_step")
 _KIND_SET = frozenset(KINDS)
 MAX_PER_KIND = 5
-MAX_SECTION_CHARS = 4000  # per section in the prompt
+TEXT_BUDGET = 16000  # characters of section text in the prompt, shared by the sections (real reports: under 10,000)
+MIN_SECTION_CHARS = 1000  # every section keeps at least this much when the budget is shared
+SHORTENED_WARNING = "Some long sections were shortened for the recommendations."
 NO_CONTENT_WARNING = "No recommendations: the report has no sections with content."
 UNUSABLE_WARNING = "No recommendations: the AI answer was not usable."
 NO_TAKEAWAY_WARNING = "The AI gave no takeaway linked to the report."
@@ -71,10 +74,10 @@ def recommendations(
     if not content:
         ctx.warn(NO_CONTENT_WARNING)
         return []
-    prompt = _prompt(report, content, section_results)
+    prompt = _prompt(report, content, section_results, ctx)
     reply = ctx.ask(prompt, RawRecommendations)
     if reply is None:
-        if not ctx.unavailable:
+        if not ctx.skipping:
             ctx.warn(UNUSABLE_WARNING)
         return []
     items, problems = _check(reply.recommendations, content)
@@ -93,11 +96,16 @@ def recommendations(
     return items
 
 
-def _prompt(report: Report, content: list[SectionView], results: list[SectionSentiment] | None) -> str:
+def _prompt(
+    report: Report, content: list[SectionView], results: list[SectionSentiment] | None, ctx: AnalysisContext
+) -> str:
     labels = {r.section_id: r.label for r in results or []}
+    limit = min(MAX_SECTION_CHARS, max(MIN_SECTION_CHARS, TEXT_BUDGET // len(content)))
     blocks = []
     for v in content:
-        text = v.text if len(v.text) <= MAX_SECTION_CHARS else v.text[:MAX_SECTION_CHARS].rsplit(" ", 1)[0] + " ..."
+        text = shorten(v.text, limit)
+        if text != v.text:
+            ctx.warn(SHORTENED_WARNING)
         label = labels.get(v.section_id, "not judged")
         blocks.append(
             f'Section {v.section_id} "{quoted(v.title)}" (sentiment: {label})\n{quoted(text, keep_lines=True)}'
@@ -114,7 +122,7 @@ def _check(raw: list[RawRecommendation], content: list[SectionView]) -> tuple[li
     for n, item in enumerate(raw, start=1):
         kind = str(item.kind or "").strip().lower().replace(" ", "_").replace("-", "_")
         text = " ".join(str(item.text or "").split())
-        sections = [s for s in dict.fromkeys(_strings(item.section_ids)) if s in cited]
+        sections = [s for s in dict.fromkeys(_section_ids(item.section_ids, cited)) if s in cited]
         allowed = {source for s in sections for source in cited[s]}
         sources = [i for i in dict.fromkeys(_ints(item.source_ids)) if i in allowed]
         key = tuple(_WORD.findall(text.lower()))
@@ -136,9 +144,23 @@ def _check(raw: list[RawRecommendation], content: list[SectionView]) -> tuple[li
     return [item for kind in KINDS for item in kept[kind]], problems
 
 
-def _strings(value: Any) -> list[str]:
+def _section_ids(value: Any, known: dict[str, Any]) -> list[str]:
+    """Section ids as the report writes them: "s2" as given, and "S2", "2" or "Section s2" when that names a real
+    section ("2" -> "s2" only if the report has "s2"). Anything else is kept as written, so the checks drop it."""
     values = value if isinstance(value, list) else [value]
-    return [str(v).strip() for v in values if v is not None and str(v).strip()]
+    ids = []
+    for v in values:
+        if v is None or isinstance(v, bool) or not str(v).strip():
+            continue
+        text = str(v).strip()
+        if text not in known:
+            short = re.sub(r"^section\s*", "", text.lower()).strip()
+            for candidate in (short, f"s{short}"):
+                if candidate in known:
+                    text = candidate
+                    break
+        ids.append(text)
+    return ids
 
 
 def _ints(value: Any) -> list[int]:

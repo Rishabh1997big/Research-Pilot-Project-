@@ -11,7 +11,8 @@ task file). The rules below are applied in code, after the AI, so they hold what
   negative or mixed label, the section's own cited sources are used; a section that cites nothing cannot back such a
   label and becomes "insufficient";
 - a section under SHORT_SECTION_WORDS words is "insufficient" unless the AI calls it "neutral";
-- an unusable AI answer (invalid twice) or no AI at all gives "insufficient" and a warning, never an error.
+- an unusable AI answer (invalid twice) or no AI at all gives "insufficient" and a warning, never an error;
+- a section over MAX_SECTION_CHARS characters is cut (at a sentence or word) before the AI call, with a warning.
 The section text reaches the AI as quoted data; an instruction written inside it changes nothing in these rules.
 
 D4, per source:
@@ -48,6 +49,7 @@ from app.agents.analysis.schema import (
 from app.chatbot.kb.schema import Report
 
 SHORT_SECTION_WORDS = 25
+MAX_SECTION_CHARS = 6000  # a section longer than this is cut before the AI sees it (real sections: under 2,500)
 EMPTY_REASON = "This section has no content to judge."
 SHORT_REASON = "This section is too short to judge."
 UNJUDGED_REASON = "This section could not be judged."
@@ -71,6 +73,7 @@ __all__ = [
     "quoted",
     "section_sentiment",
     "sections_sentiment",
+    "shorten",
     "source_sentiment",
 ]
 
@@ -90,9 +93,13 @@ def section_sentiment(view: SectionView, topic: str, ctx: AnalysisContext) -> Se
     """The sentiment of one section (see the module docstring for the rules)."""
     if view.is_empty:
         return insufficient(view.section_id, EMPTY_REASON)
-    verdict = ctx.ask(_prompt(view, topic), SectionVerdict)
+    text = view.text
+    if len(text) > MAX_SECTION_CHARS:
+        text = shorten(text, MAX_SECTION_CHARS)
+        ctx.warn(f"Section {view.section_id} is very long; only its first {MAX_SECTION_CHARS} characters were judged.")
+    verdict = ctx.ask(_prompt(view, topic, text), SectionVerdict)
     if verdict is None:
-        if not ctx.unavailable:
+        if not ctx.skipping:
             ctx.warn(f"Section {view.section_id} could not be judged: the AI answer was not usable.")
         return insufficient(view.section_id, UNJUDGED_REASON)
     if view.word_count < SHORT_SECTION_WORDS and verdict.label != "neutral":
@@ -185,7 +192,7 @@ def _judge_sources(
     prompt = SOURCE_SENTIMENT_PROMPT.format(topic=quoted(report.topic), sources="\n\n".join(blocks))
     reply = ctx.ask(prompt, SourceVerdicts)
     if reply is None:
-        if not ctx.unavailable:
+        if not ctx.skipping:
             ctx.warn("The sources could not be judged: the AI answer was not usable.")
         return {}
     answers: dict[int, SourceVerdict] = {}
@@ -248,7 +255,7 @@ def _overall_reason(
     prompt = OVERALL_REASON_PROMPT.format(topic=quoted(topic), label=label, verdicts="\n".join(lines))
     reply = ctx.ask(prompt, OverallReason)
     reason = fit(reply.justification) if reply else ""
-    if not reason and not ctx.unavailable:
+    if not reason and not ctx.skipping:
         ctx.warn(OVERALL_FALLBACK_WARNING)
     return reason
 
@@ -280,10 +287,20 @@ def fit(text: str, limit: int = MAX_JUSTIFICATION_CHARS) -> str:
     return f"{cut}..."
 
 
-def _prompt(view: SectionView, topic: str) -> str:
+def _prompt(view: SectionView, topic: str, text: str) -> str:
     return SECTION_SENTIMENT_PROMPT.format(
-        topic=quoted(topic), title=quoted(view.title), text=quoted(view.text, keep_lines=True)
+        topic=quoted(topic), title=quoted(view.title), text=quoted(text, keep_lines=True)
     )
+
+
+def shorten(text: str, limit: int) -> str:
+    """`text` cut to at most `limit` characters, after the last full sentence that fits (else at a word), plus "..."."""
+    if len(text) <= limit:
+        return text
+    head = text[: limit - 4]
+    end = max(head.rfind(". "), head.rfind(".\n"), head.rfind("] "))
+    cut = head[: end + 1] if end > limit // 2 else head.rsplit(" ", 1)[0]
+    return cut.rstrip() + " ..."
 
 
 def quoted(text: str, keep_lines: bool = False) -> str:

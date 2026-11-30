@@ -191,3 +191,17 @@ def test_every_fixture_report_keeps_only_real_links():
         for rec in items:
             assert rec.section_ids and set(rec.section_ids) <= set(content)
             assert set(rec.source_ids) <= set().union(*(content[s] for s in rec.section_ids))
+
+
+def test_common_ways_of_writing_a_section_id_are_understood():
+    model = ScriptedModel(replies=[reply(
+        item("takeaway", "One.", ["S1"], [1]),
+        item("risk", "Two.", [2], [3]),
+        item("opportunity", "Three.", ["Section s1"], [2]),
+        item("next_step", "Four.", ["section 2", "s7", True, None], []),
+    )])  # fmt: skip
+    items, ctx = run(make_report(), model)
+    assert [(i.kind, i.section_ids) for i in items] == [
+        ("takeaway", ["s1"]), ("opportunity", ["s1"]), ("risk", ["s2"]), ("next_step", ["s2"])
+    ]  # fmt: skip
+    assert ctx.warnings == []
