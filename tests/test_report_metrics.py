@@ -5,9 +5,33 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from eval.metrics.report_metrics import judge_coverage, measure_report, repeated_sentences
+import pytest
+
+from eval.metrics.report_metrics import judge_coverage, measure_report, repeated_sentences, sentences
 
 SAMPLES = Path(__file__).resolve().parents[1] / "contracts" / "samples"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # abbreviations and initials do not end a sentence (these broke E3/E4 claims in the frozen reports)
+        ("Despite this, 34% of U.S. CEOs expect a return [5]. Next [2].",
+         ["Despite this, 34% of U.S. CEOs expect a return [5].", "Next [2]."]),
+        ("Agricultural scientist M. S. Swaminathan is credited [6]. Other [1].",
+         ["Agricultural scientist M. S. Swaminathan is credited [6].", "Other [1]."]),
+        ("GMV could reach about Rs. 310,485.00 crore [7]. More [1].",
+         ["GMV could reach about Rs. 310,485.00 crore [7].", "More [1]."]),
+        # a marker written after the full stop cites the sentence before it, not the next one
+        ("Sales rose. [1] Prices fell [2].", ["Sales rose. [1]", "Prices fell [2]."]),
+        # a malformed, wordless marker piece ("[ [5][6].") joins the sentence it follows
+        ("Goals were set. [ [5][6]. The drivers include grid stability. [ [6].",
+         ["Goals were set. [ [5][6].", "The drivers include grid stability. [ [6]."]),
+        ("One [1].\n\nA new paragraph [2].", ["One [1].", "A new paragraph [2]."]),
+    ],
+)
+def test_sentences_keep_claims_whole(text, expected):
+    assert sentences(text) == expected
 
 
 def _report(*texts: str, statuses: tuple[str, ...] = ()) -> dict:
