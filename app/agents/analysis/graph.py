@@ -45,6 +45,7 @@ logger = logging.getLogger(__name__)
 
 MAX_SECTION_CHARS = 6000  # about 1,000 words; real report sections are under 2,000 characters
 STEP_FAILED = "The {step} step failed and was skipped; its results are marked insufficient."
+RECOMMENDATIONS_FAILED = "The recommendations step failed and was skipped; no recommendations were made."
 
 __all__ = ["MAX_SECTION_CHARS", "build_graph", "clip_view", "run_analysis"]
 
@@ -173,7 +174,7 @@ def recommendations(state: AnalysisState, config: RunnableConfig) -> dict[str, A
         )
     except Exception:
         logger.exception("Analysis recommendations step failed")
-        items, warnings = [], [STEP_FAILED.format(step="recommendations").replace("; its results are marked", ";")]
+        items, warnings = [], [RECOMMENDATIONS_FAILED]
     return {"recommendations": items, "warnings": warnings}
 
 

@@ -3,6 +3,10 @@
 Same style as the report registry (app/chatbot/kb/registry.py): atomic writes (a crash never leaves half a file), one
 lock, and report ids checked against the report id pattern, so a crafted id can never reach a path outside the folder.
 
+Windows: a file open for reading cannot be replaced (and the other way round), both fail with PermissionError. So
+there is ONE store (and lock) per folder in the process (default_store / store_for), reads and writes never overlap,
+and a replace or read that still meets a busy file (another process, a virus scanner) is retried a few times.
+
     store = default_store()
     store.save(analysis)
     saved = store.load(report_id)            # None when there is none (or it is unreadable)
@@ -20,9 +24,10 @@ import logging
 import os
 import tempfile
 import threading
-from collections.abc import Iterable
+import time
+from collections.abc import Callable, Iterable
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
 from pydantic import ValidationError
 
@@ -34,7 +39,11 @@ logger = logging.getLogger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DIR = PROJECT_ROOT / "data" / "analysis"
 
-__all__ = ["AnalysisStore", "default_store", "is_stale", "report_hash"]
+T = TypeVar("T")
+BUSY_RETRIES = 5
+BUSY_WAIT_SECONDS = 0.05
+
+__all__ = ["AnalysisStore", "default_store", "is_stale", "report_hash", "store_for"]
 
 
 def report_hash(report_or_sections: Report | dict[str, Any] | Iterable[Any]) -> str:
@@ -79,7 +88,7 @@ class AnalysisStore:
             try:
                 with os.fdopen(fd, "w", encoding="utf-8") as fh:
                     json.dump(analysis.model_dump(), fh, indent=2, ensure_ascii=False)
-                os.replace(tmp, path)  # atomic: readers never see a half-written file
+                _when_free(lambda: os.replace(tmp, path))  # atomic: readers never see a half-written file
             except BaseException:
                 Path(tmp).unlink(missing_ok=True)
                 raise
@@ -94,7 +103,7 @@ class AnalysisStore:
             if not path.exists():
                 return None
             try:
-                return Analysis.model_validate_json(path.read_text(encoding="utf-8"))
+                return Analysis.model_validate_json(_when_free(lambda: path.read_text(encoding="utf-8")))
             except (OSError, ValueError, ValidationError) as exc:
                 logger.warning("Analysis file %s is unreadable (%s); ignored", path.name, type(exc).__name__)
                 return None
@@ -107,11 +116,36 @@ class AnalysisStore:
         with self._lock:
             if not path.exists():
                 return False
-            path.unlink()
+            _when_free(path.unlink)
             return True
 
 
+_stores: dict[Path, AnalysisStore] = {}
+_stores_lock = threading.Lock()
+
+
+def store_for(directory: Path) -> AnalysisStore:
+    """The one store for `directory` in this process, so every request and background run shares its lock."""
+    key = Path(directory).resolve()
+    with _stores_lock:
+        if key not in _stores:
+            _stores[key] = AnalysisStore(key)
+        return _stores[key]
+
+
 def default_store() -> AnalysisStore:
-    """The store in ANALYSIS_DIR (tests point it at a temporary folder), else data/analysis/."""
+    """The shared store in ANALYSIS_DIR (tests point it at a temporary folder), else data/analysis/."""
     configured = os.environ.get("ANALYSIS_DIR", "").strip()
-    return AnalysisStore(Path(configured) if configured else DEFAULT_DIR)
+    return store_for(Path(configured) if configured else DEFAULT_DIR)
+
+
+def _when_free(action: Callable[[], T]) -> T:
+    """Run `action`, retrying a few times while Windows reports the file as in use (PermissionError)."""
+    for attempt in range(1, BUSY_RETRIES + 1):
+        try:
+            return action()
+        except PermissionError:
+            if attempt == BUSY_RETRIES:
+                raise
+            time.sleep(BUSY_WAIT_SECONDS * attempt)
+    raise AssertionError("unreachable")

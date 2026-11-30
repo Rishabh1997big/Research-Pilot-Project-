@@ -34,6 +34,9 @@ source and overall, plus recommendations. This page describes that JSON. The web
 - `GET /api/analysis/{report_id}`: `{"status": "running" | "done" | "failed", "analysis": {...} | null, "stale": bool,
   "message": "..."}`. `404 E_REPORT_NOT_FOUND` for an unknown report, `404 E_ANALYSIS_NOT_FOUND` when there is none yet.
 - Saved as one JSON file per report under `data/analysis/` (`ANALYSIS_DIR`).
+- Deleting a report (by itself or with its account) deletes its analysis too.
+- A run in which the AI never answered (an outage, a missing key) saves nothing and ends "failed": an earlier good
+  analysis is kept. A run where only some steps failed is saved, with warnings.
 - The report downloads (PDF, Word, Markdown) add an "Analysis" part when a fresh (not stale) analysis exists.
 - The web app shows it under each report ("Analysis", above the sources).
 
