@@ -289,7 +289,40 @@ def research_overrides(version: str, cap: int, rpm: int) -> dict[str, Any]:
     }
 
 
-def real_stages(version: str, judge: Judge, rpm: int, backend: str | None) -> Stages:
+class PinnedModel:
+    """One provider's model with no fallback, for the research agent: v1 and v2 must be written by the SAME model,
+    so a free-limit failure fails the topic (retried on resume) instead of quietly switching provider. Keeps the
+    provider's own structured-output method (Groq: strict JSON schema)."""
+
+    def __init__(self, chat: Any, provider_name: str) -> None:
+        self.chat = chat
+        self.provider_name = provider_name
+
+    def invoke(self, *args: Any, **kwargs: Any) -> Any:
+        return self.chat.invoke(*args, **kwargs)
+
+    def with_structured_output(self, schema: Any) -> Any:
+        from app.llm import provider
+
+        return provider.structured_output(self.chat, self.provider_name, schema)
+
+
+def pinned_research_factory(spec: str | None) -> tuple[Callable[[str], Any], str]:
+    """(factory for every research role, "provider/model"): ONE model for all roles, no fallback. Default: the app's
+    active provider's model."""
+    from app.config import settings
+    from app.llm import provider
+
+    if spec:
+        name, model = provider.parse_model_spec(spec, "--research-model")
+        cfg = provider.with_model(name, model, settings)
+    else:
+        name, cfg = provider.active_provider(settings), settings
+    pinned = PinnedModel(provider.get_chat_model(name, temperature=TEMPERATURE, cfg=cfg), name)
+    return (lambda role: pinned), provider.model_key_for(name, cfg)
+
+
+def real_stages(version: str, judge: Judge, rpm: int, backend: str | None, research_model: str | None = None) -> Stages:
     from app.agents.research.config import ResearchConfig
     from app.agents.research.evaluate import run_research_sync
     from app.agents.research.schemas import PageResult
@@ -312,11 +345,13 @@ def real_stages(version: str, judge: Judge, rpm: int, backend: str | None) -> St
     base = ResearchConfig.from_env()
     manifest = json.loads((TOPIC_REPORTS / "_manifest.json").read_text(encoding="utf-8"))
     frozen = {tid for tid, entry in manifest.get("topics", {}).items() if entry.get("saved")}
+    factory, research_name = pinned_research_factory(research_model)
 
     def research(topic: str, topic_id: str, cap: int) -> ResearchOutcome:
         overrides = research_overrides(version, cap, rpm)
         try:
-            r = run_research_sync(topic, overrides, config=base, search=OfflineSearch(), fetcher=OfflineFetcher())
+            r = run_research_sync(topic, overrides, config=base, search=OfflineSearch(), fetcher=OfflineFetcher(),
+                                  llm_factory=factory)  # fmt: skip
         except Exception as exc:  # noqa: BLE001 - one failing topic never stops the run
             return ResearchOutcome("error", None, {}, error=f"{type(exc).__name__}: {str(exc)[:200]}")
         ok = r.status in ("completed", "completed_with_warnings")
@@ -334,7 +369,8 @@ def real_stages(version: str, judge: Judge, rpm: int, backend: str | None) -> St
         research=research, judge=judge, pages=page_finder(RESEARCH_CACHE_DIR / "pages"), check_url=default_check(),
         chat=lambda report, questions: ask_report(report, questions, components),
         chat_calls=lambda: chat_llm.calls, chat_backend=chat_backend, embeddings=components.embedder,
-        models={"judge": judge.model_name, "research": _research_models(base), "chat": _model_name(inner),
+        models={"judge": judge.model_name, "research": f"{research_name} (all roles, no fallback)",
+                "chat": f"{_model_name(inner)} (no fallback)",
                 "search": search_name, "temperature": str(TEMPERATURE)},
         has_pages=lambda topic_id: topic_id in frozen,
     )  # fmt: skip
@@ -437,15 +473,6 @@ def _model_name(model: Any) -> str:
     return provider.model_key(model)
 
 
-def _research_models(config: Any) -> str:
-    from app.config import settings
-    from app.llm import provider
-
-    roles = {r: getattr(config, f"llm_{r}").strip() for r in ("default", "planner", "writer", "verifier", "cheap")}
-    default = provider.model_key_for(provider.active_provider(settings), settings)
-    return ", ".join(f"{r}={v or default}" for r, v in roles.items())
-
-
 # ---- the command ----
 
 
@@ -461,6 +488,8 @@ def main(argv: list[str] | None = None, stages: Stages | None = None) -> int:
     parser.add_argument("--backend", choices=("ragas", "judge"),
                         help="chat-quality backend (default: ragas if installed)")  # fmt: skip
     parser.add_argument("--price-table", type=Path, help="JSON price table; without it cost is null (price unknown)")
+    parser.add_argument("--research-model", help='"provider/model" for every research role, no fallback '
+                        "(default: the app's active provider's model); use the same for v1 and v2")  # fmt: skip
     parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     parser.add_argument("--cache-dir", type=Path, default=CACHE_DIR, help="judge and URL caches (default eval/cache)")
     args = parser.parse_args(argv)
@@ -484,7 +513,7 @@ def main(argv: list[str] | None = None, stages: Stages | None = None) -> int:
             stages = fake_stages(args.cache_dir / "judge-fake")
         else:
             judge = Judge.from_provider(calls_per_minute=args.rpm, max_calls=args.max_llm_calls)
-            stages = real_stages(args.version, judge, args.rpm, args.backend)
+            stages = real_stages(args.version, judge, args.rpm, args.backend, args.research_model)
     from eval.prompts import prompt_versions
 
     config = {**version_config(args.version, cache_mode="readonly", cache_dir="eval/cache/research"),

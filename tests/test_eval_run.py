@@ -144,6 +144,24 @@ def test_v1_and_v2_get_the_same_cache_settings():
     assert v1["kb_mode"] == "off" and "data" not in Path(v1["runs_db"]).relative_to(run_eval.ROOT).parts[:1]
 
 
+def test_research_uses_one_pinned_model_for_every_role_with_no_fallback(monkeypatch):
+    from app.llm import provider
+
+    built, structured = [], []
+    monkeypatch.setattr(provider, "get_chat_model", lambda name, temperature=0.0, cfg=None, **k: built.append(name)
+                        or f"chat-{name}")  # fmt: skip
+    monkeypatch.setattr(provider, "structured_output", lambda chat, name, schema: structured.append((chat, name))
+                        or "structured")  # fmt: skip
+    monkeypatch.setattr(provider, "with_fallback", lambda *a, **k: pytest.fail("research must not get a fallback"))
+    monkeypatch.setattr(provider, "model_key_for", lambda name, cfg=None: f"{name}/pinned-model")
+
+    factory, name = run_eval.pinned_research_factory("groq/openai/gpt-oss-120b")
+    planner, writer = factory("planner"), factory("writer")
+
+    assert planner is writer and built == ["groq"] and name == "groq/pinned-model"
+    assert planner.with_structured_output(dict) == "structured" and structured == [("chat-groq", "groq")]
+
+
 # ---- compare_runs ----
 
 
