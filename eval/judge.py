@@ -86,6 +86,7 @@ class Judge:
         self._next_call_at = 0.0
         self._lock = threading.Lock()
         self._local = threading.local()
+        self._rate_limited_in_a_row = 0
 
     @property
     def last_error(self) -> str | None:
@@ -148,6 +149,7 @@ class Judge:
                 history += [*([reply] if isinstance(reply, BaseMessage) else []), _retry_note(reason)]
                 continue
             self._write_cache(kind, key, prompt_version, answer)
+            self._rate_limited_in_a_row = 0  # a success: the provider answers again
             return answer
         return self._fail(kind, prompt_version, key, reason)
 
@@ -178,6 +180,7 @@ class Judge:
             return self._fail(kind, prompt_version, key,
                               f"answered by {answered_by}, not the judge model {self.model_name}")  # fmt: skip
         text = _reply_text(reply)
+        self._rate_limited_in_a_row = 0  # a success: the provider answers again
         entry = {"kind": kind, "prompt_version": prompt_version, "model": self.model_name, "text": text}
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -208,7 +211,14 @@ class Judge:
         with self._lock:
             self.stats.failures += 1
             self.failures.append(JudgeFailure(kind, prompt_version, key, reason))
+            self._rate_limited_in_a_row = self._rate_limited_in_a_row + 1 if is_rate_limit(reason) else 0
+            stop = self._rate_limited_in_a_row >= RATE_LIMITS_TO_STOP
         self.last_error = f"judge {kind} ({prompt_version}): {reason}"
+        if stop:  # the provider's free limit, not a one-off: stop cleanly so the run can resume later
+            raise JudgeLimitReached(
+                f"The AI provider rate-limited {RATE_LIMITS_TO_STOP} judge calls in a row (a free-tier limit); "
+                "save the run and resume later"
+            )
         return None
 
     def _path(self, kind: str, key: str) -> Path:
@@ -242,6 +252,16 @@ class Judge:
 def cache_key(kind: str, prompt_version: str, model_name: str, prompt: str) -> str:
     joined = "\x1f".join([kind, prompt_version, model_name, prompt])  # a separator no prompt part contains
     return hashlib.sha256(joined.encode("utf-8")).hexdigest()
+
+
+RATE_LIMITS_TO_STOP = 3
+RATE_LIMIT_SIGNS = ("ratelimit", "resourceexhausted", "429", "quota")
+
+
+def is_rate_limit(reason: str) -> bool:
+    """True when a failure reason names a provider rate limit or quota (the exception class is in the reason)."""
+    flat = reason.lower().replace("_", "").replace(" ", "")
+    return any(sign in flat for sign in RATE_LIMIT_SIGNS)
 
 
 def reply_model(reply: Any) -> str:
