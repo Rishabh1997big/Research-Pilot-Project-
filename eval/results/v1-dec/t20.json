@@ -1,0 +1,1280 @@
+{
+  "topic_id": "t20",
+  "version": "v1",
+  "research_status": "completed",
+  "research_warnings": [],
+  "report": {
+    "report_id": "bff8c93b2fb4",
+    "title": "History of India's Green Revolution",
+    "topic": "History of India's Green Revolution",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-12-01T11:39:58+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Pre-Green Revolution Agricultural Context",
+        "text": "Before the Green Revolution, Indian agriculture was marked by chronically low productivity and declining yields of principal crops, with most cultivated area dependent on rain-fed farming that made output vulnerable to monsoon variability and limited irrigation infrastructure was available only in restricted regions [1]. The sector experienced two severe droughts in the mid-1960s, which further reduced agricultural output and highlighted the fragility of the existing system [1]. During this period, farmers shifted crop choices in response to relative price changes, such as moving from paddy to jute in Bengal, from wheat to cotton in Punjab, and from bajra and cotton to groundnut in Saurashtra [1]. Early Five-Year Plans emphasized land reforms, cooperatives, and irrigation projects, but these measures were insufficient to meet the rising food demand of a growing population [2]. Scholars demarcate the pre-Green Revolution era as spanning 1950–1965, after which the New Agricultural Strategy was introduced to shift growth from area-expansion to yield-enhancement [2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "8d50c329b24c00be898fc1e207c6448fcccdcaaac6e9e5f9425b1fcaa6fcddc4",
+        "word_count": 156
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers and Actors of the Green Revolution",
+        "text": "The Green Revolution was launched by the development and large-scale adoption of high-yielding varieties (HYVs) of wheat and rice, including rust-resistant wheat strains such as Kalyan Sona and Sonalika, which were produced through cross-breeding programmes (source_ids: [\"P17\"]) [3]. These HYVs were complemented by intensive use of modern inputs such as high doses of fertilizers, pesticides, and mechanised farm equipment, which together shifted Indian agriculture from subsistence to commercial, technology-driven farming (source_ids: [\"P21\"]) [1]. Expansion of irrigation infrastructure, including large-scale canal construction, tube wells and dams, provided the reliable water supply needed for the new high-yielding crops (source_ids: [\"P28\"]) [4].\n\nInstitutionally, the Indian Agricultural Research Institute (IARI) and the Indian Council of Agricultural Research (ICAR), led by director-general M. S. Swaminathan, coordinated research, seed production and policy advocacy that underpinned the programme (source_ids: [\"P18\", \"P20\"]) [3]. The Government of India, under Prime Minister Indira Gandhi, adopted a ‘new agricultural strategy’ in the late 1960s, channeling donor agency support and public investment to achieve food-grain self-sufficiency (source_ids: [\"P19\", \"P22\"]) [1][3]. International research centres such as the International Rice Research Institute (IRRI) and the International Maize and Wheat Improvement Centre (CIMMYT) supplied semi-dwarf rice and wheat germplasm that formed the genetic basis of the Indian HYVs (source_ids: [\"P23\"]) [1].\n\nKey individuals, notably M. S. Swaminathan, described as the architect or “Father of the Green Revolution” in India, championed the scientific and policy dimensions of the transformation (source_ids: [\"P20\", \"P26\"]) [3][4]. The vision and contributions of other personalities were also highlighted as essential for introducing modern practices and ensuring effective policy implementation (source_ids: [\"P25\"]) [4].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "e554d11e3eb56a6655af7702f3bf64be39f7bcf76f617ccc72eb2ee571330959",
+        "word_count": 261
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Implementation Strategies and Regional Adoption",
+        "text": "The Green Revolution was introduced in India in the 1960s under the leadership of agricultural scientist M. S. Swaminathan and as part of a global effort led by Norman Borlaug, focusing on high-yielding wheat and rice varieties (source_ids: [\"P33\"]) [5]. Initial adoption concentrated in the Indo-Gangetic basin where reliable irrigation, especially tube-well technology, enabled large yield gains and attracted substantial public and private investment in research, extension, power, roads and irrigation infrastructure (source_ids: [\"P36\"]) [5].\n\nDespite this spread, the benefits remained uneven because the high-input, irrigated model favored regions with existing irrigation and fertile soils, leaving rain-fed areas and diversified cropping systems with limited gains (source_ids: [\"P34\"]) [5].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:1",
+          "drop_reasons:number_mismatch=1"
+        ],
+        "content_hash": "acf9b1ba71e97c2be1ee4e3edb786115f7658844e66dbf3b0fcdaebd43ac266e",
+        "word_count": 108
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges, Risks, and Unintended Consequences",
+        "text": "The Green Revolution’s intensive use of chemical fertilizers and pesticides caused soil degradation, water pollution, and a decline in soil fertility, while heavy irrigation depleted groundwater resources and monoculture of wheat and rice reduced biodiversity [6]. Scholars note that these environmental impacts threaten long-term agricultural sustainability in regions such as Punjab and Haryana [6].\n\nUnintended social consequences included a widening gap between small farmers and large landowners, as well as heightened class conflict, pauperization of lower peasantry, disputes over water resources, and mechanization displacing agricultural labor [7].\n\nThe shift from locally organized, mutual village inputs to reliance on banks and agribusiness weakened traditional social relations, leading to community disintegration and, in Punjab, violent clashes that resulted in 598 deaths in 1986 [7].\n\nStudies of farmer suicides in five states found that most victims were smallholders from backward classes who could not keep pace with the commercial pressures of Green Revolution agriculture, such as credit demands and market volatility [7].\n\nModernisation of agriculture remained limited because small farms lacked the size and capacity to adopt the new technology and capital equipment effectively [1].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "c2d7323c492e8e1e39c5048b0ca9b8dfbb8c6e8735e02419a2f79e6485d0aebb",
+        "word_count": 182
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Long-Term Outlook and Lessons for Future Food Security",
+        "text": "The Green Revolution’s legacy is framed by M. S. Swaminathan’s advocacy of an “evergreen revolution” that emphasizes environmentally sustainable agriculture, long-term food security and biodiversity preservation, a vision he promotes through the M.S. Swaminathan Research Foundation [1]. This perspective builds on the 1960s shift from subsistence farming to commercial, technology-driven agriculture that introduced high-yielding wheat and rice varieties, extensive mechanisation, private tubewell irrigation and intensive fertilizer and pesticide use [1]. The initial aim of the movement, as described by William S. Gaud in 1968, was to overcome recurring food shortages after severe droughts in the early 1960s and to reduce dependence on foreign aid such as U.S. PL-480 wheat imports [4].\n\nThe transformation turned India from a food-deficit, aid-receiving nation into a food-surplus country capable of grain exports, but it also generated regional disparities and environmental challenges that have informed subsequent agricultural policies [4]. These challenges have prompted calls for a second Green Revolution focused on sustainability, reflecting Swaminathan’s belief that continued scientific innovation must be coupled with ecological stewardship to secure future food security [1][4].\n\nConsequently, current strategies in India increasingly reference the Green Revolution’s outcomes—both its productivity gains and its ecological costs—as a benchmark for designing policies that balance high yields with soil health, water conservation and equitable regional development [1][4].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "84050d1ca37d6bf81e9a77bbf4ee2b1c2fa17f9b474b01291b8ff21ef754dbd4",
+        "word_count": 213
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "title": "16 Green Revolution I",
+        "domain": "ebooks.inflibnet.ac.in",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 2,
+        "url": "https://blog.lukmaanias.com/2025/01/06/green-revolution-in-india",
+        "title": "GREEN REVOLUTION IN INDIA - Lukmaan IAS Mains Focus",
+        "domain": "blog.lukmaanias.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 3,
+        "url": "https://en.wikipedia.org/wiki/Green_Revolution_in_India",
+        "title": "Green Revolution in India",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+        "title": "GREEN REVOLUTION IN INDIA",
+        "domain": "99notes.in",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 5,
+        "url": "https://buddingsociologist.in/green-revolution",
+        "title": "Green Revolution",
+        "domain": "buddingsociologist.in",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 6,
+        "url": "https://prepp.in/news/e-492-impact-of-green-revolution-agriculture-notes",
+        "title": "Impact of Green Revolution - Agriculture Notes",
+        "domain": "prepp.in",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 7,
+        "url": "https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1027&context=envstudtheses",
+        "title": "Impact of the 1960s Green Revolution on Indian Small Farmers: An Environmental Studies Thesis",
+        "domain": "digitalcommons.unl.edu",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": false
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 600.516,
+      "llm_calls": 12,
+      "input_tokens": 13609,
+      "output_tokens": 4091,
+      "searches": 15,
+      "fetches": 5,
+      "pages_ok": 16
+    }
+  },
+  "citations": {
+    "score": 0.5,
+    "score_checked": 0.5926,
+    "counts": {
+      "citations": 32,
+      "pass": 16,
+      "fail": 11,
+      "blocked": 0,
+      "no_page": 5,
+      "error": 0,
+      "page_research_cache": 15,
+      "page_fetched": 5,
+      "page_none": 12
+    },
+    "citations": [
+      {
+        "section_id": "s1",
+        "sentence": "Before the Green Revolution, Indian agriculture was marked by chronically low productivity and declining yields of principal crops, with most cultivated area dependent on rain-fed farming that made output vulnerable to monsoon variability and limited irrigation infrastructure was available only in restricted regions.",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that Indian agriculture had declining yields of principal crops, was largely dependent on rain-fed farming vulnerable to the monsoon, and had irrigation available only in limited areas."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The sector experienced two severe droughts in the mid-1960s, which further reduced agricultural output and highlighted the fragility of the existing system.",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that India experienced two severe droughts in the mid-60s, which led to negative growth, food shortages, and highlighted the vulnerability of the sector."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "During this period, farmers shifted crop choices in response to relative price changes, such as moving from paddy to jute in Bengal, from wheat to cotton in Punjab, and from bajra and cotton to groundnut in Saurashtra.",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that during the pre-World War II period, relative price changes induced farmers to shift from paddy to jute in Bengal, wheat to cotton in Punjab, and bajra and cotton to groundnut in Saurashtra."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Early Five-Year Plans emphasized land reforms, cooperatives, and irrigation projects, but these measures were insufficient to meet the rising food demand of a growing population.",
+        "source_id": 2,
+        "url": "https://blog.lukmaanias.com/2025/01/06/green-revolution-in-india",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states: 'Policy Focus: Early Five-Year Plans emphasized land reforms, cooperatives, and irrigation projects, but these efforts were insufficient to meet growing food demand.'"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Scholars demarcate the pre-Green Revolution era as spanning 1950–1965, after which the New Agricultural Strategy was introduced to shift growth from area-expansion to yield-enhancement.",
+        "source_id": 2,
+        "url": "https://blog.lukmaanias.com/2025/01/06/green-revolution-in-india",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly defines the pre-Green Revolution era as 1950–1965 and describes the New Agricultural Strategy (introduced in 1965) as a shift from area-driven to yield-driven agricultural growth."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The Green Revolution was launched by the development and large-scale adoption of high-yielding varieties (HYVs) of wheat and rice, including rust-resistant wheat strains such as Kalyan Sona and Sonalika, which were produced through cross-breeding programmes (source_ids: [\"P17\"]).",
+        "source_id": 3,
+        "url": "https://en.wikipedia.org/wiki/Green_Revolution_in_India",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms the Green Revolution involved high-yielding varieties of wheat and rice, specifically mentions Kalyan Sona and Sonalika, and notes they were introduced through cross-breeding."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "These HYVs were complemented by intensive use of modern inputs such as high doses of fertilizers, pesticides, and mechanised farm equipment, which together shifted Indian agriculture from subsistence to commercial, technology-driven farming (source_ids: [\"P21\"]).",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that the Green Revolution involved the use of high-yielding varieties (HYVs) alongside intensive use of fertilizers, pesticides, and farm machinery, marking a transition from subsistence to commercial farming."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Expansion of irrigation infrastructure, including large-scale canal construction, tube wells and dams, provided the reliable water supply needed for the new high-yielding crops (source_ids: [\"P28\"]).",
+        "source_id": 4,
+        "url": "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+        "link": "broken",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link broken; not judged"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Institutionally, the Indian Agricultural Research Institute (IARI) and the Indian Council of Agricultural Research (ICAR), led by director-general M. S. Swaminathan, coordinated research, seed production and policy advocacy that underpinned the programme (source_ids: [\"P18\", \"P20\"]).",
+        "source_id": 3,
+        "url": "https://en.wikipedia.org/wiki/Green_Revolution_in_India",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms M. S. Swaminathan's role and the involvement of IARI and ICAR, but it does not explicitly state that they coordinated research, seed production, and policy advocacy as a unified effort underpinning the program."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The Government of India, under Prime Minister Indira Gandhi, adopted a ‘new agricultural strategy’ in the late 1960s, channeling donor agency support and public investment to achieve food-grain self-sufficiency (source_ids: [\"P19\", \"P22\"]).",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that the Indian government devised a 'new agricultural strategy' to achieve food self-sufficiency in the 1960s following food shortages and droughts, aligning with the sentence's claims."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The Government of India, under Prime Minister Indira Gandhi, adopted a ‘new agricultural strategy’ in the late 1960s, channeling donor agency support and public investment to achieve food-grain self-sufficiency (source_ids: [\"P19\", \"P22\"]).",
+        "source_id": 3,
+        "url": "https://en.wikipedia.org/wiki/Green_Revolution_in_India",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms the Green Revolution began in the 1960s under Indira Gandhi, involved international donor agencies, and aimed to achieve food-grain self-sufficiency."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "International research centres such as the International Rice Research Institute (IRRI) and the International Maize and Wheat Improvement Centre (CIMMYT) supplied semi-dwarf rice and wheat germplasm that formed the genetic basis of the Indian HYVs (source_ids: [\"P23\"]).",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that IRRI developed semi-dwarf rice varieties and CIMMYT developed semi-dwarf wheat varieties, and that Borlaug convinced India to introduce these high-yielding varieties (HYVs)."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Key individuals, notably M. S. Swaminathan, described as the architect or “Father of the Green Revolution” in India, championed the scientific and policy dimensions of the transformation (source_ids: [\"P20\", \"P26\"]).",
+        "source_id": 3,
+        "url": "https://en.wikipedia.org/wiki/Green_Revolution_in_India",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The provided text includes citations that explicitly refer to M. S. Swaminathan as the 'Father of India's Green Revolution' (e.g., the New York Times article title in the reference list)."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Key individuals, notably M. S. Swaminathan, described as the architect or “Father of the Green Revolution” in India, championed the scientific and policy dimensions of the transformation (source_ids: [\"P20\", \"P26\"]).",
+        "source_id": 4,
+        "url": "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+        "link": "broken",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link broken; not judged"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The vision and contributions of other personalities were also highlighted as essential for introducing modern practices and ensuring effective policy implementation (source_ids: [\"P25\"]).",
+        "source_id": 4,
+        "url": "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+        "link": "broken",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link broken; not judged"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "The Green Revolution was introduced in India in the 1960s under the leadership of agricultural scientist M. S. Swaminathan and as part of a global effort led by Norman Borlaug, focusing on high-yielding wheat and rice varieties (source_ids: [\"P33\"]).",
+        "source_id": 5,
+        "url": "https://buddingsociologist.in/green-revolution",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms the Green Revolution in India began in the 1960s, was spearheaded by M. S. Swaminathan as part of a global initiative led by Norman Borlaug, and focused on high-yielding wheat and rice varieties."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Initial adoption concentrated in the Indo-Gangetic basin where reliable irrigation, especially tube-well technology, enabled large yield gains and attracted substantial public and private investment in research, extension, power, roads and irrigation infrastructure (source_ids: [\"P36\"]).",
+        "source_id": 5,
+        "url": "https://buddingsociologist.in/green-revolution",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that the success of the Green Revolution in the Indo-Gangetic basin was driven by reliable irrigation and tube-well technology, necessitating substantial public and private investment in research, extension, power, roads, and irrigation."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Despite this spread, the benefits remained uneven because the high-input, irrigated model favored regions with existing irrigation and fertile soils, leaving rain-fed areas and diversified cropping systems with limited gains (source_ids: [\"P34\"]).",
+        "source_id": 5,
+        "url": "https://buddingsociologist.in/green-revolution",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The provided text focuses on the merits of the Green Revolution in India and does not mention the uneven benefits, the limitations for rain-fed areas, or the lack of gains for diversified cropping systems as claimed in the sentence."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "The Green Revolution’s intensive use of chemical fertilizers and pesticides caused soil degradation, water pollution, and a decline in soil fertility, while heavy irrigation depleted groundwater resources and monoculture of wheat and rice reduced biodiversity.",
+        "source_id": 6,
+        "url": "https://prepp.in/news/e-492-impact-of-green-revolution-agriculture-notes",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Scholars note that these environmental impacts threaten long-term agricultural sustainability in regions such as Punjab and Haryana.",
+        "source_id": 6,
+        "url": "https://prepp.in/news/e-492-impact-of-green-revolution-agriculture-notes",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Unintended social consequences included a widening gap between small farmers and large landowners, as well as heightened class conflict, pauperization of lower peasantry, disputes over water resources, and mechanization displacing agricultural labor.",
+        "source_id": 7,
+        "url": "https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1027&context=envstudtheses",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "The shift from locally organized, mutual village inputs to reliance on banks and agribusiness weakened traditional social relations, leading to community disintegration and, in Punjab, violent clashes that resulted in 598 deaths in 1986.",
+        "source_id": 7,
+        "url": "https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1027&context=envstudtheses",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Studies of farmer suicides in five states found that most victims were smallholders from backward classes who could not keep pace with the commercial pressures of Green Revolution agriculture, such as credit demands and market volatility.",
+        "source_id": 7,
+        "url": "https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1027&context=envstudtheses",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Modernisation of agriculture remained limited because small farms lacked the size and capacity to adopt the new technology and capital equipment effectively.",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the modernisation of agriculture has been of a limited nature due to differences in farm size and the capacity of small farmers to utilize technology."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "The Green Revolution’s legacy is framed by M. S. Swaminathan’s advocacy of an “evergreen revolution” that emphasizes environmentally sustainable agriculture, long-term food security and biodiversity preservation, a vision he promotes through the M.S. Swaminathan Research Foundation.",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms M.S. Swaminathan's advocacy of an \"evergreen revolution\" focused on sustainable agriculture, food security, and biodiversity, and notes his leadership of the M.S. Swaminathan Research Foundation."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "This perspective builds on the 1960s shift from subsistence farming to commercial, technology-driven agriculture that introduced high-yielding wheat and rice varieties, extensive mechanisation, private tubewell irrigation and intensive fertilizer and pesticide use.",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms the 1960s shift from subsistence to commercial farming, the focus on high-yielding wheat and rice, and the use of mechanization, private tubewell irrigation, and intensive fertilizer and pesticide use."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "The initial aim of the movement, as described by William S. Gaud in 1968, was to overcome recurring food shortages after severe droughts in the early 1960s and to reduce dependence on foreign aid such as U.S. PL-480 wheat imports.",
+        "source_id": 4,
+        "url": "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+        "link": "broken",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link broken; not judged"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "The transformation turned India from a food-deficit, aid-receiving nation into a food-surplus country capable of grain exports, but it also generated regional disparities and environmental challenges that have informed subsequent agricultural policies.",
+        "source_id": 4,
+        "url": "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+        "link": "broken",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link broken; not judged"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "These challenges have prompted calls for a second Green Revolution focused on sustainability, reflecting Swaminathan’s belief that continued scientific innovation must be coupled with ecological stewardship to secure future food security.",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The provided text discusses the history of the Green Revolution and PL 480, but it does not mention Swaminathan, calls for a second Green Revolution, or the concept of ecological stewardship."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "These challenges have prompted calls for a second Green Revolution focused on sustainability, reflecting Swaminathan’s belief that continued scientific innovation must be coupled with ecological stewardship to secure future food security.",
+        "source_id": 4,
+        "url": "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+        "link": "broken",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link broken; not judged"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Consequently, current strategies in India increasingly reference the Green Revolution’s outcomes—both its productivity gains and its ecological costs—as a benchmark for designing policies that balance high yields with soil health, water conservation and equitable regional development.",
+        "source_id": 1,
+        "url": "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The provided text discusses the history and impact of the Green Revolution and M.S. Swaminathan's work, but it does not state that current Indian strategies use the Green Revolution as a benchmark for balancing yields with soil health, water conservation, and equity."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Consequently, current strategies in India increasingly reference the Green Revolution’s outcomes—both its productivity gains and its ecological costs—as a benchmark for designing policies that balance high yields with soil health, water conservation and equitable regional development.",
+        "source_id": 4,
+        "url": "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+        "link": "broken",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link broken; not judged"
+      }
+    ],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "citation-support-v1",
+    "errors": []
+  },
+  "grounding": {
+    "rate": 0.1579,
+    "counts": {
+      "claims": 28,
+      "supported": 15,
+      "partly": 1,
+      "unsupported": 3,
+      "no_page": 9,
+      "error": 0,
+      "uncited": 0,
+      "sentences": 28
+    },
+    "unsupported": [
+      {
+        "section_id": "s3",
+        "claim": "Despite this spread, the benefits remained uneven because the high-input, irrigated model favored regions with existing irrigation and fertile soils, leaving rain-fed areas and diversified cropping systems with limited gains (source_ids: [\"P34\"]).",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text focuses on the merits of the Green Revolution in India and does not mention the uneven benefits, the limitations for rain-fed areas, or the lack of gains for diversified cropping systems as claimed in the sentence."
+      },
+      {
+        "section_id": "s5",
+        "claim": "These challenges have prompted calls for a second Green Revolution focused on sustainability, reflecting Swaminathan’s belief that continued scientific innovation must be coupled with ecological stewardship to secure future food security.",
+        "source_ids": [
+          1,
+          4
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text discusses the history of the Green Revolution and agricultural development, but it contains no mention of Swaminathan or calls for a second Green Revolution focused on sustainability. (no page text for [4])"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Consequently, current strategies in India increasingly reference the Green Revolution’s outcomes—both its productivity gains and its ecological costs—as a benchmark for designing policies that balance high yields with soil health, water conservation and equitable regional development.",
+        "source_ids": [
+          1,
+          4
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "While the text mentions the Green Revolution's productivity gains and environmental criticisms, it does not state that current Indian policies use these outcomes as a benchmark for balancing yields with soil health, water conservation, and equitable regional development. (no page text for [4])"
+      }
+    ],
+    "claims": [
+      {
+        "section_id": "s1",
+        "claim": "Before the Green Revolution, Indian agriculture was marked by chronically low productivity and declining yields of principal crops, with most cultivated area dependent on rain-fed farming that made output vulnerable to monsoon variability and limited irrigation infrastructure was available only in restricted regions.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that Indian agriculture had declining yields of principal crops, was largely dependent on rain-fed farming vulnerable to the monsoon, and had irrigation available only in limited areas."
+      },
+      {
+        "section_id": "s1",
+        "claim": "The sector experienced two severe droughts in the mid-1960s, which further reduced agricultural output and highlighted the fragility of the existing system.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that India experienced two severe droughts in the mid-60s, which led to negative growth, food shortages, and highlighted the vulnerability of the sector."
+      },
+      {
+        "section_id": "s1",
+        "claim": "During this period, farmers shifted crop choices in response to relative price changes, such as moving from paddy to jute in Bengal, from wheat to cotton in Punjab, and from bajra and cotton to groundnut in Saurashtra.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that during the pre-World War II period, relative price changes induced farmers to shift from paddy to jute in Bengal, wheat to cotton in Punjab, and bajra and cotton to groundnut in Saurashtra."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Early Five-Year Plans emphasized land reforms, cooperatives, and irrigation projects, but these measures were insufficient to meet the rising food demand of a growing population.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states: 'Policy Focus: Early Five-Year Plans emphasized land reforms, cooperatives, and irrigation projects, but these efforts were insufficient to meet growing food demand.'"
+      },
+      {
+        "section_id": "s1",
+        "claim": "Scholars demarcate the pre-Green Revolution era as spanning 1950–1965, after which the New Agricultural Strategy was introduced to shift growth from area-expansion to yield-enhancement.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly defines the pre-Green Revolution era as 1950–1965 and describes the New Agricultural Strategy (introduced in 1965) as a shift from area-driven to yield-driven agricultural growth."
+      },
+      {
+        "section_id": "s2",
+        "claim": "The Green Revolution was launched by the development and large-scale adoption of high-yielding varieties (HYVs) of wheat and rice, including rust-resistant wheat strains such as Kalyan Sona and Sonalika, which were produced through cross-breeding programmes (source_ids: [\"P17\"]).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms the Green Revolution involved high-yielding varieties of wheat and rice, specifically mentions Kalyan Sona and Sonalika, and notes they were introduced through cross-breeding."
+      },
+      {
+        "section_id": "s2",
+        "claim": "These HYVs were complemented by intensive use of modern inputs such as high doses of fertilizers, pesticides, and mechanised farm equipment, which together shifted Indian agriculture from subsistence to commercial, technology-driven farming (source_ids: [\"P21\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that the Green Revolution involved the use of high-yielding varieties (HYVs) alongside intensive use of fertilizers, pesticides, and farm machinery, marking a transition from subsistence to commercial farming."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Expansion of irrigation infrastructure, including large-scale canal construction, tube wells and dams, provided the reliable water supply needed for the new high-yielding crops (source_ids: [\"P28\"]).",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Institutionally, the Indian Agricultural Research Institute (IARI) and the Indian Council of Agricultural Research (ICAR), led by director-general M. S. Swaminathan, coordinated research, seed production and policy advocacy that underpinned the programme (source_ids: [\"P18\", \"P20\"]).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text confirms M. S. Swaminathan's role and the involvement of IARI and ICAR, but it does not explicitly state that they coordinated research, seed production, and policy advocacy as a unified effort underpinning the program."
+      },
+      {
+        "section_id": "s2",
+        "claim": "The Government of India, under Prime Minister Indira Gandhi, adopted a ‘new agricultural strategy’ in the late 1960s, channeling donor agency support and public investment to achieve food-grain self-sufficiency (source_ids: [\"P19\", \"P22\"]).",
+        "source_ids": [
+          1,
+          3
+        ],
+        "pages_used": [
+          1,
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The provided text confirms that the 'new agricultural strategy' (Green Revolution) was adopted in the late 1960s under Indira Gandhi, involved donor agency support, and aimed for food-grain self-sufficiency."
+      },
+      {
+        "section_id": "s2",
+        "claim": "International research centres such as the International Rice Research Institute (IRRI) and the International Maize and Wheat Improvement Centre (CIMMYT) supplied semi-dwarf rice and wheat germplasm that formed the genetic basis of the Indian HYVs (source_ids: [\"P23\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that IRRI developed semi-dwarf rice varieties and CIMMYT developed semi-dwarf wheat varieties, and that Borlaug convinced India to introduce these high-yielding varieties (HYVs)."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Key individuals, notably M. S. Swaminathan, described as the architect or “Father of the Green Revolution” in India, championed the scientific and policy dimensions of the transformation (source_ids: [\"P20\", \"P26\"]).",
+        "source_ids": [
+          3,
+          4
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The provided text includes citations (e.g., Rudolf, 2010) that explicitly refer to M. S. Swaminathan as the \"Father of India's Green Revolution\" and list his works on the scientific and policy dimensions of the transformation. (no page text for [4])"
+      },
+      {
+        "section_id": "s2",
+        "claim": "The vision and contributions of other personalities were also highlighted as essential for introducing modern practices and ensuring effective policy implementation (source_ids: [\"P25\"]).",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "The Green Revolution was introduced in India in the 1960s under the leadership of agricultural scientist M. S. Swaminathan and as part of a global effort led by Norman Borlaug, focusing on high-yielding wheat and rice varieties (source_ids: [\"P33\"]).",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms the Green Revolution in India began in the 1960s, was spearheaded by M. S. Swaminathan as part of a global initiative led by Norman Borlaug, and focused on high-yielding wheat and rice varieties."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Initial adoption concentrated in the Indo-Gangetic basin where reliable irrigation, especially tube-well technology, enabled large yield gains and attracted substantial public and private investment in research, extension, power, roads and irrigation infrastructure (source_ids: [\"P36\"]).",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that the success of the Green Revolution in the Indo-Gangetic basin was driven by reliable irrigation and tube-well technology, necessitating substantial public and private investment in research, extension, power, roads, and irrigation."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Despite this spread, the benefits remained uneven because the high-input, irrigated model favored regions with existing irrigation and fertile soils, leaving rain-fed areas and diversified cropping systems with limited gains (source_ids: [\"P34\"]).",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text focuses on the merits of the Green Revolution in India and does not mention the uneven benefits, the limitations for rain-fed areas, or the lack of gains for diversified cropping systems as claimed in the sentence."
+      },
+      {
+        "section_id": "s4",
+        "claim": "The Green Revolution’s intensive use of chemical fertilizers and pesticides caused soil degradation, water pollution, and a decline in soil fertility, while heavy irrigation depleted groundwater resources and monoculture of wheat and rice reduced biodiversity.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          6
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Scholars note that these environmental impacts threaten long-term agricultural sustainability in regions such as Punjab and Haryana.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          6
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Unintended social consequences included a widening gap between small farmers and large landowners, as well as heightened class conflict, pauperization of lower peasantry, disputes over water resources, and mechanization displacing agricultural labor.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "The shift from locally organized, mutual village inputs to reliance on banks and agribusiness weakened traditional social relations, leading to community disintegration and, in Punjab, violent clashes that resulted in 598 deaths in 1986.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Studies of farmer suicides in five states found that most victims were smallholders from backward classes who could not keep pace with the commercial pressures of Green Revolution agriculture, such as credit demands and market volatility.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Modernisation of agriculture remained limited because small farms lacked the size and capacity to adopt the new technology and capital equipment effectively.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that the modernisation of agriculture has been of a limited nature due to differences in farm size and the capacity of small farmers to utilize technology."
+      },
+      {
+        "section_id": "s5",
+        "claim": "The Green Revolution’s legacy is framed by M. S. Swaminathan’s advocacy of an “evergreen revolution” that emphasizes environmentally sustainable agriculture, long-term food security and biodiversity preservation, a vision he promotes through the M.S. Swaminathan Research Foundation.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms M.S. Swaminathan's advocacy of an \"evergreen revolution\" focused on sustainable agriculture, food security, and biodiversity, and notes his leadership of the M.S. Swaminathan Research Foundation."
+      },
+      {
+        "section_id": "s5",
+        "claim": "This perspective builds on the 1960s shift from subsistence farming to commercial, technology-driven agriculture that introduced high-yielding wheat and rice varieties, extensive mechanisation, private tubewell irrigation and intensive fertilizer and pesticide use.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms the 1960s shift from subsistence to commercial farming, the focus on high-yielding wheat and rice, and the use of mechanization, private tubewell irrigation, and intensive fertilizer and pesticide use."
+      },
+      {
+        "section_id": "s5",
+        "claim": "The initial aim of the movement, as described by William S. Gaud in 1968, was to overcome recurring food shortages after severe droughts in the early 1960s and to reduce dependence on foreign aid such as U.S. PL-480 wheat imports.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "The transformation turned India from a food-deficit, aid-receiving nation into a food-surplus country capable of grain exports, but it also generated regional disparities and environmental challenges that have informed subsequent agricultural policies.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "These challenges have prompted calls for a second Green Revolution focused on sustainability, reflecting Swaminathan’s belief that continued scientific innovation must be coupled with ecological stewardship to secure future food security.",
+        "source_ids": [
+          1,
+          4
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text discusses the history of the Green Revolution and agricultural development, but it contains no mention of Swaminathan or calls for a second Green Revolution focused on sustainability. (no page text for [4])"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Consequently, current strategies in India increasingly reference the Green Revolution’s outcomes—both its productivity gains and its ecological costs—as a benchmark for designing policies that balance high yields with soil health, water conservation and equitable regional development.",
+        "source_ids": [
+          1,
+          4
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "While the text mentions the Green Revolution's productivity gains and environmental criticisms, it does not state that current Indian policies use these outcomes as a benchmark for balancing yields with soil health, water conservation, and equitable regional development. (no page text for [4])"
+      }
+    ],
+    "uncited": [],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "citation_support": "citation-support-v1",
+      "claim_grounding": "claim-grounding-v1"
+    },
+    "errors": []
+  },
+  "structure": {
+    "scores": {
+      "logical_order": 5,
+      "clarity": 5,
+      "no_repetition": 3,
+      "section_focus": 4
+    },
+    "reasons": {
+      "logical_order": "The report follows a chronological and thematic progression from context to drivers, implementation, consequences, and future outlook.",
+      "clarity": "The writing is precise, professional, and effectively communicates complex agricultural and historical concepts without unnecessary jargon.",
+      "no_repetition": "There is significant repetition of the core components of the Green Revolution (HYVs, irrigation, fertilizers) across the second, third, and fifth sections.",
+      "section_focus": "The third section briefly repeats information about the drivers (Swaminathan, Borlaug, HYVs) that was already covered in the second section."
+    },
+    "mean": 4.25,
+    "counts": {
+      "repeated_sentences": 0,
+      "cut_off_sentences": 0,
+      "words_per_section": {
+        "s1": 151,
+        "s2": 253,
+        "s3": 105,
+        "s4": 176,
+        "s5": 207
+      }
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "structure-v1",
+    "error": null
+  },
+  "coverage": {
+    "score": 1.0,
+    "covered": [
+      "background: food shortages before the 1960s",
+      "high-yielding seed varieties and key people",
+      "role of irrigation, fertiliser and policy",
+      "effects on food production",
+      "long-term environmental and social effects"
+    ],
+    "missing": [],
+    "evidence": {
+      "background: food shortages before the 1960s": "The sector experienced two severe droughts in the mid-1960s, which further reduced agricultural output",
+      "high-yielding seed varieties and key people": "rust-resistant wheat strains such as Kalyan Sona and Sonalika... M. S. Swaminathan, described as the architect or “Father of the Green Revolution”",
+      "role of irrigation, fertiliser and policy": "Expansion of irrigation infrastructure, including large-scale canal construction, tube wells and dams... high doses of fertilizers... Government of India, under Prime Minister Indira Gandhi, adopted a ‘new agricultural strategy’",
+      "effects on food production": "The transformation turned India from a food-deficit, aid-receiving nation into a food-surplus country capable of grain exports",
+      "long-term environmental and social effects": "intensive use of chemical fertilizers and pesticides caused soil degradation... in Punjab, violent clashes that resulted in 598 deaths in 1986"
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "coverage-v1",
+    "error": null
+  },
+  "chat_outcomes": [
+    {
+      "id": "q58",
+      "type": "answerable",
+      "question": "Why did India start the Green Revolution?",
+      "answer": "India started the Green Revolution to shift its agriculture from subsistence to commercial, technology‑driven farming and to achieve food‑grain self‑sufficiency. The programme was launched by developing and widely adopting high‑yielding varieties (HYVs) of wheat and rice, such as Kalyan Sona and Sonalika, and by intensively using modern inputs—high doses of fertilizers, pesticides, and mechanised farm equipment—so that production could be increased dramatically [E2]. The expansion of irrigation infrastructure, including large‑scale canal construction, tube wells and dams, provided the reliable water supply needed for the new high‑yielding crops, enabling the programme’s success [E2]. Institutional coordination by the Indian Agricultural Research Institute (IARI) and the Indian Council of Agricultural Research (ICAR), led by M. S. Swaminathan, together with government policy under Prime Minister Indira Gandhi, channeled donor agency support and public investment to implement the strategy and achieve self‑sufficiency in food grains [E3].",
+      "refused": false,
+      "source_sections": [
+        "s3",
+        "s2",
+        "s2"
+      ],
+      "contexts": [
+        "The Green Revolution was introduced in India in the 1960s under the leadership of agricultural scientist M. S. Swaminathan and as part of a global effort led by Norman Borlaug, focusing on high-yielding wheat and rice varieties (source_ids: [\"P33\"]) [5]. Initial adoption concentrated in the Indo-Gangetic basin where reliable irrigation, especially tube-well technology, enabled large yield gains and attracted substantial public and private investment in research, extension, power, roads and irrigation infrastructure (source_ids: [\"P36\"]) [5].\n\nDespite this spread, the benefits remained uneven because the high-input, irrigated model favored regions with existing irrigation and fertile soils, leaving rain-fed areas and diversified cropping systems with limited gains (source_ids: [\"P34\"]) [5].",
+        "The Green Revolution was launched by the development and large-scale adoption of high-yielding varieties (HYVs) of wheat and rice, including rust-resistant wheat strains such as Kalyan Sona and Sonalika, which were produced through cross-breeding programmes (source_ids: [\"P17\"]) [3]. These HYVs were complemented by intensive use of modern inputs such as high doses of fertilizers, pesticides, and mechanised farm equipment, which together shifted Indian agriculture from subsistence to commercial, technology-driven farming (source_ids: [\"P21\"]) [1]. Expansion of irrigation infrastructure, including large-scale canal construction, tube wells and dams, provided the reliable water supply needed for the new high-yielding crops (source_ids: [\"P28\"]) [4].",
+        "Institutionally, the Indian Agricultural Research Institute (IARI) and the Indian Council of Agricultural Research (ICAR), led by director-general M. S. Swaminathan, coordinated research, seed production and policy advocacy that underpinned the programme (source_ids: [\"P18\", \"P20\"]) [3]. The Government of India, under Prime Minister Indira Gandhi, adopted a ‘new agricultural strategy’ in the late 1960s, channeling donor agency support and public investment to achieve food-grain self-sufficiency (source_ids: [\"P19\", \"P22\"]) [1][3]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 1473.7956998869777,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 3: Implementation Strategies and Regional Adoption",
+          "urls": [
+            "https://buddingsociologist.in/green-revolution"
+          ],
+          "chunk_id": "bff8c93b2fb4:s3:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 2: Key Drivers and Actors of the Green Revolution",
+          "urls": [
+            "https://en.wikipedia.org/wiki/Green_Revolution_in_India",
+            "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+            "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes"
+          ],
+          "chunk_id": "bff8c93b2fb4:s2:0"
+        },
+        {
+          "number": 3,
+          "section": "Section 2: Key Drivers and Actors of the Green Revolution",
+          "urls": [
+            "https://en.wikipedia.org/wiki/Green_Revolution_in_India",
+            "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i"
+          ],
+          "chunk_id": "bff8c93b2fb4:s2:1"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q59",
+      "type": "answerable",
+      "question": "What were the long-term environmental effects of the Green Revolution?",
+      "answer": "The Green Revolution’s intensive use of chemical fertilizers and pesticides caused soil degradation, water pollution, and a decline in soil fertility, while heavy irrigation depleted groundwater resources and monoculture of wheat and rice reduced biodiversity. Scholars note that these environmental impacts threaten long‑term agricultural sustainability in regions such as Punjab and Haryana. [E1]",
+      "refused": false,
+      "source_sections": [
+        "s4",
+        "s5",
+        "s5"
+      ],
+      "contexts": [
+        "The Green Revolution’s intensive use of chemical fertilizers and pesticides caused soil degradation, water pollution, and a decline in soil fertility, while heavy irrigation depleted groundwater resources and monoculture of wheat and rice reduced biodiversity [6]. Scholars note that these environmental impacts threaten long-term agricultural sustainability in regions such as Punjab and Haryana [6].\n\nUnintended social consequences included a widening gap between small farmers and large landowners, as well as heightened class conflict, pauperization of lower peasantry, disputes over water resources, and mechanization displacing agricultural labor [7].",
+        "The Green Revolution’s legacy is framed by M. S. Swaminathan’s advocacy of an “evergreen revolution” that emphasizes environmentally sustainable agriculture, long-term food security and biodiversity preservation, a vision he promotes through the M.S. Swaminathan Research Foundation [1]. This perspective builds on the 1960s shift from subsistence farming to commercial, technology-driven agriculture that introduced high-yielding wheat and rice varieties, extensive mechanisation, private tubewell irrigation and intensive fertilizer and pesticide use [1]. The initial aim of the movement, as described by William S. Gaud in 1968, was to overcome recurring food shortages after severe droughts in the early 1960s and to reduce dependence on foreign aid such as U.S. PL-480 wheat imports [4].",
+        "The transformation turned India from a food-deficit, aid-receiving nation into a food-surplus country capable of grain exports, but it also generated regional disparities and environmental challenges that have informed subsequent agricultural policies [4]. These challenges have prompted calls for a second Green Revolution focused on sustainability, reflecting Swaminathan’s belief that continued scientific innovation must be coupled with ecological stewardship to secure future food security [1][4].\n\nConsequently, current strategies in India increasingly reference the Green Revolution’s outcomes—both its productivity gains and its ecological costs—as a benchmark for designing policies that balance high yields with soil health, water conservation and equitable regional development [1][4]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8516.50630007498,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 4: Challenges, Risks, and Unintended Consequences",
+          "urls": [
+            "https://prepp.in/news/e-492-impact-of-green-revolution-agriculture-notes",
+            "https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1027&context=envstudtheses"
+          ],
+          "chunk_id": "bff8c93b2fb4:s4:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 5: Long-Term Outlook and Lessons for Future Food Security",
+          "urls": [
+            "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i",
+            "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes"
+          ],
+          "chunk_id": "bff8c93b2fb4:s5:0"
+        },
+        {
+          "number": 3,
+          "section": "Section 5: Long-Term Outlook and Lessons for Future Food Security",
+          "urls": [
+            "https://www.99notes.in/general-studies-1/history/post-independence-india/green-revolution-in-india-upsc-notes",
+            "https://ebooks.inflibnet.ac.in/socp6/chapter/green-revolution-i"
+          ],
+          "chunk_id": "bff8c93b2fb4:s5:1"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q60",
+      "type": "must_refuse",
+      "question": "What was the exact wheat yield on a single farm in Ludhiana in 1971?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": null,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8471.39890003018,
+      "must_refuse": true,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    }
+  ],
+  "chat_quality": {
+    "backend": "ragas",
+    "version": "0.4.4",
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "questions": [
+      {
+        "id": "q58",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 0.8462,
+          "answer_relevancy": 0.8845,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "error": null
+      },
+      {
+        "id": "q59",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9306,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "error": null
+      }
+    ],
+    "averages": {
+      "faithfulness": 0.9231,
+      "answer_relevancy": 0.9075,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    "per_type": {
+      "answerable": {
+        "faithfulness": 0.9231,
+        "answer_relevancy": 0.9075,
+        "context_precision": 0.0,
+        "context_recall": 0.0
+      }
+    },
+    "counts": {
+      "scored": 2,
+      "must_refuse": 1,
+      "refused": 0,
+      "no_reference": 0,
+      "run_failed": 0
+    },
+    "errors": []
+  }
+}

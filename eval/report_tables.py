@@ -51,7 +51,7 @@ FAMILIES: dict[str, tuple[str, list[tuple[str, str, str]]]] = {
     "system": ("Time and cost", [
         ("system_metrics", "latency_s", "Research time (s)"),
         ("system_metrics", "llm_calls", "Research AI calls"),
-        ("system_metrics", "judge_calls", "Judge AI calls"),
+        # judge_calls is left out: in the E9 runs it held the judge's running total for the session, not per topic
         ("system_metrics", "chat_latency_p95_ms", "Chat answer time p95 (ms)"),
     ]),
 }  # fmt: skip

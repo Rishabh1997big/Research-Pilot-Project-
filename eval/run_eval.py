@@ -138,10 +138,12 @@ def run_topic(topic: Any, version: str, stages: Stages, budget: Budget, qa: list
     details: dict[str, Any] = {"topic_id": topic.id, "version": version, "research_status": research.status,
                                "research_warnings": research.warnings, "report": report}  # fmt: skip
 
+    judge_before = stages.judge.stats.calls
     report_metrics(result, report, topic, stages, url_cache, details)
     chat_summary = chat_metrics(result, report, topic, stages, budget, qa, details)
     system_metrics(result, research.metrics, chat_summary, price_table)
-    result.set_metric("system_metrics", "judge_calls", stages.judge.stats.calls)
+    # this topic's own judge calls (the E9 runs stored the session's running total here; not comparable per topic)
+    result.set_metric("system_metrics", "judge_calls", stages.judge.stats.calls - judge_before)
     details_dir.mkdir(parents=True, exist_ok=True)
     write_atomic(details_dir / f"{topic.id}.json", json.dumps(details, ensure_ascii=False, indent=2, default=str))
     return result

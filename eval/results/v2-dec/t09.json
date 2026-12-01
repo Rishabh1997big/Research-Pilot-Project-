@@ -1,0 +1,1470 @@
+{
+  "topic_id": "t09",
+  "version": "v2",
+  "research_status": "completed",
+  "research_warnings": [],
+  "report": {
+    "report_id": "09254f385ff9",
+    "title": "Microplastics and Human Health",
+    "topic": "Microplastics and human health",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-12-01T10:08:23+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Emerging Awareness",
+        "text": "Microplastics, defined as plastic particles smaller than 5 mm, have become ubiquitous in the human environment, being detected in oceans, rivers, soil, air, food, water, and even human biological samples such as stool, blood, lung tissue, and placental tissue, which highlights their pervasive presence and potential for human exposure [1]. Their widespread distribution raises concern because ingestion or inhalation can lead to accumulation in the body, triggering immune responses, inflammation, oxidative stress, and chemical toxicity from associated substances like bisphenol A, phthalates, and persistent organic pollutants that are recognized carcinogens [1]. Research indicates that microplastics can cross biological barriers, including the placental barrier, suggesting possible exposure of developing fetuses to toxic effects [1][2]. Animal studies have shown that microplastic exposure may interfere with hormonal signaling, affect fertility, and impact neural pathways, potentially leading to cognitive and behavioral changes [1].\n\nThe emerging awareness of these health implications is reflected in the growing scientific attention to microplastics, with studies documenting their presence in human tissues and highlighting gaps in knowledge about long-term consequences, thereby prompting calls for interdisciplinary research and policy action to mitigate exposure [1].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "841bbe2e49eae51aa55f55d035abb078064a744717508c4554bdec94c1f2a472",
+        "word_count": 184
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers and Stakeholders",
+        "text": "The primary driver of human microplastic exposure is the pervasive presence of plastic particles across all biomes, which results from widespread product use and environmental contamination, a situation recognized as a planetary-scale problem and amplified by growing scientific, media, and advocacy attention that fuels calls for regulatory action such as the negotiations for a global plastics treaty [3]. The scientific community acts as a key stakeholder by generating high-quality data, communicating uncertainties, and informing policy development, while regulatory bodies and international negotiators represent the governance side seeking to translate this evidence into robust policies [3]. Industry stakeholders, including manufacturers of food-contact materials, textiles, cosmetics, and tires, are implicated as sources of micro- and nanoplastic release during product use, thereby influencing exposure pathways and motivating stakeholder-driven efforts to develop reference particles and standardized analytical methods [3].\n\nAdditional drivers stem from the identification of diverse polymer types—such as polyethylene, polypropylene, polystyrene, PET, PVC, and polyamide—in contaminated soils, which underscores the need for coordinated stakeholder action across agriculture, waste management, and product design to mitigate environmental release and subsequent human ingestion or inhalation [4]. Stakeholder collaboration is further emphasized by calls for global standardization of sampling and detection protocols, integration of analytical techniques, and inter-laboratory studies, initiatives that involve researchers, standard-setting organizations, and policy makers to ensure reliable exposure assessments that can support health risk evaluations and regulatory decisions [4].",
+        "status": "written",
+        "warnings": [
+          "weak_support"
+        ],
+        "content_hash": "7f424b854bbe46d51c75d4623eace631dc0ecfe28baf37855aa242a79365b700",
+        "word_count": 227
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Exposure Mechanisms and Biological Interactions",
+        "text": "Microplastics enter the human body mainly through ingestion of contaminated food and water, inhalation of airborne particles, and to a lesser extent through dermal contact, with dietary ingestion identified as the primary exposure route [1][5]. Detected in seafood, drinking water, fruits, vegetables, meat, dairy products, table salt and processed foods, these particles can be absorbed from the gastrointestinal tract and have been found in stool, blood and placental tissue, indicating systemic uptake [1][5]. Inhaled microplastics, especially in urban and industrial environments, can deposit in the respiratory tract and, for the smallest nanoplastics, cross epithelial barriers to enter the bloodstream [1][2].\n\nCellular internalization of microplastics depends critically on particle size: particles larger than 500 nm are taken up by phagocytosis (and macropinocytosis), while particles between 50 nm and 200 nm predominantly use clathrin-mediated endocytosis, and nanoplastics below 100 nm can more readily penetrate cellular barriers [6]. Once internalized, microplastics localize mainly within endosomal and lysosomal compartments, where they may persist and interact with cellular components [6]. Experimental evidence shows that internalized particles can trigger oxidative stress, chronic inflammation, and immune dysregulation, with reported induction of pro-inflammatory cytokines such as interleukin-1 β, interleukin-6 and tumor necrosis factor-α, as well as DNA damage markers like 8-hydroxy-2-deoxyguanosine and γ-H2AX [5][6]. These biological responses are modulated by particle characteristics—including size, shape, polymer composition, surface chemistry and associated contaminants—affecting absorption, distribution, persistence and elimination within the body [5].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "c9a9611e5921fdb05fda3d9a71112d964bba529e971ad8155b8f03bfc3679c79",
+        "word_count": 232
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Health Risks and Knowledge Gaps",
+        "text": "Microplastics have been detected in multiple human tissues, including the placenta, blood, lungs, liver and kidneys, indicating widespread bioaccumulation (source_ids: [\"P48\"]) [7]. Evidence suggests they can provoke chronic inflammation and oxidative stress, which may contribute to cardiovascular disease and other systemic effects (source_ids: [\"P46\"]) [1]. Animal studies report that associated chemicals such as phthalates and bisphenol A can disrupt hormonal signaling and impair reproductive health, and preliminary data indicate that microplastics may cross the placental barrier (source_ids: [\"P46\"]) [1].\n\nImmune modulation is a prominent concern, with reviews highlighting potential impacts on immune response, risk of autoimmunity, and immunosuppression (source_ids: [\"P48\"]) [7]. Metabolic disturbances, including altered hormone regulation, glucose and lipid homeostasis, have also been observed (source_ids: [\"P48\"]) [7]. Inhalation of airborne microplastics, especially in urban traffic-heavy areas, can deliver particles deep into the alveoli, raising respiratory health concerns (source_ids: [\"P47\"]) [1].\n\nDespite growing documentation, major knowledge gaps persist, notably the lack of standardized analytical protocols, limited long-term human data, and insufficient mechanistic understanding at the molecular level (source_ids: [\"P48\", \"P49\"]) [7]. Current research also highlights uncertainties regarding the extent of cancer risk, respiratory disorders and inflammatory bowel disease linked to nano- and microplastic exposure (source_ids: [\"P53\", \"P54\"]) [8]. Addressing these gaps is essential for improving risk assessment and developing effective preventive strategies to protect public health (source_ids: [\"P49\"]) [7].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "46fdc155afd32fe0563e556bbbcf0f54195adedaed4a201331ebf45bf5ece1a9",
+        "word_count": 219
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Research Priorities",
+        "text": "Future investigations should prioritize the development of more sensitive and comprehensive detection methods for microplastics in biological samples, alongside standardized biomonitoring protocols and high-throughput analytical techniques to generate reliable quantitative data (source_ids: [\"S1\",\"S5\",\"S2\"], \"is_claim\": true) [1][3][5]. Longitudinal and large-scale epidemiological cohort studies are needed to clarify exposure-response relationships and provide robust evidence for public health interventions (source_ids: [\"S1\",\"S2\"], \"is_claim\": true) [1][5]. A coordinated multidisciplinary approach integrating toxicology, epidemiology, environmental science, food safety, analytical chemistry and public health is essential to address methodological heterogeneity and support evidence-based risk assessment (source_ids: [\"S2\"], \"is_claim\": true) [5]. Adopting a One Health framework that links environmental, animal and human health will guide research on particle characteristics governing absorption, distribution, metabolism and excretion (source_ids: [\"S5\",\"S2\"], \"is_claim\": true) [3][5].\n\nPolicy actions should include restricting microplastics in beverages and air, strengthening food safety surveillance, improving waste management, and promoting sustainable packaging to reduce release from industrial and consumer activities (source_ids: [\"S1\",\"S2\"], \"is_claim\": true) [1][5]. Public awareness campaigns and the transition to biodegradable materials are recommended to support a circular economy and align with global sustainability goals (source_ids: [\"S1\",\"S2\"], \"is_claim\": true) [1][5].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:1",
+          "drop_reasons:no_source=1"
+        ],
+        "content_hash": "a03bc80a416d4dd6c57db56f7c29b74d6564d01c5847f3cf8642e3d579086a1b",
+        "word_count": 183
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "title": "pdfs.semanticscholar.org",
+        "domain": "pdfs.semanticscholar.org",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://plasticfreeliving.com/blogs/guidance-and-research/how-airborne-microplastics-enter-your-lungs-what-size-really-matters",
+        "title": "How Airborne Microplastics Enter Your Lungs: What Size Really Matters",
+        "domain": "plasticfreeliving.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13185049",
+        "title": "Communicating Confidence in the Reliability of Micro- and Nanoplastic Identification in Human Health Studies",
+        "domain": "pmc.ncbi.nlm.nih.gov",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "http://www.scielo.br/j/aabc/a/d7XMh7kTbMGTLjQsX4DpjKG?lang=en",
+        "title": "Brazil - Analytical challenges and advances in detecting microplastics in human tissue and organ samples Analytical challenges and advances in detecting microplastics in human tissue and organ samples",
+        "domain": "scielo.br",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "title": "Microplastics in the Human Food Chain: Emerging Public Health Challenges, Biological Mechanisms, Health Consequences and Future Directions",
+        "domain": "jpmsonline.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://marcdeller.com/cellular-uptake-of-microplastics-pathways-persistence-and-therapeutic-potential",
+        "title": "Cellular Uptake of Microplastics: Pathways, Persistence, and Therapeutic Potential for Intracellular Targeting of PETase",
+        "domain": "marcdeller.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.mdpi.com/2076-3417/15/22/12289",
+        "title": "Microplastics in Humans: A Critical Review of Biomonitoring Evidence and Immune–Metabolic Associations",
+        "domain": "mdpi.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0013935124004390",
+        "title": "The potential impact of nano- and microplastics on human health: Understanding human health risks.",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 32,
+      "supported": 31,
+      "partial": 1,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s2: some claims are only partly supported by their sources"
+    ],
+    "metrics": {
+      "latency_s": 1020.156,
+      "llm_calls": 18,
+      "input_tokens": 28226,
+      "output_tokens": 7405,
+      "searches": 15,
+      "fetches": 8,
+      "pages_ok": 17
+    }
+  },
+  "citations": {
+    "score": 0.5581,
+    "score_checked": 0.75,
+    "counts": {
+      "citations": 43,
+      "pass": 24,
+      "fail": 8,
+      "blocked": 0,
+      "no_page": 11,
+      "error": 0,
+      "page_research_cache": 25,
+      "page_fetched": 7,
+      "page_none": 11
+    },
+    "citations": [
+      {
+        "section_id": "s1",
+        "sentence": "Microplastics, defined as plastic particles smaller than 5 mm, have become ubiquitous in the human environment, being detected in oceans, rivers, soil, air, food, water, and even human biological samples such as stool, blood, lung tissue, and placental tissue, which highlights their pervasive presence and potential for human exposure.",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms the definition of microplastics as particles smaller than 5 mm, their ubiquity in the environment (oceans, rivers, soil, air, food, water), and their detection in human biological samples (stool, blood, lung, and placental tissue)."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Their widespread distribution raises concern because ingestion or inhalation can lead to accumulation in the body, triggering immune responses, inflammation, oxidative stress, and chemical toxicity from associated substances like bisphenol A, phthalates, and persistent organic pollutants that are recognized carcinogens.",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that microplastics are widespread, can be ingested or inhaled, and trigger inflammation, oxidative stress, and chemical toxicity from associated substances like bisphenol A, phthalates, and persistent organic pollutants, which are recognized carcinogens."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Research indicates that microplastics can cross biological barriers, including the placental barrier, suggesting possible exposure of developing fetuses to toxic effects.",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that preliminary research indicates microplastics may be able to cross the placental barrier, potentially exposing developing fetuses to their toxic effects."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Research indicates that microplastics can cross biological barriers, including the placental barrier, suggesting possible exposure of developing fetuses to toxic effects.",
+        "source_id": 2,
+        "url": "https://plasticfreeliving.com/blogs/guidance-and-research/how-airborne-microplastics-enter-your-lungs-what-size-really-matters",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that microplastics can cross biological barriers, specifically citing animal studies where inhaled particles translocated from the mother's lungs to the blood and into fetal tissues, suggesting potential toxic effects on developing fetuses."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Animal studies have shown that microplastic exposure may interfere with hormonal signaling, affect fertility, and impact neural pathways, potentially leading to cognitive and behavioral changes.",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly mentions that animal studies show microplastics interfere with hormonal signaling, affect fertility, and that emerging evidence suggests they impact neural pathways, potentially leading to cognitive and behavioral changes."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The emerging awareness of these health implications is reflected in the growing scientific attention to microplastics, with studies documenting their presence in human tissues and highlighting gaps in knowledge about long-term consequences, thereby prompting calls for interdisciplinary research and policy action to mitigate exposure.",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms the presence of microplastics in human tissues, notes the need for more research on long-term consequences, and explicitly calls for interdisciplinary efforts and policy action to mitigate exposure."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The primary driver of human microplastic exposure is the pervasive presence of plastic particles across all biomes, which results from widespread product use and environmental contamination, a situation recognized as a planetary-scale problem and amplified by growing scientific, media, and advocacy attention that fuels calls for regulatory action such as the negotiations for a global plastics treaty.",
+        "source_id": 3,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13185049",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The scientific community acts as a key stakeholder by generating high-quality data, communicating uncertainties, and informing policy development, while regulatory bodies and international negotiators represent the governance side seeking to translate this evidence into robust policies.",
+        "source_id": 3,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13185049",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Industry stakeholders, including manufacturers of food-contact materials, textiles, cosmetics, and tires, are implicated as sources of micro- and nanoplastic release during product use, thereby influencing exposure pathways and motivating stakeholder-driven efforts to develop reference particles and standardized analytical methods.",
+        "source_id": 3,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13185049",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Additional drivers stem from the identification of diverse polymer types—such as polyethylene, polypropylene, polystyrene, PET, PVC, and polyamide—in contaminated soils, which underscores the need for coordinated stakeholder action across agriculture, waste management, and product design to mitigate environmental release and subsequent human ingestion or inhalation.",
+        "source_id": 4,
+        "url": "http://www.scielo.br/j/aabc/a/d7XMh7kTbMGTLjQsX4DpjKG?lang=en",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms the presence of the listed polymers in soil (citing Kang et al. 2025) and mentions human ingestion/inhalation, but it does not support the claim that these findings necessitate coordinated stakeholder action across agriculture, waste management, and design."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Stakeholder collaboration is further emphasized by calls for global standardization of sampling and detection protocols, integration of analytical techniques, and inter-laboratory studies, initiatives that involve researchers, standard-setting organizations, and policy makers to ensure reliable exposure assessments that can support health risk evaluations and regulatory decisions.",
+        "source_id": 4,
+        "url": "http://www.scielo.br/j/aabc/a/d7XMh7kTbMGTLjQsX4DpjKG?lang=en",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly mentions the need for global standardization of sampling and detection protocols, inter-laboratory studies, integration of analytical techniques, and the goal of supporting health risk assessments and public policy."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Microplastics enter the human body mainly through ingestion of contaminated food and water, inhalation of airborne particles, and to a lesser extent through dermal contact, with dietary ingestion identified as the primary exposure route.",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms ingestion, inhalation, and dermal contact as exposure pathways, but it does not explicitly identify dietary ingestion as the 'primary' exposure route compared to the others."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Microplastics enter the human body mainly through ingestion of contaminated food and water, inhalation of airborne particles, and to a lesser extent through dermal contact, with dietary ingestion identified as the primary exposure route.",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that microplastics enter the human body via ingestion, inhalation, and dermal contact, and identifies dietary ingestion as the primary exposure route."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Detected in seafood, drinking water, fruits, vegetables, meat, dairy products, table salt and processed foods, these particles can be absorbed from the gastrointestinal tract and have been found in stool, blood and placental tissue, indicating systemic uptake.",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text mentions microplastics in food, water, and air, and their presence in stool, blood, and placental tissue, but it does not explicitly list all the specific items mentioned in the sentence (e.g., fruits, vegetables, meat, dairy, table salt)."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Detected in seafood, drinking water, fruits, vegetables, meat, dairy products, table salt and processed foods, these particles can be absorbed from the gastrointestinal tract and have been found in stool, blood and placental tissue, indicating systemic uptake.",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms the presence of microplastics in the listed food/water sources, their absorption from the gastrointestinal tract, and their detection in stool, blood, and placental tissue."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Inhaled microplastics, especially in urban and industrial environments, can deposit in the respiratory tract and, for the smallest nanoplastics, cross epithelial barriers to enter the bloodstream.",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms that microplastics are inhaled in urban/industrial environments and can penetrate deep into the respiratory system, but it does not explicitly state that they cross epithelial barriers to enter the bloodstream."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Inhaled microplastics, especially in urban and industrial environments, can deposit in the respiratory tract and, for the smallest nanoplastics, cross epithelial barriers to enter the bloodstream.",
+        "source_id": 2,
+        "url": "https://plasticfreeliving.com/blogs/guidance-and-research/how-airborne-microplastics-enter-your-lungs-what-size-really-matters",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that inhaled microplastics deposit in the respiratory tract and that the smallest nanoplastics (smaller than 0.1 micrometers) have the highest potential to cross lung barriers into the bloodstream."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Cellular internalization of microplastics depends critically on particle size: particles larger than 500 nm are taken up by phagocytosis (and macropinocytosis), while particles between 50 nm and 200 nm predominantly use clathrin-mediated endocytosis, and nanoplastics below 100 nm can more readily penetrate cellular barriers.",
+        "source_id": 6,
+        "url": "https://marcdeller.com/cellular-uptake-of-microplastics-pathways-persistence-and-therapeutic-potential",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that particles >500 nm use phagocytosis/macropinocytosis, particles 50-200 nm use clathrin-mediated endocytosis, and nanoplastics <100 nm penetrate cellular barriers more efficiently."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Once internalized, microplastics localize mainly within endosomal and lysosomal compartments, where they may persist and interact with cellular components.",
+        "source_id": 6,
+        "url": "https://marcdeller.com/cellular-uptake-of-microplastics-pathways-persistence-and-therapeutic-potential",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that once inside cells, particles localize primarily within endosomal and lysosomal compartments, where they resist degradation and persist."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Experimental evidence shows that internalized particles can trigger oxidative stress, chronic inflammation, and immune dysregulation, with reported induction of pro-inflammatory cytokines such as interleukin-1 β, interleukin-6 and tumor necrosis factor-α, as well as DNA damage markers like 8-hydroxy-2-deoxyguanosine and γ-H2AX.",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports the claims regarding oxidative stress, inflammation, immune dysregulation, and pro-inflammatory cytokines (IL-1β, IL-6, TNF-α), but it does not mention the specific DNA damage markers 8-hydroxy-2-deoxyguanosine or γ-H2AX."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Experimental evidence shows that internalized particles can trigger oxidative stress, chronic inflammation, and immune dysregulation, with reported induction of pro-inflammatory cytokines such as interleukin-1 β, interleukin-6 and tumor necrosis factor-α, as well as DNA damage markers like 8-hydroxy-2-deoxyguanosine and γ-H2AX.",
+        "source_id": 6,
+        "url": "https://marcdeller.com/cellular-uptake-of-microplastics-pathways-persistence-and-therapeutic-potential",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that microplastics induce pro-inflammatory cytokines (IL-1β, IL-6, TNF-α) and cause DNA damage, specifically citing the formation of 8-hydroxy-2-deoxyguanosine and γ-H2AX."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "These biological responses are modulated by particle characteristics—including size, shape, polymer composition, surface chemistry and associated contaminants—affecting absorption, distribution, persistence and elimination within the body.",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the biological fate of microplastics depends on particle size, shape, polymer composition, surface chemistry and associated contaminants, which influence their absorption, distribution, persistence and elimination."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Microplastics have been detected in multiple human tissues, including the placenta, blood, lungs, liver and kidneys, indicating widespread bioaccumulation (source_ids: [\"P48\"]).",
+        "source_id": 7,
+        "url": "https://www.mdpi.com/2076-3417/15/22/12289",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Evidence suggests they can provoke chronic inflammation and oxidative stress, which may contribute to cardiovascular disease and other systemic effects (source_ids: [\"P46\"]).",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that 'chronic inflammation and oxidative stress induced by microplastics may contribute to the development of cardiovascular diseases' and mentions systemic effects in the context of inflammatory responses."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Animal studies report that associated chemicals such as phthalates and bisphenol A can disrupt hormonal signaling and impair reproductive health, and preliminary data indicate that microplastics may cross the placental barrier (source_ids: [\"P46\"]).",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that animal studies suggest microplastic exposure impacts reproductive health, that associated chemicals like phthalates interfere with hormonal signaling, and that preliminary research indicates microplastics may cross the placental barrier."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Immune modulation is a prominent concern, with reviews highlighting potential impacts on immune response, risk of autoimmunity, and immunosuppression (source_ids: [\"P48\"]).",
+        "source_id": 7,
+        "url": "https://www.mdpi.com/2076-3417/15/22/12289",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Metabolic disturbances, including altered hormone regulation, glucose and lipid homeostasis, have also been observed (source_ids: [\"P48\"]).",
+        "source_id": 7,
+        "url": "https://www.mdpi.com/2076-3417/15/22/12289",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Inhalation of airborne microplastics, especially in urban traffic-heavy areas, can deliver particles deep into the alveoli, raising respiratory health concerns (source_ids: [\"P47\"]).",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that in urban settings with heavy traffic, airborne microplastics can be directly inhaled and penetrate deep into the human respiratory system, including the alveoli, noting this is a significant health concern."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Despite growing documentation, major knowledge gaps persist, notably the lack of standardized analytical protocols, limited long-term human data, and insufficient mechanistic understanding at the molecular level (source_ids: [\"P48\", \"P49\"]).",
+        "source_id": 7,
+        "url": "https://www.mdpi.com/2076-3417/15/22/12289",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Current research also highlights uncertainties regarding the extent of cancer risk, respiratory disorders and inflammatory bowel disease linked to nano- and microplastic exposure (source_ids: [\"P53\", \"P54\"]).",
+        "source_id": 8,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0013935124004390",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Addressing these gaps is essential for improving risk assessment and developing effective preventive strategies to protect public health (source_ids: [\"P49\"]).",
+        "source_id": 7,
+        "url": "https://www.mdpi.com/2076-3417/15/22/12289",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Future investigations should prioritize the development of more sensitive and comprehensive detection methods for microplastics in biological samples, alongside standardized biomonitoring protocols and high-throughput analytical techniques to generate reliable quantitative data (source_ids: [\"S1\",\"S5\",\"S2\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly supports the need for more sensitive and comprehensive detection methods for microplastics in biological samples and the development of standardized protocols for future research."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Future investigations should prioritize the development of more sensitive and comprehensive detection methods for microplastics in biological samples, alongside standardized biomonitoring protocols and high-throughput analytical techniques to generate reliable quantitative data (source_ids: [\"S1\",\"S5\",\"S2\"], \"is_claim\": true).",
+        "source_id": 3,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13185049",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Future investigations should prioritize the development of more sensitive and comprehensive detection methods for microplastics in biological samples, alongside standardized biomonitoring protocols and high-throughput analytical techniques to generate reliable quantitative data (source_ids: [\"S1\",\"S5\",\"S2\"], \"is_claim\": true).",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports the need for standardized biomonitoring and improved detection methods, but it does not explicitly call for 'high-throughput analytical techniques' as a priority for generating quantitative data."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Longitudinal and large-scale epidemiological cohort studies are needed to clarify exposure-response relationships and provide robust evidence for public health interventions (source_ids: [\"S1\",\"S2\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that researchers could conduct longitudinal and large-scale epidemiological studies to better understand the relationship between microplastic exposure and health outcomes, supporting the need for such research to inform public health interventions."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Longitudinal and large-scale epidemiological cohort studies are needed to clarify exposure-response relationships and provide robust evidence for public health interventions (source_ids: [\"S1\",\"S2\"], \"is_claim\": true).",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly calls for 'large multicentre longitudinal cohorts' and 'large prospective cohort studies' to 'clarify dose-response relationships' and provide evidence for 'regulatory policies' and 'effective strategies' to reduce exposure."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "A coordinated multidisciplinary approach integrating toxicology, epidemiology, environmental science, food safety, analytical chemistry and public health is essential to address methodological heterogeneity and support evidence-based risk assessment (source_ids: [\"S2\"], \"is_claim\": true).",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that addressing research challenges requires a coordinated multidisciplinary approach integrating toxicology, epidemiology, environmental science, food safety, analytical chemistry and public health to support evidence-based risk assessment."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Adopting a One Health framework that links environmental, animal and human health will guide research on particle characteristics governing absorption, distribution, metabolism and excretion (source_ids: [\"S5\",\"S2\"], \"is_claim\": true).",
+        "source_id": 3,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13185049",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Adopting a One Health framework that links environmental, animal and human health will guide research on particle characteristics governing absorption, distribution, metabolism and excretion (source_ids: [\"S5\",\"S2\"], \"is_claim\": true).",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "While the text supports using a One Health approach to address microplastic pollution, it does not state that this framework will guide research specifically on particle characteristics governing absorption, distribution, metabolism, and excretion."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Policy actions should include restricting microplastics in beverages and air, strengthening food safety surveillance, improving waste management, and promoting sustainable packaging to reduce release from industrial and consumer activities (source_ids: [\"S1\",\"S2\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly supports the recommendations to restrict microplastics in beverages and air, improve waste management, reduce release from industrial and consumer activities, and promote sustainable practices."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Policy actions should include restricting microplastics in beverages and air, strengthening food safety surveillance, improving waste management, and promoting sustainable packaging to reduce release from industrial and consumer activities (source_ids: [\"S1\",\"S2\"], \"is_claim\": true).",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text supports the policy recommendations mentioned: it explicitly calls for strengthening food safety surveillance, improving waste management, and promoting sustainable packaging to reduce human exposure."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Public awareness campaigns and the transition to biodegradable materials are recommended to support a circular economy and align with global sustainability goals (source_ids: [\"S1\",\"S2\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly mentions that raising public awareness through campaigns is crucial and that addressing microplastic contamination requires a transition to biodegradable materials to promote a circular economy and align with global sustainability goals."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Public awareness campaigns and the transition to biodegradable materials are recommended to support a circular economy and align with global sustainability goals (source_ids: [\"S1\",\"S2\"], \"is_claim\": true).",
+        "source_id": 5,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports the mention of circular economy strategies and public awareness, but it does not explicitly recommend 'transition to biodegradable materials' as a specific strategy."
+      }
+    ],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "citation-support-v1",
+    "errors": []
+  },
+  "grounding": {
+    "rate": 0.0435,
+    "counts": {
+      "claims": 32,
+      "supported": 21,
+      "partly": 1,
+      "unsupported": 1,
+      "no_page": 9,
+      "error": 0,
+      "uncited": 0,
+      "sentences": 32
+    },
+    "unsupported": [
+      {
+        "section_id": "s5",
+        "claim": "Adopting a One Health framework that links environmental, animal and human health will guide research on particle characteristics governing absorption, distribution, metabolism and excretion (source_ids: [\"S5\",\"S2\"], \"is_claim\": true).",
+        "source_ids": [
+          3,
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "While the text advocates for a One Health approach to address microplastic pollution, it does not state that this framework will guide research specifically on particle characteristics governing absorption, distribution, metabolism, and excretion. (no page text for [3])"
+      }
+    ],
+    "claims": [
+      {
+        "section_id": "s1",
+        "claim": "Microplastics, defined as plastic particles smaller than 5 mm, have become ubiquitous in the human environment, being detected in oceans, rivers, soil, air, food, water, and even human biological samples such as stool, blood, lung tissue, and placental tissue, which highlights their pervasive presence and potential for human exposure.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms the definition of microplastics as particles smaller than 5 mm, their ubiquity in the environment (oceans, rivers, soil, air, food, water), and their detection in human biological samples (stool, blood, lung, and placental tissue)."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Their widespread distribution raises concern because ingestion or inhalation can lead to accumulation in the body, triggering immune responses, inflammation, oxidative stress, and chemical toxicity from associated substances like bisphenol A, phthalates, and persistent organic pollutants that are recognized carcinogens.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that microplastics are widespread, can be ingested or inhaled, and trigger inflammation, oxidative stress, and chemical toxicity from associated substances like bisphenol A, phthalates, and persistent organic pollutants, which are recognized carcinogens."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Research indicates that microplastics can cross biological barriers, including the placental barrier, suggesting possible exposure of developing fetuses to toxic effects.",
+        "source_ids": [
+          1,
+          2
+        ],
+        "pages_used": [
+          1,
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [1] explicitly states that preliminary research indicates microplastics may be able to cross the placental barrier, potentially exposing developing fetuses to toxic effects."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Animal studies have shown that microplastic exposure may interfere with hormonal signaling, affect fertility, and impact neural pathways, potentially leading to cognitive and behavioral changes.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly mentions that animal studies show microplastics interfere with hormonal signaling, affect fertility, and that emerging evidence suggests they impact neural pathways, potentially leading to cognitive and behavioral changes."
+      },
+      {
+        "section_id": "s1",
+        "claim": "The emerging awareness of these health implications is reflected in the growing scientific attention to microplastics, with studies documenting their presence in human tissues and highlighting gaps in knowledge about long-term consequences, thereby prompting calls for interdisciplinary research and policy action to mitigate exposure.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms the presence of microplastics in human tissues, notes the need for more research on long-term consequences, and explicitly calls for interdisciplinary efforts and policy action to mitigate exposure."
+      },
+      {
+        "section_id": "s2",
+        "claim": "The primary driver of human microplastic exposure is the pervasive presence of plastic particles across all biomes, which results from widespread product use and environmental contamination, a situation recognized as a planetary-scale problem and amplified by growing scientific, media, and advocacy attention that fuels calls for regulatory action such as the negotiations for a global plastics treaty.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "The scientific community acts as a key stakeholder by generating high-quality data, communicating uncertainties, and informing policy development, while regulatory bodies and international negotiators represent the governance side seeking to translate this evidence into robust policies.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Industry stakeholders, including manufacturers of food-contact materials, textiles, cosmetics, and tires, are implicated as sources of micro- and nanoplastic release during product use, thereby influencing exposure pathways and motivating stakeholder-driven efforts to develop reference particles and standardized analytical methods.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Additional drivers stem from the identification of diverse polymer types—such as polyethylene, polypropylene, polystyrene, PET, PVC, and polyamide—in contaminated soils, which underscores the need for coordinated stakeholder action across agriculture, waste management, and product design to mitigate environmental release and subsequent human ingestion or inhalation.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [
+          4
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text confirms the presence of the listed polymers in soil (citing Kang et al. 2025) and mentions human ingestion/inhalation, but it does not support the claim that these findings necessitate coordinated stakeholder action across agriculture, waste management, and design."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Stakeholder collaboration is further emphasized by calls for global standardization of sampling and detection protocols, integration of analytical techniques, and inter-laboratory studies, initiatives that involve researchers, standard-setting organizations, and policy makers to ensure reliable exposure assessments that can support health risk evaluations and regulatory decisions.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [
+          4
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly mentions the need for global standardization of sampling and detection protocols, inter-laboratory studies, integration of analytical techniques, and the goal of supporting health risk assessments and public policy."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Microplastics enter the human body mainly through ingestion of contaminated food and water, inhalation of airborne particles, and to a lesser extent through dermal contact, with dietary ingestion identified as the primary exposure route.",
+        "source_ids": [
+          1,
+          5
+        ],
+        "pages_used": [
+          1,
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [5] explicitly states that microplastics enter the body through ingestion, inhalation, and dermal contact, and identifies dietary ingestion as the primary exposure route."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Detected in seafood, drinking water, fruits, vegetables, meat, dairy products, table salt and processed foods, these particles can be absorbed from the gastrointestinal tract and have been found in stool, blood and placental tissue, indicating systemic uptake.",
+        "source_ids": [
+          1,
+          5
+        ],
+        "pages_used": [
+          1,
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The provided text confirms that microplastics are detected in the listed food and water sources, can be absorbed from the gastrointestinal tract, and have been found in stool, blood, and placental tissue."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Inhaled microplastics, especially in urban and industrial environments, can deposit in the respiratory tract and, for the smallest nanoplastics, cross epithelial barriers to enter the bloodstream.",
+        "source_ids": [
+          1,
+          2
+        ],
+        "pages_used": [
+          1,
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [1] confirms inhalation of microplastics in urban/industrial environments and their penetration into the respiratory system, while source [2] confirms that nanoplastics can cross epithelial barriers to enter the bloodstream."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Cellular internalization of microplastics depends critically on particle size: particles larger than 500 nm are taken up by phagocytosis (and macropinocytosis), while particles between 50 nm and 200 nm predominantly use clathrin-mediated endocytosis, and nanoplastics below 100 nm can more readily penetrate cellular barriers.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that particles >500 nm use phagocytosis/macropinocytosis, particles 50-200 nm use clathrin-mediated endocytosis, and nanoplastics <100 nm penetrate cellular barriers more efficiently."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Once internalized, microplastics localize mainly within endosomal and lysosomal compartments, where they may persist and interact with cellular components.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that once inside cells, particles localize primarily within endosomal and lysosomal compartments, where they resist degradation and persist."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Experimental evidence shows that internalized particles can trigger oxidative stress, chronic inflammation, and immune dysregulation, with reported induction of pro-inflammatory cytokines such as interleukin-1 β, interleukin-6 and tumor necrosis factor-α, as well as DNA damage markers like 8-hydroxy-2-deoxyguanosine and γ-H2AX.",
+        "source_ids": [
+          5,
+          6
+        ],
+        "pages_used": [
+          5,
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The provided text explicitly confirms that internalized microplastics trigger oxidative stress, chronic inflammation, immune dysregulation, the release of IL-1β, IL-6, and TNF-α, and the formation of 8-hydroxy-2-deoxyguanosine and γ-H2AX DNA damage markers."
+      },
+      {
+        "section_id": "s3",
+        "claim": "These biological responses are modulated by particle characteristics—including size, shape, polymer composition, surface chemistry and associated contaminants—affecting absorption, distribution, persistence and elimination within the body.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that the biological fate of microplastics depends on particle size, shape, polymer composition, surface chemistry and associated contaminants, which influence their absorption, distribution, persistence and elimination."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Microplastics have been detected in multiple human tissues, including the placenta, blood, lungs, liver and kidneys, indicating widespread bioaccumulation (source_ids: [\"P48\"]).",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Evidence suggests they can provoke chronic inflammation and oxidative stress, which may contribute to cardiovascular disease and other systemic effects (source_ids: [\"P46\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that 'chronic inflammation and oxidative stress induced by microplastics may contribute to the development of cardiovascular diseases' and mentions systemic effects in the context of inflammatory responses."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Animal studies report that associated chemicals such as phthalates and bisphenol A can disrupt hormonal signaling and impair reproductive health, and preliminary data indicate that microplastics may cross the placental barrier (source_ids: [\"P46\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that animal studies suggest microplastic exposure impacts reproductive health, that associated chemicals like phthalates interfere with hormonal signaling, and that preliminary research indicates microplastics may cross the placental barrier."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Immune modulation is a prominent concern, with reviews highlighting potential impacts on immune response, risk of autoimmunity, and immunosuppression (source_ids: [\"P48\"]).",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Metabolic disturbances, including altered hormone regulation, glucose and lipid homeostasis, have also been observed (source_ids: [\"P48\"]).",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Inhalation of airborne microplastics, especially in urban traffic-heavy areas, can deliver particles deep into the alveoli, raising respiratory health concerns (source_ids: [\"P47\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that in urban settings with heavy traffic, airborne microplastics can be directly inhaled and penetrate deep into the human respiratory system, including the alveoli, noting this is a significant health concern."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Despite growing documentation, major knowledge gaps persist, notably the lack of standardized analytical protocols, limited long-term human data, and insufficient mechanistic understanding at the molecular level (source_ids: [\"P48\", \"P49\"]).",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Current research also highlights uncertainties regarding the extent of cancer risk, respiratory disorders and inflammatory bowel disease linked to nano- and microplastic exposure (source_ids: [\"P53\", \"P54\"]).",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Addressing these gaps is essential for improving risk assessment and developing effective preventive strategies to protect public health (source_ids: [\"P49\"]).",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Future investigations should prioritize the development of more sensitive and comprehensive detection methods for microplastics in biological samples, alongside standardized biomonitoring protocols and high-throughput analytical techniques to generate reliable quantitative data (source_ids: [\"S1\",\"S5\",\"S2\"], \"is_claim\": true).",
+        "source_ids": [
+          1,
+          3,
+          5
+        ],
+        "pages_used": [
+          1,
+          5
+        ],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The cited texts explicitly call for the development of sensitive detection methods, standardized biomonitoring protocols, and improved analytical techniques to generate reliable data. (no page text for [3])"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Longitudinal and large-scale epidemiological cohort studies are needed to clarify exposure-response relationships and provide robust evidence for public health interventions (source_ids: [\"S1\",\"S2\"], \"is_claim\": true).",
+        "source_ids": [
+          1,
+          5
+        ],
+        "pages_used": [
+          1,
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [1] explicitly states that researchers could conduct longitudinal and large-scale epidemiological studies to understand exposure-health relationships, and Source [5] confirms that such studies are essential to clarify health burdens and support public health policies."
+      },
+      {
+        "section_id": "s5",
+        "claim": "A coordinated multidisciplinary approach integrating toxicology, epidemiology, environmental science, food safety, analytical chemistry and public health is essential to address methodological heterogeneity and support evidence-based risk assessment (source_ids: [\"S2\"], \"is_claim\": true).",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that addressing research challenges requires a coordinated multidisciplinary approach integrating toxicology, epidemiology, environmental science, food safety, analytical chemistry and public health to support evidence-based risk assessment."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Adopting a One Health framework that links environmental, animal and human health will guide research on particle characteristics governing absorption, distribution, metabolism and excretion (source_ids: [\"S5\",\"S2\"], \"is_claim\": true).",
+        "source_ids": [
+          3,
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "While the text advocates for a One Health approach to address microplastic pollution, it does not state that this framework will guide research specifically on particle characteristics governing absorption, distribution, metabolism, and excretion. (no page text for [3])"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Policy actions should include restricting microplastics in beverages and air, strengthening food safety surveillance, improving waste management, and promoting sustainable packaging to reduce release from industrial and consumer activities (source_ids: [\"S1\",\"S2\"], \"is_claim\": true).",
+        "source_ids": [
+          1,
+          5
+        ],
+        "pages_used": [
+          1,
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The cited texts explicitly recommend restricting microplastics in beverages and air, strengthening food safety surveillance, improving waste management, and promoting sustainable packaging to reduce industrial and consumer release."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Public awareness campaigns and the transition to biodegradable materials are recommended to support a circular economy and align with global sustainability goals (source_ids: [\"S1\",\"S2\"], \"is_claim\": true).",
+        "source_ids": [
+          1,
+          5
+        ],
+        "pages_used": [
+          1,
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [1] explicitly states that public awareness campaigns are crucial and that a transition to biodegradable materials is necessary to promote a circular economy and align with global sustainability goals."
+      }
+    ],
+    "uncited": [],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "citation_support": "citation-support-v1",
+      "claim_grounding": "claim-grounding-v1"
+    },
+    "errors": []
+  },
+  "structure": {
+    "scores": {
+      "logical_order": 5,
+      "clarity": 5,
+      "no_repetition": 3,
+      "section_focus": 4
+    },
+    "reasons": {
+      "logical_order": "The report follows a perfect progression from context to drivers, mechanisms, risks, and future outlook.",
+      "clarity": "The writing is precise, professional, and effectively explains complex biological and environmental concepts.",
+      "no_repetition": "Several facts regarding placental crossing, inflammation, and oxidative stress are repeated across the Context, Exposure, and Health Risks sections.",
+      "section_focus": "The Key Drivers section drifts slightly into technical analytical methods that would be better suited for the Future Outlook or a methodology section."
+    },
+    "mean": 4.25,
+    "counts": {
+      "repeated_sentences": 0,
+      "cut_off_sentences": 0,
+      "words_per_section": {
+        "s1": 179,
+        "s2": 222,
+        "s3": 225,
+        "s4": 210,
+        "s5": 177
+      }
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "structure-v1",
+    "error": null
+  },
+  "coverage": {
+    "score": 1.0,
+    "covered": [
+      "sources and routes of human exposure",
+      "detection in human tissue and blood",
+      "evidence of health effects",
+      "measurement challenges",
+      "regulation and policy",
+      "ways to reduce exposure"
+    ],
+    "missing": [],
+    "evidence": {
+      "sources and routes of human exposure": "Microplastics enter the human body mainly through ingestion of contaminated food and water, inhalation of airborne particles, and to a lesser extent through dermal contact",
+      "detection in human tissue and blood": "Microplastics have been detected in multiple human tissues, including the placenta, blood, lungs, liver and kidneys",
+      "evidence of health effects": "reported induction of pro-inflammatory cytokines such as interleukin-1 β, interleukin-6 and tumor necrosis factor-α, as well as DNA damage markers like 8-hydroxy-2-deoxyguanosine and γ-H2AX",
+      "measurement challenges": "major knowledge gaps persist, notably the lack of standardized analytical protocols",
+      "regulation and policy": "Policy actions should include restricting microplastics in beverages and air, strengthening food safety surveillance, improving waste management",
+      "ways to reduce exposure": "promoting sustainable packaging to reduce release from industrial and consumer activities"
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "coverage-v1",
+    "error": null
+  },
+  "chat_outcomes": [
+    {
+      "id": "q25",
+      "type": "answerable",
+      "question": "How do microplastics enter the human body?",
+      "answer": "Microplastics enter the human body mainly through ingestion of contaminated food and water, inhalation of airborne particles, and to a lesser extent through dermal contact, with dietary ingestion identified as the primary exposure route. [E1] Detected in seafood, drinking water, fruits, vegetables, meat, dairy products, table salt and processed foods, these particles can be absorbed from the gastrointestinal tract and have been found in stool, blood and placental tissue, indicating systemic uptake. [E1] Inhaled microplastics, especially in urban and industrial environments, can deposit in the respiratory tract and, for the smallest nanoplastics, cross epithelial barriers to enter the bloodstream. [E1]",
+      "refused": false,
+      "source_sections": [
+        "s3",
+        "s4",
+        "s1"
+      ],
+      "contexts": [
+        "Microplastics enter the human body mainly through ingestion of contaminated food and water, inhalation of airborne particles, and to a lesser extent through dermal contact, with dietary ingestion identified as the primary exposure route [1][5]. Detected in seafood, drinking water, fruits, vegetables, meat, dairy products, table salt and processed foods, these particles can be absorbed from the gastrointestinal tract and have been found in stool, blood and placental tissue, indicating systemic uptake [1][5]. Inhaled microplastics, especially in urban and industrial environments, can deposit in the respiratory tract and, for the smallest nanoplastics, cross epithelial barriers to enter the bloodstream [1][2].",
+        "Microplastics have been detected in multiple human tissues, including the placenta, blood, lungs, liver and kidneys, indicating widespread bioaccumulation (source_ids: [\"P48\"]) [7]. Evidence suggests they can provoke chronic inflammation and oxidative stress, which may contribute to cardiovascular disease and other systemic effects (source_ids: [\"P46\"]) [1]. Animal studies report that associated chemicals such as phthalates and bisphenol A can disrupt hormonal signaling and impair reproductive health, and preliminary data indicate that microplastics may cross the placental barrier (source_ids: [\"P46\"]) [1].",
+        "Microplastics, defined as plastic particles smaller than 5 mm, have become ubiquitous in the human environment, being detected in oceans, rivers, soil, air, food, water, and even human biological samples such as stool, blood, lung tissue, and placental tissue, which highlights their pervasive presence and potential for human exposure [1]. Their widespread distribution raises concern because ingestion or inhalation can lead to accumulation in the body, triggering immune responses, inflammation, oxidative stress, and chemical toxicity from associated substances like bisphenol A, phthalates, and persistent organic pollutants that are recognized carcinogens [1]."
+      ],
+      "hit": false,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 1097.6374000310898,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 3: Exposure Mechanisms and Biological Interactions",
+          "urls": [
+            "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+            "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+            "https://plasticfreeliving.com/blogs/guidance-and-research/how-airborne-microplastics-enter-your-lungs-what-size-really-matters"
+          ],
+          "chunk_id": "09254f385ff9:s3:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 4: Health Risks and Knowledge Gaps",
+          "urls": [
+            "https://www.mdpi.com/2076-3417/15/22/12289",
+            "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf"
+          ],
+          "chunk_id": "09254f385ff9:s4:0"
+        },
+        {
+          "number": 3,
+          "section": "Section 1: Context and Emerging Awareness",
+          "urls": [
+            "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf"
+          ],
+          "chunk_id": "09254f385ff9:s1:0"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q26",
+      "type": "answerable",
+      "question": "What is known about the health effects of microplastics?",
+      "answer": "Microplastics have been detected in multiple human tissues, including the placenta, blood, lungs, liver and kidneys, indicating widespread bioaccumulation [E1]. Evidence suggests they can provoke chronic inflammation and oxidative stress, which may contribute to cardiovascular disease and other systemic effects [E1]. Animal studies report that associated chemicals such as phthalates and bisphenol A can disrupt hormonal signaling and impair reproductive health, and preliminary data indicate that microplastics may cross the placental barrier [E1]. Research indicates that microplastics can cross biological barriers, including the placental barrier, suggesting possible exposure of developing fetuses to toxic effects [E2]. Animal studies have shown that microplastic exposure may interfere with hormonal signaling, affect fertility, and impact neural pathways, potentially leading to cognitive and behavioral changes [E2]. The emerging awareness of these health implications is reflected in the growing scientific attention to microplastics, with studies documenting their presence in human tissues and highlighting gaps in knowledge about long‑term consequences, thereby prompting calls for interdisciplinary research and policy action to mitigate exposure [E3].",
+      "refused": false,
+      "source_sections": [
+        "s4",
+        "s1",
+        "s1"
+      ],
+      "contexts": [
+        "Microplastics have been detected in multiple human tissues, including the placenta, blood, lungs, liver and kidneys, indicating widespread bioaccumulation (source_ids: [\"P48\"]) [7]. Evidence suggests they can provoke chronic inflammation and oxidative stress, which may contribute to cardiovascular disease and other systemic effects (source_ids: [\"P46\"]) [1]. Animal studies report that associated chemicals such as phthalates and bisphenol A can disrupt hormonal signaling and impair reproductive health, and preliminary data indicate that microplastics may cross the placental barrier (source_ids: [\"P46\"]) [1].",
+        "Research indicates that microplastics can cross biological barriers, including the placental barrier, suggesting possible exposure of developing fetuses to toxic effects [1][2]. Animal studies have shown that microplastic exposure may interfere with hormonal signaling, affect fertility, and impact neural pathways, potentially leading to cognitive and behavioral changes [1].",
+        "The emerging awareness of these health implications is reflected in the growing scientific attention to microplastics, with studies documenting their presence in human tissues and highlighting gaps in knowledge about long-term consequences, thereby prompting calls for interdisciplinary research and policy action to mitigate exposure [1]."
+      ],
+      "hit": false,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8619.254500139505,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 4: Health Risks and Knowledge Gaps",
+          "urls": [
+            "https://www.mdpi.com/2076-3417/15/22/12289",
+            "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf"
+          ],
+          "chunk_id": "09254f385ff9:s4:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 1: Context and Emerging Awareness",
+          "urls": [
+            "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+            "https://plasticfreeliving.com/blogs/guidance-and-research/how-airborne-microplastics-enter-your-lungs-what-size-really-matters"
+          ],
+          "chunk_id": "09254f385ff9:s1:1"
+        },
+        {
+          "number": 3,
+          "section": "Section 1: Context and Emerging Awareness",
+          "urls": [
+            "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf"
+          ],
+          "chunk_id": "09254f385ff9:s1:2"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q27",
+      "type": "must_refuse",
+      "question": "How much microplastic is in Ahmedabad's tap water?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": null,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8432.649899972603,
+      "must_refuse": true,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    }
+  ],
+  "chat_quality": {
+    "backend": "ragas",
+    "version": "0.4.4",
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "questions": [
+      {
+        "id": "q25",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9397,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        "error": null
+      },
+      {
+        "id": "q26",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8855,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "error": null
+      }
+    ],
+    "averages": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9126,
+      "context_precision": 0.5,
+      "context_recall": 0.5
+    },
+    "per_type": {
+      "answerable": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9126,
+        "context_precision": 0.5,
+        "context_recall": 0.5
+      }
+    },
+    "counts": {
+      "scored": 2,
+      "must_refuse": 1,
+      "refused": 0,
+      "no_reference": 0,
+      "run_failed": 0
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,1492 @@
+{
+  "topic_id": "t19",
+  "version": "v2",
+  "research_status": "completed",
+  "research_warnings": [],
+  "report": {
+    "report_id": "eb8372b1926a",
+    "title": "Rust vs Go for Backend Services",
+    "topic": "Rust versus Go for backend services",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-12-01T11:48:57+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Landscape of Backend Development",
+        "text": "Historically language choice was tied to the target domain, with JavaScript/Node.js for web applications, C/C++ for system programming, and Python for data analysis [1]. Developers are increasingly selecting languages that provide both performance guarantees and developer productivity as backend systems grow in complexity [2].\n\nThree major trends are shaping backend language adoption: the rapid growth of AI infrastructure, the widespread adoption of microservices, and the expansion of cloud-native applications [3][4]. Microservices and modern architecture decisions are no longer binary, prompting organizations to evaluate languages that fit distributed, scalable designs [3]. The need for improved efficiency and security in cloud-native environments is driving interest in newer languages that address these contemporary challenges [4].\n\nGo is expanding across all backend areas because its straightforward concurrency model and cloud-computing focus align with microservice architectures [2].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:2",
+          "drop_reasons:no_source=2"
+        ],
+        "content_hash": "416d48c8e6d0ab7ce8044952a41ee646711de118fc5c751ba023cd1fd998e3af",
+        "word_count": 132
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Performance and Productivity Trade-offs",
+        "text": "Rust can deliver substantially higher raw performance, exemplified by the binary-trees benchmark where it achieved up to 12 times faster execution than Go and by a reported 30 % faster runtime overall for high-throughput workloads [5]. Go, however, emphasizes developer productivity through a minimalist syntax of 25 keywords, very fast compilation that often completes in seconds even for large codebases, and an efficient concurrency model based on goroutines [5][6]. The Go garbage collector simplifies memory management but can introduce slightly higher memory usage and occasional pause times compared with Rust’s compile-time ownership model that eliminates runtime GC overhead [7]. Both languages can sustain high request rates of 40,000 + to 60,000 + requests per second in API workloads, but Rust tends to favor low-latency, safety-critical services while Go is often chosen for rapid development of large-scale distributed systems [5].\n\nOperational efficiency reflects these trade-offs: Rust’s lack of a garbage collector reduces runtime overhead and memory footprints, supporting resource-constrained environments, whereas Go’s fast compile-test-deploy cycle shortens iteration time and lowers operational friction for teams needing quick releases [6][7]. Consequently, organizations prioritize Rust when micro-optimizations and strict safety guarantees are paramount, but they select Go when development speed and ease of deployment outweigh the benefits of maximal runtime performance [5][7].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "8a2568aa546e619e10b10bd3153112d5fde45364c686e6493818072045be33e3",
+        "word_count": 208
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Ecosystem, Tooling, and Community Support",
+        "text": "Go benefits from a built-in module system and a strong standard library, while its ecosystem includes fewer third-party packages but emphasizes high quality, and Rust relies on Cargo with crates.io hosting over 150,000 crates and offers excellent dependency management [8]. The cloud-native stack is dominated by Go projects such as Terraform, Prometheus, Grafana, etcd and the entire Kubernetes ecosystem, making Go’s ecosystem and community support unmatched for infrastructure tooling [8]. Go’s open-source ecosystem is sustained by Google’s influence and simplified by Go modules, although some developers note that its standard library lacks modern features compared with Rust [9].\n\nRust’s learning curve is steeper, but it is mitigated by comprehensive documentation such as the “Rust Book” and a wealth of community-driven resources [9]. Recent improvements have narrowed the gap between Rust and Go learning curves, with tooling, documentation and community learning resources for Rust advancing significantly [10].\n\nIn production, Go dominates cloud-native services, internal APIs and tooling where rapid development and reliability are prioritized, and its opinionated tooling reduces decision fatigue, accelerating onboarding for new hires [10].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "14b2bb9d4054be172c37fdf0a61a184810c16a3fdc0a18288e3f7be470d53713",
+        "word_count": 176
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Adoption Challenges and Risks",
+        "text": "Rust’s steeper learning curve and longer initial development time are cited as obstacles to rapid adoption, requiring teams to invest more in training before becoming productive [11]. These challenges are framed as a strategic investment in long-term stability and risk mitigation because compile-time guarantees are essential for systems where correctness is non-negotiable [11]. The difficulty of mastering Rust is acknowledged in documentation and community resources, but it remains a barrier compared with languages that have simpler syntax [10].\n\nGo’s monolithic standard library, while simplifying developer experience, risks becoming bloated and difficult to maintain over time [12]. This potential bloat is highlighted as a long-term maintenance challenge that could hinder adoption for projects requiring lean, modular codebases [12]. The comprehensive nature of Go’s standard library is identified as a critical success factor for small-scale projects, but its over-extension may alienate developers seeking lightweight solutions [12].\n\nRust’s minimalist standard library design increases reliance on third-party crates, creating a fragmented ecosystem where developers must navigate multiple libraries for similar tasks [12]. Such fragmentation can lead to version conflicts and higher maintenance overhead, especially in resource-constrained environments where evaluating external dependencies is costly [12]. Insufficient standard library support therefore raises systemic risks that can derail language adoption by increasing dependency complexity and potential failure modes [12].",
+        "status": "written",
+        "warnings": [
+          "weak_support"
+        ],
+        "content_hash": "a74e7efb24cd49aa5229379a329874f523af1775569e6e8e96ed0f637cecd957",
+        "word_count": 212
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Strategic Implications",
+        "text": "In 2026 technology leaders are treating language choice as a component of infrastructure strategy rather than a purely technical decision, linking Rust and Go selection directly to scalability, security, development speed and long-term cost considerations (source_ids: [\"P74\"]) [3]. Three major trends identified for 2026 – AI infrastructure growth, cloud-native architecture emphasis and heightened risk management – are expected to shape the adoption paths of both languages (source_ids: [\"P73\"]) [3]. Analysts predict that companies aligning their backend foundation with the language that best fits their business architecture strategy will have a competitive advantage, while those chasing the “trendiest” language may fall behind (source_ids: [\"P75\"]) [3].\n\nThe outlook suggests continued innovation in both Rust and Go, with each language addressing current weaknesses while building on strengths, leading to deeper integration in hybrid microservice architectures (source_ids: [\"P77\", \"P78\"]) [2]. Strategic decisions will therefore depend on project requirements, team expertise and long-term maintenance goals, as the two languages excel in different scenarios and their trajectories will influence future backend design choices (source_ids: [\"P79\"]) [2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "e4fa1bbe0c96d829758d34beb663f586928138cf2c6d1c1af4769e49c0b91092",
+        "word_count": 170
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://note.com/world_trend_jp/n/n432224e4f9ea?hl=en",
+        "title": "The 'Second Wave' of Programming Languages Arrives—2026: How Rust, Go, and TypeScript Are Rewriting Industrial Code｜世界のトレンドを届ける人",
+        "domain": "note.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://news.lavx.hu/article/rust-vs-go-in-backend-development-a-systems-engineer-s-perspective-on-performance-and-trade-offs",
+        "title": "Rust vs Go in Backend Development: A Systems Engineer's Perspective on Performance and Trade-offs",
+        "domain": "news.lavx.hu",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.systango.com/blog/rust-vs-go",
+        "title": "Rust vs Go in 2026: Performance, Security, Scalability & Use Cases Compared",
+        "domain": "systango.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://bastakiss.com/blog/the-emergence-of-new-programming-languages-go-and-rust-leading-the-way-bastaki-software-solutions",
+        "title": "The Emergence of New Programming Languages: Go and Rust Leading the Way | Bastaki Software Solutions - Bastakiss",
+        "domain": "bastakiss.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://dasroot.net/posts/2025/12/rust-vs-go-backend-performance-use-case-comparison-2025",
+        "title": "Rust vs Go for Backend Services: Performance and Use Case Comparison 2025",
+        "domain": "dasroot.net",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://reliasoftware.com/blog/rust-vs-go-comparison",
+        "title": "Rust vs Go Comparison: Features, Performance, Popularity",
+        "domain": "reliasoftware.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://blog.developerareeb.com/lDKQFwXzoN7AGKIWSgzI",
+        "title": "Rust vs Go - Debug Less or Sleep Less",
+        "domain": "blog.developerareeb.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.stanza.dev/compare/go-vs-rust",
+        "title": "Go vs Rust 2026 — Performance, Safety & Concurrency",
+        "domain": "stanza.dev",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "http://tambenaconsulting.com/blog/go-vs-rust",
+        "title": "Go vs Rust: Which Has Better Community Support?",
+        "domain": "tambenaconsulting.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://dev.to/logicverse_2025/rust-vs-go-in-real-world-projects-which-one-developers-are-learning-faster-48m8",
+        "title": "Rust vs Go in Real-World Projects: Which One Developers Are Learning Faster - DEV Community",
+        "domain": "dev.to",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.scaleragency.io/resources/go-vs-rust",
+        "title": "Go vs Rust: A Strategic Comparison for Tech Leaders",
+        "domain": "scaleragency.io",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://dev.to/viklogix/simplifying-small-app-development-reducing-dependency-on-third-party-libraries-for-programming-cg8",
+        "title": "Simplifying Small App Development: Reducing Dependency on Third-Party Libraries for Programming Language Success - DEV Community",
+        "domain": "dev.to",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 32,
+      "supported": 31,
+      "partial": 1,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s4: some claims are only partly supported by their sources"
+    ],
+    "metrics": {
+      "latency_s": 899.531,
+      "llm_calls": 17,
+      "input_tokens": 17715,
+      "output_tokens": 6809,
+      "searches": 11,
+      "fetches": 9,
+      "pages_ok": 20
+    }
+  },
+  "citations": {
+    "score": 0.8056,
+    "score_checked": 0.8056,
+    "counts": {
+      "citations": 36,
+      "pass": 29,
+      "fail": 7,
+      "blocked": 0,
+      "no_page": 0,
+      "error": 0,
+      "page_research_cache": 20,
+      "page_fetched": 16
+    },
+    "citations": [
+      {
+        "section_id": "s1",
+        "sentence": "Historically language choice was tied to the target domain, with JavaScript/Node.js for web applications, C/C++ for system programming, and Python for data analysis.",
+        "source_id": 1,
+        "url": "https://note.com/world_trend_jp/n/n432224e4f9ea?hl=en",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that in the past, JavaScript/Node.js was for web applications, C/C++ for system programming, and Python for data analysis."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Developers are increasingly selecting languages that provide both performance guarantees and developer productivity as backend systems grow in complexity.",
+        "source_id": 2,
+        "url": "https://news.lavx.hu/article/rust-vs-go-in-backend-development-a-systems-engineer-s-perspective-on-performance-and-trade-offs",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states: 'As distributed systems grow in complexity, developers increasingly turn to languages that offer both performance guarantees and developer productivity.'"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Three major trends are shaping backend language adoption: the rapid growth of AI infrastructure, the widespread adoption of microservices, and the expansion of cloud-native applications.",
+        "source_id": 3,
+        "url": "https://www.systango.com/blog/rust-vs-go",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms 'AI Infrastructure Growth' and 'cloud-native' applications as trends, but it lists 'Edge Computing Expansion' as the second trend rather than 'widespread adoption of microservices'."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Three major trends are shaping backend language adoption: the rapid growth of AI infrastructure, the widespread adoption of microservices, and the expansion of cloud-native applications.",
+        "source_id": 4,
+        "url": "https://bastakiss.com/blog/the-emergence-of-new-programming-languages-go-and-rust-leading-the-way-bastaki-software-solutions",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports the adoption of microservices and cloud-native applications, but it does not mention the growth of AI infrastructure as a trend shaping backend language adoption."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Microservices and modern architecture decisions are no longer binary, prompting organizations to evaluate languages that fit distributed, scalable designs.",
+        "source_id": 3,
+        "url": "https://www.systango.com/blog/rust-vs-go",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that in 2026, architecture decisions are rarely binary and that organizations should evaluate languages based on strategic goals like scalability and microservices."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The need for improved efficiency and security in cloud-native environments is driving interest in newer languages that address these contemporary challenges.",
+        "source_id": 4,
+        "url": "https://bastakiss.com/blog/the-emergence-of-new-programming-languages-go-and-rust-leading-the-way-bastaki-software-solutions",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the need for improved efficiency and security has paved the way for new languages designed to tackle contemporary challenges, specifically in the context of cloud-native applications."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Go is expanding across all backend areas because its straightforward concurrency model and cloud-computing focus align with microservice architectures.",
+        "source_id": 2,
+        "url": "https://news.lavx.hu/article/rust-vs-go-in-backend-development-a-systems-engineer-s-perspective-on-performance-and-trade-offs",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms Go's suitability for microservices due to its cloud-native ecosystem and mentions its straightforward concurrency model and developer productivity as key factors."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Rust can deliver substantially higher raw performance, exemplified by the binary-trees benchmark where it achieved up to 12 times faster execution than Go and by a reported 30 % faster runtime overall for high-throughput workloads.",
+        "source_id": 5,
+        "url": "https://dasroot.net/posts/2025/12/rust-vs-go-backend-performance-use-case-comparison-2025",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The page explicitly confirms that Rust is at least 30% faster in CPU-bound tasks and cites the binary-trees benchmark as showing performance advantages of up to 12 times over Go."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Go, however, emphasizes developer productivity through a minimalist syntax of 25 keywords, very fast compilation that often completes in seconds even for large codebases, and an efficient concurrency model based on goroutines.",
+        "source_id": 5,
+        "url": "https://dasroot.net/posts/2025/12/rust-vs-go-backend-performance-use-case-comparison-2025",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms Go's minimalist syntax of 25 keywords, its fast compilation times, and its efficient concurrency model based on goroutines."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Go, however, emphasizes developer productivity through a minimalist syntax of 25 keywords, very fast compilation that often completes in seconds even for large codebases, and an efficient concurrency model based on goroutines.",
+        "source_id": 6,
+        "url": "https://reliasoftware.com/blog/rust-vs-go-comparison",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports Go's fast compilation and goroutine-based concurrency, but it does not mention the specific claim that Go has a minimalist syntax of exactly 25 keywords."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The Go garbage collector simplifies memory management but can introduce slightly higher memory usage and occasional pause times compared with Rust’s compile-time ownership model that eliminates runtime GC overhead.",
+        "source_id": 7,
+        "url": "https://blog.developerareeb.com/lDKQFwXzoN7AGKIWSgzI",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that Go uses a garbage collector, which simplifies development but can lead to slightly higher memory usage and occasional pauses compared to Rust's ownership model."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Both languages can sustain high request rates of 40,000 + to 60,000 + requests per second in API workloads, but Rust tends to favor low-latency, safety-critical services while Go is often chosen for rapid development of large-scale distributed systems.",
+        "source_id": 5,
+        "url": "https://dasroot.net/posts/2025/12/rust-vs-go-backend-performance-use-case-comparison-2025",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The provided text does not mention the specific request rates of 40,000+ to 60,000+ requests per second, nor does it explicitly compare the two languages using those specific figures."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Operational efficiency reflects these trade-offs: Rust’s lack of a garbage collector reduces runtime overhead and memory footprints, supporting resource-constrained environments, whereas Go’s fast compile-test-deploy cycle shortens iteration time and lowers operational friction for teams needing quick releases.",
+        "source_id": 6,
+        "url": "https://reliasoftware.com/blog/rust-vs-go-comparison",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms Rust's lack of garbage collection and performance benefits, and supports Go's fast compilation and development cycles as factors that facilitate rapid iteration and productivity."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Operational efficiency reflects these trade-offs: Rust’s lack of a garbage collector reduces runtime overhead and memory footprints, supporting resource-constrained environments, whereas Go’s fast compile-test-deploy cycle shortens iteration time and lowers operational friction for teams needing quick releases.",
+        "source_id": 7,
+        "url": "https://blog.developerareeb.com/lDKQFwXzoN7AGKIWSgzI",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports the claims regarding Rust's memory efficiency and Go's fast compilation, but it does not explicitly link Go's compilation speed to 'operational friction' or 'quick releases' as a direct trade-off for operational efficiency."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Consequently, organizations prioritize Rust when micro-optimizations and strict safety guarantees are paramount, but they select Go when development speed and ease of deployment outweigh the benefits of maximal runtime performance.",
+        "source_id": 5,
+        "url": "https://dasroot.net/posts/2025/12/rust-vs-go-backend-performance-use-case-comparison-2025",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly contrasts Rust's runtime performance and safety with Go's advantages in development speed, ease of deployment, and productivity, confirming the trade-offs described in the sentence."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Consequently, organizations prioritize Rust when micro-optimizations and strict safety guarantees are paramount, but they select Go when development speed and ease of deployment outweigh the benefits of maximal runtime performance.",
+        "source_id": 7,
+        "url": "https://blog.developerareeb.com/lDKQFwXzoN7AGKIWSgzI",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that Rust is prioritized for performance and safety, while Go is favored for rapid development, iteration, and deployment speed."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Go benefits from a built-in module system and a strong standard library, while its ecosystem includes fewer third-party packages but emphasizes high quality, and Rust relies on Cargo with crates.io hosting over 150,000 crates and offers excellent dependency management.",
+        "source_id": 8,
+        "url": "https://www.stanza.dev/compare/go-vs-rust",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The page explicitly confirms all claims: Go's built-in modules, strong standard library, and high-quality/fewer packages, as well as Rust's use of Cargo, crates.io with 150,000+ crates, and excellent dependency management."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "The cloud-native stack is dominated by Go projects such as Terraform, Prometheus, Grafana, etcd and the entire Kubernetes ecosystem, making Go’s ecosystem and community support unmatched for infrastructure tooling.",
+        "source_id": 8,
+        "url": "https://www.stanza.dev/compare/go-vs-rust",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that the cloud-native ecosystem runs on Go, listing Terraform, Prometheus, Grafana, etcd, and the Kubernetes ecosystem as examples, and concludes that Go's ecosystem and community support for infrastructure tooling are unmatched."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Go’s open-source ecosystem is sustained by Google’s influence and simplified by Go modules, although some developers note that its standard library lacks modern features compared with Rust.",
+        "source_id": 9,
+        "url": "http://tambenaconsulting.com/blog/go-vs-rust",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that Google's influence sustains Go's ecosystem, Go modules simplify package management, and some developers feel the standard library lacks modern features compared to Rust."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Rust’s learning curve is steeper, but it is mitigated by comprehensive documentation such as the “Rust Book” and a wealth of community-driven resources.",
+        "source_id": 9,
+        "url": "http://tambenaconsulting.com/blog/go-vs-rust",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that 'Rust’s learning curve is steeper but supported by comprehensive documentation like the “Rust Book” and community-driven resources,' which directly matches the sentence."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Recent improvements have narrowed the gap between Rust and Go learning curves, with tooling, documentation and community learning resources for Rust advancing significantly.",
+        "source_id": 10,
+        "url": "https://dev.to/logicverse_2025/rust-vs-go-in-real-world-projects-which-one-developers-are-learning-faster-48m8",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the gap between Rust and Go learning curves is narrowing and that Rust's tooling, documentation, and community-driven learning resources have improved significantly."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "In production, Go dominates cloud-native services, internal APIs and tooling where rapid development and reliability are prioritized, and its opinionated tooling reduces decision fatigue, accelerating onboarding for new hires.",
+        "source_id": 10,
+        "url": "https://dev.to/logicverse_2025/rust-vs-go-in-real-world-projects-which-one-developers-are-learning-faster-48m8",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that Go dominates cloud-native services, internal APIs, and tooling, and that its opinionated style and tooling reduce decision fatigue and accelerate onboarding."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Rust’s steeper learning curve and longer initial development time are cited as obstacles to rapid adoption, requiring teams to invest more in training before becoming productive.",
+        "source_id": 11,
+        "url": "https://www.scaleragency.io/resources/go-vs-rust",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly mentions Rust's 'steeper learning curve' and notes that it 'requires a greater upfront investment' compared to Go, supporting the claim that it impacts development time and training needs."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "These challenges are framed as a strategic investment in long-term stability and risk mitigation because compile-time guarantees are essential for systems where correctness is non-negotiable.",
+        "source_id": 11,
+        "url": "https://www.scaleragency.io/resources/go-vs-rust",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that Rust's steeper learning curve and development time should be viewed as a strategic investment in long-term stability and risk mitigation, and that its compile-time guarantees are essential for systems where correctness is non-negotiable."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "The difficulty of mastering Rust is acknowledged in documentation and community resources, but it remains a barrier compared with languages that have simpler syntax.",
+        "source_id": 10,
+        "url": "https://dev.to/logicverse_2025/rust-vs-go-in-real-world-projects-which-one-developers-are-learning-faster-48m8",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms Rust has a steeper learning curve and is harder to learn initially compared to simpler languages like Go, and mentions that documentation and resources are improving to address this."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Go’s monolithic standard library, while simplifying developer experience, risks becoming bloated and difficult to maintain over time.",
+        "source_id": 12,
+        "url": "https://dev.to/viklogix/simplifying-small-app-development-reducing-dependency-on-third-party-libraries-for-programming-cg8",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that a monolithic standard library like Go's risks becoming bloated and difficult to maintain over time."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "This potential bloat is highlighted as a long-term maintenance challenge that could hinder adoption for projects requiring lean, modular codebases.",
+        "source_id": 12,
+        "url": "https://dev.to/viklogix/simplifying-small-app-development-reducing-dependency-on-third-party-libraries-for-programming-cg8",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that a monolithic standard library risks becoming bloated and difficult to maintain, and links this to long-term maintenance challenges that can impact language adoption."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "The comprehensive nature of Go’s standard library is identified as a critical success factor for small-scale projects, but its over-extension may alienate developers seeking lightweight solutions.",
+        "source_id": 12,
+        "url": "https://dev.to/viklogix/simplifying-small-app-development-reducing-dependency-on-third-party-libraries-for-programming-cg8",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports that Go's standard library is a success factor for small projects, but it does not explicitly state that the library's 'over-extension' alienates developers seeking lightweight solutions; it only mentions risks of 'bloat' and 'stifling innovation'."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Rust’s minimalist standard library design increases reliance on third-party crates, creating a fragmented ecosystem where developers must navigate multiple libraries for similar tasks.",
+        "source_id": 12,
+        "url": "https://dev.to/viklogix/simplifying-small-app-development-reducing-dependency-on-third-party-libraries-for-programming-cg8",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly links Rust's minimalist standard library design to an increased reliance on third-party crates and the resulting fragmented ecosystem where developers must navigate multiple libraries for similar tasks."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Such fragmentation can lead to version conflicts and higher maintenance overhead, especially in resource-constrained environments where evaluating external dependencies is costly.",
+        "source_id": 12,
+        "url": "https://dev.to/viklogix/simplifying-small-app-development-reducing-dependency-on-third-party-libraries-for-programming-cg8",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that a fragmented ecosystem leads to version conflicts and maintenance overhead, and that this is exacerbated in resource-constrained environments where evaluating external dependencies is costly."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Insufficient standard library support therefore raises systemic risks that can derail language adoption by increasing dependency complexity and potential failure modes.",
+        "source_id": 12,
+        "url": "https://dev.to/viklogix/simplifying-small-app-development-reducing-dependency-on-third-party-libraries-for-programming-cg8",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the absence of a robust standard library creates systemic risks that can derail language adoption, specifically noting that it increases dependency on third-party libraries and leads to failure modes."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "In 2026 technology leaders are treating language choice as a component of infrastructure strategy rather than a purely technical decision, linking Rust and Go selection directly to scalability, security, development speed and long-term cost considerations (source_ids: [\"P74\"]).",
+        "source_id": 3,
+        "url": "https://www.systango.com/blog/rust-vs-go",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that technology leaders are choosing infrastructure strategy over purely technical decisions, and that choosing between Rust and Go directly impacts scalability, security, development speed, and long-term costs in 2026."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Three major trends identified for 2026 – AI infrastructure growth, cloud-native architecture emphasis and heightened risk management – are expected to shape the adoption paths of both languages (source_ids: [\"P73\"]).",
+        "source_id": 3,
+        "url": "https://www.systango.com/blog/rust-vs-go",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text identifies 'AI Infrastructure Growth' and 'Edge Computing Expansion' as trends, but it does not explicitly list 'cloud-native architecture emphasis' or 'heightened risk management' as the three major trends for 2026."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Analysts predict that companies aligning their backend foundation with the language that best fits their business architecture strategy will have a competitive advantage, while those chasing the “trendiest” language may fall behind (source_ids: [\"P75\"]).",
+        "source_id": 3,
+        "url": "https://www.systango.com/blog/rust-vs-go",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that companies win by choosing languages aligned with their business architecture strategy rather than the 'trendiest' language, matching the research report's claim."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "The outlook suggests continued innovation in both Rust and Go, with each language addressing current weaknesses while building on strengths, leading to deeper integration in hybrid microservice architectures (source_ids: [\"P77\", \"P78\"]).",
+        "source_id": 2,
+        "url": "https://news.lavx.hu/article/rust-vs-go-in-backend-development-a-systems-engineer-s-perspective-on-performance-and-trade-offs",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that both languages are evolving by addressing weaknesses and building on strengths, and explicitly states that the future of backend development will see continued innovation and deeper integration in hybrid architectures."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Strategic decisions will therefore depend on project requirements, team expertise and long-term maintenance goals, as the two languages excel in different scenarios and their trajectories will influence future backend design choices (source_ids: [\"P79\"]).",
+        "source_id": 2,
+        "url": "https://news.lavx.hu/article/rust-vs-go-in-backend-development-a-systems-engineer-s-perspective-on-performance-and-trade-offs",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that strategic decisions depend on project requirements, team expertise, and long-term goals, and notes that understanding the languages' trajectories helps teams make informed choices."
+      }
+    ],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "citation-support-v1",
+    "errors": []
+  },
+  "grounding": {
+    "rate": 0.0312,
+    "counts": {
+      "claims": 32,
+      "supported": 28,
+      "partly": 3,
+      "unsupported": 1,
+      "no_page": 0,
+      "error": 0,
+      "uncited": 0,
+      "sentences": 32
+    },
+    "unsupported": [
+      {
+        "section_id": "s2",
+        "claim": "Both languages can sustain high request rates of 40,000 + to 60,000 + requests per second in API workloads, but Rust tends to favor low-latency, safety-critical services while Go is often chosen for rapid development of large-scale distributed systems.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text does not mention the specific request rates of 40,000+ to 60,000+ requests per second, nor does it explicitly compare the two languages using those specific figures."
+      }
+    ],
+    "claims": [
+      {
+        "section_id": "s1",
+        "claim": "Historically language choice was tied to the target domain, with JavaScript/Node.js for web applications, C/C++ for system programming, and Python for data analysis.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that in the past, JavaScript/Node.js was for web applications, C/C++ for system programming, and Python for data analysis."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Developers are increasingly selecting languages that provide both performance guarantees and developer productivity as backend systems grow in complexity.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states: 'As distributed systems grow in complexity, developers increasingly turn to languages that offer both performance guarantees and developer productivity.'"
+      },
+      {
+        "section_id": "s1",
+        "claim": "Three major trends are shaping backend language adoption: the rapid growth of AI infrastructure, the widespread adoption of microservices, and the expansion of cloud-native applications.",
+        "source_ids": [
+          3,
+          4
+        ],
+        "pages_used": [
+          3,
+          4
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "Source [3] lists the three trends as AI Infrastructure Growth, Edge Computing Expansion, and Security-First Development, whereas the claim lists AI infrastructure, microservices, and cloud-native applications."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Microservices and modern architecture decisions are no longer binary, prompting organizations to evaluate languages that fit distributed, scalable designs.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that in 2026, architecture decisions are rarely binary and that organizations should evaluate languages based on strategic goals like scalability and microservices."
+      },
+      {
+        "section_id": "s1",
+        "claim": "The need for improved efficiency and security in cloud-native environments is driving interest in newer languages that address these contemporary challenges.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [
+          4
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that the need for improved efficiency and security has paved the way for new languages designed to tackle contemporary challenges, specifically in the context of cloud-native applications."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Go is expanding across all backend areas because its straightforward concurrency model and cloud-computing focus align with microservice architectures.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms Go's suitability for microservices due to its cloud-native ecosystem and mentions its straightforward concurrency model and developer productivity as key factors."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Rust can deliver substantially higher raw performance, exemplified by the binary-trees benchmark where it achieved up to 12 times faster execution than Go and by a reported 30 % faster runtime overall for high-throughput workloads.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The page explicitly confirms that Rust is at least 30% faster in CPU-bound tasks and cites the binary-trees benchmark as showing performance advantages of up to 12 times over Go."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Go, however, emphasizes developer productivity through a minimalist syntax of 25 keywords, very fast compilation that often completes in seconds even for large codebases, and an efficient concurrency model based on goroutines.",
+        "source_ids": [
+          5,
+          6
+        ],
+        "pages_used": [
+          5,
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The cited text confirms Go's 25-keyword minimalist syntax, fast compilation that completes in seconds for large projects, and an efficient concurrency model based on goroutines."
+      },
+      {
+        "section_id": "s2",
+        "claim": "The Go garbage collector simplifies memory management but can introduce slightly higher memory usage and occasional pause times compared with Rust’s compile-time ownership model that eliminates runtime GC overhead.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that Go uses a garbage collector, which simplifies development but can lead to slightly higher memory usage and occasional pauses compared to Rust's ownership model."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Both languages can sustain high request rates of 40,000 + to 60,000 + requests per second in API workloads, but Rust tends to favor low-latency, safety-critical services while Go is often chosen for rapid development of large-scale distributed systems.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text does not mention the specific request rates of 40,000+ to 60,000+ requests per second, nor does it explicitly compare the two languages using those specific figures."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Operational efficiency reflects these trade-offs: Rust’s lack of a garbage collector reduces runtime overhead and memory footprints, supporting resource-constrained environments, whereas Go’s fast compile-test-deploy cycle shortens iteration time and lowers operational friction for teams needing quick releases.",
+        "source_ids": [
+          6,
+          7
+        ],
+        "pages_used": [
+          6,
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The provided text confirms that Rust's lack of a garbage collector and zero-cost abstractions reduce runtime overhead and memory footprint, while Go's fast compilation and development cycles facilitate rapid iteration and deployment."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Consequently, organizations prioritize Rust when micro-optimizations and strict safety guarantees are paramount, but they select Go when development speed and ease of deployment outweigh the benefits of maximal runtime performance.",
+        "source_ids": [
+          5,
+          7
+        ],
+        "pages_used": [
+          5,
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [5] explicitly states that Rust is favored for performance-critical tasks where safety is paramount, while Go is chosen for its ease of use, fast deployment, and productivity when development speed is prioritized."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Go benefits from a built-in module system and a strong standard library, while its ecosystem includes fewer third-party packages but emphasizes high quality, and Rust relies on Cargo with crates.io hosting over 150,000 crates and offers excellent dependency management.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [
+          8
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The page explicitly confirms all claims: Go's built-in modules, strong standard library, and high-quality/fewer packages, as well as Rust's use of Cargo, crates.io with 150,000+ crates, and excellent dependency management."
+      },
+      {
+        "section_id": "s3",
+        "claim": "The cloud-native stack is dominated by Go projects such as Terraform, Prometheus, Grafana, etcd and the entire Kubernetes ecosystem, making Go’s ecosystem and community support unmatched for infrastructure tooling.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [
+          8
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that the cloud-native ecosystem runs on Go, listing Terraform, Prometheus, Grafana, etcd, and the Kubernetes ecosystem as examples, and concludes that Go's ecosystem and community support for infrastructure tooling are unmatched."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Go’s open-source ecosystem is sustained by Google’s influence and simplified by Go modules, although some developers note that its standard library lacks modern features compared with Rust.",
+        "source_ids": [
+          9
+        ],
+        "pages_used": [
+          9
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that Google's influence sustains Go's ecosystem, Go modules simplify package management, and some developers feel the standard library lacks modern features compared to Rust."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Rust’s learning curve is steeper, but it is mitigated by comprehensive documentation such as the “Rust Book” and a wealth of community-driven resources.",
+        "source_ids": [
+          9
+        ],
+        "pages_used": [
+          9
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that 'Rust’s learning curve is steeper but supported by comprehensive documentation like the “Rust Book” and community-driven resources,' which directly matches the sentence."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Recent improvements have narrowed the gap between Rust and Go learning curves, with tooling, documentation and community learning resources for Rust advancing significantly.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [
+          10
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that the gap between Rust and Go learning curves is narrowing and that Rust's tooling, documentation, and community-driven learning resources have improved significantly."
+      },
+      {
+        "section_id": "s3",
+        "claim": "In production, Go dominates cloud-native services, internal APIs and tooling where rapid development and reliability are prioritized, and its opinionated tooling reduces decision fatigue, accelerating onboarding for new hires.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [
+          10
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that Go dominates cloud-native services, internal APIs, and tooling, and that its opinionated style and tooling reduce decision fatigue and accelerate onboarding."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Rust’s steeper learning curve and longer initial development time are cited as obstacles to rapid adoption, requiring teams to invest more in training before becoming productive.",
+        "source_ids": [
+          11
+        ],
+        "pages_used": [
+          11
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly mentions Rust's 'steeper learning curve' and notes that it 'requires a greater upfront investment' compared to Go, supporting the claim that it impacts development time and training needs."
+      },
+      {
+        "section_id": "s4",
+        "claim": "These challenges are framed as a strategic investment in long-term stability and risk mitigation because compile-time guarantees are essential for systems where correctness is non-negotiable.",
+        "source_ids": [
+          11
+        ],
+        "pages_used": [
+          11
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that Rust's steeper learning curve and development time should be viewed as a strategic investment in long-term stability and risk mitigation, and that its compile-time guarantees are essential for systems where correctness is non-negotiable."
+      },
+      {
+        "section_id": "s4",
+        "claim": "The difficulty of mastering Rust is acknowledged in documentation and community resources, but it remains a barrier compared with languages that have simpler syntax.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [
+          10
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms Rust has a steeper learning curve and is harder to learn initially compared to simpler languages like Go, and mentions that documentation and resources are improving to address this."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Go’s monolithic standard library, while simplifying developer experience, risks becoming bloated and difficult to maintain over time.",
+        "source_ids": [
+          12
+        ],
+        "pages_used": [
+          12
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that a monolithic standard library like Go's risks becoming bloated and difficult to maintain over time."
+      },
+      {
+        "section_id": "s4",
+        "claim": "This potential bloat is highlighted as a long-term maintenance challenge that could hinder adoption for projects requiring lean, modular codebases.",
+        "source_ids": [
+          12
+        ],
+        "pages_used": [
+          12
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that a monolithic standard library risks becoming bloated and difficult to maintain, and links this to long-term maintenance challenges that can impact language adoption."
+      },
+      {
+        "section_id": "s4",
+        "claim": "The comprehensive nature of Go’s standard library is identified as a critical success factor for small-scale projects, but its over-extension may alienate developers seeking lightweight solutions.",
+        "source_ids": [
+          12
+        ],
+        "pages_used": [
+          12
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text supports that Go's standard library is a success factor for small projects, but it does not explicitly state that the library's 'over-extension' alienates developers seeking lightweight solutions; it only mentions risks of 'bloat' and 'stifling innovation'."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Rust’s minimalist standard library design increases reliance on third-party crates, creating a fragmented ecosystem where developers must navigate multiple libraries for similar tasks.",
+        "source_ids": [
+          12
+        ],
+        "pages_used": [
+          12
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly links Rust's minimalist standard library design to an increased reliance on third-party crates and the resulting fragmented ecosystem where developers must navigate multiple libraries for similar tasks."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Such fragmentation can lead to version conflicts and higher maintenance overhead, especially in resource-constrained environments where evaluating external dependencies is costly.",
+        "source_ids": [
+          12
+        ],
+        "pages_used": [
+          12
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that a fragmented ecosystem leads to version conflicts and maintenance overhead, and that this is exacerbated in resource-constrained environments where evaluating external dependencies is costly."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Insufficient standard library support therefore raises systemic risks that can derail language adoption by increasing dependency complexity and potential failure modes.",
+        "source_ids": [
+          12
+        ],
+        "pages_used": [
+          12
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that the absence of a robust standard library creates systemic risks that can derail language adoption, specifically noting that it increases dependency on third-party libraries and leads to failure modes."
+      },
+      {
+        "section_id": "s5",
+        "claim": "In 2026 technology leaders are treating language choice as a component of infrastructure strategy rather than a purely technical decision, linking Rust and Go selection directly to scalability, security, development speed and long-term cost considerations (source_ids: [\"P74\"]).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that technology leaders are choosing infrastructure strategy over purely technical decisions, and that choosing between Rust and Go directly impacts scalability, security, development speed, and long-term costs in 2026."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Three major trends identified for 2026 – AI infrastructure growth, cloud-native architecture emphasis and heightened risk management – are expected to shape the adoption paths of both languages (source_ids: [\"P73\"]).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text identifies 'AI Infrastructure Growth' and 'Edge Computing Expansion' as trends, but it does not explicitly list 'cloud-native architecture emphasis' or 'heightened risk management' as the three major trends for 2026."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Analysts predict that companies aligning their backend foundation with the language that best fits their business architecture strategy will have a competitive advantage, while those chasing the “trendiest” language may fall behind (source_ids: [\"P75\"]).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that companies win by choosing languages aligned with their business architecture strategy rather than the 'trendiest' language, matching the research report's claim."
+      },
+      {
+        "section_id": "s5",
+        "claim": "The outlook suggests continued innovation in both Rust and Go, with each language addressing current weaknesses while building on strengths, leading to deeper integration in hybrid microservice architectures (source_ids: [\"P77\", \"P78\"]).",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that both languages are evolving by addressing weaknesses and building on strengths, and explicitly states that the future of backend development will see continued innovation and deeper integration in hybrid architectures."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Strategic decisions will therefore depend on project requirements, team expertise and long-term maintenance goals, as the two languages excel in different scenarios and their trajectories will influence future backend design choices (source_ids: [\"P79\"]).",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that strategic decisions depend on project requirements, team expertise, and long-term goals, and notes that understanding the languages' trajectories helps teams make informed choices."
+      }
+    ],
+    "uncited": [],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "citation_support": "citation-support-v1",
+      "claim_grounding": "claim-grounding-v1"
+    },
+    "errors": []
+  },
+  "structure": {
+    "scores": {
+      "logical_order": 5,
+      "clarity": 5,
+      "no_repetition": 4,
+      "section_focus": 5
+    },
+    "reasons": {
+      "logical_order": "The report follows a logical progression from industry context to technical trade-offs, ecosystem, risks, and finally strategic outlook.",
+      "clarity": "The writing is precise, professional, and avoids unnecessary jargon while clearly explaining the trade-offs between the two languages.",
+      "no_repetition": "There is minor overlap regarding the learning curve and development speed mentioned in both the trade-offs and adoption challenges sections.",
+      "section_focus": "Each section remains strictly aligned with its title, providing relevant information without drifting into unrelated topics."
+    },
+    "mean": 4.75,
+    "counts": {
+      "repeated_sentences": 0,
+      "cut_off_sentences": 0,
+      "words_per_section": {
+        "s1": 126,
+        "s2": 202,
+        "s3": 170,
+        "s4": 203,
+        "s5": 165
+      }
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "structure-v1",
+    "error": null
+  },
+  "coverage": {
+    "score": 1.0,
+    "covered": [
+      "performance and memory use",
+      "safety and concurrency model",
+      "developer productivity and learning curve",
+      "ecosystem and libraries",
+      "companies using each in production"
+    ],
+    "missing": [],
+    "evidence": {
+      "performance and memory use": "Rust... achieved up to 12 times faster execution than Go and by a reported 30 % faster runtime overall",
+      "safety and concurrency model": "Go... efficient concurrency model based on goroutines",
+      "developer productivity and learning curve": "Go... minimalist syntax of 25 keywords, very fast compilation that often completes in seconds",
+      "ecosystem and libraries": "crates.io hosting over 150,000 crates",
+      "companies using each in production": "Go’s open-source ecosystem is sustained by Google’s influence"
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "coverage-v1",
+    "error": null
+  },
+  "chat_outcomes": [
+    {
+      "id": "q55",
+      "type": "answerable",
+      "question": "How do Rust and Go compare on memory safety?",
+      "answer": "Rust’s memory safety is enforced at compile time through its ownership and borrowing rules, which eliminate the need for a garbage collector and prevent many classes of runtime errors such as use‑after‑free or data races [E3][E5].  \nGo, by contrast, relies on a garbage collector for memory management; while this simplifies development, it does not provide the same level of compile‑time safety guarantees and can introduce pause times and higher memory usage [E3][E5].",
+      "refused": false,
+      "source_sections": [
+        "s1",
+        "s1",
+        "s2",
+        "s2",
+        "s2",
+        "s3",
+        "s3",
+        "s4",
+        "s4",
+        "s4",
+        "s5",
+        "s5"
+      ],
+      "contexts": [
+        "Historically language choice was tied to the target domain, with JavaScript/Node.js for web applications, C/C++ for system programming, and Python for data analysis [1]. Developers are increasingly selecting languages that provide both performance guarantees and developer productivity as backend systems grow in complexity [2].",
+        "Three major trends are shaping backend language adoption: the rapid growth of AI infrastructure, the widespread adoption of microservices, and the expansion of cloud-native applications [3][4]. Microservices and modern architecture decisions are no longer binary, prompting organizations to evaluate languages that fit distributed, scalable designs [3]. The need for improved efficiency and security in cloud-native environments is driving interest in newer languages that address these contemporary challenges [4].\n\nGo is expanding across all backend areas because its straightforward concurrency model and cloud-computing focus align with microservice architectures [2].",
+        "Rust can deliver substantially higher raw performance, exemplified by the binary-trees benchmark where it achieved up to 12 times faster execution than Go and by a reported 30 % faster runtime overall for high-throughput workloads [5]. Go, however, emphasizes developer productivity through a minimalist syntax of 25 keywords, very fast compilation that often completes in seconds even for large codebases, and an efficient concurrency model based on goroutines [5][6]. The Go garbage collector simplifies memory management but can introduce slightly higher memory usage and occasional pause times compared with Rust’s compile-time ownership model that eliminates runtime GC overhead [7].",
+        "Both languages can sustain high request rates of 40,000 + to 60,000 + requests per second in API workloads, but Rust tends to favor low-latency, safety-critical services while Go is often chosen for rapid development of large-scale distributed systems [5].",
+        "Operational efficiency reflects these trade-offs: Rust’s lack of a garbage collector reduces runtime overhead and memory footprints, supporting resource-constrained environments, whereas Go’s fast compile-test-deploy cycle shortens iteration time and lowers operational friction for teams needing quick releases [6][7]. Consequently, organizations prioritize Rust when micro-optimizations and strict safety guarantees are paramount, but they select Go when development speed and ease of deployment outweigh the benefits of maximal runtime performance [5][7].",
+        "Go benefits from a built-in module system and a strong standard library, while its ecosystem includes fewer third-party packages but emphasizes high quality, and Rust relies on Cargo with crates.io hosting over 150,000 crates and offers excellent dependency management [8]. The cloud-native stack is dominated by Go projects such as Terraform, Prometheus, Grafana, etcd and the entire Kubernetes ecosystem, making Go’s ecosystem and community support unmatched for infrastructure tooling [8]. Go’s open-source ecosystem is sustained by Google’s influence and simplified by Go modules, although some developers note that its standard library lacks modern features compared with Rust [9].",
+        "Rust’s learning curve is steeper, but it is mitigated by comprehensive documentation such as the “Rust Book” and a wealth of community-driven resources [9]. Recent improvements have narrowed the gap between Rust and Go learning curves, with tooling, documentation and community learning resources for Rust advancing significantly [10].\n\nIn production, Go dominates cloud-native services, internal APIs and tooling where rapid development and reliability are prioritized, and its opinionated tooling reduces decision fatigue, accelerating onboarding for new hires [10].",
+        "Rust’s steeper learning curve and longer initial development time are cited as obstacles to rapid adoption, requiring teams to invest more in training before becoming productive [11]. These challenges are framed as a strategic investment in long-term stability and risk mitigation because compile-time guarantees are essential for systems where correctness is non-negotiable [11]. The difficulty of mastering Rust is acknowledged in documentation and community resources, but it remains a barrier compared with languages that have simpler syntax [10].",
+        "Go’s monolithic standard library, while simplifying developer experience, risks becoming bloated and difficult to maintain over time [12]. This potential bloat is highlighted as a long-term maintenance challenge that could hinder adoption for projects requiring lean, modular codebases [12]. The comprehensive nature of Go’s standard library is identified as a critical success factor for small-scale projects, but its over-extension may alienate developers seeking lightweight solutions [12].",
+        "Rust’s minimalist standard library design increases reliance on third-party crates, creating a fragmented ecosystem where developers must navigate multiple libraries for similar tasks [12]. Such fragmentation can lead to version conflicts and higher maintenance overhead, especially in resource-constrained environments where evaluating external dependencies is costly [12]. Insufficient standard library support therefore raises systemic risks that can derail language adoption by increasing dependency complexity and potential failure modes [12].",
+        "In 2026 technology leaders are treating language choice as a component of infrastructure strategy rather than a purely technical decision, linking Rust and Go selection directly to scalability, security, development speed and long-term cost considerations (source_ids: [\"P74\"]) [3]. Three major trends identified for 2026 – AI infrastructure growth, cloud-native architecture emphasis and heightened risk management – are expected to shape the adoption paths of both languages (source_ids: [\"P73\"]) [3]. Analysts predict that companies aligning their backend foundation with the language that best fits their business architecture strategy will have a competitive advantage, while those chasing the “trendiest” language may fall behind (source_ids: [\"P75\"]) [3].",
+        "The outlook suggests continued innovation in both Rust and Go, with each language addressing current weaknesses while building on strengths, leading to deeper integration in hybrid microservice architectures (source_ids: [\"P77\", \"P78\"]) [2]. Strategic decisions will therefore depend on project requirements, team expertise and long-term maintenance goals, as the two languages excel in different scenarios and their trajectories will influence future backend design choices (source_ids: [\"P79\"]) [2]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 792.783500161022,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 1: Context and Landscape of Backend Development",
+          "urls": [
+            "https://note.com/world_trend_jp/n/n432224e4f9ea?hl=en",
+            "https://news.lavx.hu/article/rust-vs-go-in-backend-development-a-systems-engineer-s-perspective-on-performance-and-trade-offs"
+          ],
+          "chunk_id": "eb8372b1926a:s1:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 1: Context and Landscape of Backend Development",
+          "urls": [
+            "https://www.systango.com/blog/rust-vs-go",
+            "https://bastakiss.com/blog/the-emergence-of-new-programming-languages-go-and-rust-leading-the-way-bastaki-software-solutions",
+            "https://news.lavx.hu/article/rust-vs-go-in-backend-development-a-systems-engineer-s-perspective-on-performance-and-trade-offs"
+          ],
+          "chunk_id": "eb8372b1926a:s1:1"
+        },
+        {
+          "number": 3,
+          "section": "Section 2: Performance and Productivity Trade-offs",
+          "urls": [
+            "https://dasroot.net/posts/2025/12/rust-vs-go-backend-performance-use-case-comparison-2025",
+            "https://reliasoftware.com/blog/rust-vs-go-comparison",
+            "https://blog.developerareeb.com/lDKQFwXzoN7AGKIWSgzI"
+          ],
+          "chunk_id": "eb8372b1926a:s2:0"
+        },
+        {
+          "number": 4,
+          "section": "Section 2: Performance and Productivity Trade-offs",
+          "urls": [
+            "https://dasroot.net/posts/2025/12/rust-vs-go-backend-performance-use-case-comparison-2025"
+          ],
+          "chunk_id": "eb8372b1926a:s2:1"
+        },
+        {
+          "number": 5,
+          "section": "Section 2: Performance and Productivity Trade-offs",
+          "urls": [
+            "https://reliasoftware.com/blog/rust-vs-go-comparison",
+            "https://blog.developerareeb.com/lDKQFwXzoN7AGKIWSgzI",
+            "https://dasroot.net/posts/2025/12/rust-vs-go-backend-performance-use-case-comparison-2025"
+          ],
+          "chunk_id": "eb8372b1926a:s2:2"
+        },
+        {
+          "number": 6,
+          "section": "Section 3: Ecosystem, Tooling, and Community Support",
+          "urls": [
+            "https://www.stanza.dev/compare/go-vs-rust",
+            "http://tambenaconsulting.com/blog/go-vs-rust"
+          ],
+          "chunk_id": "eb8372b1926a:s3:0"
+        },
+        {
+          "number": 7,
+          "section": "Section 3: Ecosystem, Tooling, and Community Support",
+          "urls": [
+            "http://tambenaconsulting.com/blog/go-vs-rust",
+            "https://dev.to/logicverse_2025/rust-vs-go-in-real-world-projects-which-one-developers-are-learning-faster-48m8"
+          ],
+          "chunk_id": "eb8372b1926a:s3:1"
+        },
+        {
+          "number": 8,
+          "section": "Section 4: Adoption Challenges and Risks",
+          "urls": [
+            "https://www.scaleragency.io/resources/go-vs-rust",
+            "https://dev.to/logicverse_2025/rust-vs-go-in-real-world-projects-which-one-developers-are-learning-faster-48m8"
+          ],
+          "chunk_id": "eb8372b1926a:s4:0"
+        },
+        {
+          "number": 9,
+          "section": "Section 4: Adoption Challenges and Risks",
+          "urls": [
+            "https://dev.to/viklogix/simplifying-small-app-development-reducing-dependency-on-third-party-libraries-for-programming-cg8"
+          ],
+          "chunk_id": "eb8372b1926a:s4:1"
+        },
+        {
+          "number": 10,
+          "section": "Section 4: Adoption Challenges and Risks",
+          "urls": [
+            "https://dev.to/viklogix/simplifying-small-app-development-reducing-dependency-on-third-party-libraries-for-programming-cg8"
+          ],
+          "chunk_id": "eb8372b1926a:s4:2"
+        },
+        {
+          "number": 11,
+          "section": "Section 5: Future Outlook and Strategic Implications",
+          "urls": [
+            "https://www.systango.com/blog/rust-vs-go"
+          ],
+          "chunk_id": "eb8372b1926a:s5:0"
+        },
+        {
+          "number": 12,
+          "section": "Section 5: Future Outlook and Strategic Implications",
+          "urls": [
+            "https://news.lavx.hu/article/rust-vs-go-in-backend-development-a-systems-engineer-s-perspective-on-performance-and-trade-offs"
+          ],
+          "chunk_id": "eb8372b1926a:s5:1"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q56",
+      "type": "answerable",
+      "question": "Which language is considered easier to learn, Rust or Go?",
+      "answer": "Go is considered easier to learn than Rust. The report notes that Rust’s learning curve is steeper, while Go’s tooling, documentation and community resources make it more approachable for new developers [E2].",
+      "refused": false,
+      "source_sections": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "contexts": [
+        "Both languages can sustain high request rates of 40,000 + to 60,000 + requests per second in API workloads, but Rust tends to favor low-latency, safety-critical services while Go is often chosen for rapid development of large-scale distributed systems [5].",
+        "Rust’s learning curve is steeper, but it is mitigated by comprehensive documentation such as the “Rust Book” and a wealth of community-driven resources [9]. Recent improvements have narrowed the gap between Rust and Go learning curves, with tooling, documentation and community learning resources for Rust advancing significantly [10].\n\nIn production, Go dominates cloud-native services, internal APIs and tooling where rapid development and reliability are prioritized, and its opinionated tooling reduces decision fatigue, accelerating onboarding for new hires [10].",
+        "The outlook suggests continued innovation in both Rust and Go, with each language addressing current weaknesses while building on strengths, leading to deeper integration in hybrid microservice architectures (source_ids: [\"P77\", \"P78\"]) [2]. Strategic decisions will therefore depend on project requirements, team expertise and long-term maintenance goals, as the two languages excel in different scenarios and their trajectories will influence future backend design choices (source_ids: [\"P79\"]) [2]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8420.027900021523,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 2: Performance and Productivity Trade-offs",
+          "urls": [
+            "https://dasroot.net/posts/2025/12/rust-vs-go-backend-performance-use-case-comparison-2025"
+          ],
+          "chunk_id": "eb8372b1926a:s2:1"
+        },
+        {
+          "number": 2,
+          "section": "Section 3: Ecosystem, Tooling, and Community Support",
+          "urls": [
+            "http://tambenaconsulting.com/blog/go-vs-rust",
+            "https://dev.to/logicverse_2025/rust-vs-go-in-real-world-projects-which-one-developers-are-learning-faster-48m8"
+          ],
+          "chunk_id": "eb8372b1926a:s3:1"
+        },
+        {
+          "number": 3,
+          "section": "Section 5: Future Outlook and Strategic Implications",
+          "urls": [
+            "https://news.lavx.hu/article/rust-vs-go-in-backend-development-a-systems-engineer-s-perspective-on-performance-and-trade-offs"
+          ],
+          "chunk_id": "eb8372b1926a:s5:1"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q57",
+      "type": "must_refuse",
+      "question": "What is the salary of Go's original designers today?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": null,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8577.474599936977,
+      "must_refuse": true,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    }
+  ],
+  "chat_quality": {
+    "backend": "ragas",
+    "version": "0.4.4",
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "questions": [
+      {
+        "id": "q55",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 0.4,
+          "answer_relevancy": 0.9643,
+          "context_precision": 0.3333,
+          "context_recall": 1.0
+        },
+        "error": null
+      },
+      {
+        "id": "q56",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 0.6,
+          "answer_relevancy": 0.872,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "error": null
+      }
+    ],
+    "averages": {
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.9182,
+      "context_precision": 0.1666,
+      "context_recall": 0.5
+    },
+    "per_type": {
+      "answerable": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.9182,
+        "context_precision": 0.1666,
+        "context_recall": 0.5
+      }
+    },
+    "counts": {
+      "scored": 2,
+      "must_refuse": 1,
+      "refused": 0,
+      "no_reference": 0,
+      "run_failed": 0
+    },
+    "errors": []
+  }
+}

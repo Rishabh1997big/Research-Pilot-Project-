@@ -32,27 +32,25 @@ def draw(family: str, values: list[tuple[str, float | None, float | None]], tags
     import matplotlib.pyplot as plt
 
     title = FAMILIES[family][0]
-    labels = [v[0] for v in values]
-    fig, ax = plt.subplots(figsize=(max(6.0, 1.6 * len(labels) + 2), 4.2), dpi=150)
-    width = 0.38
-    for offset, (index, tag) in zip((-width / 2, width / 2), enumerate(tags), strict=True):
-        for i, row in enumerate(values):
+    # One small panel per metric, each with its own y scale: metrics of one family can differ by orders of magnitude
+    # (seconds, AI calls, milliseconds), and on a shared axis the small ones would vanish.
+    fig, axes = plt.subplots(1, len(values), figsize=(max(6.0, 2.2 * len(values) + 1), 4.2), dpi=150, squeeze=False)
+    for ax, row in zip(axes[0], values, strict=True):
+        for index, tag in enumerate(tags):
             value = row[1 + index]
-            x = i + offset
             if value is None:
-                ax.text(x, 0, "n/a", ha="center", va="bottom", fontsize=8)
+                ax.text(index, 0, "n/a", ha="center", va="bottom", fontsize=8)
                 continue
-            bar = ax.bar(x, value, width, color=COLOURS[index], edgecolor="black", linewidth=0.5,
-                         label=tag if i == 0 else None)  # fmt: skip
+            bar = ax.bar(index, value, 0.7, color=COLOURS[index], edgecolor="black", linewidth=0.5, label=tag)
             ax.bar_label(bar, labels=[fmt(value)], padding=2, fontsize=8)
-    ax.set_xticks(range(len(labels)), labels, rotation=15 if len(labels) > 3 else 0, ha="right" if len(labels) > 3
-                  else "center", fontsize=8)  # fmt: skip
-    ax.set_ylabel("Mean over topics")
-    ax.set_xlabel(f"Metric ({topics} topics finished in both runs)")
-    ax.set_title(f"{title}: {tags[0]} vs {tags[1]}")
-    ax.legend(frameon=False)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.margins(y=0.15)
+        ax.set_xticks([0, 1], list(tags), fontsize=8)
+        ax.set_xlim(-0.7, 1.7)
+        ax.set_title(row[0], fontsize=8, wrap=True)
+        ax.tick_params(axis="y", labelsize=7)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.margins(y=0.15)
+    axes[0][0].set_ylabel("Mean over topics")
+    fig.suptitle(f"{title}: {tags[0]} vs {tags[1]} ({topics} topics finished in both runs)", fontsize=10)
     fig.tight_layout()
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{family}.png"

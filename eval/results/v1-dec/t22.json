@@ -1,0 +1,1402 @@
+{
+  "topic_id": "t22",
+  "version": "v1",
+  "research_status": "completed",
+  "research_warnings": [],
+  "report": {
+    "report_id": "0a89125502d1",
+    "title": "Is Nuclear Power a Green Energy Source?",
+    "topic": "Is nuclear power a green energy source?",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-12-01T12:52:59+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Definitions",
+        "text": "Within the broader concept of green energy, nuclear power is positioned as a low-carbon electricity source that can address pollution and air-quality concerns associated with fossil fuels [1]. Proponents have described it as “the only green solution,” emphasizing its potential to contribute to climate mitigation goals [2].\n\nThe technology’s advocates in the late 1960s framed nuclear power as a perfect response to emerging environmental worries, arguing that it could supply large amounts of energy without the emissions typical of coal or oil plants [1]. In congressional testimony from 1969, chemist Glenn Seaborg called nuclear power the only viable solution to the world’s rapidly expanding energy requirements, reinforcing its alignment with green-energy objectives [1].\n\nThese statements locate nuclear energy within the green-energy portfolio by highlighting its low-emission profile and its capacity to meet growing energy demand while mitigating air-quality impacts [1][2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "1af1676265d808b9b9e35c7610100c15c4696d6ff7173c6bf875f8497b70e7d3",
+        "word_count": 140
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers and Stakeholders",
+        "text": "Local community experience and economic ties shape support for new nuclear projects, as adding small modular reactors at existing sites or replacing coal plants can make host communities more open to nuclear deployment [3]. National nuclear policy is also influenced by broader public attitudes that respond to dramatic accidents, shifts in climate and energy politics, and the information accessible to different groups of Americans [3]. Social narratives about environmental risk, political debates on climate and energy, and evolving technological frames have each played a role in reshaping American views of nuclear power well before accidents such as Three Mile Island, Chernobyl, and Fukushima entered the picture [3].\n\nCritical events like the Three Mile Island accident in 1979 altered public expectations of the nuclear industry and regulators, and these changed expectations persisted after media coverage faded [3]. Public opinion is further conditioned by who has detailed information, who lives near a plant, and whose experiences are reflected in surveys and policy debates that ultimately influence what gets built [3]. Support for nuclear power remains conditional, varying across demographic groups—for example, a climate argument may persuade a young Democrat in California but not a retired coal worker in Ohio [3].\n\nStakeholders therefore include local host communities, national opinion leaders, policymakers shaping climate and energy narratives, and the media that frames accident coverage, all of which interact to drive the role of nuclear power in the energy transition [3].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "98222f03e87ad6780aa91a4e802e940b52090bb18a20140510ce595c9214b4be",
+        "word_count": 236
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Environmental Benefits and Limitations",
+        "text": "Nuclear power emits far less carbon over its lifecycle than fossil fuels, with 2 g CO₂-equivalent per kW·h in France compared with 1011.5 g per kW·h for coal, and its emissions are comparable to onshore and offshore wind (12.4–14.2 g CO₂-equivalent per kW·h) and lower than solar (21.7–42 g CO₂-equivalent per kW·h), contributing to about 25% of global low-carbon electricity [4]. These low emissions are attributed to the absence of combustion, with greenhouse gases arising only from mining, uranium refining, and fuel fabrication [4].\n\nAccidents such as Fukushima have amplified public anxiety about radiation leaks, influencing public intention to adopt renewable technologies in contexts like South Korea [2]. Thus, while nuclear energy offers substantial carbon-reduction benefits, its classification as green is limited by unresolved waste management and safety challenges [2].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:1",
+          "drop_reasons:number_mismatch=1"
+        ],
+        "content_hash": "be49e5b10d3971476acd0a5484ff123b77ead6cd50a36165a4049f77aba5ebfd",
+        "word_count": 130
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges, Risks, and Controversies",
+        "text": "Nuclear power faces significant safety and licensing challenges that hinder new plant construction, with studies highlighting extensive licensing activities and weakening public and investor relations as major hurdles (source_ids: [\"P54\"]) [5]. Decommissioning costs add further risk, encompassing planning, transition, decontamination, dismantling, waste management, and site remediation (source_ids: [\"P50\"]) [6]. Cost uncertainties are higher for the first-of-a-kind (FOAK) small modular reactors (SMRs) compared with large reactors, although average uncertainty may be lower across multiple SMRs (source_ids: [\"P51\"]) [6]. Economic viability of nuclear fuel cycle activities, including reprocessing, is debated because complex infrastructure and stringent safety measures can outweigh the benefits of recovered fuel (source_ids: [\"P57\"]) [7].\n\nPublic perception and trust constitute a core controversy, as concerns about nuclear proliferation and waste management persist, influencing acceptance of nuclear projects (source_ids: [\"P57\", \"P59\"]) [7]. Regulatory frameworks for waste handling are stringent, yet the complexity of transport and disposal processes remains a risk factor, requiring meticulous standards to protect people and the planet (source_ids: [\"P58\"]) [7]. Even low-risk waste streams such as tritium, with a half-life of 12.3 years, demand monitoring to ensure public safety, illustrating ongoing practical concerns for nearby communities (source_ids: [\"P60\"]) [7].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "d89023beadd6a9f7a9c630e9b63aa0d4de342083791e12081a2e3fbe8d495b72",
+        "word_count": 191
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Policy Implications",
+        "text": "Future nuclear expansion will depend on policy parity with other low-carbon sources, requiring strong, consistent government support such as inclusion in green taxonomies, contracts for difference, feed-in tariffs, tax incentives and export credits to enable nuclear to compete in the clean energy transition [8]. Global climate commitments, energy-security concerns and demographic and economic growth are driving increased demand for electrification and decarbonisation of non-power sectors, creating a broader market for nuclear as part of green strategies [8]. Analyses project that nuclear’s role will be shaped by technological innovations, especially small modular reactors, which could lower upfront costs, shorten construction timelines and reduce project risk, making nuclear more attractive to emerging markets [8][9]. Government investments illustrate this trend: the U.S. Infrastructure Investment and Jobs Act allocated $6 billion for existing plant support and $2.4 billion for advanced reactor development, while France, China and the UK have announced ambitious nuclear expansion programmes [9].\n\nHybrid nuclear-renewable systems are highlighted as a pathway to a stable, sustainable energy future, with projects such as the proposed Indian nuclear-hydropower hybrid aiming to combine nuclear reliability with hydropower storage to improve grid performance [10]. Advances in energy-storage technologies, including lithium-ion batteries and pumped-hydro storage, are enabling better management of renewable intermittency, supporting the integration of nuclear with renewables [10]. However, technical limitations—such as the need for advanced systems to handle supply-demand fluctuations—could increase development time and costs, posing a policy challenge for scaling hybrid solutions [10].\n\nPolicy bodies such as the American Nuclear Society and the Nuclear for Climate Initiative argue that nuclear energy delivers economically competitive, zero-emission electricity and should be treated neutrally alongside other non-emitting technologies in emission-reduction strategies [11]. These positions call for technology-neutral, performance-based policies that recognize nuclear’s low lifecycle greenhouse-gas emissions and its potential to meet large-scale reliable electricity needs [11].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "82b1f12908a40d785ef6f86407cc9cd8982c0e4d944b176cbb201420e578c787",
+        "word_count": 299
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://energyhistory.yale.edu/nuclear-energy-the-environment-and-debating-the-costs-of-progress",
+        "title": "Nuclear Energy, the Environment, and Debating the Costs of Progress",
+        "domain": "energyhistory.yale.edu",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.tandfonline.com/doi/full/10.1080/17524032.2019.1603018",
+        "title": "Full article: Environmental Debates over Nuclear Energy: Media, Communication, and the Public",
+        "domain": "tandfonline.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 3,
+        "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors",
+        "title": "Change in Public Perception of Nuclear Energy Between 1950 and 2025",
+        "domain": "digitalcommons.usu.edu",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S014919702300207X",
+        "title": "The role of nuclear energy in the carbon neutrality goal - ScienceDirect",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 5,
+        "url": "https://scholarworks.boisestate.edu/context/econ_facpubs/article/1067/viewcontent/black__geoffrey___economic_viablity_of_light___ADA_Elsevier_MS.pdf",
+        "title": "Economic Viability of Light Water Small Modular Nuclear Reactors: General Methodology and Vendor Data",
+        "domain": "scholarworks.boisestate.edu",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 6,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "title": "Economics and finance of Small Modular Reactors: A systematic review and research agenda",
+        "domain": "eprints.whiterose.ac.uk",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 7,
+        "url": "https://shunwaste.com/article/what-happens-to-nuclear-power-plant-waste",
+        "title": "Nuclear Waste Disposal: Uncovering the Fate of Power Plant Byproducts",
+        "domain": "shunwaste.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.weforum.org/stories/2025/10/nuclear-energy-how-finance-policy-and-innovation-can-triple-capacity-by-2050",
+        "title": "Nuclear energy: How the world can triple capacity by 2050 | World Economic Forum",
+        "domain": "weforum.org",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 9,
+        "url": "https://energiesmedia.com/nuclear-energy-trends-what-the-future-holds-for-global-power",
+        "title": "Nuclear Energy Trends: What the Future Holds for Global Power",
+        "domain": "energiesmedia.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 10,
+        "url": "https://diversedaily.com/hybrid-nuclear-renewable-systems-combining-nuclear-with-renewables-for-grid-stability",
+        "title": "Hybrid Nuclear-Renewable Systems: Combining Nuclear with Renewables for Grid Stability",
+        "domain": "diversedaily.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 11,
+        "url": "https://wx1.ans.org/pi/ps/docs/ps44.pdf",
+        "title": "wx1.ans.org",
+        "domain": "wx1.ans.org",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": false
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 659.297,
+      "llm_calls": 13,
+      "input_tokens": 18939,
+      "output_tokens": 4222,
+      "searches": 15,
+      "fetches": 3,
+      "pages_ok": 19
+    }
+  },
+  "citations": {
+    "score": 0.2647,
+    "score_checked": 0.75,
+    "counts": {
+      "citations": 34,
+      "pass": 9,
+      "fail": 3,
+      "blocked": 0,
+      "no_page": 22,
+      "error": 0,
+      "page_research_cache": 10,
+      "page_none": 22,
+      "page_fetched": 2
+    },
+    "citations": [
+      {
+        "section_id": "s1",
+        "sentence": "Within the broader concept of green energy, nuclear power is positioned as a low-carbon electricity source that can address pollution and air-quality concerns associated with fossil fuels.",
+        "source_id": 1,
+        "url": "https://energyhistory.yale.edu/nuclear-energy-the-environment-and-debating-the-costs-of-progress",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that promoters of nuclear power viewed the technology as a response to concerns about pollution and air quality, aligning with the sentence's claim about its positioning as a low-carbon source to address those issues."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Proponents have described it as “the only green solution,” emphasizing its potential to contribute to climate mitigation goals.",
+        "source_id": 2,
+        "url": "https://www.tandfonline.com/doi/full/10.1080/17524032.2019.1603018",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The technology’s advocates in the late 1960s framed nuclear power as a perfect response to emerging environmental worries, arguing that it could supply large amounts of energy without the emissions typical of coal or oil plants.",
+        "source_id": 1,
+        "url": "https://energyhistory.yale.edu/nuclear-energy-the-environment-and-debating-the-costs-of-progress",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that in the late 1960s, promoters of nuclear power viewed the technology as a perfect response to concerns about pollution and air quality, which aligns with the sentence's claim regarding environmental worries and emissions."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "In congressional testimony from 1969, chemist Glenn Seaborg called nuclear power the only viable solution to the world’s rapidly expanding energy requirements, reinforcing its alignment with green-energy objectives.",
+        "source_id": 1,
+        "url": "https://energyhistory.yale.edu/nuclear-energy-the-environment-and-debating-the-costs-of-progress",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms Seaborg's 1969 testimony described nuclear power as the only viable solution to energy requirements, but it does not mention the claim that this reinforced its alignment with green-energy objectives."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "These statements locate nuclear energy within the green-energy portfolio by highlighting its low-emission profile and its capacity to meet growing energy demand while mitigating air-quality impacts.",
+        "source_id": 1,
+        "url": "https://energyhistory.yale.edu/nuclear-energy-the-environment-and-debating-the-costs-of-progress",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that promoters of nuclear power viewed it as a response to pollution and air quality concerns, and it cites Glenn Seaborg's testimony describing nuclear power as a solution to expanding energy requirements."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "These statements locate nuclear energy within the green-energy portfolio by highlighting its low-emission profile and its capacity to meet growing energy demand while mitigating air-quality impacts.",
+        "source_id": 2,
+        "url": "https://www.tandfonline.com/doi/full/10.1080/17524032.2019.1603018",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Local community experience and economic ties shape support for new nuclear projects, as adding small modular reactors at existing sites or replacing coal plants can make host communities more open to nuclear deployment.",
+        "source_id": 3,
+        "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "National nuclear policy is also influenced by broader public attitudes that respond to dramatic accidents, shifts in climate and energy politics, and the information accessible to different groups of Americans.",
+        "source_id": 3,
+        "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Social narratives about environmental risk, political debates on climate and energy, and evolving technological frames have each played a role in reshaping American views of nuclear power well before accidents such as Three Mile Island, Chernobyl, and Fukushima entered the picture.",
+        "source_id": 3,
+        "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Critical events like the Three Mile Island accident in 1979 altered public expectations of the nuclear industry and regulators, and these changed expectations persisted after media coverage faded.",
+        "source_id": 3,
+        "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Public opinion is further conditioned by who has detailed information, who lives near a plant, and whose experiences are reflected in surveys and policy debates that ultimately influence what gets built.",
+        "source_id": 3,
+        "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Support for nuclear power remains conditional, varying across demographic groups—for example, a climate argument may persuade a young Democrat in California but not a retired coal worker in Ohio.",
+        "source_id": 3,
+        "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Stakeholders therefore include local host communities, national opinion leaders, policymakers shaping climate and energy narratives, and the media that frames accident coverage, all of which interact to drive the role of nuclear power in the energy transition.",
+        "source_id": 3,
+        "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Nuclear power emits far less carbon over its lifecycle than fossil fuels, with 2 g CO₂-equivalent per kW·h in France compared with 1011.5 g per kW·h for coal, and its emissions are comparable to onshore and offshore wind (12.4–14.2 g CO₂-equivalent per kW·h) and lower than solar (21.7–42 g CO₂-equivalent per kW·h), contributing to about 25% of global low-carbon electricity.",
+        "source_id": 4,
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S014919702300207X",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "These low emissions are attributed to the absence of combustion, with greenhouse gases arising only from mining, uranium refining, and fuel fabrication.",
+        "source_id": 4,
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S014919702300207X",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Accidents such as Fukushima have amplified public anxiety about radiation leaks, influencing public intention to adopt renewable technologies in contexts like South Korea.",
+        "source_id": 2,
+        "url": "https://www.tandfonline.com/doi/full/10.1080/17524032.2019.1603018",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Thus, while nuclear energy offers substantial carbon-reduction benefits, its classification as green is limited by unresolved waste management and safety challenges.",
+        "source_id": 2,
+        "url": "https://www.tandfonline.com/doi/full/10.1080/17524032.2019.1603018",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Nuclear power faces significant safety and licensing challenges that hinder new plant construction, with studies highlighting extensive licensing activities and weakening public and investor relations as major hurdles (source_ids: [\"P54\"]).",
+        "source_id": 5,
+        "url": "https://scholarworks.boisestate.edu/context/econ_facpubs/article/1067/viewcontent/black__geoffrey___economic_viablity_of_light___ADA_Elsevier_MS.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Decommissioning costs add further risk, encompassing planning, transition, decontamination, dismantling, waste management, and site remediation (source_ids: [\"P50\"]).",
+        "source_id": 6,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Cost uncertainties are higher for the first-of-a-kind (FOAK) small modular reactors (SMRs) compared with large reactors, although average uncertainty may be lower across multiple SMRs (source_ids: [\"P51\"]).",
+        "source_id": 6,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Economic viability of nuclear fuel cycle activities, including reprocessing, is debated because complex infrastructure and stringent safety measures can outweigh the benefits of recovered fuel (source_ids: [\"P57\"]).",
+        "source_id": 7,
+        "url": "https://shunwaste.com/article/what-happens-to-nuclear-power-plant-waste",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the economic viability of reprocessing is a subject of debate, noting that complex infrastructure and stringent safety measures can be costly and potentially outweigh the benefits of recovered fuel."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Public perception and trust constitute a core controversy, as concerns about nuclear proliferation and waste management persist, influencing acceptance of nuclear projects (source_ids: [\"P57\", \"P59\"]).",
+        "source_id": 7,
+        "url": "https://shunwaste.com/article/what-happens-to-nuclear-power-plant-waste",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms that public perception is negative due to safety and environmental concerns and mentions proliferation risks regarding reprocessing, but it does not explicitly link these factors as a 'core controversy' influencing acceptance of nuclear projects."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Regulatory frameworks for waste handling are stringent, yet the complexity of transport and disposal processes remains a risk factor, requiring meticulous standards to protect people and the planet (source_ids: [\"P58\"]).",
+        "source_id": 7,
+        "url": "https://shunwaste.com/article/what-happens-to-nuclear-power-plant-waste",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that regulatory frameworks are stringent, acknowledges the complexity of transport and disposal processes, and explicitly states that protocols are designed to protect people and the planet."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Even low-risk waste streams such as tritium, with a half-life of 12.3 years, demand monitoring to ensure public safety, illustrating ongoing practical concerns for nearby communities (source_ids: [\"P60\"]).",
+        "source_id": 7,
+        "url": "https://shunwaste.com/article/what-happens-to-nuclear-power-plant-waste",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text mentions tritium and the need for monitoring to protect nearby communities, but it does not specify a half-life of 12.3 years for tritium (it only mentions a 30-year half-life for cesium-137)."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Future nuclear expansion will depend on policy parity with other low-carbon sources, requiring strong, consistent government support such as inclusion in green taxonomies, contracts for difference, feed-in tariffs, tax incentives and export credits to enable nuclear to compete in the clean energy transition.",
+        "source_id": 8,
+        "url": "https://www.weforum.org/stories/2025/10/nuclear-energy-how-finance-policy-and-innovation-can-triple-capacity-by-2050",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Global climate commitments, energy-security concerns and demographic and economic growth are driving increased demand for electrification and decarbonisation of non-power sectors, creating a broader market for nuclear as part of green strategies.",
+        "source_id": 8,
+        "url": "https://www.weforum.org/stories/2025/10/nuclear-energy-how-finance-policy-and-innovation-can-triple-capacity-by-2050",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Analyses project that nuclear’s role will be shaped by technological innovations, especially small modular reactors, which could lower upfront costs, shorten construction timelines and reduce project risk, making nuclear more attractive to emerging markets.",
+        "source_id": 8,
+        "url": "https://www.weforum.org/stories/2025/10/nuclear-energy-how-finance-policy-and-innovation-can-triple-capacity-by-2050",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Analyses project that nuclear’s role will be shaped by technological innovations, especially small modular reactors, which could lower upfront costs, shorten construction timelines and reduce project risk, making nuclear more attractive to emerging markets.",
+        "source_id": 9,
+        "url": "https://energiesmedia.com/nuclear-energy-trends-what-the-future-holds-for-global-power",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that SMRs offer modular construction, which reduces building time and costs, and notes that these technological innovations are significant for future deployment and investment."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Government investments illustrate this trend: the U.S. Infrastructure Investment and Jobs Act allocated $6 billion for existing plant support and $2.4 billion for advanced reactor development, while France, China and the UK have announced ambitious nuclear expansion programmes.",
+        "source_id": 9,
+        "url": "https://energiesmedia.com/nuclear-energy-trends-what-the-future-holds-for-global-power",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms the U.S. Infrastructure Investment and Jobs Act allocations of $6 billion for existing plant support and $2.4 billion for advanced reactor development, and notes ambitious expansion programs in France, China, and the UK."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Hybrid nuclear-renewable systems are highlighted as a pathway to a stable, sustainable energy future, with projects such as the proposed Indian nuclear-hydropower hybrid aiming to combine nuclear reliability with hydropower storage to improve grid performance.",
+        "source_id": 10,
+        "url": "https://diversedaily.com/hybrid-nuclear-renewable-systems-combining-nuclear-with-renewables-for-grid-stability",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Advances in energy-storage technologies, including lithium-ion batteries and pumped-hydro storage, are enabling better management of renewable intermittency, supporting the integration of nuclear with renewables.",
+        "source_id": 10,
+        "url": "https://diversedaily.com/hybrid-nuclear-renewable-systems-combining-nuclear-with-renewables-for-grid-stability",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "However, technical limitations—such as the need for advanced systems to handle supply-demand fluctuations—could increase development time and costs, posing a policy challenge for scaling hybrid solutions.",
+        "source_id": 10,
+        "url": "https://diversedaily.com/hybrid-nuclear-renewable-systems-combining-nuclear-with-renewables-for-grid-stability",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Policy bodies such as the American Nuclear Society and the Nuclear for Climate Initiative argue that nuclear energy delivers economically competitive, zero-emission electricity and should be treated neutrally alongside other non-emitting technologies in emission-reduction strategies.",
+        "source_id": 11,
+        "url": "https://wx1.ans.org/pi/ps/docs/ps44.pdf",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that the American Nuclear Society supports technology-neutral policies, considers nuclear energy economically competitive and zero-emission, and notes its position is consistent with the Nuclear for Climate Initiative."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "These positions call for technology-neutral, performance-based policies that recognize nuclear’s low lifecycle greenhouse-gas emissions and its potential to meet large-scale reliable electricity needs.",
+        "source_id": 11,
+        "url": "https://wx1.ans.org/pi/ps/docs/ps44.pdf",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that ANS supports performance-based and technology-neutral policies, notes nuclear's low lifecycle greenhouse-gas emissions, and highlights its role in meeting large-scale reliable electricity needs."
+      }
+    ],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "citation-support-v1",
+    "errors": []
+  },
+  "grounding": {
+    "rate": 0.0,
+    "counts": {
+      "claims": 32,
+      "supported": 9,
+      "partly": 3,
+      "unsupported": 0,
+      "no_page": 20,
+      "error": 0,
+      "uncited": 0,
+      "sentences": 32
+    },
+    "unsupported": [],
+    "claims": [
+      {
+        "section_id": "s1",
+        "claim": "Within the broader concept of green energy, nuclear power is positioned as a low-carbon electricity source that can address pollution and air-quality concerns associated with fossil fuels.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that promoters of nuclear power viewed the technology as a response to concerns about pollution and air quality, aligning with the sentence's claim about its positioning as a low-carbon source to address those issues."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Proponents have described it as “the only green solution,” emphasizing its potential to contribute to climate mitigation goals.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          2
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "The technology’s advocates in the late 1960s framed nuclear power as a perfect response to emerging environmental worries, arguing that it could supply large amounts of energy without the emissions typical of coal or oil plants.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that in the late 1960s, promoters of nuclear power viewed the technology as a perfect response to concerns about pollution and air quality, which aligns with the sentence's claim regarding environmental worries and emissions."
+      },
+      {
+        "section_id": "s1",
+        "claim": "In congressional testimony from 1969, chemist Glenn Seaborg called nuclear power the only viable solution to the world’s rapidly expanding energy requirements, reinforcing its alignment with green-energy objectives.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text confirms Seaborg's 1969 testimony described nuclear power as the only viable solution to energy requirements, but it does not mention the claim that this reinforced its alignment with green-energy objectives."
+      },
+      {
+        "section_id": "s1",
+        "claim": "These statements locate nuclear energy within the green-energy portfolio by highlighting its low-emission profile and its capacity to meet growing energy demand while mitigating air-quality impacts.",
+        "source_ids": [
+          1,
+          2
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [
+          2
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that promoters viewed nuclear power as a response to air quality concerns and that experts like Glenn Seaborg presented it as a solution to rapidly expanding energy requirements. (no page text for [2])"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Local community experience and economic ties shape support for new nuclear projects, as adding small modular reactors at existing sites or replacing coal plants can make host communities more open to nuclear deployment.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "National nuclear policy is also influenced by broader public attitudes that respond to dramatic accidents, shifts in climate and energy politics, and the information accessible to different groups of Americans.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Social narratives about environmental risk, political debates on climate and energy, and evolving technological frames have each played a role in reshaping American views of nuclear power well before accidents such as Three Mile Island, Chernobyl, and Fukushima entered the picture.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Critical events like the Three Mile Island accident in 1979 altered public expectations of the nuclear industry and regulators, and these changed expectations persisted after media coverage faded.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Public opinion is further conditioned by who has detailed information, who lives near a plant, and whose experiences are reflected in surveys and policy debates that ultimately influence what gets built.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Support for nuclear power remains conditional, varying across demographic groups—for example, a climate argument may persuade a young Democrat in California but not a retired coal worker in Ohio.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Stakeholders therefore include local host communities, national opinion leaders, policymakers shaping climate and energy narratives, and the media that frames accident coverage, all of which interact to drive the role of nuclear power in the energy transition.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Nuclear power emits far less carbon over its lifecycle than fossil fuels, with 2 g CO₂-equivalent per kW·h in France compared with 1011.5 g per kW·h for coal, and its emissions are comparable to onshore and offshore wind (12.4–14.2 g CO₂-equivalent per kW·h) and lower than solar (21.7–42 g CO₂-equivalent per kW·h), contributing to about 25% of global low-carbon electricity.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "These low emissions are attributed to the absence of combustion, with greenhouse gases arising only from mining, uranium refining, and fuel fabrication.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Accidents such as Fukushima have amplified public anxiety about radiation leaks, influencing public intention to adopt renewable technologies in contexts like South Korea.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          2
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Thus, while nuclear energy offers substantial carbon-reduction benefits, its classification as green is limited by unresolved waste management and safety challenges.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          2
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Nuclear power faces significant safety and licensing challenges that hinder new plant construction, with studies highlighting extensive licensing activities and weakening public and investor relations as major hurdles (source_ids: [\"P54\"]).",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          5
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Decommissioning costs add further risk, encompassing planning, transition, decontamination, dismantling, waste management, and site remediation (source_ids: [\"P50\"]).",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          6
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Cost uncertainties are higher for the first-of-a-kind (FOAK) small modular reactors (SMRs) compared with large reactors, although average uncertainty may be lower across multiple SMRs (source_ids: [\"P51\"]).",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          6
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Economic viability of nuclear fuel cycle activities, including reprocessing, is debated because complex infrastructure and stringent safety measures can outweigh the benefits of recovered fuel (source_ids: [\"P57\"]).",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that the economic viability of reprocessing is a subject of debate, noting that complex infrastructure and stringent safety measures can be costly and potentially outweigh the benefits of recovered fuel."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Public perception and trust constitute a core controversy, as concerns about nuclear proliferation and waste management persist, influencing acceptance of nuclear projects (source_ids: [\"P57\", \"P59\"]).",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text confirms that public perception is negative due to safety and environmental concerns and mentions proliferation risks regarding reprocessing, but it does not explicitly link these factors as a 'core controversy' influencing acceptance of nuclear projects."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Regulatory frameworks for waste handling are stringent, yet the complexity of transport and disposal processes remains a risk factor, requiring meticulous standards to protect people and the planet (source_ids: [\"P58\"]).",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that regulatory frameworks are stringent, acknowledges the complexity of transport and disposal processes, and explicitly states that protocols are designed to protect people and the planet."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Even low-risk waste streams such as tritium, with a half-life of 12.3 years, demand monitoring to ensure public safety, illustrating ongoing practical concerns for nearby communities (source_ids: [\"P60\"]).",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text mentions tritium and the need for monitoring to protect nearby communities, but it does not specify a half-life of 12.3 years for tritium (it only mentions a 30-year half-life for cesium-137)."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Future nuclear expansion will depend on policy parity with other low-carbon sources, requiring strong, consistent government support such as inclusion in green taxonomies, contracts for difference, feed-in tariffs, tax incentives and export credits to enable nuclear to compete in the clean energy transition.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Global climate commitments, energy-security concerns and demographic and economic growth are driving increased demand for electrification and decarbonisation of non-power sectors, creating a broader market for nuclear as part of green strategies.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Analyses project that nuclear’s role will be shaped by technological innovations, especially small modular reactors, which could lower upfront costs, shorten construction timelines and reduce project risk, making nuclear more attractive to emerging markets.",
+        "source_ids": [
+          8,
+          9
+        ],
+        "pages_used": [
+          9
+        ],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that SMRs offer modular construction which reduces building time and costs, and notes that these drivers are particularly significant for developing economies. (no page text for [8])"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Government investments illustrate this trend: the U.S. Infrastructure Investment and Jobs Act allocated $6 billion for existing plant support and $2.4 billion for advanced reactor development, while France, China and the UK have announced ambitious nuclear expansion programmes.",
+        "source_ids": [
+          9
+        ],
+        "pages_used": [
+          9
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms the U.S. Infrastructure Investment and Jobs Act allocations of $6 billion for existing plant support and $2.4 billion for advanced reactor development, and notes ambitious expansion programs in France, China, and the UK."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Hybrid nuclear-renewable systems are highlighted as a pathway to a stable, sustainable energy future, with projects such as the proposed Indian nuclear-hydropower hybrid aiming to combine nuclear reliability with hydropower storage to improve grid performance.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          10
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Advances in energy-storage technologies, including lithium-ion batteries and pumped-hydro storage, are enabling better management of renewable intermittency, supporting the integration of nuclear with renewables.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          10
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "However, technical limitations—such as the need for advanced systems to handle supply-demand fluctuations—could increase development time and costs, posing a policy challenge for scaling hybrid solutions.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          10
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Policy bodies such as the American Nuclear Society and the Nuclear for Climate Initiative argue that nuclear energy delivers economically competitive, zero-emission electricity and should be treated neutrally alongside other non-emitting technologies in emission-reduction strategies.",
+        "source_ids": [
+          11
+        ],
+        "pages_used": [
+          11
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that the American Nuclear Society supports technology-neutral policies, considers nuclear energy economically competitive and zero-emission, and notes its position is consistent with the Nuclear for Climate Initiative."
+      },
+      {
+        "section_id": "s5",
+        "claim": "These positions call for technology-neutral, performance-based policies that recognize nuclear’s low lifecycle greenhouse-gas emissions and its potential to meet large-scale reliable electricity needs.",
+        "source_ids": [
+          11
+        ],
+        "pages_used": [
+          11
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that ANS supports performance-based and technology-neutral policies, notes nuclear's low lifecycle greenhouse-gas emissions, and highlights its role in meeting large-scale reliable electricity needs."
+      }
+    ],
+    "uncited": [],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "citation_support": "citation-support-v1",
+      "claim_grounding": "claim-grounding-v1"
+    },
+    "errors": []
+  },
+  "structure": {
+    "scores": {
+      "logical_order": 5,
+      "clarity": 5,
+      "no_repetition": 4,
+      "section_focus": 5
+    },
+    "reasons": {
+      "logical_order": "The report follows a highly logical progression from definitions to drivers, benefits, risks, and finally future policy.",
+      "clarity": "The writing is precise, professional, and effectively communicates complex energy concepts without unnecessary jargon.",
+      "no_repetition": "There is a minor overlap regarding public perception and safety concerns between the 'Key Drivers' and 'Challenges' sections.",
+      "section_focus": "Each section adheres strictly to its title, maintaining a clear thematic boundary throughout the report."
+    },
+    "mean": 4.75,
+    "counts": {
+      "repeated_sentences": 0,
+      "cut_off_sentences": 0,
+      "words_per_section": {
+        "s1": 135,
+        "s2": 229,
+        "s3": 126,
+        "s4": 184,
+        "s5": 290
+      }
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "structure-v1",
+    "error": null
+  },
+  "coverage": {
+    "score": 0.6,
+    "covered": [
+      "lifecycle carbon emissions",
+      "nuclear waste and its storage",
+      "safety record and accident risk"
+    ],
+    "missing": [
+      "cost and build times compared with renewables",
+      "how governments and the EU taxonomy classify it"
+    ],
+    "evidence": {
+      "lifecycle carbon emissions": "2 g CO₂-equivalent per kW·h in France compared with 1011.5 g per kW·h for coal",
+      "nuclear waste and its storage": "Even low-risk waste streams such as tritium, with a half-life of 12.3 years, demand monitoring",
+      "safety record and accident risk": "Three Mile Island accident in 1979"
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "coverage-v1",
+    "error": null
+  },
+  "chat_outcomes": [
+    {
+      "id": "q64",
+      "type": "answerable",
+      "question": "How do nuclear power's lifecycle emissions compare with wind power and fossil fuels?",
+      "answer": "Nuclear power’s lifecycle emissions are far lower than those of fossil fuels and comparable to wind. In France, nuclear emits about 2 g CO₂‑equivalent per kWh, whereas coal emits 1 011.5 g CO₂‑equivalent per kWh, and wind emits 12.4–14.2 g CO₂‑equivalent per kWh, which is higher than nuclear but still much lower than coal or oil [E6]. Thus, nuclear’s emissions are roughly one‑tenth of coal’s and only a few times higher than wind’s, making it a low‑carbon option within the energy mix.\n\n(Note: I could not find the number 011.5 in the documents, so please check this answer against the source.)",
+      "refused": false,
+      "source_sections": [
+        "s1",
+        "s1",
+        "s2",
+        "s2",
+        "s2",
+        "s3",
+        "s3",
+        "s4",
+        "s4",
+        "s4",
+        "s5",
+        "s5",
+        "s5",
+        "s5"
+      ],
+      "contexts": [
+        "Within the broader concept of green energy, nuclear power is positioned as a low-carbon electricity source that can address pollution and air-quality concerns associated with fossil fuels [1]. Proponents have described it as “the only green solution,” emphasizing its potential to contribute to climate mitigation goals [2].\n\nThe technology’s advocates in the late 1960s framed nuclear power as a perfect response to emerging environmental worries, arguing that it could supply large amounts of energy without the emissions typical of coal or oil plants [1]. In congressional testimony from 1969, chemist Glenn Seaborg called nuclear power the only viable solution to the world’s rapidly expanding energy requirements, reinforcing its alignment with green-energy objectives [1].",
+        "These statements locate nuclear energy within the green-energy portfolio by highlighting its low-emission profile and its capacity to meet growing energy demand while mitigating air-quality impacts [1][2].",
+        "Local community experience and economic ties shape support for new nuclear projects, as adding small modular reactors at existing sites or replacing coal plants can make host communities more open to nuclear deployment [3]. National nuclear policy is also influenced by broader public attitudes that respond to dramatic accidents, shifts in climate and energy politics, and the information accessible to different groups of Americans [3]. Social narratives about environmental risk, political debates on climate and energy, and evolving technological frames have each played a role in reshaping American views of nuclear power well before accidents such as Three Mile Island, Chernobyl, and Fukushima entered the picture [3].",
+        "Critical events like the Three Mile Island accident in 1979 altered public expectations of the nuclear industry and regulators, and these changed expectations persisted after media coverage faded [3]. Public opinion is further conditioned by who has detailed information, who lives near a plant, and whose experiences are reflected in surveys and policy debates that ultimately influence what gets built [3]. Support for nuclear power remains conditional, varying across demographic groups—for example, a climate argument may persuade a young Democrat in California but not a retired coal worker in Ohio [3].",
+        "Stakeholders therefore include local host communities, national opinion leaders, policymakers shaping climate and energy narratives, and the media that frames accident coverage, all of which interact to drive the role of nuclear power in the energy transition [3].",
+        "Nuclear power emits far less carbon over its lifecycle than fossil fuels, with 2 g CO₂-equivalent per kW·h in France compared with 1011.5 g per kW·h for coal, and its emissions are comparable to onshore and offshore wind (12.4–14.2 g CO₂-equivalent per kW·h) and lower than solar (21.7–42 g CO₂-equivalent per kW·h), contributing to about 25% of global low-carbon electricity [4]. These low emissions are attributed to the absence of combustion, with greenhouse gases arising only from mining, uranium refining, and fuel fabrication [4].",
+        "Accidents such as Fukushima have amplified public anxiety about radiation leaks, influencing public intention to adopt renewable technologies in contexts like South Korea [2]. Thus, while nuclear energy offers substantial carbon-reduction benefits, its classification as green is limited by unresolved waste management and safety challenges [2].",
+        "Nuclear power faces significant safety and licensing challenges that hinder new plant construction, with studies highlighting extensive licensing activities and weakening public and investor relations as major hurdles (source_ids: [\"P54\"]) [5]. Decommissioning costs add further risk, encompassing planning, transition, decontamination, dismantling, waste management, and site remediation (source_ids: [\"P50\"]) [6]. Cost uncertainties are higher for the first-of-a-kind (FOAK) small modular reactors (SMRs) compared with large reactors, although average uncertainty may be lower across multiple SMRs (source_ids: [\"P51\"]) [6].",
+        "Economic viability of nuclear fuel cycle activities, including reprocessing, is debated because complex infrastructure and stringent safety measures can outweigh the benefits of recovered fuel (source_ids: [\"P57\"]) [7].",
+        "Public perception and trust constitute a core controversy, as concerns about nuclear proliferation and waste management persist, influencing acceptance of nuclear projects (source_ids: [\"P57\", \"P59\"]) [7]. Regulatory frameworks for waste handling are stringent, yet the complexity of transport and disposal processes remains a risk factor, requiring meticulous standards to protect people and the planet (source_ids: [\"P58\"]) [7]. Even low-risk waste streams such as tritium, with a half-life of 12.3 years, demand monitoring to ensure public safety, illustrating ongoing practical concerns for nearby communities (source_ids: [\"P60\"]) [7].",
+        "Future nuclear expansion will depend on policy parity with other low-carbon sources, requiring strong, consistent government support such as inclusion in green taxonomies, contracts for difference, feed-in tariffs, tax incentives and export credits to enable nuclear to compete in the clean energy transition [8]. Global climate commitments, energy-security concerns and demographic and economic growth are driving increased demand for electrification and decarbonisation of non-power sectors, creating a broader market for nuclear as part of green strategies [8].",
+        "Analyses project that nuclear’s role will be shaped by technological innovations, especially small modular reactors, which could lower upfront costs, shorten construction timelines and reduce project risk, making nuclear more attractive to emerging markets [8][9]. Government investments illustrate this trend: the U.S. Infrastructure Investment and Jobs Act allocated $6 billion for existing plant support and $2.4 billion for advanced reactor development, while France, China and the UK have announced ambitious nuclear expansion programmes [9].",
+        "Hybrid nuclear-renewable systems are highlighted as a pathway to a stable, sustainable energy future, with projects such as the proposed Indian nuclear-hydropower hybrid aiming to combine nuclear reliability with hydropower storage to improve grid performance [10]. Advances in energy-storage technologies, including lithium-ion batteries and pumped-hydro storage, are enabling better management of renewable intermittency, supporting the integration of nuclear with renewables [10]. However, technical limitations—such as the need for advanced systems to handle supply-demand fluctuations—could increase development time and costs, posing a policy challenge for scaling hybrid solutions [10].",
+        "Policy bodies such as the American Nuclear Society and the Nuclear for Climate Initiative argue that nuclear energy delivers economically competitive, zero-emission electricity and should be treated neutrally alongside other non-emitting technologies in emission-reduction strategies [11]. These positions call for technology-neutral, performance-based policies that recognize nuclear’s low lifecycle greenhouse-gas emissions and its potential to meet large-scale reliable electricity needs [11]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 790.8699000254273,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 1: Context and Definitions",
+          "urls": [
+            "https://energyhistory.yale.edu/nuclear-energy-the-environment-and-debating-the-costs-of-progress",
+            "https://www.tandfonline.com/doi/full/10.1080/17524032.2019.1603018"
+          ],
+          "chunk_id": "0a89125502d1:s1:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 1: Context and Definitions",
+          "urls": [
+            "https://energyhistory.yale.edu/nuclear-energy-the-environment-and-debating-the-costs-of-progress",
+            "https://www.tandfonline.com/doi/full/10.1080/17524032.2019.1603018"
+          ],
+          "chunk_id": "0a89125502d1:s1:1"
+        },
+        {
+          "number": 3,
+          "section": "Section 2: Key Drivers and Stakeholders",
+          "urls": [
+            "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors"
+          ],
+          "chunk_id": "0a89125502d1:s2:0"
+        },
+        {
+          "number": 4,
+          "section": "Section 2: Key Drivers and Stakeholders",
+          "urls": [
+            "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors"
+          ],
+          "chunk_id": "0a89125502d1:s2:1"
+        },
+        {
+          "number": 5,
+          "section": "Section 2: Key Drivers and Stakeholders",
+          "urls": [
+            "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=2126&context=honors"
+          ],
+          "chunk_id": "0a89125502d1:s2:2"
+        },
+        {
+          "number": 6,
+          "section": "Section 3: Environmental Benefits and Limitations",
+          "urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S014919702300207X"
+          ],
+          "chunk_id": "0a89125502d1:s3:0"
+        },
+        {
+          "number": 7,
+          "section": "Section 3: Environmental Benefits and Limitations",
+          "urls": [
+            "https://www.tandfonline.com/doi/full/10.1080/17524032.2019.1603018"
+          ],
+          "chunk_id": "0a89125502d1:s3:1"
+        },
+        {
+          "number": 8,
+          "section": "Section 4: Challenges, Risks, and Controversies",
+          "urls": [
+            "https://scholarworks.boisestate.edu/context/econ_facpubs/article/1067/viewcontent/black__geoffrey___economic_viablity_of_light___ADA_Elsevier_MS.pdf",
+            "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf"
+          ],
+          "chunk_id": "0a89125502d1:s4:0"
+        },
+        {
+          "number": 9,
+          "section": "Section 4: Challenges, Risks, and Controversies",
+          "urls": [
+            "https://shunwaste.com/article/what-happens-to-nuclear-power-plant-waste"
+          ],
+          "chunk_id": "0a89125502d1:s4:1"
+        },
+        {
+          "number": 10,
+          "section": "Section 4: Challenges, Risks, and Controversies",
+          "urls": [
+            "https://shunwaste.com/article/what-happens-to-nuclear-power-plant-waste"
+          ],
+          "chunk_id": "0a89125502d1:s4:2"
+        },
+        {
+          "number": 11,
+          "section": "Section 5: Future Outlook and Policy Implications",
+          "urls": [
+            "https://www.weforum.org/stories/2025/10/nuclear-energy-how-finance-policy-and-innovation-can-triple-capacity-by-2050"
+          ],
+          "chunk_id": "0a89125502d1:s5:0"
+        },
+        {
+          "number": 12,
+          "section": "Section 5: Future Outlook and Policy Implications",
+          "urls": [
+            "https://www.weforum.org/stories/2025/10/nuclear-energy-how-finance-policy-and-innovation-can-triple-capacity-by-2050",
+            "https://energiesmedia.com/nuclear-energy-trends-what-the-future-holds-for-global-power"
+          ],
+          "chunk_id": "0a89125502d1:s5:1"
+        },
+        {
+          "number": 13,
+          "section": "Section 5: Future Outlook and Policy Implications",
+          "urls": [
+            "https://diversedaily.com/hybrid-nuclear-renewable-systems-combining-nuclear-with-renewables-for-grid-stability"
+          ],
+          "chunk_id": "0a89125502d1:s5:2"
+        },
+        {
+          "number": 14,
+          "section": "Section 5: Future Outlook and Policy Implications",
+          "urls": [
+            "https://wx1.ans.org/pi/ps/docs/ps44.pdf"
+          ],
+          "chunk_id": "0a89125502d1:s5:3"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q65",
+      "type": "answerable",
+      "question": "What place does nuclear energy have in the European Union's energy plans?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": false,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8398.579400032759,
+      "must_refuse": false,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    },
+    {
+      "id": "q66",
+      "type": "must_refuse",
+      "question": "How many cups of coffee do workers at Fukushima drink per day?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": null,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8595.060300081968,
+      "must_refuse": true,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    }
+  ],
+  "chat_quality": {
+    "backend": "ragas",
+    "version": "0.4.4",
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "questions": [
+      {
+        "id": "q64",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 0.8,
+          "answer_relevancy": 0.9946,
+          "context_precision": null,
+          "context_recall": 0.0
+        },
+        "error": null
+      }
+    ],
+    "averages": {
+      "faithfulness": 0.8,
+      "answer_relevancy": 0.9946,
+      "context_precision": null,
+      "context_recall": 0.0
+    },
+    "per_type": {
+      "answerable": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.9946,
+        "context_precision": null,
+        "context_recall": 0.0
+      }
+    },
+    "counts": {
+      "scored": 1,
+      "must_refuse": 1,
+      "refused": 1,
+      "no_reference": 0,
+      "run_failed": 0
+    },
+    "errors": []
+  }
+}
