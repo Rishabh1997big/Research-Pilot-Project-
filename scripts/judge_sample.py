@@ -143,9 +143,11 @@ def coverage_context(item: dict[str, Any]) -> str:
         hit = next(((sid, text) for sid, text in rows if evidence[:40] in text), None)
         where = f"in {hit[0]}: \"{hit[1]}\"" if hit else "NOT found word for word in the report"
         return f"\n\nThe judge's evidence, {where}"
-    words = {w for w in re.findall(r"[a-z0-9]+", item["aspect"].lower()) if w not in ASPECT_STOPWORDS}
-    scored = sorted(((len(words & set(re.findall(r"[a-z0-9]+", t.lower()))), sid, t) for sid, t in rows),
-                    key=lambda r: -r[0])  # fmt: skip
+    def stems(text: str) -> set[str]:  # first 6 letters: "classify" ~ "classification", "taxonomy" ~ "taxonomies"
+        return {w[:6] for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in ASPECT_STOPWORDS}
+
+    words = stems(item["aspect"])
+    scored = sorted(((len(words & stems(t)), sid, t) for sid, t in rows), key=lambda r: -r[0])
     close = [f"- {sid}: {t}" for n, sid, t in scored[:3] if n >= 2]
     return ("\n\nReport sentences closest to the aspect (to check that it is really missing):\n" + "\n".join(close)
             if close else "\n\nNo report sentence shares two or more words with the aspect.")  # fmt: skip

@@ -660,15 +660,15 @@ Follow-up sample of decisions where the judge found a problem (no / partial / pa
 | 3 | citation_support | partial | partial | "steeper but supported by ... the Rust Book" is on the page; "does not eliminate the upfront cost" is the report's addition | yes |
 | 4 | citation_support | partial | partial | the page names Swaminathan as ICAR's director-general and lists IARI, but not that they coordinated research, seed production and policy advocacy | yes |
 | 5 | citation_support | no | partial | borderline: the page says warming will affect agriculture and food security and farming must move to practices that ensure nutritional and water security, and blames the Green Revolution's rice-wheat focus; it supports the direction loosely, not "sustainable intensification" | no |
-| 6 | citation_support | no | no | none of the forecast numbers is in the excerpt; the full page has them in a projections table under other variables, so even there the sentence misreads them (note: the excerpt window can miss tables for number-heavy sentences) | yes |
+| 6 | citation_support | no | no | right on what the judge saw: none of the numbers is in the excerpt. But the full page has them: 4.1, 3.9, 3.6, 3.2 are the median federal funds rate path in its table, which the report calls forecasts "for various participants". Against the full page this would be "partial" (real numbers, mislabelled): the excerpt window (E3) missed the table | yes |
 | 7 | claim_support | partly | supported | the same sentence and page as #1: the SME clause matches | no |
 | 8 | claim_support | partly | partly | only "AI infrastructure" of the three trends is on the page (it lists edge computing and security-first development) | yes |
 | 9 | claim_support | partly | partly | the page mentions the standard library's "bloat", not that it alienates developers seeking lightweight solutions | yes |
 | 10 | claim_support | unsupported | partly | borderline: the page says the Green Revolution "generated more employment compared to rain-fed agriculture, particularly in regions like Punjab, Haryana, and Western Uttar Pradesh", a loose basis for "favoured irrigated regions over rain-fed areas" | no |
-| 11 | claim_support | unsupported | unsupported | the excerpt's medians are 4.1, 4.1, 3.9, 3.6 (3.6-4.1), not 3.1-4.1; 3.1 and 2.9 do not appear | yes |
+| 11 | claim_support | unsupported | unsupported | right on what the judge saw: the excerpt's medians are 4.1, 4.1, 3.9, 3.6 and neither 3.1 nor 2.9 appears. But the full page's table has "3.1–4.1" (one year's range) and "2.9–4.4" (a range in the June projections), so against the full page this would be "partly" (real numbers, mislabelled as the median range and the full span); same excerpt-window limit as #6 | yes |
 | 12 | coverage | not covered | not covered | no sentence of the report is about general-purpose AI models | yes |
 | 13 | coverage | not covered | not covered | no fine or penalty in the report (keyword matches are about risk tiers and providers) | yes |
-| 14 | coverage | not covered | not covered | only vague mentions ("its classification as green is limited", "inclusion in green taxonomies"), no concrete fact on how the EU taxonomy classifies it | yes |
+| 14 | coverage | not covered | not covered | only vague mentions (s3: "its classification as green is limited by unresolved waste management and safety challenges"; s5: "inclusion in green taxonomies" as a policy wish), no concrete fact on how governments or the EU taxonomy classify it (the context line below said no sentence matched: the tool then compared exact words only; fixed for later rounds) | yes |
 | 15 | coverage | not covered | not covered | cost talk about small reactors, but no cost or build-time comparison with renewables | yes |
 | 16 | structure | 3 | 3 | relocation and compliance burden appear in both s4 and s5 | yes |
 | 17 | structure | 3 | 3 | the €320,000-€600,000 figure is in both s3 and s4 | yes |
@@ -682,6 +682,10 @@ than the page warrants (two are clear, #1 and #7, the same SME sentence; two are
 is not random: it holds only decisions where the judge found a problem, so it tests exactly the judge's negative
 answers, and it suggests citation validity and the hallucination rate may be somewhat too harsh (scores too low, rates
 too high), equally for v1 and v2.
+**A limit of the citation metric found here (not a judge error):** for #6 and #11 the judge was right on the excerpt
+it was given, but the numbers were on the full page, in a table the excerpt window (E3: the window sharing the most
+words with the sentence) did not include, because a sentence made mostly of numbers shares few words with any part of
+the page. Number-heavy sentences citing data tables can therefore be scored too low. To note in E10's limits.
 **What the 80% rule requires:** citation support and claim support are under 80% here. If the person checking
 confirms these four answers, the rule asks for a revised citation-support and claim-grounding prompt (new versions, so
 the cache does not reuse old answers), a rerun of those two metrics on the same topics for BOTH versions (judge only;
