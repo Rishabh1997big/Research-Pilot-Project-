@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from collections.abc import Callable
@@ -247,6 +248,9 @@ def system_metrics(result: TopicResult, metrics: dict[str, float], chat: dict[st
     g = "system_metrics"
     for name in ("latency_s", "llm_calls", "input_tokens", "output_tokens", "searches", "fetches", "pages_ok"):
         _set(result, g, name, metrics.get(name), "not reported by the research run")
+    for name in ("frozen_search_nearest", "frozen_search_unmatched"):
+        if name in metrics:
+            result.set_metric(g, name, metrics[name])
     for key, value in metrics.items():
         if key.startswith("section_seconds."):
             result.set_metric(g, f"seconds_{key.split('.', 1)[1]}", value)  # time per step (per section)
@@ -274,6 +278,67 @@ def summarize_run(run: RunResult) -> dict[str, float | int | None]:
 
 
 # ---- the stages: real and fake ----
+
+QUERY_WORD = re.compile(r"[a-z0-9]+")
+QUERY_STOPWORDS = frozenset(
+    "a an and are as at by for from how in into is it its of on or the their this to vs versus what when which who "
+    "why with".split()
+)
+MIN_QUERY_SIMILARITY = 0.2  # Jaccard of content words between a new query and the nearest frozen query
+MIN_SHARED_WORDS = 2
+
+
+def query_words(query: str) -> frozenset[str]:
+    return frozenset(w for w in QUERY_WORD.findall(query.lower()) if w not in QUERY_STOPWORDS)
+
+
+class FrozenSearch:
+    """Offline search over the frozen E2 searches only, for both versions alike.
+
+    The research agent first looks a query up in the frozen cache by its exact text (search_many does that before
+    calling a provider). Only on a miss is this provider asked: it answers with the hits of the MOST SIMILAR frozen
+    query when that query shares enough words (Jaccard >= MIN_QUERY_SIMILARITY and at least MIN_SHARED_WORDS content
+    words), otherwise with nothing. A model that phrases its queries differently from the one that froze the cache
+    (E2 wrote them with Gemini) still reads the same frozen material, and nothing is ever fetched from the web.
+    Deterministic: ties go to the alphabetically first frozen query. Counts are kept for the run file."""
+
+    def __init__(self, cache_dir: Path, name: str) -> None:
+        self.name = name
+        self.entries: list[tuple[frozenset[str], str, bool, list[dict[str, Any]]]] = []
+        for path in sorted(Path(cache_dir).glob("*.json")):
+            try:
+                entry = json.loads(path.read_text(encoding="utf-8"))
+                _, provider_name, recent, _, query = entry["key"].split("|", 4)
+            except (OSError, ValueError, KeyError):
+                continue
+            if provider_name == name and isinstance(entry.get("value"), list):
+                self.entries.append((query_words(query), query, recent == "1", entry["value"]))
+        self.entries.sort(key=lambda e: e[1])
+        self.nearest = 0
+        self.unmatched = 0
+
+    def match(self, query: str, recent: bool = False) -> int | None:
+        """The index of the frozen search whose hits answer `query`, or None. Every frozen search counts (more than
+        half were stored as "recent" news searches); on equal similarity the one with the same recent flag wins."""
+        words = query_words(query)
+        best, best_key = None, (0.0, False)
+        for index, (frozen_words, _, frozen_recent, _) in enumerate(self.entries):
+            shared = len(words & frozen_words)
+            score = shared / len(words | frozen_words) if words else 0.0
+            key = (score, frozen_recent == recent)
+            if shared >= MIN_SHARED_WORDS and score >= MIN_QUERY_SIMILARITY and key > best_key:
+                best, best_key = index, key
+        return best
+
+    def search(self, query: str, max_results: int, recent: bool = False) -> list:
+        from app.agents.research.schemas import SearchHit
+
+        index = self.match(query, recent)
+        if index is None:
+            self.unmatched += 1
+            return []
+        self.nearest += 1
+        return [SearchHit.model_validate(h) for h in self.entries[index][3][:max_results]]
 
 
 def research_overrides(version: str, cap: int, rpm: int) -> dict[str, Any]:
@@ -331,12 +396,7 @@ def real_stages(version: str, judge: Judge, rpm: int, backend: str | None, resea
     from eval.metrics.citations import default_check, page_finder
 
     search_name = frozen_search_provider_name()
-
-    class OfflineSearch:  # the frozen cache answers; a miss finds nothing instead of going to the web
-        name = search_name
-
-        def search(self, query: str, max_results: int, recent: bool = False) -> list:
-            return []
+    frozen_search = FrozenSearch(RESEARCH_CACHE_DIR / "search", search_name)
 
     class OfflineFetcher:
         def fetch(self, url: str) -> PageResult:
@@ -349,13 +409,18 @@ def real_stages(version: str, judge: Judge, rpm: int, backend: str | None, resea
 
     def research(topic: str, topic_id: str, cap: int) -> ResearchOutcome:
         overrides = research_overrides(version, cap, rpm)
+        nearest, unmatched = frozen_search.nearest, frozen_search.unmatched
         try:
-            r = run_research_sync(topic, overrides, config=base, search=OfflineSearch(), fetcher=OfflineFetcher(),
+            r = run_research_sync(topic, overrides, config=base, search=frozen_search, fetcher=OfflineFetcher(),
                                   llm_factory=factory)  # fmt: skip
         except Exception as exc:  # noqa: BLE001 - one failing topic never stops the run
             return ResearchOutcome("error", None, {}, error=f"{type(exc).__name__}: {str(exc)[:200]}")
+        metrics = dict(r.state_metrics)
+        # "searches" counts exact-cache misses; of those, how many the nearest frozen query answered
+        metrics["frozen_search_nearest"] = float(frozen_search.nearest - nearest)
+        metrics["frozen_search_unmatched"] = float(frozen_search.unmatched - unmatched)
         ok = r.status in ("completed", "completed_with_warnings")
-        return ResearchOutcome(r.status, r.report_json if ok else None, r.state_metrics, r.warnings[:20])
+        return ResearchOutcome(r.status, r.report_json if ok else None, metrics, r.warnings[:20])
 
     from app.chatbot import deps
 

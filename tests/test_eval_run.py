@@ -162,6 +162,41 @@ def test_research_uses_one_pinned_model_for_every_role_with_no_fallback(monkeypa
     assert planner.with_structured_output(dict) == "structured" and structured == [("chat-groq", "groq")]
 
 
+def frozen_cache(tmp_path, entries: list[tuple[str, bool, list[str]]]) -> Path:
+    folder = tmp_path / "search"
+    folder.mkdir()
+    for i, (query, recent, urls) in enumerate(entries):
+        key = f"search|tavily+ddgs+wikipedia|{int(recent)}|8|{query}"
+        hits = [{"url": u, "title": u, "snippet": "", "rank": r} for r, u in enumerate(urls)]
+        (folder / f"{i}.json").write_text(json.dumps({"key": key, "stored_at": 0, "value": hits}), encoding="utf-8")
+    return folder
+
+
+def test_frozen_search_answers_a_reworded_query_with_the_nearest_frozen_one(tmp_path):
+    folder = frozen_cache(tmp_path, [
+        ("challenges facing electric two-wheeler adoption in india", True, ["https://a.example/ev"]),
+        ("government policies and support for seaweed farming in gujarat", False, ["https://b.example/sea"]),
+        ("other provider query", False, ["https://c.example"]),
+    ])  # fmt: skip
+    (folder / "x.json").write_text(json.dumps({"key": "search|ddgs|0|8|electric two-wheeler india",
+                                               "value": [{"url": "https://wrong.example"}]}), encoding="utf-8")
+    search = run_eval.FrozenSearch(folder, "tavily+ddgs+wikipedia")
+
+    hits = search.search("electric two-wheeler sales growth India 2025", 8, recent=False)  # flag differs: still used
+    assert [h.url for h in hits] == ["https://a.example/ev"]  # never the other provider's entry
+    assert [h.url for h in search.search("seaweed farming Gujarat government schemes", 8)] == ["https://b.example/sea"]
+    assert search.search("best pizza recipes in Naples", 8) == []  # unrelated: nothing, never the web
+    assert (search.nearest, search.unmatched) == (2, 1)
+
+
+def test_frozen_search_needs_enough_shared_words(tmp_path):
+    folder = frozen_cache(tmp_path, [("electric scooters india market", False, ["https://a.example"])])
+    search = run_eval.FrozenSearch(folder, "tavily+ddgs+wikipedia")
+
+    assert search.search("india cricket", 8) == []  # one shared word is not enough
+    assert search.search("electric scooters india", 8) != []
+
+
 # ---- compare_runs ----
 
 
