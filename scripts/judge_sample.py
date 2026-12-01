@@ -39,12 +39,24 @@ DEFAULT_SEED = 20261201
 ROW = re.compile(r"^\| (\d+) \| (\w+) \| ([^|]*) \| ([^|]*) \| ([^|]*) \| ([^|]*) \|$")
 
 
+NEGATIVE = {"citation_support": {"partial", "no"}, "claim_support": {"partly", "unsupported"},
+            "coverage": {"not covered"}}  # fmt: skip
+
+
+def is_negative(item: dict[str, Any]) -> bool:
+    """A decision where the judge found a problem (structure: a score of 3 or lower)."""
+    if item["kind"] == "structure":
+        return int(item["answer"]) <= 3
+    return item["answer"] in NEGATIVE[item["kind"]]
+
+
 def decisions(run_name: str, results_dir: Path = RESULTS_DIR) -> list[dict[str, Any]]:
     """Every judged decision in a run's detail files (judge errors and unjudged items are left out)."""
     found: list[dict[str, Any]] = []
     for path in sorted((results_dir / run_name).glob("t*.json")):
         d = json.loads(path.read_text(encoding="utf-8"))
         topic = d["topic_id"]
+        before = len(found)
         for c in (d.get("citations") or {}).get("citations", []):
             if c.get("verdict"):
                 found.append({"kind": "citation_support", "topic": topic, "section": c["section_id"],
@@ -69,7 +81,14 @@ def decisions(run_name: str, results_dir: Path = RESULTS_DIR) -> list[dict[str, 
             if score is not None:
                 found.append({"kind": "structure", "topic": topic, "criterion": criterion, "answer": str(score),
                               "reason": (st.get("reasons") or {}).get(criterion, "")})  # fmt: skip
+        for item in found[before:]:
+            item["run"] = run_name
+            item["report"] = d.get("report", {})
     return found
+
+
+def decisions_many(run_names: list[str], results_dir: Path = RESULTS_DIR) -> list[dict[str, Any]]:
+    return [item for name in run_names for item in decisions(name, results_dir)]
 
 
 def sample(items: list[dict[str, Any]], seed: int = DEFAULT_SEED, size: int = SAMPLE_SIZE) -> list[dict[str, Any]]:
@@ -94,9 +113,10 @@ def judge_input(item: dict[str, Any], page_text: Any = None) -> str:
     from eval.metrics.grounding import MIN_EXCERPT_CHARS
 
     if item["kind"] == "coverage":
-        return f"Aspect: {item['aspect']} (the judge read the whole report: {item['topic']})"
+        return f"Aspect: {item['aspect']} (the judge read the whole report: {item['topic']})" + coverage_context(item)
     if item["kind"] == "structure":
-        return f"Criterion: {item['criterion']} (the judge read all section titles and texts of {item['topic']})"
+        return (f"Criterion: {item['criterion']} (the judge read all section titles and texts of {item['topic']})"
+                + structure_context(item))  # fmt: skip
     finder = page_text or _page_finder()
     texts = [(sid, finder(url)) for sid, url in zip(item["sources"], item["urls"], strict=False) if url]
     size = PAGE_MAX_CHARS if len(texts) <= 1 else max(MIN_EXCERPT_CHARS, PAGE_MAX_CHARS // len(texts))
@@ -106,32 +126,93 @@ def judge_input(item: dict[str, Any], page_text: Any = None) -> str:
     return f"Sentence ({where}): {item['sentence']}\n\nPage excerpt(s) the judge was given:\n{pages}"
 
 
+ASPECT_STOPWORDS = frozenset("and or of the a an in on for to with by key its their how what main".split())
+
+
+def coverage_context(item: dict[str, Any]) -> str:
+    """The report text a person needs to check a coverage decision: where the judge's evidence is, or, for "not
+    covered", the report sentences that share the most words with the aspect."""
+    from eval.metrics.report_metrics import plain_text, sentences
+
+    report = item.get("report") or {}
+    rows = [(s["section_id"], plain_text(x)) for s in report.get("sections", []) for x in sentences(s.get("text", ""))]
+    if not rows:
+        return ""
+    evidence = (item.get("reason") or "").strip()
+    if evidence:
+        hit = next(((sid, text) for sid, text in rows if evidence[:40] in text), None)
+        where = f"in {hit[0]}: \"{hit[1]}\"" if hit else "NOT found word for word in the report"
+        return f"\n\nThe judge's evidence, {where}"
+    words = {w for w in re.findall(r"[a-z0-9]+", item["aspect"].lower()) if w not in ASPECT_STOPWORDS}
+    scored = sorted(((len(words & set(re.findall(r"[a-z0-9]+", t.lower()))), sid, t) for sid, t in rows),
+                    key=lambda r: -r[0])  # fmt: skip
+    close = [f"- {sid}: {t}" for n, sid, t in scored[:3] if n >= 2]
+    return ("\n\nReport sentences closest to the aspect (to check that it is really missing):\n" + "\n".join(close)
+            if close else "\n\nNo report sentence shares two or more words with the aspect.")  # fmt: skip
+
+
+def structure_context(item: dict[str, Any]) -> str:
+    """Section titles, sizes, repeated-sentence count and each section's opening, to check a structure score."""
+    from eval.metrics.report_metrics import measure_report, plain_text
+
+    report = item.get("report") or {}
+    if not report.get("sections"):
+        return ""
+    m = measure_report(report)
+    lines = [f"\n\nRepeated sentences between sections (plain count): {len(m['repeated_sentences'])}"]
+    for s in report["sections"]:
+        lines.append(f"- {s['section_id']} {s.get('title', '')} ({m['words_per_section'].get(s['section_id'])} words): "
+                     f"{plain_text(s.get('text', ''))[:220]}...")  # fmt: skip
+    return "\n".join(lines)
+
+
 def _page_finder() -> Any:
-    from eval.metrics.citations import page_finder
+    """Offline page text: the research cache first, then the pages E3 fetched during the run (eval/cache/pages/),
+    which is where the judge's page came from when the research cache had none. Never the web."""
+    from app.tools.cache import DiskCache
+    from app.tools.reader import READER_VERSION
+    from app.tools.search import canonical_url
+    from eval.metrics.citations import FETCH_CACHE_DIR, PageText, page_finder
 
-    return page_finder(RESEARCH_CACHE_DIR / "pages", fetch=False)
+    research = page_finder(RESEARCH_CACHE_DIR / "pages", fetch=False)
+    fetched = DiskCache(FETCH_CACHE_DIR, ttl_hours=0, mode="readonly")
+
+    def find(url: str) -> Any:
+        page = research(url)
+        if page is not None:
+            return page
+        value = fetched.get(f"page|v{READER_VERSION}|{canonical_url(url)}")
+        if isinstance(value, dict) and value.get("status") == "ok" and value.get("text"):
+            return PageText(value["text"], "fetched")
+        return None
+
+    return find
 
 
-def render_round(run_name: str, seed: int, round_no: int, chosen: list[dict[str, Any]], page_text: Any = None) -> str:
-    lines = [f"## Round {round_no}: run {run_name}, seed {seed}", "",
+def render_round(run_name: str, seed: int, round_no: int, chosen: list[dict[str, Any]], page_text: Any = None,
+                 note: str = "") -> str:  # fmt: skip
+    lines = [f"## Round {round_no}: run {run_name}, seed {seed}", ""] + ([note, ""] if note else []) + [
              "| # | Kind | Judge | Person | Person's reason | Agree |", "|---|---|---|---|---|---|"]  # fmt: skip
     for n, item in enumerate(chosen, 1):
         lines.append(f"| {n} | {item['kind']} | {item['answer']} |  |  |  |")
     lines.append("")
     for n, item in enumerate(chosen, 1):
         quoted = judge_input(item, page_text).replace("\n", "\n> ")
-        lines += [f"### {n}. {item['kind']} ({item['topic']})", "", f"> {quoted}", "",
+        where = item["topic"] + (f", {item['run']}" if item.get("run") else "")
+        lines += [f"### {n}. {item['kind']} ({where})", "", f"> {quoted}", "",
                   f"**Judge:** {item['answer']}. {item['reason']}", ""]  # fmt: skip
     return "\n".join(lines)
 
 
 HEADER = """# Judge check (E8)
 
-**This check is not finished until a team member has read all 20 decisions of the latest round and confirmed or
-changed each Person answer below.** The Person columns are first filled in by the assistant that ran E8, from the
-inputs shown; a person must check every line, change any answer they disagree with, and sign below.
+**This check is not finished until a team member has read every decision of every round and confirmed or changed
+each Person answer.** The Person columns are first PRE-FILLED by the assistant (Claude) that ran E8, from the inputs
+shown here and the full report texts (eval/results/<run>/<topic>.json); no Person answer counts as a person's
+check until a team member has confirmed it and signed below.
 
-Checked by: ____________________   Date: __________
+Checked by: ____________________   Date (YYYY-MM-DD): __________
+Person check: ___ of the decisions confirmed unchanged; changed: ______________________ (row numbers and why)
 
 How to read a row: Judge = the judge's answer; Person = the checked answer (citation support: yes / partial / no;
 claim support: supported / partly / unsupported; coverage: covered / not covered; structure: 1-5, and within 1 of the
@@ -179,10 +260,13 @@ def read_rounds(text: str) -> list[list[tuple[str, str, str]]]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("run", nargs="?", help="run name whose detail files to sample")
+    parser.add_argument("runs", nargs="*", help="run name(s) whose detail files to sample")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--round", type=int, default=1)
     parser.add_argument("--append", action="store_true", help="add a round to the existing file")
+    parser.add_argument("--negative", action="store_true",
+                        help="only decisions where the judge found a problem (to test its negative answers)")
+    parser.add_argument("--exclude-topics", default="", help="comma-separated topic ids to leave out")
     parser.add_argument("--score", action="store_true", help="print agreement from the filled-in file")
     parser.add_argument("--file", type=Path, default=CHECK_FILE)
     args = parser.parse_args(argv)
@@ -191,13 +275,21 @@ def main(argv: list[str] | None = None) -> int:
         for n, rows in enumerate(read_rounds(args.file.read_text(encoding="utf-8")), 1):
             print(f"Round {n}: {agreement(rows)}")
         return 0
-    if not args.run:
-        parser.error("give a run name, or --score")
-    chosen = sample(decisions(args.run), args.seed)
+    if not args.runs:
+        parser.error("give one or more run names, or --score")
+    excluded = {t.strip() for t in args.exclude_topics.split(",") if t.strip()}
+    pool = [i for i in decisions_many(args.runs) if i["topic"] not in excluded]
+    if args.negative:
+        pool = [i for i in pool if is_negative(i)]
+    chosen = sample(pool, args.seed)
     if not chosen:
-        print(f"No judge decisions in {RESULTS_DIR / args.run}")
+        print(f"No judge decisions in {', '.join(args.runs)} with these filters")
         return 1
-    block = render_round(args.run, args.seed, args.round, chosen)
+    note = ("Follow-up sample of decisions where the judge found a problem (no / partial / partly / unsupported / not "
+            "covered / structure 3 or lower)" if args.negative else "")  # fmt: skip
+    if excluded:
+        note += f"{'; ' if note else ''}topics left out: {', '.join(sorted(excluded))}"
+    block = render_round(" + ".join(args.runs), args.seed, args.round, chosen, note=note)
     if args.append and args.file.exists():
         args.file.write_text(args.file.read_text(encoding="utf-8").rstrip() + "\n\n" + block + "\n", encoding="utf-8")
     else:

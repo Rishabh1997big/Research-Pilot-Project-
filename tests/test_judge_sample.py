@@ -65,6 +65,25 @@ def test_a_short_kind_is_topped_up_from_the_others():
     assert len(chosen) == 20 and sum(i["kind"] == "structure" for i in chosen) == 2
 
 
+def test_negative_decisions_are_the_ones_where_the_judge_found_a_problem():
+    assert js.is_negative({"kind": "citation_support", "answer": "partial"})
+    assert js.is_negative({"kind": "claim_support", "answer": "unsupported"})
+    assert js.is_negative({"kind": "coverage", "answer": "not covered"})
+    assert js.is_negative({"kind": "structure", "answer": "3"})
+    assert not js.is_negative({"kind": "citation_support", "answer": "yes"})
+    assert not js.is_negative({"kind": "structure", "answer": "4"})
+
+
+def test_coverage_rows_show_where_the_evidence_is_in_the_report():
+    report = {"sections": [{"section_id": "s2", "text": "In FY2026, TVS led with 341,513 units [1]."}]}
+    found = js.coverage_context({"aspect": "key manufacturers", "reason": "In FY2026, TVS led with 341,513 units",
+                                 "report": report})  # fmt: skip
+    missing = js.coverage_context({"aspect": "battery recycling plants", "reason": "", "report": report})
+
+    assert "in s2:" in found
+    assert "No report sentence shares two or more words" in missing
+
+
 def test_agreement_maths():
     rows = [("citation_support", "yes", "yes"), ("citation_support", "yes", "partial"),
             ("claim_support", "supported", "Supported"), ("coverage", "covered", "not covered"),
