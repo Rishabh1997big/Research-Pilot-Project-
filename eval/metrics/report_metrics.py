@@ -146,8 +146,7 @@ def judge_coverage(report: dict[str, Any], aspects: list[str], ask: Callable[[st
     """Which expected aspects the report covers, judged by one AI call. `ask(prompt)` returns the reply text.
 
     Never raises: an unreadable reply gives {"error": ...} and no score, never a made-up number."""
-    body = "\n\n".join(f"## {s.get('title', '')}\n{plain_text(s.get('text', ''))}" for s in report.get("sections", []))
-    prompt = COVERAGE_PROMPT.format(aspects="\n".join(f"- {a}" for a in aspects), report=body)
+    prompt = COVERAGE_PROMPT.format(aspects="\n".join(f"- {a}" for a in aspects), report=coverage_body(report))
     try:
         reply = ask(prompt)
         start, end = reply.find("{"), reply.rfind("}")
@@ -155,6 +154,17 @@ def judge_coverage(report: dict[str, Any], aspects: list[str], ask: Callable[[st
         verdicts = {str(i["aspect"]).strip().lower(): bool(i.get("covered")) for i in items}
     except Exception as exc:  # noqa: BLE001 - a judge failure must not stop an evaluation run
         return {"score": None, "covered": [], "missing": [], "error": f"{type(exc).__name__}: unreadable judge reply"}
+    return coverage_from_verdicts(aspects, verdicts)
+
+
+def coverage_body(report: dict[str, Any]) -> str:
+    """The report text the coverage judge reads: each section's title and text without citation markers."""
+    return "\n\n".join(f"## {s.get('title', '')}\n{plain_text(s.get('text', ''))}" for s in report.get("sections", []))
+
+
+def coverage_from_verdicts(aspects: list[str], verdicts: dict[str, bool]) -> dict[str, Any]:
+    """The coverage score from {aspect (lower case): covered}: covered aspects / all aspects. Shared by judge_coverage
+    and the E1-judge wrapper in eval/metrics/structure.py, so both measure exactly the same thing."""
     covered = [a for a in aspects if verdicts.get(a.strip().lower())]
     missing = [a for a in aspects if a not in covered]
     return {"score": round(len(covered) / len(aspects), 3) if aspects else None, "covered": covered, "missing": missing}
