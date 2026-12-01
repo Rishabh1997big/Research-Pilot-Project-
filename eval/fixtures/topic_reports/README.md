@@ -13,10 +13,12 @@ were answered from these files, so **they never change**: a new freeze is a new 
   AI calls and 1 to 4 minutes per report.
 - Failed topics, if any, are listed in `freeze_log.json`.
 
-## What reading them showed (research agent issues, not fixed here)
+## What reading them showed (research agent issues)
 
-The evaluation only reads the app. These were found while writing the expected answers and are left for the research
-agent's owner:
+The evaluation only reads the app. These were found while writing the expected answers. Issue 1 (and 2, which came from
+the same cause) is fixed in the research agent since 1 Dec 2026 (`strip_working_notes` in `app/agents/research/text.py`):
+new reports and rewritten sections are clean. **These frozen reports keep the notes on purpose**: a frozen test set never
+changes.
 
 1. **Internal ids leak into report text.** Several reports contain the writer's working labels in the sentences, for
    example `(source_ids: ["P25","P26"])` (t01, t06, t09, t10, t11, t14, t28), `【P8】` (t10), `"is_claim": true` (t06, t10)

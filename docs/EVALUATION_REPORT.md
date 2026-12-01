@@ -71,7 +71,8 @@ patterns to watch are:
    characters, so evidence deeper in long pages was never shown to the judge: for example the "62% to 37%" figure is
    at character 27,882 of the Wikipedia "Remote work" page, and that correct citation was judged "no". The judge now
    gets the matching parts of a long page (`citation-v2`); the first session's citation numbers are not used.
-2. **Research agent issues seen while writing the expected answers** (reported to its owner, not fixed here):
+2. **Research agent issues seen while writing the expected answers** (the leaked notes and stray brackets are fixed in
+   the research agent since 1 Dec 2026; the frozen reports keep them on purpose):
    internal working ids leak into report text (`(source_ids: ["P25"])`, `【P8】`, `"is_claim": true`, "according to
    S15") in 7 of the 22 new reports; stray brackets such as `[ [3]`; some sections fail and stay empty.
 3. **Free-tier quotas shape the results.** When a quota runs out mid-run, sections fail (the first session's t05
