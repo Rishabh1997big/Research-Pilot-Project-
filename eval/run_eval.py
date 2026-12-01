@@ -127,6 +127,13 @@ def run_topic(topic: Any, version: str, stages: Stages, budget: Budget, qa: list
         )
         system_metrics(result, research.metrics, None, price_table)
         return result
+    incomplete = incomplete_sections(report)
+    if incomplete:  # a rate or time limit cut the report short: not a fair result for either version; redo it
+        result.status = "error"
+        result.errors.append(MetricError(reason=f"research incomplete: sections {', '.join(incomplete)} failed or "
+                                         "were skipped (a rate or time limit); redone on resume"))  # fmt: skip
+        system_metrics(result, research.metrics, None, price_table)
+        return result
     result.report_id = report.get("report_id")
     details: dict[str, Any] = {"topic_id": topic.id, "version": version, "research_status": research.status,
                                "research_warnings": research.warnings, "report": report}  # fmt: skip
@@ -138,6 +145,15 @@ def run_topic(topic: Any, version: str, stages: Stages, budget: Budget, qa: list
     details_dir.mkdir(parents=True, exist_ok=True)
     write_atomic(details_dir / f"{topic.id}.json", json.dumps(details, ensure_ascii=False, indent=2, default=str))
     return result
+
+
+def incomplete_sections(report: dict[str, Any]) -> list[str]:
+    """Sections the research agent could not finish (its fixed "could not be written" or "not researched" texts).
+    "No reliable information" is a real result and is not counted."""
+    from app.agents.research.prompts import FAILED_TEXT, SKIPPED_TEXT
+
+    return [s["section_id"] for s in report.get("sections", [])
+            if " ".join(s.get("text", "").split()) in (FAILED_TEXT, SKIPPED_TEXT)]  # fmt: skip
 
 
 def _guard(result: TopicResult, group: str, names: list[str], step: Callable[[], None]) -> None:
@@ -349,6 +365,9 @@ def research_overrides(version: str, cap: int, rpm: int) -> dict[str, Any]:
         "kb_mode": "off",
         "max_llm_calls": cap,
         "llm_rpm": rpm,
+        # paced research (Groq's free 8,000 tokens a minute) takes 15-20 minutes; the agent's 600 s default would cut
+        # sections short ("not researched because the time limit was reached"), unfairly lowering the scores
+        "max_run_seconds": 3600,
         "checkpoint_db": CACHE_DIR / "eval_runs" / "checkpoints.sqlite",
         "runs_db": CACHE_DIR / "eval_runs" / "runs.sqlite",
     }
@@ -387,7 +406,8 @@ def pinned_research_factory(spec: str | None) -> tuple[Callable[[str], Any], str
     return (lambda role: pinned), provider.model_key_for(name, cfg)
 
 
-def real_stages(version: str, judge: Judge, rpm: int, backend: str | None, research_model: str | None = None) -> Stages:
+def real_stages(version: str, judge: Judge, rpm: int, backend: str | None, research_model: str | None = None,
+                research_rpm: int | None = None) -> Stages:  # fmt: skip
     from app.agents.research.config import ResearchConfig
     from app.agents.research.evaluate import run_research_sync
     from app.agents.research.schemas import PageResult
@@ -408,7 +428,7 @@ def real_stages(version: str, judge: Judge, rpm: int, backend: str | None, resea
     factory, research_name = pinned_research_factory(research_model)
 
     def research(topic: str, topic_id: str, cap: int) -> ResearchOutcome:
-        overrides = research_overrides(version, cap, rpm)
+        overrides = research_overrides(version, cap, research_rpm or rpm)
         nearest, unmatched = frozen_search.nearest, frozen_search.unmatched
         try:
             r = run_research_sync(topic, overrides, config=base, search=frozen_search, fetcher=OfflineFetcher(),
@@ -555,6 +575,8 @@ def main(argv: list[str] | None = None, stages: Stages | None = None) -> int:
     parser.add_argument("--price-table", type=Path, help="JSON price table; without it cost is null (price unknown)")
     parser.add_argument("--research-model", help='"provider/model" for every research role, no fallback '
                         "(default: the app's active provider's model); use the same for v1 and v2")  # fmt: skip
+    parser.add_argument("--research-rpm", type=int, help="research AI calls per minute (default: --rpm). Groq's free "
+                        "tier allows 8,000 tokens a minute, about 2 research calls")  # fmt: skip
     parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     parser.add_argument("--cache-dir", type=Path, default=CACHE_DIR, help="judge and URL caches (default eval/cache)")
     args = parser.parse_args(argv)
@@ -578,7 +600,7 @@ def main(argv: list[str] | None = None, stages: Stages | None = None) -> int:
             stages = fake_stages(args.cache_dir / "judge-fake")
         else:
             judge = Judge.from_provider(calls_per_minute=args.rpm, max_calls=args.max_llm_calls)
-            stages = real_stages(args.version, judge, args.rpm, args.backend, args.research_model)
+            stages = real_stages(args.version, judge, args.rpm, args.backend, args.research_model, args.research_rpm)
     from eval.prompts import prompt_versions
 
     config = {**version_config(args.version, cache_mode="readonly", cache_dir="eval/cache/research"),

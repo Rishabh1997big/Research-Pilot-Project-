@@ -119,6 +119,21 @@ def test_a_free_limit_stop_saves_and_exits_cleanly(tmp_path, stages, capsys):
     assert "--resume" in capsys.readouterr().out
 
 
+def test_a_report_cut_short_by_a_limit_is_an_error_and_redone(tmp_path, stages):
+    from app.agents.research.prompts import FAILED_TEXT, NO_INFO_TEXT
+
+    def research(topic, topic_id, cap):
+        outcome = stages.research(topic, topic_id, cap)
+        outcome.report["sections"][1]["text"] = FAILED_TEXT if topic_id == "t01" else NO_INFO_TEXT
+        return outcome
+
+    run_eval.main(args(tmp_path, "--topics", "t01,t02"), stages=replace(stages, research=research))
+    run = load_run("r1", tmp_path / "results")
+
+    assert [t.status for t in run.topics] == ["error", "done"]  # "no reliable information" is a real result
+    assert "research incomplete: sections s2" in run.topics[0].errors[0].reason
+
+
 def test_a_topic_without_frozen_pages_is_skipped_not_fetched(tmp_path, stages):
     called: list[str] = []
 
