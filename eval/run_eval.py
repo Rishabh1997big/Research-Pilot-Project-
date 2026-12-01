@@ -368,6 +368,10 @@ def research_overrides(version: str, cap: int, rpm: int) -> dict[str, Any]:
         # paced research (Groq's free 8,000 tokens a minute) takes 15-20 minutes; the agent's 600 s default would cut
         # sections short ("not researched because the time limit was reached"), unfairly lowering the scores
         "max_run_seconds": 3600,
+        # one AI call at a time: the agent's throttle refuses a call that would wait over 60 s, so at a slow pace
+        # three sections (or three verifier workers) in parallel fail the third. Speed only; the content is the same.
+        "section_concurrency": 1,
+        "prefetch_during_outline": False,
         "checkpoint_db": CACHE_DIR / "eval_runs" / "checkpoints.sqlite",
         "runs_db": CACHE_DIR / "eval_runs" / "runs.sqlite",
     }
