@@ -20,6 +20,36 @@ SENTENCE_BREAK = re.compile(r"(?<=[.!?\]])\s+(?=[^\s\[])")
 # would pass the contract check as report source 12, or break it. Removed wherever page text meets the model.
 FOOTNOTE = re.compile(r"\s*\[(?:\d{1,4}|citation needed|note \d{1,4})\]", re.IGNORECASE)
 
+# The writer model's own working notes, sometimes left inside a sentence's text (seen in real reports, 30 Nov 2026):
+# '(source_ids: ["P25","P26"])', '(source_ids: ["P24"], "is_claim": true)', '【P8】', 'according to S15', a dangling
+# "[" that became "[ [3]". They are not citations (the sentence's real sources travel separately) and never reach a
+# report: strip_working_notes removes them. Ids are passage (P#) or source (S#) ids, 1 to 3 digits.
+_ID = r"[PS]\d{1,3}"
+_NOTE_PATTERNS = (
+    re.compile(r'\s*\(\s*"?(?:source_ids|is_claim)"?\s*:?[^()]*\)\)?', re.IGNORECASE),  # (source_ids: [...], ...)
+    re.compile(r'\s*"?(?:source_ids|is_claim)"?\s*:?\s*(?:\[[^\]]*\]|true|false)', re.IGNORECASE),  # without brackets
+    re.compile(r"\s*【[^】]{0,40}】"),  # gpt-oss citation marks
+    re.compile(rf"\s*\[\s*{_ID}(?:\s*,\s*{_ID})*\s*\]"),  # [P8], [S1, P3]
+    re.compile(rf"\s*\(\s*(?:source\s+)?{_ID}(?:\s*,\s*{_ID})*\s*\)", re.IGNORECASE),  # (S15), (source P8)
+    re.compile(  # ", according to S15", ", a risk highlighted in S15", ", as reported in S9"
+        rf"\s*,?\s*(?:\b(?:a|an|the)\s+\w+\s+)?\b(?:according\s+to|(?:as\s+)?(?:noted|reported|described|"
+        rf"highlighted|emphasi[sz]ed|stated|mentioned|shown|cited|explained|observed|outlined)\s+(?:in|by))\s+{_ID}\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\s*[\[(]\s*$"),  # a dangling "[" or "(" at the end
+    re.compile(r"\s*(?:\[\s*\]|\(\s*\))"),  # empty brackets left behind
+)
+_SPACE_BEFORE_PUNCT = re.compile(r"\s+([.,;:!?])")
+
+
+def strip_working_notes(text: str) -> str:
+    """`text` without the writer model's working notes (see _NOTE_PATTERNS), spaces tidied. Ordinary text, numbers,
+    footnotes and the report's [n] citations are left alone. Used on a sentence's text BEFORE the writer adds its [S#]
+    markers (an internal "[S3]" in the text is a note too)."""
+    for pattern in _NOTE_PATTERNS:
+        text = pattern.sub("", text)
+    return _SPACE_BEFORE_PUNCT.sub(r"\1", " ".join(text.split())).strip()
+
 
 def paragraphs(raw_text: str) -> list[str]:
     return [p.strip() for p in re.split(r"\n\s*\n", raw_text) if p.strip()]

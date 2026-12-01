@@ -32,7 +32,7 @@ from app.agents.research.errors import LLMOutputError
 from app.agents.research.prompts import FAILED_TEXT, WRITER_FIX, WRITER_PROMPT
 from app.agents.research.schemas import OutlineItem, SectionState, SentenceOut, WriterOutput
 from app.agents.research.state import cited_ids, text_hash
-from app.agents.research.text import strip_footnotes
+from app.agents.research.text import strip_footnotes, strip_working_notes
 
 logger = logging.getLogger(__name__)
 DRAFT_MARKERS = re.compile(r"\s*\[S\d+(?:\s*,\s*S\d+)*\]")  # internal source markers, removed from the draft
@@ -193,7 +193,9 @@ def _check_sentence(
     stats: WriteStats,
 ) -> str | None:
     # Models copy non-breaking hyphens (U+2011) from web pages; plain hyphens keep search and number checks consistent.
-    text = " ".join(strip_footnotes(MARKER.sub("", sentence.text)).replace("\u2011", "-").split())
+    # The model's working notes ("(source_ids: [...])", "【P8】", "according to S15") are removed first, so their ids
+    # never count as numbers to check and never reach a report.
+    text = " ".join(strip_working_notes(strip_footnotes(MARKER.sub("", sentence.text))).replace("\u2011", "-").split())
     if not text:
         stats.drop("empty")
         return None
