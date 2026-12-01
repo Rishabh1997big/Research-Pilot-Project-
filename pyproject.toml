@@ -60,6 +60,9 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
 ]
+eval = [
+    "ragas==0.4.4",
+]
 
 [tool.coverage.run]
 source = ["app", "ui", "eval"]

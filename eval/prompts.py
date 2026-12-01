@@ -182,6 +182,32 @@ COVERAGE = register(
 )
 
 
+CHAT_QUALITY = register(
+    JudgePrompt(
+        kind="chat_quality",
+        version="chat-quality-v1",
+        template=(
+            "You grade one answer from a chatbot that answers questions from a research report.\n"
+            + INJECTION_GUARD
+            + "\n\nQuestion:\n{question}\n\nAnswer:\n{answer}\n\n"
+            "Excerpts the chatbot was given, numbered in the order it got them:\n{excerpts}\n\n"
+            "Reference answer (what a correct answer from this report says):\n{reference}\n\n"
+            "Answer with JSON only:\n"
+            "{{\"answer_statements\": [{{\"statement\": \"...\", \"supported\": true}}], "
+            "\"excerpt_relevant\": [true, false], "
+            "\"reference_statements\": [{{\"statement\": \"...\", \"in_excerpts\": true}}], "
+            "\"relevancy\": 1-5, \"reason\": \"...\"}}\n"
+            "- answer_statements: each factual statement in the answer; supported = the excerpts state it.\n"
+            "- excerpt_relevant: one value per excerpt, in order; true = it helps to give the reference answer.\n"
+            "- reference_statements: each statement in the reference answer; in_excerpts = an excerpt states it.\n"
+            "- relevancy: 5 = answers exactly what was asked, 3 = partly or with much off-topic text, "
+            "1 = does not answer the question.\n"
+            "- reason: one short line about the weakest point."
+        ),
+    )
+)
+
+
 def prompt_versions() -> dict[str, str]:
     """kind -> version of every registered prompt (saved in RunResult.prompt_versions)."""
     return {kind: prompt.version for kind, prompt in sorted(PROMPTS.items())}

@@ -151,6 +151,41 @@ class Judge:
             return answer
         return self._fail(kind, prompt_version, key, reason)
 
+    def complete(self, kind: str, prompt_version: str, prompt: str) -> str | None:
+        """Plain text for a prompt someone else wrote and parses (RAGAS): the same cache, call cap, pacing and model
+        check as ask(), but no schema. None (with `last_error`) when the AI call failed or another model answered."""
+        if not KIND.match(kind):
+            raise ValueError(f"Judge kind {kind!r}: lowercase letters, digits and '_' only")
+        self.last_error = None
+        key = cache_key(kind, prompt_version, self.model_name, prompt)
+        path = self._path(kind, key)
+        if path.exists():
+            try:
+                text = json.loads(path.read_text(encoding="utf-8"))["text"]
+                if isinstance(text, str):
+                    with self._lock:
+                        self.stats.cache_hits += 1
+                    return text
+            except (OSError, ValueError, KeyError, TypeError):
+                pass  # a damaged entry: ask again
+        self._before_call()
+        try:
+            reply = self.llm.invoke([HumanMessage(prompt)])
+        except Exception as exc:
+            return self._fail(kind, prompt_version, key, f"AI call failed ({type(exc).__name__})")
+        answered_by = reply_model(reply)
+        if answered_by and not same_model(answered_by, self.model_name):
+            return self._fail(kind, prompt_version, key,
+                              f"answered by {answered_by}, not the judge model {self.model_name}")  # fmt: skip
+        text = _reply_text(reply)
+        entry = {"kind": kind, "prompt_version": prompt_version, "model": self.model_name, "text": text}
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            write_atomic(path, json.dumps(entry, ensure_ascii=False, indent=2))
+        except OSError as exc:
+            logger.warning("Could not cache a judge answer: %s", type(exc).__name__)
+        return text
+
     # ---- helpers ----
 
     def _before_call(self) -> None:

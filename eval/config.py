@@ -21,7 +21,7 @@ RESULTS_DIR = EVAL_DIR / "results"
 
 # Free AI limits are small and the app uses the same keys: a real run stops cleanly at the cap and can resume.
 DEFAULT_MAX_LLM_CALLS = 200  # judge calls per run
-DEFAULT_CALLS_PER_MINUTE = 20  # pacing between judge calls; 0 = no pacing
+DEFAULT_CALLS_PER_MINUTE = 10  # pacing between judge calls; 0 = no pacing (20 hit Gemini's free-tier limit with RAGAS)
 
 # The two versions compared (run_research_sync config overrides).
 VERSIONS: dict[str, dict[str, Any]] = {
