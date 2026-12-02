@@ -33,6 +33,11 @@ dependencies = [
     "uvicorn[standard]>=0.54.0",
 ]
 
+[project.optional-dependencies]
+eval = [
+    "ragas==0.4.4",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q -m 'not live'"
@@ -59,10 +64,6 @@ dev = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
-]
-eval = [
-    "matplotlib==3.10.8",
-    "ragas==0.4.4",
 ]
 
 [tool.coverage.run]

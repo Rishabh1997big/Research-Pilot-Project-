@@ -1,185 +1,213 @@
 {
-  "report_id": "a4b509537e0e",
-  "title": "Urban Water Scarcity in India",
+  "topic_id": "t15",
   "topic": "Urban water scarcity in India",
-  "version": 1,
-  "status": "completed",
-  "updated_at": "2026-11-30T09:47:33+00:00",
-  "sections": [
-    {
-      "section_id": "s1",
-      "index": 1,
-      "title": "Current State of Urban Water Access",
-      "text": "Many urban water systems in rapidly growing Indian cities face pressure from ageing infrastructure, intermittent supply, and rising demand [1]. Most urban water supply in India operates through intermittent distribution rather than continuous, pressurised networks, which the World Health Organization (WHO) notes significantly increases the risk of microbial contamination [1]. In contrast, Puri has implemented a continuous, pressurised water supply system alongside upgraded treatment infrastructure and round-the-clock water quality monitoring as part of state-led reforms aligned with the Jal Jeevan Mission [1].\n\nAccess to water and sanitation services in urban India is an equity issue correlated with economic status, caste, ethnicity, and religion [2]. As of 2006, over 80% of the poorest quartile of the urban population lacked access to piped water at home, and data from 2005–2006 showed that under half of the urban poor could access adequate sanitation compared to about 95% of the urban non-poor [2]. Many slums are excluded from municipal water and sanitation services because their status as informal settlements without tenure rights prevents them from being included in official listings [2].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "de805d99aa16cb2bc9a6d05ddf7f06e1ed80ede8008f8d6a1f229dcf7809653e",
-      "word_count": 177
-    },
-    {
-      "section_id": "s2",
-      "index": 2,
-      "title": "Primary Drivers of Water Stress",
-      "text": "Rapid urbanization is a primary driver of water stress in Indian cities, as it increases demand for residential, industrial, and recreational water needs [3]. This growth has led to a fivefold increase in India's urban population over the past five decades, resulting in dispersed and haphazard development that lacks essential infrastructure [3]. As cities expand, they often reallocate water from agricultural and rural domestic supplies to meet urban demands, while simultaneously dumping industrial and urban waste into peri-urban water sources [3]. Cities with low surface water availability are forced to import water, which increases costs [3].\n\nClimate change further intensifies water stress through changing rainfall patterns, including droughts, and extreme rainfall events [4][5]. Water insecurity is driven by water scarcity, pollution, and low water quality resulting from climate change impacts [4]. Additionally, stronger storms can damage water infrastructure, particularly in the Global South [4]. Unplanned urbanization and climate change together create a dual pressure that leaves urban India increasingly vulnerable to prolonged water scarcity [5].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "1f0ef1c524b4d12cc27513f2e6fbe8fb4ec2b581459317873a5dc593e956664d",
-      "word_count": 165
-    },
-    {
-      "section_id": "s3",
-      "index": 3,
-      "title": "Institutional and Governance Challenges",
-      "text": "Effective water resource management is frequently hindered by fragmented governance, a lack of coordination among departments, and regulatory loopholes [6]. In India, highly centralised decision-making and approvals at the state level impact the management of water supply and sanitation services [7]. For instance, the World Bank notes that in Punjab, even minor technical approvals for designs must reach the office of chief engineers [7]. While the 1993 Indian constitution and state legislations were amended to decentralise responsibilities to municipalities, the implementation of this shift varies significantly across states [7]. Accountability is further weakened when no single agency holds ownership over critical resources like wetlands, leading to instances where state agencies provide rapid approvals for real-estate projects or officials redraw maps to exclude protected areas [6].\n\nIn Yemen, the Ministry of Water and Environment faces challenges in maintaining unified national oversight due to a prolonged civil war that has split central administration between competing authorities [8]. Previous institutional models, such as the National Water and Sanitation Authority, suffered from systemic inefficiencies including centrally controlled revenues that limited local autonomy and tariffs set below cost recovery levels [8]. Furthermore, local branches lacked the independence to manage staff or budgets, and centralized management systems failed to operate local branches in a cost-efficient manner [8].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "0fbd6e801d55d5d53378a8acd00ae468e6a38a6e3c05d5dd6637a4fa51a3ecd9",
-      "word_count": 211
-    },
-    {
-      "section_id": "s4",
-      "index": 4,
-      "title": "Socio-Economic and Environmental Risks",
-      "text": "Water scarcity poses significant risks to economic stability, as it acts as a complementary input into production alongside capital and labour [9]. Higher water scarcity is associated with lower gross domestic product growth and investment, and higher inflation, with a one standard deviation increase in scarcity reducing output growth by 0.12–0.16% and fixed investment by 0.39–0.42%, while increasing consumer price index inflation by 2.9–3.5% [9]. These economic impacts are more pronounced for industries with higher water consumption, such as vehicle manufacturing [9]. In 2019, the World Economic Forum identified water scarcity as one of the largest global risks due to its potential impact, which includes irreversible groundwater depletion and economic competition for water quantity or quality [10].\n\nPublic health is directly threatened by water scarcity and contamination, particularly in urban areas where reliance on unregulated borewells and ageing infrastructure creates pathways for microbial and chemical exposure [11]. Urban aquifers often contain elevated levels of nitrate, fluoride, arsenic, and industrial pollutants, which are linked to conditions such as methemoglobinemia, dental and skeletal fluorosis, cardiovascular disease, and various cancers [11]. Furthermore, two-thirds of India’s 718 districts are affected by extreme water depletion, complicating efforts to ensure water safety [12].\n\nEnvironmental ecosystems suffer from water scarcity through the overuse of resources, which leads to increased salinity, nutrient pollution, and the loss of wetlands and floodplains [10]. These adverse effects extend to lakes, rivers, and ponds, while also hindering the rehabilitation of urban streams [10].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "a14f1b29cf76135c8dbe273736e5fc0cf602cce9573f4958b7eaa8421d579fb9",
-      "word_count": 241
-    },
-    {
-      "section_id": "s5",
-      "index": 5,
-      "title": "Future Outlook and Mitigation Strategies",
-      "text": "Achieving sustainable urban water security requires a shift toward integrated, resilience-focused management strategies that are context-specific and adapted to diverse urban typologies [3]. Foundational research emphasizes that physical, economic, and institutional interventions must be combined with technological solutions to establish sustainable urban water management practices [3]. For smaller cities undergoing rapid urbanization, it is considered urgent to incorporate them into research, policy, and planning frameworks to ensure a sustainable water future [3].\n\nInnovative solutions include localized low-impact development planning, which has been highlighted as necessary due to geographical diversities [3]. In Madurai, an integrated urban water management strategy has been proposed to address scarcity, incorporating the potential of wastewater reuse to meet a forecasted water demand of 109 Mm3/year [3]. Digital innovations are also being utilized, such as in Bangalore, where the World Bank enables city planners to simulate flood scenarios and design targeted mitigation measures [13]. These programs emphasize the necessity of integrated action across agencies and jurisdictions within river basins to manage flood and drought risks effectively [13].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "f5318278f0599953589aad6362df79a3bf6b63676edff2d07e0dc10f8d59cd3f",
-      "word_count": 170
-    }
-  ],
-  "sources": [
-    {
-      "id": 1,
-      "url": "https://www.weforum.org/stories/food-water-and-clean-air/what-puri-reveals-about-safer-urban-water-systems-in-india",
-      "title": "What Puri reveals about safer urban water systems in India | World Economic Forum",
-      "domain": "weforum.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 2,
-      "url": "https://en.wikipedia.org/wiki/Technical_aspects_of_urban_planning",
-      "title": "Technical aspects of urban planning",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 3,
-      "url": "https://iwaponline.com/wp/article/28/2/316/110785/Urban-development-and-water-bodies-in-Indian",
-      "title": "Urban development and water bodies in Indian cities: a systematic review of reciprocal relationships | Water Policy | IWA Publishing",
-      "domain": "iwaponline.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 4,
-      "url": "https://en.wikipedia.org/wiki/Water_security",
-      "title": "Water security",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 5,
-      "url": "https://ijour.net/article/read-22-2-002",
-      "title": "From Stepwells to Sponge Cities Rediscovering India’s Water Wisdom for Climate Resilience",
-      "domain": "ijour.net",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 6,
-      "url": "https://www.legal500.com/intelligence/india/environment/urban-wetlands-at-risk-how-indias-environmental-legal-framework-struggles-against-rapid-urban-development",
-      "title": "Urban Wetlands At Risk: How India's Environmental Legal Framework Struggles Against Rapid Urban Development",
-      "domain": "legal500.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 7,
-      "url": "https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_India",
-      "title": "Water supply and sanitation in India",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 8,
-      "url": "https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_Yemen",
-      "title": "Water supply and sanitation in Yemen",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 9,
-      "url": "https://www.bis.org/publications/working-paper-1314-economics-water-scarcity",
-      "title": "The economics of water scarcity",
-      "domain": "bis.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 10,
-      "url": "https://en.wikipedia.org/wiki/Water_scarcity",
-      "title": "Water scarcity",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 11,
-      "url": "https://ijmr.org.in/silent-risks-of-urban-water-reframing-water-quality-as-a-public-health-priority-in-india",
-      "title": "Silent risks of urban water: Reframing water quality as a public health priority in India",
-      "domain": "ijmr.org.in",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 12,
-      "url": "https://www.unicef.org/india/what-we-do/water-sanitation-hygiene",
-      "title": "Water, Sanitation and Hygiene",
-      "domain": "unicef.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 13,
-      "url": "https://www.worldbank.org/en/brief/2026/03/19/how-india-is-addressing-its-water-needs",
-      "title": "Water: Driving Jobs and Prosperity",
-      "domain": "worldbank.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    }
-  ],
-  "removed_sources": [],
-  "verification": {
-    "enabled": true,
-    "claims_total": 38,
-    "supported": 38,
-    "partial": 0,
-    "dropped": 0,
-    "off_topic": 0
-  },
-  "warnings": [],
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:56:30+00:00",
   "metrics": {
-    "latency_s": 84.234,
-    "llm_calls": 17,
-    "input_tokens": 16459,
-    "output_tokens": 5236,
-    "searches": 15,
-    "fetches": 28,
-    "pages_ok": 22
+    "llm_calls": 18.0,
+    "input_tokens": 16280.0,
+    "output_tokens": 6004.0,
+    "claims_total": 35.0,
+    "claims_dropped": 0.0,
+    "searches": 18.0,
+    "fetches": 36.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 28.0,
+    "pages_from_search_text": 5.0,
+    "pages_failed": 10.0,
+    "pages_failed.robots": 4.0,
+    "pages_ok": 26.0,
+    "sources": 17.0,
+    "passages": 42.0,
+    "pages_failed.too_large": 3.0,
+    "pages_failed.empty": 2.0,
+    "pages_failed.blocked": 1.0,
+    "latency_s": 101.521,
+    "seconds": 106.1
+  },
+  "report": {
+    "report_id": "603d5005bdd4",
+    "title": "Urban Water Scarcity in India",
+    "topic": "Urban water scarcity in India",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:56:30+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Current State of Urban Water Access",
+        "text": "India, home to nearly 18% of the world’s population, accesses only about 4% of global freshwater resources [1]. Urban water distribution suffers high losses, with 40-50% of piped water never reaching consumers due to leakage and inefficiencies [1]. Intermittent supply remains the norm in many Indian cities, with water delivered only a few hours per day rather than through continuous, pressurised networks [2]. A 2005 survey of 35 cities with populations over one million found none provided water more than a few hours daily despite adequate infrastructure [3]. Service benchmarking in 2006 across 28 cities reported an average supply duration of 3.3 hours per day, ranging from one hour every three days to 18 hours daily [3]. A 2007 study noted that 20 cities averaged only 4.3 hours of supply per day, with the longest duration of 12 hours in Chandigarh and the shortest of 0.3 hours in Rajkot [3].\n\nBy 2015, 88% of India’s total population had at least basic water access, rising to 96% in urban areas and 85% in rural areas, yet an estimated 163 million people still lacked clean water close to their homes [3]. In 2018, 98.7% of Indians were reported to have access to basic water and sanitation facilities, while non-revenue water remains a persistent challenge [3]. Intermittent distribution increases microbial contamination risk, as highlighted by the World Health Organization [2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "0a9657062beb94e16407df0c75f9d4f01444e05f3c0d204825f31d1b52617df6",
+        "word_count": 227
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Primary Drivers of Water Stress",
+        "text": "Climate change emerges as a core driver of urban water stress by altering precipitation patterns, where average precipitation declines generate the largest increases in water-affordability burdens and also trigger new infrastructure needs, while greater variability heightens the risk of extreme droughts that exceed the buffering capacity of limited reservoir storage such as that of Santa Cruz [4]. These hydrological shifts are linked to broader water insecurity, as changing rainfall and more frequent droughts reduce water availability, and intensified storms can degrade water quality, collectively constituting major pathways through which climate change undermines water security [5]. Projections indicate that a 2 °C rise in global temperatures could expose roughly 1–4 billion people to water stress, with 1.5–2.5 billion already living in water-scarce areas, underscoring the scale of climate-driven pressure on urban water supplies [5].\n\nRapid industrialization and population growth further amplify demand, as India’s overall water demand is expected to reach 1,500 bcm by 2030 and industrial withdrawals, which account for about 8 % of total use, are projected to rise from 56 BCM in 2010 to 151 BCM by 2050, with water-intensive sectors such as thermal power, pulp and paper, textiles and steel expanding sharply, especially in already water-scarce regions [6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "56da400bda29b9579ae138c2ebd604475221c858b6a0014184151e9456e0bdd9",
+        "word_count": 201
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Institutional and Governance Challenges",
+        "text": "Integrated Urban Water Management (IUWM) adoption in India has remained limited since 2015 due to gaps in awareness, the complexity of translating philosophy into practice, and the need for a nuanced understanding of city water dynamics [7]. In Delhi, while institutional arrangements are largely adequate with dedicated agencies, inter-agency coordination remains an area requiring improvement [7]. Management of water supply and sanitation services in India is affected by highly centralised decision-making at the state level [3]. For instance, the World Bank notes that in Punjab, the process of approving designs is centralised, with even minor technical approvals reaching the office of chief engineers [3]. Although the Indian constitution and state legislations were amended in 1993 to decentralise responsibilities to municipalities, different states have followed different approaches, leading to an uneven pattern of decentralisation [3].\n\nIn Yemen, the Ministry of Water and Environment faces challenges where central administration is split between competing authorities due to civil war, making unified national oversight impossible [8]. Previous institutional models, such as the National Water and Sanitation Authority, suffered from systemic inefficiencies including insufficient tariffs for cost recovery, limited local autonomy, and inadequate budgets for local branches [8]. Furthermore, unilateral infrastructure development and a lack of formal legislation in transboundary contexts can transform water stress into broader security crises [9].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "a315faf816e4f8e506413e3591fb7e1ca71bf76e6c5854d612b532422d3638b1",
+        "word_count": 215
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Socio-Economic and Environmental Risks",
+        "text": "Water is a fundamental necessity for human, animal, and plant life, as well as a critical input for agriculture, power generation, and industrial production [10]. As a common good, water is susceptible to over-exploitation, which poses significant risks to economic stability, society, and the environment [10]. In India, two-thirds of the 718 districts are currently affected by extreme water depletion [11].\n\nResearch indicates that water scarcity is associated with lower real GDP growth and investment, alongside higher inflation [10]. Specifically, a one standard deviation increase in water scarcity reduces output growth by 0.12–0.16% and fixed investment by 0.39–0.42%, while increasing consumer price index inflation by 2.9–3.5% [10]. These negative economic impacts are more pronounced in industries with high water consumption, such as vehicle manufacturing, because water scarcity increases marginal costs for firms and workers [10]. Projections for 2080 indicate that India, along with other regions including Central and North America, Southern Europe, the Middle East, and China, will face extreme levels of water scarcity, potentially threatening sustainable use and imposing higher costs on the economy [10].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "c2f0b4de9cc88e046c2b04421e65d3146eaa602618a054504088f269b5c8f721",
+        "word_count": 176
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Mitigation Strategies",
+        "text": "Achieving sustainable urban water security requires a shift toward integrated, resilience-focused management strategies that are context-specific and adapted to diverse urban typologies [12]. Foundational research emphasizes that physical, economic, and institutional interventions are necessary to address the pressures of rapid urbanization and climate change [12]. In Bangalore, digital innovations supported by the World Bank allow planners to simulate flood scenarios and design targeted mitigation measures that prioritize coordination across agencies and jurisdictions [13].\n\nLocalized low-impact development planning is identified as a critical need to address geographical diversities and flood-related losses [12]. For Madurai, an integrated urban water management strategy has been proposed to address scarcity, which includes utilizing wastewater reuse to meet a forecasted water demand of 109 Mm3/year [12]. This strategy considers local water availability, with runoff from average rainfall estimated at 393 Mm3/year, storage capacity at 156 Mm3/year, and groundwater recharge potential at 22 Mm3/year [12]. As smaller cities urbanize rapidly, it is considered urgent to include them in research, policy, and planning frameworks to ensure a sustainable water future [12].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "36328b1259a0c9dfbffda065ace41e2d07c7495204346e871dd4116d5029c187",
+        "word_count": 173
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://www.weforum.org/stories/food-water-and-clean-air/policy-culture-mindset-india-water-future",
+        "title": "Policy, culture and mindset are shaping India's water future | World Economic Forum",
+        "domain": "weforum.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.weforum.org/stories/food-water-and-clean-air/what-puri-reveals-about-safer-urban-water-systems-in-india",
+        "title": "What Puri reveals about safer urban water systems in India | World Economic Forum",
+        "domain": "weforum.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_India",
+        "title": "Water supply and sanitation in India",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.nature.com/articles/s41893-026-01890-z",
+        "title": "Urban water affordability crisis exacerbated by climate change",
+        "domain": "nature.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://en.wikipedia.org/wiki/Water_security",
+        "title": "Water security",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.teriin.org/sites/default/files/2024-02/Benchmarking_Industrial_Water_Use_Efficiency_in_India.pdf",
+        "title": "teriin.org",
+        "domain": "teriin.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://water.niua.in/publications/white-paper-qualitative-framework-evaluate-extent-integrated-urban-water-management",
+        "title": "White Paper: A Qualitative Framework to Evaluate the Extent of Integrated Urban Water Management in Indian Cities & Applying the Framework to Delhi",
+        "domain": "water.niua.in",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_Yemen",
+        "title": "Water supply and sanitation in Yemen",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://iee.psu.edu/news/blog/why-key-india-pakistan-water-treaty-under-strain-and-why-it-matters-globally",
+        "title": "Why a key India–Pakistan water treaty is under strain — and why it matters globally",
+        "domain": "iee.psu.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.bis.org/publications/working-paper-1314-economics-water-scarcity",
+        "title": "The economics of water scarcity",
+        "domain": "bis.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.unicef.org/india/what-we-do/water-sanitation-hygiene",
+        "title": "Water, Sanitation and Hygiene",
+        "domain": "unicef.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://iwaponline.com/wp/article/28/2/316/110785/Urban-development-and-water-bodies-in-Indian",
+        "title": "Urban development and water bodies in Indian cities: a systematic review of reciprocal relationships | Water Policy | IWA Publishing",
+        "domain": "iwaponline.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://www.worldbank.org/en/brief/2026/03/19/how-india-is-addressing-its-water-needs",
+        "title": "Water: Driving Jobs and Prosperity",
+        "domain": "worldbank.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 35,
+      "supported": 35,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 101.521,
+      "llm_calls": 18,
+      "input_tokens": 16280,
+      "output_tokens": 6004,
+      "searches": 18,
+      "fetches": 36,
+      "pages_ok": 26
+    }
   }
 }

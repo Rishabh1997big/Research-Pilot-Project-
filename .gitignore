@@ -26,13 +26,11 @@ data/chatbot/*
 Thumbs.db
 eval/results/*
 !eval/results/.gitkeep
-# E9: the committed evaluation runs (run files, per-topic details for E8/E10, and the comparison)
-!eval/results/v1-dec.json
-!eval/results/v2-dec.json
-!eval/results/v1-dec/
-!eval/results/v2-dec/
-!eval/results/compare_v1_v2.md
-eval/cache/
 
 # Personal Claude Code settings (never commit)
 .claude/settings.local.json
+
+# Evaluation caches (judge answers, link checks, saved pages); run files in eval/results/runs/ are kept
+eval/cache/
+!eval/results/runs/
+!eval/results/sentiment/

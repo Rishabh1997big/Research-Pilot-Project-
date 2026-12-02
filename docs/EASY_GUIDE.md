@@ -156,7 +156,7 @@ If the server is off, or something fails, you see a plain message, never a crash
 
 | What | Picture | Numbers |
 | --- | --- | --- |
-| **Automatic tests** | A checklist a robot ticks every time we change anything, with no internet and no AI key | **1479 tests**, all passing; **96%** of the code is touched by them (we require 90%) |
+| **Automatic tests** | A checklist a robot ticks every time we change anything, with no internet and no AI key | **2357 tests**, all passing; **96%** of the code is touched by them (we require 90%) |
 | **Hardening tests** | A stress test: 8 people asking at once while someone updates the report; the AI breaking; weird characters, emoji, Hindi, 8000-letter messages | Found and fixed one real bug: a blank message was being saved |
 | **Question exam** (`scripts/eval_report_chat.py`) | A fixed exam of **45 questions on 4 reports**: normal questions, follow-ups, tricky ones, ones that must be refused, tricks, guardrail cases | No good question wrongly refused; right section found every time; a **free stand-in model** is used, so it costs nothing |
 | **Soak test** (`scripts/soak_report_chat.py`) | Leave the shop running at full speed for a while and see if anything breaks | 135 questions, 4 at a time: zero errors, no report ever leaked into another |
@@ -248,7 +248,7 @@ Checks you can run any time: `uv run pytest` (the checklist), `uv run ruff check
   `uv run python scripts/eval_report_chat.py --real-llm --max-calls 60`. This unlocks the final tuning (T17) and tells us how
   good the real answers are.
 - **More real reports** (at least 5) to choose the final smoke-alarm sensitivity with confidence.
-- **UI extras**: asking for changes to a finished report ("shorten section 2") and the analysis screen.
+- **Done since**: the web app has the analysis panel and an "Ask for a change" box under the report ("shorten section 2"): you see the plan, confirm it, and only those sections are rewritten.
 - **Writer quality** (Rishabh): sometimes the same fact appears in two sections.
 - **Two libraries exist**: Deepanshu's older knowledge base (`app/kb/`) is untouched and unused by chat; decide whether to retire it.
 

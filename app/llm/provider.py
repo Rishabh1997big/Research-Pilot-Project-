@@ -272,8 +272,7 @@ def _primary_and_fallback(cfg: Settings) -> tuple[Provider, Provider | None]:
         raise LLMConfigError(
             f"LLM_PROVIDER is {primary}, but {primary.upper()}_API_KEY or {primary.upper()}_MODEL is empty in .env"
         )
-    other = next(p for p in PROVIDERS if p != primary)
-    return primary, (other if is_configured(other, cfg) else None)
+    return primary, spare_provider(primary, cfg)
 
 
 def parse_model_spec(spec: str, setting: str) -> tuple[Provider, str]:
@@ -290,7 +289,10 @@ def with_model(provider: Provider, model: str, cfg: Settings = settings) -> Sett
 
 
 def spare_provider(provider: Provider, cfg: Settings = settings) -> Provider | None:
-    """The other provider when it is configured (its own default model is the spare), else None."""
+    """The other provider when it is configured (its own default model is the spare), else None. Also None with
+    LLM_SPARE=false (settings.llm_spare): then a failing call fails instead of switching provider."""
+    if not getattr(cfg, "llm_spare", True):  # older settings objects without the field: as before (rule 3)
+        return None
     other = next(p for p in PROVIDERS if p != provider)
     return other if is_configured(other, cfg) else None
 

@@ -15,7 +15,7 @@ for _name, _value in {
 
 # Importing app.api.main mounts the chatbot, which creates its data folders: keep them out of the repository in tests.
 os.environ.setdefault("CHATBOT_DATA_DIR", tempfile.mkdtemp(prefix="researchpilot-chatbot-tests-"))
-# Analyses (D7) are saved under ANALYSIS_DIR: a temporary folder in tests, never data/analysis/.
+# Saved analyses (D7) likewise: never data/analysis.
 os.environ.setdefault("ANALYSIS_DIR", tempfile.mkdtemp(prefix="researchpilot-analysis-tests-"))
 
 

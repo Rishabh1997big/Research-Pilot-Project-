@@ -5,7 +5,8 @@ import pytest
 from eval.datasets import (
     EVAL_DIR,
     DatasetError,
-    frozen_report_sections,
+    check_against_reports,
+    frozen_report,
     load_qa_set,
     load_topics,
     pending_answers,
@@ -42,19 +43,30 @@ def test_real_qa_set_is_valid_and_balanced():
     assert sum(not q.answerable for q in qa) == 30
 
 
-def test_every_answerable_question_has_an_answer_from_the_frozen_reports():
-    qa = load_qa_set(require_answers=True)  # also checks every expected section against its frozen report
+def test_every_answerable_question_has_an_answer_from_its_frozen_report():
+    """E2: the reports are frozen and every answer comes from them, with the sections it uses."""
+    qa = load_qa_set(require_answers=True)
 
     assert pending_answers(qa) == []
-    answerable = [q for q in qa if q.answerable]
-    assert all(q.expected_answer and q.expected_sections for q in answerable)
+    check_against_reports(qa)  # every expected section exists in its topic's frozen report
+    assert all(q.expected_sections for q in qa if q.answerable)
     assert all(not q.expected_sections for q in qa if not q.answerable)
 
 
-def test_every_topic_has_a_frozen_report():
+def test_every_topic_has_one_frozen_report_with_sources():
     for topic in load_topics():
-        sections = frozen_report_sections(topic.id)
-        assert sections, f"{topic.id} has no frozen report"
+        report = frozen_report(topic.id)
+        assert report is not None, topic.id
+        assert report["sections"] and report["sources"], topic.id
+
+
+def test_a_missing_answer_or_unknown_section_is_reported(tmp_path):
+    (tmp_path / "t01.json").write_text(json.dumps({"report": {"sections": [{"section_id": "s1"}]}}))
+    qa = [q for q in load_qa_set() if q.topic_id == "t01" and q.answerable]
+    bad = [qa[0].model_copy(update={"expected_sections": ["s9"]}), qa[1].model_copy(update={"expected_answer": None})]
+    with pytest.raises(DatasetError) as error:
+        check_against_reports(bad, tmp_path)
+    assert "sections s9 are not in the report of t01" in str(error.value) and "no expected answer" in str(error.value)
 
 
 # ---- the checks catch bad data ----
@@ -129,9 +141,7 @@ def test_bad_topics_are_rejected(tmp_path, topic_rows, message):
         (lambda rows: rows + [answerable("q99", aspect="not an aspect")], "not an aspect of t01"),
         (lambda rows: rows + [answerable("q99", aspect=None)], "needs the aspect"),
         (lambda rows: rows + [unanswerable("q99", reason=None)], "needs a reason"),
-        (lambda rows: rows + [unanswerable("q99", expected_answer="Yes")], "no aspect, expected_answer"),
-        (lambda rows: rows + [unanswerable("q99", expected_sections=["s1"])], "no aspect, expected_answer"),
-        (lambda rows: rows + [answerable("q99", expected_answer="An answer")], "at least one expected section"),
+        (lambda rows: rows + [unanswerable("q99", expected_answer="Yes")], "no aspect or expected_answer"),
         (lambda rows: [r for r in rows if not (r["topic_id"] == "t03" and not r["answerable"])], "t03 needs both"),
         (lambda rows: rows + [{**rows[0], "id": "q99"}], "duplicate question"),
     ],
@@ -141,51 +151,10 @@ def test_bad_questions_are_rejected(tmp_path, change, message):
         load(tmp_path, change(full_qa_set()))
 
 
-def answered(rows: list[dict], sections: list[str] | None = None) -> list[dict]:
-    extra = {"expected_answer": "An answer", "expected_sections": sections or ["s1"]}
-    return [{**r, **extra} if r["answerable"] else r for r in rows]
-
-
-def frozen_reports(tmp_path, section_ids=("s1", "s2")):
-    reports = tmp_path / "reports"
-    reports.mkdir()
-    for topic in TOPICS:
-        sections = [{"section_id": s, "title": s, "text": "x"} for s in section_ids]
-        (reports / f"{topic['id']}.json").write_text(json.dumps({"sections": sections}), encoding="utf-8")
-    return reports
-
-
 def test_require_answers_passes_once_every_answer_is_written(tmp_path):
-    assert len(load(tmp_path, answered(full_qa_set()), require_answers=True, reports_dir=None)) == 20
+    rows = [{**r, "expected_answer": "An answer"} if r["answerable"] else r for r in full_qa_set()]
 
-
-def test_require_answers_passes_when_every_section_is_in_the_frozen_report(tmp_path):
-    reports = frozen_reports(tmp_path)
-
-    assert len(load(tmp_path, answered(full_qa_set(), ["s1", "s2"]), require_answers=True, reports_dir=reports)) == 20
-
-
-def test_a_section_missing_from_the_frozen_report_is_rejected(tmp_path):
-    reports = frozen_reports(tmp_path)
-
-    with pytest.raises(DatasetError, match="not in t01's frozen report: s9"):
-        load(tmp_path, answered(full_qa_set(), ["s1", "s9"]), reports_dir=reports)
-
-
-def test_sections_without_a_frozen_report_are_rejected(tmp_path):
-    reports = frozen_reports(tmp_path)
-    (reports / "t01.json").unlink()
-
-    with pytest.raises(DatasetError, match="t01 has no frozen report"):
-        load(tmp_path, answered(full_qa_set()), reports_dir=reports)
-
-
-def test_a_broken_frozen_report_gives_a_clear_error(tmp_path):
-    reports = frozen_reports(tmp_path)
-    (reports / "t01.json").write_text("{not json", encoding="utf-8")
-
-    with pytest.raises(DatasetError, match="cannot read frozen report t01.json"):
-        load(tmp_path, answered(full_qa_set()), reports_dir=reports)
+    assert len(load(tmp_path, rows, require_answers=True)) == 20
 
 
 def test_unreadable_file_gives_a_clear_error(tmp_path):

@@ -1,220 +1,231 @@
 {
-  "report_id": "22bfb83eeb8b",
-  "title": "Open-source vs Closed AI Models",
+  "topic_id": "t30",
   "topic": "Open-source versus closed AI models",
-  "version": 1,
-  "status": "completed",
-  "updated_at": "2026-11-30T10:17:15+00:00",
-  "sections": [
-    {
-      "section_id": "s1",
-      "index": 1,
-      "title": "Context and Landscape",
-      "text": "Open AI models are defined as those with downloadable model weights, while closed systems are either unreleased or only accessible via an API or hosted service [1]. The debate between open and closed AI systems is becoming a major part of governing new advances in reasoning AI [1]. Closed-source models keep their code, training data, and parameters private and are offered only through products or APIs [2]. Open-source models publish weights and often code and training details, allowing anyone to study, modify, run, and build on them [2]. Companies keep models closed to protect intellectual property, control usage, enforce safety measures, and generate revenue [2]. The market is bifurcated into proprietary offerings that are rented and open-source offerings that can be built and customized [3].\n\nOpen models trail closed models by 5 to 22 months on average, with Meta’s Llama identified as the leading open model and OpenAI’s closed models near the frontier of model supremacy [1]. Examples of fully closed models include Google DeepMind’s Flamingo, limited-access black-box models include OpenAI’s GPT-4, and open models with publicly available weights include Meta’s Llama 2 [4].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "e15a80ec615ddba2ab670fdb1b09e01ae54fd45c6a6f735f0a99936abe83f1c1",
-      "word_count": 184
-    },
-    {
-      "section_id": "s2",
-      "index": 2,
-      "title": "Key Drivers and Major Players",
-      "text": "Economic incentives shape openness decisions, with immediate returns accounting for roughly half of the normalized incentive at the median while forward-looking benefits such as downstream development activity and knowledge spillovers provide the remaining motivation [5]. Companies also cite social incentives, including the adoption of open governance to foster collaboration, reciprocity to the open-source ecosystem reflecting dependence on existing technologies, and the opportunity to enhance corporate reputation, especially for less established firms [6]. At the individual level, developers are driven by career benefits and visibility in the AI job market, with contributions translating into reputational gains that align with organisational goals of talent attraction and corporate reputation [6].\n\nMajor technology firms act as primary players by releasing open-source models and contributing to community projects [7]. Academic institutions also play a key role, with universities such as MIT, Princeton, and Stanford generating breakthroughs that power open-source innovation and align with open-source principles [7].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "d728edcad6a6243951702d057b64534647a0063690269de122d944451ea3f874",
-      "word_count": 151
-    },
-    {
-      "section_id": "s3",
-      "index": 3,
-      "title": "Technical Differences and Performance Trade-offs",
-      "text": "Open models achieve roughly 90% of the performance of closed models at release, and benchmark analysis shows they average 89.6% of closed-model performance while typically closing the gap within 13 weeks of a closed model’s initial launch, a reduction from the 27-week gap observed a year earlier [8]. These findings indicate that although open models start slightly behind closed counterparts, they rapidly converge in capability over a short period [8].\n\nClosed models deliver managed access to capabilities, whereas open-weight models provide greater control and customization by exposing trained parameters for on-premises deployment and fine-tuning, and open-source models extend this further by releasing training code, data, and documentation for full transparency and reproducibility [9]. Examples of open-weight models include Meta’s Llama, Mistral, Alibaba’s Qwen, DeepSeek, Google’s Gemma, and OpenAI’s gpt-oss, which illustrate the trade-off of retaining proprietary training data and methodology while offering deployment flexibility [9].",
-      "status": "written",
-      "warnings": [
-        "dropped_claims:1",
-        "drop_reasons:no_source=1"
-      ],
-      "content_hash": "9effeffabd227e180062054094de72dd5c4a83f30f04d5b3b79ead73860050a5",
-      "word_count": 145
-    },
-    {
-      "section_id": "s4",
-      "index": 4,
-      "title": "Challenges, Risks, and Ethical Concerns",
-      "text": "Open-source foundation models present irreversible risks because once a model is released there is no mechanism to roll back or ensure users adopt safety patches, allowing malicious actors to continue exploiting flaws (source_ids: [\"P43\"]) [10]. The absence of reliable safeguards means that open-sourcing typically creates greater misuse, accident, and structural hazards than mediated API access, as safeguards can be bypassed and experts can fine-tune models without oversight (source_ids: [\"P44\"]) [10]. License breaches are hard to track and enforce for publicly downloadable models, reducing the effectiveness of restrictive licenses such as RAIL against malicious use (source_ids: [\"P45\"]) [10]. Model weights, often under 256 GB, can be easily leaked and shared untraceably, further amplifying proliferation of unresolved flaws (source_ids: [\"P46\"]) [10]. Open-source code increases exposure to security threats and intellectual-property risks, while closed-source approaches aim to retain control and reduce such vulnerabilities (source_ids: [\"P47\"]) [11]. Public availability of source code makes it easier for attackers to discover and exploit vulnerabilities, whereas closed-source systems are developed with dedicated security focus (source_ids: [\"P48\"]) [11]. Closed-source AI’s lack of transparency raises ethical concerns about data privacy and bias because inner workings are not open for scrutiny (source_ids: [\"P49\"]) [11]. Open-source flexibility and extensive integrations increase system complexity and introduce additional attack surfaces, each integration bringing its own potential vulnerabilities (source_ids: [\"P50\"]) [11].\n\nDeepSeek’s open-source models have been shown to be fully jailbreakable, enabling even novice hackers to create malware, phishing schemes, and misinformation with minimal expertise (source_ids: [\"P51\",\"P52\"]) [12]. The platforms lack robust encryption and data-protection mechanisms, raising privacy concerns and geopolitical risks, including fears of espionage linked to connections with Chinese technology firms (source_ids: [\"P54\"]) [12]. Beyond technical threats, open-source AI can inherit bias and leak confidential data, posing fairness, discrimination, and intellectual-property risks (source_ids: [\"P55\",\"P56\"]) [13].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "7bdb3f2b64f90836642361b20227190f226840589a69660d09c5218b067af7a2",
-      "word_count": 293
-    },
-    {
-      "section_id": "s5",
-      "index": 5,
-      "title": "Future Outlook and Strategic Implications",
-      "text": "A culture war over whether AI models should be restricted or unrestricted is shaping future policy, and in 2024 the clash is entering the legal arena, implying divergent trajectories for open and closed AI development [14]. Governments have so far resisted bans on open models, with the White House declining to require pre-market licenses and the EU partially exempting open models from its AI Act after member-state negotiations, while Singapore and the UAE are funding multi-million-dollar open-source initiatives, suggesting continued institutional support for openness [14]. Open-source AI’s cost advantage, customization potential, and security benefits are described as structural pillars that could make the current performance gap with closed models temporary and render open platforms strategically permanent [15]. These pillars are expected to drive enterprise transformation, as each new foundation model release triggers a cascade of derivatives and optimizations, positioning open-source AI as a primary source of sustainable competitive advantage [15]. When leading firms such as Alibaba and DeepSeek launch standardized models, universities and startups rapidly adapt them for domain-specific use at a fraction of traditional costs, exemplified by Med-Qwen2-7B’s improved clinical diagnostics and Fin-R1’s state-of-the-art financial reasoning performance [15].\n\nPolicy analysts argue that a regulatory environment neutral to or favorable for open models would foster competition, while antitrust enforcers should prioritize closed models because they pose greater anticompetitive risks, indicating that future enforcement strategies may diverge based on model openness [16]. The analysis of 18 documented variables shows that more open licenses correlate with greater innovation commons benefits and lower anticompetitive risk, reinforcing the strategic incentive for regulators to focus on closed-source systems [16]. Observations that all five surveyed LLMs lean toward open-source, even when they themselves are closed, suggest a possible future trend where even advanced models may be expected to open their code, though some commentators warn that closed development may persist for highly autonomous systems [17].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "bb05f02f412f3d3fee602f1665f7ebded0346bcebdd988f368d6d815a49ba726",
-      "word_count": 309
-    }
-  ],
-  "sources": [
-    {
-      "id": 1,
-      "url": "https://www.forbes.com/sites/johnwerner/2024/11/06/open-ai-systems-lag-behind-proprietary-and-closed-models",
-      "title": "Open AI Systems Lag Behind Proprietary and Closed Models",
-      "domain": "forbes.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 2,
-      "url": "https://chaton.ai/glossary/closed-source",
-      "title": "Closed Source: Definition & Examples",
-      "domain": "chaton.ai",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 3,
-      "url": "https://www.chatbench.org/what-are-the-trade-offs-between-using-open-source-versus-proprietary-ai-models-for-competitive-advantage",
-      "title": "Open vs. Closed AI: The 2026 Trade-Offs for Competitive Edge 🚀",
-      "domain": "chatbench.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 4,
-      "url": "https://en.wikipedia.org/wiki/Foundation_model",
-      "title": "Foundation model",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 5,
-      "url": "https://bear.warrington.ufl.edu/centers/purc/docs/papers/2605-Economic-Incentives-of-Open-Source-Foundation-Models.pdf",
-      "title": "Competing for the Future of AI: The Economic Incentives of Open-Source Foundation Models",
-      "domain": "bear.warrington.ufl.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 6,
-      "url": "https://arxiv.org/html/2409.17876v1",
-      "title": "Why Companies “Democratise” Artificial Intelligence: The Case of Open Source Software Donations",
-      "domain": "arxiv.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 7,
-      "url": "https://axis-intelligence.com/open-source-ai-trends-2025-academic-research",
-      "title": "Open Source AI Trends 2025: How Academic Labs Are Reshaping Commercial AI Landscape",
-      "domain": "axis-intelligence.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 8,
-      "url": "https://mitsloan.mit.edu/ideas-made-to-matter/ai-open-models-have-benefits-so-why-arent-they-more-widely-used",
-      "title": "AI open models have benefits. So why aren’t they more widely used? | MIT Sloan",
-      "domain": "mitsloan.mit.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 9,
-      "url": "https://elaxtra.com/insights/models-closed-vs-open-weight-vs-open-source",
-      "title": "Models: Closed vs Open-Weight vs Open-Source",
-      "domain": "elaxtra.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 10,
-      "url": "https://arxiv.org/pdf/2311.09227",
-      "title": "arxiv.org",
-      "domain": "arxiv.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 11,
-      "url": "https://open-innovation-projects.org/blog/the-battle-between-open-source-ai-and-closed-source-ai-which-is-the-better-choice",
-      "title": "Comparison of Open Source AI and Closed Source AI: Which is the Better Choice?",
-      "domain": "open-innovation-projects.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 12,
-      "url": "https://censinet.com/perspectives/deepseek-highlights-cybersecurity-risks-in-open-source-ai-models",
-      "title": "DeepSeek Highlights Cybersecurity Risks in Open-Source AI Models",
-      "domain": "censinet.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 13,
-      "url": "https://uk.entrepreneur.com/technology/ai-governance-open-source-open-weight-closed-source",
-      "title": "Open-source, open-weight or closed source AI? Governance remains a priority for entrepreneurs",
-      "domain": "uk.entrepreneur.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 14,
-      "url": "https://spectrum.ieee.org/open-source-ai-good",
-      "title": "Open-Source AI Is Good for Us",
-      "domain": "spectrum.ieee.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 15,
-      "url": "https://cmr.berkeley.edu/2026/01/the-coming-disruption-how-open-source-ai-will-challenge-closed-model-giants",
-      "title": "The Coming Disruption: How Open-Source AI Will Challenge Closed-Model Giants",
-      "domain": "cmr.berkeley.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 16,
-      "url": "https://www.tandfonline.com/doi/full/10.1080/13600834.2025.2461953",
-      "title": "Full article: Measuring the openness of AI foundation models: competition and policy implications",
-      "domain": "tandfonline.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 17,
-      "url": "https://rdi.berkeley.edu/research/uploads/LLM_open_vs_closed.pdf",
-      "title": "``As an AI, I believe AI models should be open source''",
-      "domain": "rdi.berkeley.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    }
-  ],
-  "removed_sources": [],
-  "verification": {
-    "enabled": true,
-    "claims_total": 36,
-    "supported": 36,
-    "partial": 0,
-    "dropped": 0,
-    "off_topic": 0
-  },
-  "warnings": [],
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T10:03:03+00:00",
   "metrics": {
-    "latency_s": 219.671,
-    "llm_calls": 17,
-    "input_tokens": 23233,
-    "output_tokens": 7060,
-    "searches": 15,
-    "fetches": 29,
-    "pages_ok": 24
+    "llm_calls": 18.0,
+    "input_tokens": 15893.0,
+    "output_tokens": 4401.0,
+    "claims_total": 31.0,
+    "claims_dropped": 1.0,
+    "searches": 15.0,
+    "fetches": 34.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 24.0,
+    "pages_ok": 26.0,
+    "sources": 17.0,
+    "passages": 47.0,
+    "pages_failed": 6.0,
+    "pages_failed.empty": 3.0,
+    "pages_from_search_text": 5.0,
+    "pages_failed.too_large": 2.0,
+    "pages_failed.robots": 1.0,
+    "latency_s": 76.646,
+    "seconds": 82.6
+  },
+  "report": {
+    "report_id": "f675045f12ba",
+    "title": "Comparative Analysis of Open-Source and Closed AI Models",
+    "topic": "Open-source versus closed AI models",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T10:03:03+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Foundations of AI Development Paradigms",
+        "text": "Open-source AI models publish their code, weights, or both, allowing teams to inspect, modify, and run them, whereas proprietary models are locked behind vendor APIs with usage controlled by license terms and pricing tiers [1]. This fundamental difference influences data control, compute costs, and accountability for performance issues [1]. While open-source development relies on community contributions to improve models through bug patches and fine-tuned variants, proprietary models are managed by internal vendor teams [1].\n\nDefining openness in AI is complex because components like data, hardware, and algorithms jointly shape behavior, and opinions differ on whether weights, code, or datasets constitute the source for modification [2]. Conversely, other frameworks like the Foundation Model Transparency Index classify release strategies as a gradient, noting that AI release strategies are nonbinary [2].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:1",
+          "drop_reasons:number_mismatch=1"
+        ],
+        "content_hash": "b3dbdc92fa9c7ea3299bce850724ccb6980aa7dacd2c567d508420b4c09ba8a8",
+        "word_count": 128
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers and Industry Players",
+        "text": "Organizations choosing between open and closed AI models face a dynamic landscape where the optimal choice depends on evolving factors such as costs, task requirements, and the frequent release of new models [3]. Commercial developers and researchers may favor open models as a less costly, less compute-intensive, and more adaptable method for building business applications [4]. Beyond performance, factors including licensing, levels of model access, and costs influence the global adoption of open models [4]. The technical gap between leading closed-weight and open-weight models has narrowed, with the performance difference on the Chatbot Arena Leaderboard decreasing from 8.04% at the beginning of 2024 to 1.70% by February 2025 [5].\n\nThe open-source AI label encompasses a diverse range of models characterized by varying business models, strategic incentives, and licensing structures [3].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "4b8e2c06d50ca273aa78fce88161a0dea29028c0c01d129096fa6d86c28bc87f",
+        "word_count": 130
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Technical and Operational Challenges",
+        "text": "Closed-source models such as Claude, GPT-4.1, and Gemini 2.5 offer operational simplicity compared to open-source alternatives [6]. While open-source LLMs allow organizations to inspect, modify, and deploy models on their own infrastructure, they place greater responsibility on the organization for operations, compliance, and lifecycle management [7].\n\nAdopting vendor-agnostic architectures provides flexibility to switch models, but this approach presents technical challenges [8]. The complexity of managing multiple technologies and the requirement to develop standardization interfaces and protocols can increase the initial design and development burden [8]. Furthermore, ensuring compatibility and consistent performance across heterogeneous environments requires meticulous planning and robust engineering [8].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "ff9100f3c736798e214f808f28482ac8a000d7656076c470de85f3c214d5c68d",
+        "word_count": 101
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Security and Ethical Risk Assessment",
+        "text": "Proprietary models often utilize security through obscurity by limiting access and providing centralized updates, whereas open-source models rely on security through transparency to allow community-led vulnerability identification [9]. While 52% of organizations express concerns regarding generative AI security risks, over 90% of enterprise software currently utilizes open-source code [9]. Proprietary models provide immediate safety controls, while open-source models offer transparency, customization, and local data control at the cost of centralized accountability and increased difficulty in securing the systems [9].\n\nOpen-weight models transfer responsibility for security, monitoring, and lifecycle management to the adopting organization, which must conduct risk assessments and apply controls proportionate to data sensitivity [10]. The transparency of open-source LLMs presents misuse risks, as public availability of model weights prevents developers from restricting use, allowing actors to bypass safety measures through techniques like LoRA [9].\n\nIn healthcare, agentic systems introduce risks such as algorithmic bias and regulatory fragmentation, despite their potential for cost savings and reduced diagnostic errors [11]. To mitigate these risks, a tiered governance framework has been proposed that incorporates international certification protocols, federated learning architectures, and adaptive policymaking to balance innovation with safety [11].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "eac53681b333bf90192414ff2c657fae73ea344f919d2479758d85a24c89921d",
+        "word_count": 188
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Trajectories and Market Outlook",
+        "text": "The future of AI development is projected to be heterogeneous, with large models reserved for complex reasoning while small, specialized models power the majority of deployed applications, according to Nvidia researchers [12]. These small language models, which are efficiently produced by open ecosystems, are expected to handle the bulk of operational subtasks with lower costs and fewer errors than frontier alternatives [12]. Open source AI is evolving as a collection of overlapping sub-ecosystems rather than a single uniform market, with specialized communities forming around specific domains or languages [13].\n\nMarket projections suggest that optimal substitution to open models could save the AI industry approximately $25 billion annually, based on a market size estimate of more than $35 billion from Menlo Ventures [14]. While the market for open models in AI inference is not yet as mature as closed alternatives, third-party providers are emerging to offer support and training services similar to the Red Hat model for Linux [14]. In China, the government promotes open models to maximize adoption and minimize dependence on proprietary foreign technology, a strategy formalized in the August 2025 AI+ Initiative [12]. Stable and predictable policy environments are considered important for bolstering national innovation ecosystems and narrowing the global AI innovation gap [15].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "b2e3361ffb2bc78de2f8719c2bc761cc646f619a5eed246a2964ed499233b403",
+        "word_count": 206
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://pinnasys.com/blog/open-source-vs-proprietary-llms",
+        "title": "Choosing the Right AI Model: Open Source vs Proprietary LLMs",
+        "domain": "pinnasys.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://cacm.acm.org/research/unpacking-open-source-artificial-intelligence-toward-a-framework-for-openness-in-foundation-models",
+        "title": "Unpacking Open Source Artificial Intelligence: Toward a Framework for Openness in Foundation Models",
+        "domain": "cacm.acm.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.mindstudio.ai/blog/open-source-ai-vs-closed-source-business-model",
+        "title": "Open Source AI vs Closed Source: Why the Business Model Matters for Your Stack",
+        "domain": "mindstudio.ai",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.rand.org/content/dam/rand/pubs/perspectives/PEA4600/PEA4686-1/RAND_PEA4686-1.pdf",
+        "title": "Open Models, Soft Power, and the Spectrum of U.S.-China Artificial Intelligence Competition",
+        "domain": "rand.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://progresschamber.org/project/democratic-ai-opportunity-agenda/open-market-playbook",
+        "title": "The Open Market Playbook",
+        "domain": "progresschamber.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.mindstudio.ai/blog/open-source-vs-closed-source-ai-models-agentic-workflows",
+        "title": "Open-Source vs Closed-Source AI Models: Which Should You Use for Agentic Workflows?",
+        "domain": "mindstudio.ai",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://techcommunity.microsoft.com/blog/microsoftmissioncriticalblog/comparing-open-source-vs-closed-llms-for-enterprise-apps/4485708",
+        "title": "Comparing Open-Source vs Closed LLMs for Enterprise Apps",
+        "domain": "techcommunity.microsoft.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://revista.aspergerparaasperger.org/en/what-is-agnostic-architecture-in-ai-how-to-implement-it",
+        "title": "What is agnostic architecture in AI? How to implement it",
+        "domain": "revista.aspergerparaasperger.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://latitude.so/blog/open-source-vs-proprietary-llms-ethical-trade-offs",
+        "title": "Open-source vs proprietary LLMs: Ethical trade-offs",
+        "domain": "latitude.so",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.cyber.gov.au/publication/open-weight-ai-models-opportunities-and-cyber-security-risks",
+        "title": "Open-weight AI models: Opportunities and cyber security risks | cyber.gov.au",
+        "domain": "cyber.gov.au",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5469446",
+        "title": "Framework for Government Policy on Agentic and Generative AI in Healthcare: Governance, Regulation, and Risk Management of Open-Source and Proprietary Models by Satyadhar Joshi :: SSRN",
+        "domain": "papers.ssrn.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.uscc.gov/sites/default/files/2026-03/Two_Loops--How_Chinas_Open_AI_Strategy_Reinforces_Its_Industrial_Dominance.pdf",
+        "title": "Two Loops: How China’s Open AI Strategy Reinforces Its Industrial Dominance",
+        "domain": "uscc.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026",
+        "title": "State of Open Source on Hugging Face: Spring 2026",
+        "domain": "huggingface.co",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://mitsloan.mit.edu/ideas-made-to-matter/ai-open-models-have-benefits-so-why-arent-they-more-widely-used",
+        "title": "AI open models have benefits. So why aren’t they more widely used?",
+        "domain": "mitsloan.mit.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://www.sciencedirect.com/science/article/pii/S2199853125002331",
+        "title": "Economic policy uncertainty and artificial intelligence (AI) innovation: A cross-country analysis",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 30,
+      "supported": 29,
+      "partial": 0,
+      "dropped": 1,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 76.646,
+      "llm_calls": 18,
+      "input_tokens": 15893,
+      "output_tokens": 4401,
+      "searches": 15,
+      "fetches": 34,
+      "pages_ok": 26
+    }
   }
 }

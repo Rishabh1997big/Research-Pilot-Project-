@@ -13,32 +13,25 @@ source and overall, plus recommendations. This page describes that JSON. The web
 
 ## How it runs (D3 to D9)
 
-| Step | Code | AI calls |
-| --- | --- | --- |
-| Read the report into plain sections | `app/agents/analysis/input.py` | 0 |
-| Sentiment per section (short sections up to 6 per call, groups in parallel) | `sentiment.py` | 1 per long section or group |
-| Sentiment per source (all sources at once) | `sentiment.py` | 1 |
-| Overall sentiment (label decided in code, the AI writes the reason) | `sentiment.py` | 1 |
-| Recommendations (checked item by item in code) | `recommendations.py` | 1 |
-| The flow (its own LangGraph graph), saving, staleness | `graph.py`, `store.py` | |
+| Step | Code | What it does | AI calls |
+| --- | --- | --- | --- |
+| Sections | `sentiment.section_sentiment` | One label per section; empty sections need no AI; under 25 words only "neutral" stands | 1 per section with content |
+| Sources | `sentiment.source_sentiment` | How each source is used, from the sentences that cite it | 1 for all sources |
+| Overall | `sentiment.overall_sentiment` | Label decided in code (word-weighted, 60% wins, else mixed); the AI only writes the reason | 1 |
+| Recommendations | `recommendations.recommendations` | 2 to 5 of each kind; items not linked to real sections and sources are dropped | 1 (+1 retry when no takeaway) |
 
-- A step that fails adds a warning and marks its results "insufficient"; the analysis still finishes.
-- A section longer than 6,000 characters is cut (at a sentence end) before any AI call, with a warning.
-- `uv run python scripts/analysis_smoke.py --report <id>` (or `--file <report.json>`) runs the real analysis with a cap of
-  15 AI calls and prints the time, the calls and a summary. Target: under 60 seconds, at most 15 calls.
-
-### API (owner-only when `ACCOUNTS_REQUIRED=true`)
-
-- `POST /api/analysis/{report_id}`: starts the analysis in the background, `202 {"status": "running"}`;
-  `409 E_ANALYSIS_RUNNING` when one is already running.
-- `GET /api/analysis/{report_id}`: `{"status": "running" | "done" | "failed", "analysis": {...} | null, "stale": bool,
-  "message": "..."}`. `404 E_REPORT_NOT_FOUND` for an unknown report, `404 E_ANALYSIS_NOT_FOUND` when there is none yet.
-- Saved as one JSON file per report under `data/analysis/` (`ANALYSIS_DIR`).
-- Deleting a report (by itself or with its account) deletes its analysis too.
-- A run in which the AI never answered (an outage, a missing key) saves nothing and ends "failed": an earlier good
-  analysis is kept. A run where only some steps failed is saved, with warnings.
-- The report downloads (PDF, Word, Markdown) add an "Analysis" part when a fresh (not stale) analysis exists.
-- The web app shows it under each report ("Analysis", above the sources).
+- The flow is its own LangGraph graph (`graph.py`): load -> sections in parallel -> sources -> overall ->
+  recommendations -> finalize. Every step fails soft: a warning, and the next steps still run.
+- A normal report takes about 8 AI calls and 15 to 50 seconds (measured on two real reports; target under 60 s and
+  15 calls). Very long sections are cut before the AI sees them, with a warning.
+- **API** (owner-only when accounts are on): `POST /api/analysis/{report_id}` starts it in the background (202);
+  `GET /api/analysis/{report_id}` gives `{"status": "running" | "done" | "failed", "analysis", "stale", "message"}`.
+  Results are saved in `data/analysis/<report_id>.json`. A run that could not reach the AI at all is "failed" and
+  keeps the last good analysis.
+- **Stale:** when a section of the report changes after the analysis, `stale` is true and the web app offers to run it
+  again. Downloads include the analysis only while it is not stale.
+- **Web app:** the "Analysis" row under the download buttons on the report page (`web/src/components/app/AnalysisPanel.tsx`).
+- **Real check:** `uv run python scripts/analysis_smoke.py --report <id>` (costs AI calls; saves nothing unless `--save`).
 
 ## Labels
 
@@ -49,6 +42,9 @@ source and overall, plus recommendations. This page describes that JSON. The web
 | `neutral` | facts without a clear direction |
 | `mixed` | clearly both favourable and unfavourable |
 | `insufficient` | not enough text to judge (an empty section, a very short one, or a failed step); confidence is 0 |
+
+How often these labels agree with careful people, how stable they are between runs, and whether the
+recommendations are supported is measured by the evaluation (E11): `docs/EVALUATION_REPORT.md` section 8.
 
 ## Fields
 

@@ -1,306 +1,178 @@
-# Evaluation report: research agent v1 and v2, and the report chat
+# Evaluation report (Module 4)
 
-<!-- Generated: every table and every number in braces comes from eval/results/v1-dec.json and v2-dec.json (and their
-     per-topic detail files) through scripts/make_eval_report.py. Edit the template, then run
-     `uv run python scripts/make_eval_report.py v1-dec v2-dec`; tests/test_eval_report_tables.py checks every table. -->
+Status, 2 Dec 2026: **the method is complete and tested, and the version 1 against version 2 comparison is done on 8
+topics.** The comparison was planned on 10 topics; the free AI tiers (Gemini's daily limit and Groq's 200,000
+tokens a day, with Gemini overloaded much of the time) stopped the last two (t21, t22) before both versions finished
+them, and the team closed the comparison at the 8 topics both versions finished. Every number below comes from the
+committed run files `eval/results/runs/v1-final.json` and `v2-final.json` (`scripts/compare_runs.py`, full tables in
+`docs/eval_comparison.md`, charts in `docs/eval_charts/`).
 
-## In short
+## 1. What is tested
 
-- **The self-check (v2) cut the hallucination rate** from 0.087 to
-  0.056 (fewer claims the cited pages do not support) and used more different
-  websites (9.1 against 9.5 per report).
-- **Its cost: research AI calls rose by +47% and research time by
-  +55%** per topic (12.6 against
-  18.5 calls, 664 s against 1030 s).
-- **Coverage and structure stayed about the same** (coverage 0.94 against
-  0.93, structure 4.3 against
-  4.25 out of 5), and **citation validity did not improve overall**
-  (0.527 against 0.518).
-- **Both versions still make claims their sources do not support**, worst on the sparse topic (t24), the fast-moving
-  one (t21) and, for v2, the contested one (t22) (section 4).
-- These are 10 topics with one run per version, and the judge's negative answers look somewhat too strict
-  (its check fell under the 80% bar for citation and claim support and the prompts were not revised; section 6):
-  treat small differences as noise.
-
-## 1. What was tested
-
-**The two versions.** v1 is the research agent without its self-check; v2 is the same agent with the self-check (the
-verifier, `verify_enabled=true`). Nothing else differs: a test checks that the two configurations differ only in
-`verify_enabled` and `version_tag`.
-
-**Topics.** 10 topics from `eval/topics.json`, one per kind (`eval/topic_kinds.json`), chosen before running and
-listed with the reason for each in `eval/runs_log.md`: t01 electric two-wheelers in India (market and industry),
-t09 microplastics and human health (science and health), t10 small modular nuclear reactors (energy technology),
-t16 EU AI Act obligations for startups (policy and regulation), t19 Rust versus Go (comparison), t20 India's Green
-Revolution (history), t21 central bank decisions in 2026 (recent news), t22 is nuclear power green? (contested),
-t24 seaweed farming in Gujarat (niche, sparse information), t29 GLP-1 weight-loss drugs (health). The comparison uses
-the 10 topics both versions finished.
-
-**Chat questions.** 30 questions from `eval/qa_set.json`: 20 the report should answer, each with an expected answer
-and the sections it comes from (written from the frozen reports in E2), and 10 the chat must refuse.
-
-**Frozen pages.** Both versions read the same material: the searches and pages saved when the topic reports were
-frozen in E2 (`eval/cache/research/`, 453 searches and 821 pages), read only, through offline stand-ins. A query not
-in the cache word for word was answered with the most similar saved search; nothing was fetched from the web by
-either version. (v2's self-check still checks that cited links answer: that is part of what it does.)
-
-**Models**, each pinned with no fallback to another provider, so v1 and v2 were written and judged by the same models:
-research `groq/openai/gpt-oss-120b` (every role), chat `groq/openai/gpt-oss-20b`, judge
-`gemini/gemini-3.1-flash-lite`, temperature 0. RAGAS 0.4.4 for the chat metrics.
-
-**Dates.** All runs were made on 1 December 2026; every session, limit and restart is in `eval/runs_log.md`.
+| Part | What | Where |
+| --- | --- | --- |
+| Topics | 30 test topics of 27 kinds (market, policy, science, history, recent news, contested, niche, ...), each with 5 or 6 aspects a good report must cover | `eval/topics.json`, `eval/topic_kinds.json` |
+| Frozen reports | One real report per topic, frozen on 30 Nov 2026 (22 new, 8 reused) | `eval/fixtures/topic_reports/` |
+| Chat questions | 90: two answerable and one to refuse per topic; every answer written from the frozen report, with the sections it uses (15 questions rewritten where the report did not cover them) | `eval/qa_set.json` |
+| Versions | v1: the research agent without its self-check; v2: with it. Same models, temperature 0, and the same saved web pages (read only) | `eval/config.py` |
+| Comparison topics | 10 of the 22 new topics, one per kind where possible, chosen before any run; 8 finished in both versions (t01, t04, t05, t09, t10, t12, t16, t20) | `eval/runs_log.md` |
+| Models | The team AI layer: Gemini 3.1 Flash-Lite, Groq gpt-oss-120b as the spare; the same layer is the judge | run files, `models` |
 
 ## 2. How each metric works
 
-**Citation validity.** Each (sentence, cited source) pair is one citation. It passes when the link still works and the
-judge, reading the sentence and a fixed-length excerpt of the cited page, says the page supports it ("yes"; "partial"
-does not pass). Blocked links and pages with no text are counted apart; the second score leaves them out.
+**Report quality**
 
-**Hallucination rate.** Each sentence with a citation is a claim. The judge reads the claim with all the pages it cites
-and says supported, partly or unsupported; the rate is unsupported claims divided by judged claims ("partly" is not
-counted as unsupported).
+- **Citation validity.** Every (sentence, source) pair is checked twice: the link must answer (the app's own link
+  checker) and the AI judge must say the cited page supports the sentence ("yes"; "partial" does not count). Score =
+  pairs that pass both / all pairs; a second score leaves out pairs that could not be checked (a site refusing robots,
+  a page with no saved text). The judge sees each cited page once, with every sentence citing it; for a long page it
+  sees the parts that match those sentences (prompt `citation-v2`).
+- **Hallucination rate.** A claim is a sentence with at least one citation. It is unsupported when none of its cited
+  pages supports it. Rate = unsupported claims / judged claims. Built from the same judge answers, no extra AI calls.
+- **Coverage.** The judge checks each expected aspect of the topic against the report; score = covered / all.
+- **Structure and readability.** The judge grades order, clarity, no repetition and focus from 1 to 5 with a fixed
+  rubric (`structure-v1`); next to it, free counts of repeated and cut-off sentences.
+- **Source diversity** (free counts): sources, domains, the largest share of one domain.
 
-**Coverage.** For each topic, 5 to 8 aspects a good report must cover were written before any run. The judge says which
-aspects the report covers with at least one concrete fact; the score is covered aspects divided by all aspects.
+**Chat quality**
 
-**Source diversity.** Counted, not judged: the number of sources and of different websites, and the largest share of
-the cited sources that come from one website.
+- **Refusal recall / wrong refusals.** Questions that must be refused and are, and answerable ones refused by mistake.
+- **Retrieval hit rate.** The share of answerable questions where an excerpt came from the expected section.
+- **Faithfulness, answer relevancy, context precision, context recall** (the RAGAS definitions), from one cached
+  judge call per answered question (`chat-quality-v1`). The RAGAS library itself is available as a second backend
+  (`--backend ragas`, optional `eval` extra) to cross-check a sample; it costs about 8 AI calls per question.
 
-**Structure.** One judge call per report with a fixed rubric for every score from 1 to 5, on four criteria: the order of
-the sections, the clarity of the writing, no repetition between sections, and each section staying on its title.
+**System**
 
-**Chat metrics.** Each report goes into a temporary chat knowledge base and its questions are asked through the real
-chat. Refusal recall: questions that must be refused and were. Wrong refusals: answerable questions that were refused.
-Retrieval hit rate: answerable questions where an excerpt from an expected section reached the AI. The four RAGAS
-numbers, on answered questions with an expected answer: faithfulness (the answer's statements are supported by the
-excerpts), answer relevancy (it addresses the question), context precision (relevant excerpts come first) and context
-recall (the expected answer's statements are in the excerpts).
+Research time, AI calls, tokens, searches and page fetches per topic, chat answer latency (p50, p95). Cost is
+estimated from the tokens and the paid list prices in `eval/prices.json` (with their sources) by
+`scripts/estimate_cost.py` (`docs/eval_cost.md`); as the runs do not record which provider answered each call, it is
+a range from the cheaper to the dearer model. Never guessed: no price table, no cost.
 
-**System numbers.** From the research run: time, AI calls, tokens, searches; the chat's answer time (p95). Cost is not
-given: no price table was used, so it is recorded as "price unknown" rather than guessed.
+Every judge answer is cached by prompt, prompt version and model, so a re-run costs nothing and a changed prompt is
+never answered from an old cache.
 
-## 3. Results
+## 3. Results: version 1 against version 2
 
-Every value is the mean over the 10 topics both versions finished; the difference is v2 minus v1. Charts are
-in `docs/eval_charts/`.
+Means over the 8 topics finished in both versions. v1 = without the self-check, v2 = with it.
 
-### Citations and grounding
+> **Not a clean comparison yet (PR #30 review, 2026-12-02).** These runs (`v1-final`, `v2-final`) were made before
+> the runner was fixed: a page or search missing from the saved cache was fetched live, and a failing AI call could
+> switch from Gemini to Groq without the run file saying which model answered. The runner now uses the "frozen" cache
+> (no live pages or searches) and no spare provider (one model, named in the run file); see section 7. Until both
+> versions are run again with it, the differences below cannot be pinned on the self-check.
 
-| Metric | v1 | v2 | Difference |
-|---|---|---|---|
-| Citation validity | 0.527 | 0.518 | -0.009 |
-| Citation validity (checkable only) | 0.74 | 0.782 | +0.042 |
-| Hallucination rate | 0.087 | 0.056 | -0.031 |
+| Measure | v1 | v2 | Difference |
+| --- | --- | --- | --- |
+| Hallucination rate (claims no cited page supports) | 2.63% | 2.55% | -0.08 points |
+| Citation validity (all citations) | 61.47% | 63.12% | +1.65 points |
+| Citation validity (checkable citations only) | 78.6% | 77.9% | -0.8 points |
+| Repeated sentences per report | 0.25 | 0 | -0.25 |
+| Coverage of the expected aspects | 92.9% | 79.2% | -13.7 points |
+| Structure (1 to 5) | 4.47 | 4.34 | -0.13 |
+| Sources / domains per report | 13.0 / 11.6 | 13.5 / 12.1 | +0.5 / +0.5 |
+| Chat: correct refusals | 100% | 100% | 0 |
+| Chat: wrong refusals | 0% | 6.3% | +6.3 points (1 question of 16) |
+| Chat: retrieval hit rate (not valid here, see section 4) | 100% | 68.8% | -31.3 points |
+| Chat: faithfulness | 100% | 97.9% | -2.1 points |
+| AI calls per report | 12.0 | 17.3 | +44% |
+| Research time per report | 35.5 s | 78.3 s | x 2.2 |
+| Input / output tokens per report | 11,506 / 3,448 | 20,412 / 5,704 | +77% / +65% |
+| Estimated research cost per report (paid list prices; the project paid 0 on free tiers) | $0.0038 to $0.0080 | $0.0065 to $0.0137 | +71% |
 
-![Citations and grounding](eval_charts/citations.png)
+Per topic, v2 had the lower hallucination rate on 3 topics (t01, t04, t12) and the higher one on 5; the better
+citation validity on 6 and the worse on 2 (t04, t10); lower coverage on 4 (t05, t09, t12, t16), equal on 3.
 
-Per topic kind:
+**What it means.** On these topics the self-check did not make the reports measurably more accurate: without it the
+writer's own rule ("no citation, no claim", enforced in code) already keeps unsupported claims near 2.6%, so the
+verifier had little to remove. It did remove every repeated sentence and nudged citation validity up, but it cost 44%
+more AI calls and more than twice the time, and its deletions cost coverage: in t05 and t12 whole aspects
+disappeared. The chat refused every question it had to refuse on both kinds of report; on v2's t20 report it refused
+one answerable question (the fact was not in that report). With 8 topics and 2 to 3 chat questions per topic these
+differences are indicative, not proven; one question moves a topic's chat score by 33 to 50 points.
 
-| Kind: metric | v1 | v2 | Difference |
-|---|---|---|---|
-| comparison: Citation validity | 0.844 | 0.806 | -0.038 |
-| comparison: Citation validity (checkable only) | 0.844 | 0.806 | -0.038 |
-| comparison: Hallucination rate | 0 | 0.031 | +0.031 |
-| contested: Citation validity | 0.265 | 0.194 | -0.071 |
-| contested: Citation validity (checkable only) | 0.75 | 0.857 | +0.107 |
-| contested: Hallucination rate | 0 | 0.143 | +0.143 |
-| energy technology: Citation validity | 0.372 | 0.429 | +0.057 |
-| energy technology: Citation validity (checkable only) | 0.679 | 0.72 | +0.041 |
-| energy technology: Hallucination rate | 0.042 | 0.043 | +0.001 |
-| health: Citation validity | 0.703 | 0.758 | +0.055 |
-| health: Citation validity (checkable only) | 0.812 | 0.893 | +0.081 |
-| health: Hallucination rate | 0.032 | 0 | -0.032 |
-| history: Citation validity | 0.5 | 0.561 | +0.061 |
-| history: Citation validity (checkable only) | 0.593 | 0.821 | +0.228 |
-| history: Hallucination rate | 0.158 | 0 | -0.158 |
-| market and industry: Citation validity | 0.73 | 0.545 | -0.185 |
-| market and industry: Citation validity (checkable only) | 0.771 | 0.545 | -0.226 |
-| market and industry: Hallucination rate | 0 | 0.08 | +0.08 |
-| niche, sparse information: Citation validity | 0.116 | 0.167 | +0.051 |
-| niche, sparse information: Citation validity (checkable only) | 0.5 | 0.857 | +0.357 |
-| niche, sparse information: Hallucination rate | 0.333 | 0.143 | -0.19 |
-| policy and regulation: Citation validity | 0.595 | 0.571 | -0.024 |
-| policy and regulation: Citation validity (checkable only) | 0.88 | 0.714 | -0.166 |
-| policy and regulation: Hallucination rate | 0.08 | 0.04 | -0.04 |
-| recent news: Citation validity | 0.559 | 0.59 | +0.031 |
-| recent news: Citation validity (checkable only) | 0.704 | 0.852 | +0.148 |
-| recent news: Hallucination rate | 0.222 | 0.037 | -0.185 |
-| science and health: Citation validity | 0.591 | 0.558 | -0.033 |
-| science and health: Citation validity (checkable only) | 0.867 | 0.75 | -0.117 |
-| science and health: Hallucination rate | 0 | 0.043 | +0.043 |
+![Report metrics](eval_charts/report_metrics.svg)
+![Chat metrics](eval_charts/chatbot_metrics.svg)
 
-Of v1's 394 citations, 112 point to sites that refuse automated checks
-(blocked), 8 are broken and 11 timed out; for v2 the numbers are
-100, 2 and 10 of 369. That is why
-the first citation score is much lower than the second: a blocked link counts against it. Unsupported claims:
-16 of 360 in v1, 9 of 335 in
-v2.
+## 4. Biggest failures
 
-### Coverage and structure
+- **The self-check deletes too much.** A claim judged "no" is re-cited or dropped, and a section that loses more
+  than 40% of its claims is rewritten once with "facts the sources state explicitly". On t05 (remote work) v2 covered
+  2 of 6 expected aspects (v1: 4 of 6) and on t12 (millets) 3 of 6 (v1: 6 of 6). A softer rule (keep "partial",
+  mark it weak instead of dropping) is the obvious next experiment.
+- **Sentences that merge several sources.** Citation validity is about 62% for both versions because a sentence
+  stating three facts from two pages is "partial" for each page even when every fact is backed by one of them; the
+  hallucination rate, which accepts any supporting page, stays under 3%. Lowest: t04 (semiconductors), v2 43.9%.
+- **Pages read from search snippets.** Some sources were read from the search engine's text and have no saved page,
+  so their citations cannot be checked; the "checkable" score (about 78%) leaves them out.
+- **A flaw in the evaluation: retrieval hit rate on new reports.** A question's expected sections were written from
+  the frozen report, but E9 researches a new report each time, and the same fact can sit in another section there.
+  So on v2's t05 and t09 the chat answered both questions correctly and still scored a hit rate of 0. The hit rate
+  is valid on the frozen reports (the 346-question chat exam), not in the v1/v2 comparison; a fix is to judge
+  "did an excerpt contain the expected facts" instead of matching section ids.
+- **Measurement gaps, recorded with their reason.** v1 t10: the judge's coverage answer was unreadable (coverage
+  null) and both answerable chat answers came back empty, so its chat-quality measures are null. Searches and fetches
+  were not reported for t01 and t20.
 
-| Metric | v1 | v2 | Difference |
-|---|---|---|---|
-| Coverage | 0.94 | 0.93 | -0.01 |
-| Structure mean (1-5) | 4.3 | 4.25 | -0.05 |
+## 5. What the evaluation found so far
 
-![Coverage and structure](eval_charts/coverage.png)
+1. **A flaw in the evaluation itself, found and fixed.** The first real run cut every page to its first 12,000
+   characters, so evidence deeper in long pages was never shown to the judge: for example the "62% to 37%" figure is
+   at character 27,882 of the Wikipedia "Remote work" page, and that correct citation was judged "no". The judge now
+   gets the matching parts of a long page (`citation-v2`); the first session's citation numbers are not used.
+2. **Research agent issues seen while writing the expected answers** (the leaked notes and stray brackets are fixed in
+   the research agent since 1 Dec 2026; the frozen reports keep them on purpose):
+   internal working ids leak into report text (`(source_ids: ["P25"])`, `【P8】`, `"is_claim": true`, "according to
+   S15") in 7 of the 22 new reports; stray brackets such as `[ [3]`; some sections fail and stay empty.
+3. **Free-tier quotas shape the results.** When a quota runs out mid-run, sections fail (the first session's t05
+   report had 2 of 5 sections). The runner therefore stops cleanly on a limit and redoes the topic for both versions
+   on resume, so a rate-limited report never enters the comparison; the cost was two topics that could not finish.
+4. **The self-check is not worth its cost in its current form** (section 3): same hallucination rate, small citation
+   gain, 44% more AI calls, twice the time, and lower coverage.
 
-| Metric | v1 | v2 | Difference |
-|---|---|---|---|
-| Logical order | 5 | 5 | 0 |
-| Clarity | 4.8 | 4.7 | -0.1 |
-| No repetition | 3.3 | 3.1 | -0.2 |
-| Section focus | 4.1 | 4.2 | +0.1 |
+## 6. Judge reliability (E8)
 
-Per topic kind:
+Round 1 (20 decisions from the first session): Claude's first reading agrees with the judge on 18 of 20 (90%):
+citations 80%, coverage 100%, structure 100%. **This is provisional:** a team member must confirm every line in
+`eval/judge_check.json`, and round 1 used the old citation input. Round 2 is picked from the final runs. The numbers
+in this report are trusted only at 80% or more overall and for every kind, confirmed by a person.
 
-| Kind: metric | v1 | v2 | Difference |
-|---|---|---|---|
-| comparison: Coverage | 1 | 1 | 0 |
-| comparison: Structure mean (1-5) | 4.75 | 4.75 | 0 |
-| contested: Coverage | 0.6 | 0.8 | +0.2 |
-| contested: Structure mean (1-5) | 4.75 | 4.5 | -0.25 |
-| energy technology: Coverage | 1 | 0.833 | -0.167 |
-| energy technology: Structure mean (1-5) | 4.25 | 4 | -0.25 |
-| health: Coverage | 0.8 | 1 | +0.2 |
-| health: Structure mean (1-5) | 4.5 | 4.25 | -0.25 |
-| history: Coverage | 1 | 1 | 0 |
-| history: Structure mean (1-5) | 4.25 | 4.75 | +0.5 |
-| market and industry: Coverage | 1 | 1 | 0 |
-| market and industry: Structure mean (1-5) | 4 | 4.25 | +0.25 |
-| niche, sparse information: Coverage | 1 | 1 | 0 |
-| niche, sparse information: Structure mean (1-5) | 3.75 | 4 | +0.25 |
-| policy and regulation: Coverage | 1 | 0.667 | -0.333 |
-| policy and regulation: Structure mean (1-5) | 4.5 | 4 | -0.5 |
-| recent news: Coverage | 1 | 1 | 0 |
-| recent news: Structure mean (1-5) | 4 | 3.75 | -0.25 |
-| science and health: Coverage | 1 | 1 | 0 |
-| science and health: Structure mean (1-5) | 4.25 | 4.25 | 0 |
+**Status (2026-12-02): E8 is not done.** No team member has confirmed or signed the Person answers; round 2 has no
+result; and round 1 judged citations with prompt citation-v1, which has since been replaced (citation-v2), so its
+citation agreement says nothing about the judge used now. Still to do: re-judge round 1's citations with citation-v2,
+run round 2 on the new final runs, and have a team member confirm every Person answer and sign `eval/judge_check.md`.
 
-### Source diversity
+## 7. Limits
 
-| Metric | v1 | v2 | Difference |
-|---|---|---|---|
-| Sources | 9.5 | 9.7 | +0.2 |
-| Domains | 9.1 | 9.5 | +0.4 |
-| Largest share of one domain | 0.15 | 0.126 | -0.024 |
+- 8 comparison topics (10 planned) and 2 to 3 chat questions per topic: enough to see large differences (cost,
+  time, coverage), not small ones (hallucination, citations).
+- "Read only" cache is not "offline": a search or page missing from the saved cache is fetched live, so v1 and v2
+  saw nearly, not exactly, the same web (they ran minutes apart on each topic; most topics made some live searches).
+  Fixed in the runner (PR #30 review): v1 and v2 now use the "frozen" cache, where a missing page or search is a miss
+  (counted as `frozen_misses`), and the judge no longer fetches pages live. The runs in section 3 predate this.
+- The models could switch mid-run: with both providers set up, a failing call went to the other one (Gemini to
+  Groq) and the run file did not record which answered. Fixed in the runner: the spare provider is off (LLM_SPARE),
+  so one model answers every call, and the run file names every research role's model. The runs in section 3
+  predate this.
+- One version of each topic was run: the research agent is not fully repeatable even at temperature 0, so a single
+  topic's difference can be chance.
+- The judge is an AI model of the same family as the writer; its reliability is measured (section 6), not assumed.
+- Pages are saved once; a page that changed after the freeze is judged as it was then.
+- Free tiers: rate limits can degrade a report; such topics are re-run, never mixed into a comparison.
 
-![Source diversity](eval_charts/sources.png)
+## 8. The analysis agent: sentiment and recommendations (E11)
 
-### Chat quality
+The measures above score the reports and the chat. E11 scores the analysis agent against careful people
+(`eval/sentiment_eval.py`, `scripts/sentiment_check.py`, results in `eval/sentiment_check.md`):
 
-| Metric | v1 | v2 | Difference |
-|---|---|---|---|
-| Refusal recall | 1 | 1 | 0 |
-| Wrong refusals | 0.15 | 0.1 | -0.05 |
-| Retrieval hit rate | 0.7 | 0.7 | 0 |
-| Faithfulness | 0.924 | 0.82 | -0.104 |
-| Answer relevancy | 0.89 | 0.9 | +0.01 |
-| Context precision | 0.269 | 0.213 | -0.056 |
-| Context recall | 0.275 | 0.287 | +0.012 |
-
-![Chat quality](eval_charts/chat.png)
-
-The chat is the same in both versions; only the report it answers from differs. Every question that had to be refused
-was refused in both versions (refusal recall 1); some answerable questions were
-refused wrongly (0.15 in v1, 0.1 in v2). Context precision and recall are low in both for a reason that is not the chat's fault: the expected answers were
-written from the frozen E2 reports, while each run writes a new report, so a fact in an expected answer is often not
-in the new report at all. Read them as "how well the new report matches the old answers", not as retrieval quality;
-the retrieval hit rate, faithfulness and answer relevancy are the better chat measures here.
-
-### Time and cost
-
-| Metric | v1 | v2 | Difference |
-|---|---|---|---|
-| Research time (s) | 664 | 1030 | +366 |
-| Research AI calls | 12.6 | 18.5 | +5.9 |
-| Chat answer time p95 (ms) | 8576 | 8754 | +178 |
-
-![Time and cost](eval_charts/system.png)
-
-## 4. The biggest failures
-
-Real examples from the run's detail files (`eval/results/<run>/<topic>.json`):
-
-- **An invented number (v2, t01).** "The market size reached $1.3 million in 2024, indicating a growing commercial base
-  that attracts further investment", cited to Wikipedia's "Battery electric vehicle" page. The judge: the page "does
-  not mention a market size of $1.3 million in 2024; it discusses sales figures for specific vehicle models in the
-  millions of units". The self-check did not catch it.
-- **Stakeholders the source never names (v1 and v2, t10).** Both versions write that the IAEA, the World Nuclear
-  Association, the U.S. Department of Energy and the Nuclear Energy Agency are "identified" as major stakeholders,
-  citing a physics explainer page that mentions none of them.
-- **A sparse topic (t24, seaweed farming in Gujarat).** With little material, v1's report had the worst numbers of the
-  run (citation validity 0.12, a third of its judged claims unsupported); v2's self-check removed much of that, but its
-  citation validity stayed low.
-- **Leaked internal ids.** Several reports carry the research agent's internal passage ids in the text, such as
-  `(source_ids: ["P39"])`, next to the real `[n]` citations: a research agent bug first seen in E2.
-- **A research agent claim that goes beyond its page (v1, t16).** "The regulatory stack can become a bottleneck for
-  innovation, favouring incumbents..." cited to two pages that discuss the compliance burden but "not the impact on
-  startups, the competitive advantage of incumbents, or the shifting of costs".
-
-## 5. What the self-check (v2) changed
-
-**Better:** fewer unsupported claims (hallucination rate 0.087 to
-0.056, -0.031); the score on checkable citations
-rose (0.74 to 0.782); slightly
-more sources and websites per report. The clearest gains were on the topics with the weakest v1 reports: t21 (recent
-news) and t24 (sparse information).
-
-**Not better:** overall citation validity (0.527 to
-0.518), coverage (0.94 to 0.93)
-and structure (4.3 to 4.25) stayed about the same;
-v2's chat faithfulness was lower (0.924 to 0.82).
-
-**Cost:** 12.6 to 18.5 research AI calls per topic
-(+47%) and 664 s to 1030 s of
-research time (+55%).
-
-**What was learned.** The self-check does what it is for, removing claims the pages do not support, and helps most where
-the first draft is weakest; it does not make reports cover more or read better, and it does not fix invented specifics
-it misses (the $1.3 million example). Whether its cost is worth it depends on how much an unsupported claim costs the
-reader: for most topics both versions are close, for sparse or fast-moving topics v2 is clearly safer.
-
-## 6. Limits
-
-- **10 topics, one run each.** Enough to see the direction of the bigger differences, not to prove small ones.
-  The research agent's AI calls are not perfectly repeatable, so a second run of the same version would differ a little.
-- **The judge is an AI model.** Its decisions were checked in `eval/judge_check.md` (E8): a random sample of 20 agreed
-  19 times (95%, every kind at least 80%); a second sample of 20 decisions where the judge found a problem agreed 16
-  times (80%), with citation support 4 of 6 and claim support 3 of 5, all four disagreements saying the judge was too
-  strict. **This is under the task list's 80% bar for those two kinds, and the prompts were not revised before
-  reporting** (a revised prompt and rerun were prepared but cancelled for time). So citation validity is probably
-  somewhat too low and the hallucination rate somewhat too high, for both versions alike: the v1/v2 comparison is
-  affected less than the absolute numbers. Round 1 was reviewed in writing by a team member (one answer changed);
-  round 2's answers were pre-filled by the assistant and signed off unchanged.
-- **Excerpts can miss data tables.** The judge sees a fixed-length excerpt of each page (the part sharing the most words
-  with the sentence). For a sentence made mostly of numbers this can miss the table that holds them (E8 round 2, #6
-  and #11), so such sentences can be scored too low.
-- **Smaller than planned.** The task list asked for 15 topics, 5 chat questions per topic of five kinds (answerable,
-  follow-up, tricky, must-refuse, guardrail), LangSmith timings and sources per section. The evaluation used 10
-  topics, 3 questions per topic (two answerable, one must-refuse; follow-up, tricky and guardrail questions were not
-  written), the research agent's own timings (no LangSmith) and source counts per report, not per section.
-- **Blocked pages.** Many sites refuse automated link checks; those citations count against the first citation score
-  (section 3), which is why the second score leaves them out.
-- **Free tiers.** Every model ran on a free tier. Groq's daily and per-minute limits and Gemini's daily limit and
-  overload ("503: high demand") forced restarts and slowed the runs; nothing half-done was kept, and judge questions
-  that failed with temporary errors were asked again on the same reports (`scripts/refill_judge_gaps.py`). One
-  re-asked question changed its answer (Gemini is not perfectly repeatable at temperature 0); see `eval/runs_log.md`.
-- **Chat context metrics.** Context precision and recall compare new reports with answers written from the old frozen
-  reports (section 3), so they understate retrieval quality.
-- **Judge calls per topic.** The runs recorded the judge's running total for a session instead of per topic, so judge
-  calls are not reported; the runner records them per topic from now on.
-
-## Key numbers and charts for the slides
-
-1. Hallucination rate: 0.087 (v1) to 0.056
-   (v2) with the self-check.
-2. Research AI calls per topic: 12.6 to 18.5
-   (+47%).
-3. Research time per topic: 664 s to 1030 s
-   (+55%).
-4. Coverage: 0.94 to 0.93: the self-check does not add coverage.
-5. Chat refusals: every question that had to be refused was refused (refusal recall
-   1); wrong refusals 0.15 (v1) to
-   0.1 (v2).
-
-Charts for the slides: `docs/eval_charts/citations.png` (the quality gain) and `docs/eval_charts/system.png` (its cost).
+- **Test set:** the 30 frozen topic reports: every section with text, every report as a whole, and 2 sources per
+  report picked with a fixed seed (`eval/sentiment_labels.json`; texts to read in `eval/sentiment_booklet.md`).
+- **Gold labels:** two people label every item on their own with the agent's five labels and its own definitions;
+  their agreement is Cohen's kappa; where they differ they settle one label. Sections with a fixed "no information"
+  text are left out (the agent labels them by rule).
+- **Accuracy:** the agent's labels against the gold ones: accuracy, macro-F1 (every label counts equally) and a
+  confusion table per kind, next to the "always the most common label" baseline the agent has to beat.
+- **Stability:** the same reports analysed twice; the share of labels that change.
+- **Recommendations:** the cached judge answers "is this item supported by the sections it names?" (prompt
+  `recommendation-v1`); a person checks 20 of its decisions, as in section 6.
+- Not done: a comparison with an off-the-shelf sentiment model (it would add a large dependency).

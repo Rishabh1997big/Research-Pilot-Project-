@@ -187,6 +187,9 @@ def search_many(
         if cached is not None:
             found += [SearchHit.model_validate(h) for h in cached]
             continue
+        if cache is not None and cache.frozen:  # the evaluation's frozen cache: no live search, no hits (not a failure)
+            counters["frozen_misses"] = counters.get("frozen_misses", 0) + 1
+            continue
         if budget is not None:
             budget.spend("searches")
         counters["searches"] = counters.get("searches", 0) + 1

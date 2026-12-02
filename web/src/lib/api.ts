@@ -15,7 +15,14 @@ export type Progress = {
 };
 export type ReportSource = { id: number; url: string; title?: string; domain?: string };
 export type ReportSection = { section_id: string; index: number; title: string; text: string; status?: string };
-export type Report = { report_id: string; title: string; sections: ReportSection[]; sources: ReportSource[]; warnings?: string[] };
+export type Report = {
+  report_id: string;
+  title: string;
+  sections: ReportSection[];
+  sources: ReportSource[];
+  warnings?: string[];
+  version?: number; // 1 for the first report; each applied change request adds one
+};
 export type ChatSource = { number: number | null; section: string; urls: string[] };
 export type ChatCitation = { number: number; title: string; url: string };
 export type ChatAnswer = { answer: string; sources: ChatSource[]; citations: ChatCitation[] };
@@ -114,6 +121,47 @@ export async function downloadReport(runId: string, format: DownloadFormat): Pro
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+/* ---- D9: the analysis (sentiment and recommendations; format in docs/ANALYSIS.md) ---- */
+
+export type SentimentLabel = "positive" | "neutral" | "negative" | "mixed" | "insufficient";
+export type SectionSentiment = {
+  section_id: string;
+  label: SentimentLabel;
+  confidence: number;
+  justification: string;
+  evidence_source_ids: number[];
+};
+export type SourceSentiment = { source_id: number; label: SentimentLabel; justification: string; section_ids: string[] };
+export type RecommendationKind = "takeaway" | "opportunity" | "risk" | "next_step";
+export type Recommendation = { kind: RecommendationKind; text: string; section_ids: string[]; source_ids: number[] };
+export type Analysis = {
+  report_id: string;
+  report_version: number | null;
+  report_hash: string;
+  overall: SectionSentiment;
+  sections: SectionSentiment[];
+  sources: SourceSentiment[];
+  recommendations: Recommendation[];
+  warnings: string[];
+  model: string;
+  created_at: string;
+};
+export type AnalysisStatus = { status: "running" | "done" | "failed"; analysis: Analysis | null; stale: boolean; message: string | null };
+
+/** Starts an analysis in the background (owner-only when accounts are on). */
+export const runAnalysis = (reportId: string): Promise<{ status: string }> =>
+  request("POST", `/analysis/${encodeURIComponent(reportId)}`);
+
+/** The analysis of a report and whether it is still running; null when the report has never been analysed. */
+export async function getAnalysis(reportId: string): Promise<AnalysisStatus | null> {
+  try {
+    return await request("GET", `/analysis/${encodeURIComponent(reportId)}`);
+  } catch (error) {
+    if (error instanceof ApiError && error.code === "E_ANALYSIS_NOT_FOUND") return null;
+    throw error;
+  }
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -219,8 +267,76 @@ export const resumeResearch = (runId: string) => request("POST", `/research/${ru
 export const cancelResearch = (runId: string) => request("POST", `/research/${runId}/cancel`);
 export const getReport = (runId: string): Promise<Report> => request("GET", `/research/${runId}/report`);
 
+/* ---- change requests on a finished report (RA13: only the affected sections are redone) ---- */
+
+export type ChangeAction = {
+  type: string; // add_section, expand_section, shorten_section, replace_sources, remove_section, reorder_sections
+  section_id: string | null;
+  title: string;
+  instructions: string;
+  position: number | null;
+};
+export type ChangePlan = { request_text: string; actions: ChangeAction[]; affected_section_ids: string[] };
+/** What the server made of a change request: a plan to confirm, a question or refusal to show, or already applied
+ * (when the server is set not to ask for confirmation). */
+export type ChangeOutcome = { kind: "plan"; plan: ChangePlan } | { kind: "message"; message: string } | { kind: "applied" };
+
+const CHANGE_WORKING = new Set(["applying_changes", "researching", "verifying", "queued"]);
+
+/** Wait until the server has finished its part of a change (planning it, or applying it). */
+async function settleChange(runId: string, onProgress?: (done: number, total: number) => void): Promise<ChangeOutcome> {
+  const deadline = Date.now() + PLAN_TIMEOUT_MS;
+  while (Date.now() < deadline) {
+    const status = await request("GET", `/research/${runId}`);
+    if (status.status === "awaiting_change_confirmation" && status.pending?.plan) {
+      return { kind: "plan", plan: status.pending.plan as ChangePlan };
+    }
+    if (FINISHED.has(status.status)) {
+      const pending = status.pending;
+      if (pending && (pending.type === "clarify" || pending.type === "unsupported") && pending.message) {
+        return { kind: "message", message: String(pending.message) };
+      }
+      if (status.error?.message) return { kind: "message", message: String(status.error.message) };
+      return { kind: "applied" };
+    }
+    if (status.status === INTERRUPTED) throw new ApiError(INTERRUPTED_MESSAGE, "E_INTERRUPTED");
+    if (!CHANGE_WORKING.has(status.status)) throw new ApiError(problemWith(status), status.error?.code ?? null);
+    onProgress?.(status.progress?.sections_done ?? 0, status.progress?.sections_total ?? 0);
+    await sleep(POLL_MS);
+  }
+  throw new ApiError("The change is taking longer than expected. Reload the page in a minute to see the result.");
+}
+
+/** A change already under way when the report is opened (after a page reload): a plan waiting for the person, or
+ * sections being rewritten. Null when there is none. */
+export async function changeUnderWay(runId: string): Promise<{ kind: "plan"; plan: ChangePlan } | { kind: "applying" } | null> {
+  const status = await request("GET", `/research/${runId}`);
+  if (status.status === "awaiting_change_confirmation" && status.pending?.plan) return { kind: "plan", plan: status.pending.plan as ChangePlan };
+  if (status.status === "applying_changes") return { kind: "applying" };
+  return null;
+}
+
+/** Wait for a change that is already being applied (after a page reload). */
+export const followChange = (runId: string, onProgress?: (done: number, total: number) => void) => settleChange(runId, onProgress);
+
+/** Ask for a change ("make section 3 more detailed"). Resolves once the server has planned it. */
+export async function requestChange(runId: string, text: string): Promise<ChangeOutcome> {
+  await request("POST", `/research/${runId}/changes`, { text });
+  return settleChange(runId);
+}
+
+/** Confirm (apply) or drop the planned change. Applying resolves once the affected sections are rewritten. */
+export async function confirmChange(
+  runId: string,
+  confirm: boolean,
+  onProgress?: (done: number, total: number) => void,
+): Promise<ChangeOutcome> {
+  await request("POST", `/research/${runId}/changes/confirm`, { confirm });
+  return settleChange(runId, onProgress);
+}
+
 /** Makes sure the chatbot has this report, so questions about it can be answered. Creates no chat. */
-export async function prepareChat(runId: string, report: Report): Promise<void> {
+export async function prepareChat(runId: string, report: Pick<Report, "report_id">): Promise<void> {
   try {
     await request("GET", `/reports/${report.report_id}`);
   } catch (error) {
@@ -231,7 +347,7 @@ export async function prepareChat(runId: string, report: Report): Promise<void> 
 
 /** Creates a chat about this report and returns its session id. Called with the first question, so opening a report
  * without asking anything leaves no empty chat behind. */
-export async function createChat(report: Report): Promise<string> {
+export async function createChat(report: Pick<Report, "report_id" | "title">): Promise<string> {
   const session = await request("POST", "/sessions", { title: String(report.title ?? "Report chat").slice(0, 80), report_id: report.report_id });
   return String(session.id);
 }
@@ -345,54 +461,3 @@ export async function getChat(sessionId: string): Promise<{ id: string; report_i
   };
 }
 export type ChatMessageData = { role: "user" | "assistant"; content: string; sources: ChatSource[]; citations: ChatCitation[] };
-
-/* ---- D9: the analysis of a report (format: docs/ANALYSIS.md) ---- */
-
-export type SentimentLabel = "positive" | "neutral" | "negative" | "mixed" | "insufficient";
-export type SectionSentiment = {
-  section_id: string;
-  label: SentimentLabel;
-  confidence: number;
-  justification: string;
-  evidence_source_ids: number[];
-};
-export type SourceSentiment = { source_id: number; label: SentimentLabel; justification: string; section_ids: string[] };
-export type RecommendationKind = "takeaway" | "opportunity" | "risk" | "next_step";
-export type Recommendation = { kind: RecommendationKind; text: string; section_ids: string[]; source_ids: number[] };
-export type Analysis = {
-  report_id: string;
-  report_version: number | null;
-  report_hash: string;
-  overall: SectionSentiment;
-  sections: SectionSentiment[];
-  sources: SourceSentiment[];
-  recommendations: Recommendation[];
-  warnings: string[];
-  model: string;
-  created_at: string;
-};
-export type AnalysisStatus = { status: "running" | "done" | "failed"; analysis: Analysis | null; stale: boolean; message: string };
-
-/** Starts an analysis of the report (it runs on the server, in the background). Makes sure the server has the report
- * first, as openChat does. An analysis that is already running is fine: the caller just keeps checking. */
-export async function runAnalysis(reportId: string): Promise<void> {
-  const id = encodeURIComponent(reportId);
-  try {
-    await request("POST", `/analysis/${id}`);
-  } catch (error) {
-    if (error instanceof ApiError && error.code === "E_ANALYSIS_RUNNING") return;
-    if (!(error instanceof ApiError) || error.code !== "E_REPORT_NOT_FOUND") throw error;
-    await request("POST", `/research/${id}/kb`); // the report never reached the server's report store: send it now
-    await request("POST", `/analysis/${id}`);
-  }
-}
-
-/** The latest analysis and whether it is still running; null when the report has not been analysed yet. */
-export async function getAnalysis(reportId: string): Promise<AnalysisStatus | null> {
-  try {
-    return (await request("GET", `/analysis/${encodeURIComponent(reportId)}`)) as AnalysisStatus;
-  } catch (error) {
-    if (error instanceof ApiError && (error.code === "E_ANALYSIS_NOT_FOUND" || error.code === "E_REPORT_NOT_FOUND")) return null;
-    throw error;
-  }
-}

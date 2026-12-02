@@ -19,7 +19,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.config import ROOT_DIR
 
-CacheMode = Literal["readwrite", "readonly", "off"]
+# frozen: like readonly, and a page or search that is not in the cache is a miss, never fetched or searched live
+# (the v1/v2 evaluation: both versions see exactly the same web; app/tools/cache.py)
+CacheMode = Literal["readwrite", "readonly", "frozen", "off"]
 KbMode = Literal["off", "inprocess", "http"]
 
 

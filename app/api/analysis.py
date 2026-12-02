@@ -1,206 +1,163 @@
-"""D7 (A6): the analysis API. Mounted in app/api/main.py behind the access guard (owner-only with ACCOUNTS_REQUIRED).
+"""D7 (A6): the analysis API. Owner-only when accounts are on (mounted with the access guard in app/api/main.py).
 
-    POST /api/analysis/{report_id}  -> 202 {"status": "running"}; the analysis runs in a background thread.
-                                       409 E_ANALYSIS_RUNNING when one is already running for that report.
-    GET  /api/analysis/{report_id}  -> {"status": "running" | "done" | "failed", "analysis": {...} | null,
-                                        "stale": bool, "message": str}
-                                       404 E_ANALYSIS_NOT_FOUND when there is no analysis and none is running.
-Both read the report from the chatbot's ReportRegistry (app.state.report_registry): an unknown report is
-404 E_REPORT_NOT_FOUND, the same reply the access guard gives for someone else's report. "stale" is true when the
-report's sections changed since the analysis (report_hash differs); the web app then offers to run it again.
+    POST /api/analysis/{report_id}   start an analysis in the background -> 202 {"status": "running"}
+                                     409 E_ANALYSIS_RUNNING when one is already running for this report
+    GET  /api/analysis/{report_id}   {"status": "running" | "done" | "failed", "analysis": {...} | null,
+                                      "stale": bool, "message": str | null}
+                                     404 E_ANALYSIS_NOT_FOUND when it has never been analysed
 
-The analysis only runs when someone asks for it, in its own thread: never inside report writing or a chat answer.
-
-A run in which no AI call got an answer (an outage, a missing key) saves nothing: every result would be
-"insufficient", and that must not replace an earlier good analysis. The run ends "failed" with a plain message, and
-GET still returns the earlier analysis. Deleting a report (or its account) deletes its analysis (forget_analysis,
-called by the report registry).
+The report is the one the report page shows: the research run's report when there is a run with this id, otherwise
+the report saved in the chatbot's report registry (a report added without a run). Unknown report: 404
+E_REPORT_NOT_FOUND; a report still being written: 409 E_REPORT_NOT_READY. "stale" is true when the report's sections
+changed after the analysis was made (report_hash differs). A failed run keeps the last good analysis.
 """
 
 from __future__ import annotations
 
 import logging
 import threading
-from collections.abc import Callable
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from langchain_core.runnables import Runnable
 
-from app.agents.analysis.graph import run_analysis
-from app.agents.analysis.input import is_fixed_text
-from app.agents.analysis.llm import CallInfo
-from app.agents.analysis.store import AnalysisStore, default_store, is_stale
-from app.chatbot.kb.registry import ReportNotFoundError
-from app.chatbot.kb.schema import Report, ReportValidationError
+from app.agents.analysis.graph import report_hash
+from app.agents.analysis.jobs import AnalysisJobs
+from app.agents.analysis.store import SAFE_ID, AnalysisStore, InvalidReportId
+from app.agents.research.errors import E_RUN_NOT_FOUND, ResearchError
+from app.agents.research.runner import WORKING, ResearchRunner
+from app.api.research import get_runner
+from app.chatbot.kb.schema import Report, ReportValidationError, parse_report
 
 logger = logging.getLogger(__name__)
 
 E_REPORT_NOT_FOUND = "E_REPORT_NOT_FOUND"
-E_ANALYSIS_NOT_FOUND = "E_ANALYSIS_NOT_FOUND"
+E_REPORT_NOT_READY = "E_REPORT_NOT_READY"
+E_REPORT_INVALID = "E_REPORT_INVALID"
 E_ANALYSIS_RUNNING = "E_ANALYSIS_RUNNING"
-REPORT_NOT_FOUND_MESSAGE = "That report does not exist."  # the access guard's wording, so both replies match
-RUNNING_MESSAGE = "The analysis is running. This usually takes under a minute."
-FAILED_MESSAGE = "The analysis could not be completed. Please try again."
-NO_AI_MESSAGE = (
-    "The AI service did not answer, so the analysis was not updated. Any earlier analysis is kept. "
-    "Please try again later."
-)
-
-
-class AnalysisNotUpdated(Exception):
-    """A run that must not be saved; `message` is safe to show."""
-
-    def __init__(self, message: str) -> None:
-        super().__init__(message)
-        self.message = message
-
+E_ANALYSIS_NOT_FOUND = "E_ANALYSIS_NOT_FOUND"
+MESSAGES = {
+    E_REPORT_NOT_FOUND: "That report does not exist.",
+    E_REPORT_NOT_READY: "The report is still being written. Try again when it is finished.",
+    E_REPORT_INVALID: "This report cannot be analysed.",
+    E_ANALYSIS_RUNNING: "An analysis of this report is already running.",
+    E_ANALYSIS_NOT_FOUND: "This report has not been analysed yet.",
+}
 
 router = APIRouter(prefix="/api/analysis", tags=["analysis"])
+_setup_lock = threading.Lock()
 
 
-class AnalysisJobs:
-    """The analyses running in background threads, and the last failure per report (thread-safe)."""
+AWAITING_OUTLINE = "The report has not been written yet: its outline is waiting for approval."
+NO_REPORT = "This research run has no report to analyse."
 
-    def __init__(self) -> None:
-        self._lock = threading.Lock()
-        self._running: dict[str, threading.Thread] = {}
-        self._failed: dict[str, str] = {}
 
-    def start(self, report_id: str, work: Callable[[], None]) -> bool:
-        """Start `work` in a thread; False (nothing started) when one is already running for this report."""
-        with self._lock:
-            if report_id in self._running:
-                return False
-            self._failed.pop(report_id, None)
-            thread = threading.Thread(
-                target=self._run, args=(report_id, work), name=f"analysis-{report_id}", daemon=True
-            )
-            self._running[report_id] = thread
-        thread.start()
-        return True
+def error(status: int, code: str, message: str | None = None) -> HTTPException:
+    return HTTPException(status, detail={"code": code, "message": message or MESSAGES[code]})
 
-    def _run(self, report_id: str, work: Callable[[], None]) -> None:
+
+def store_of(app: Any) -> AnalysisStore:
+    """The app's one analysis store (created on first use)."""
+    with _setup_lock:
+        store = getattr(app.state, "analysis_store", None)
+        if store is None:
+            store = app.state.analysis_store = AnalysisStore()
+        return store
+
+
+def get_store(request: Request) -> AnalysisStore:
+    return store_of(request.app)
+
+
+def forget_analysis(app: Any, report_id: str) -> None:
+    """Delete the report's analysis: it summarises the report's text, so it goes with the report. Called when a report
+    is deleted (the report registry's delete listener, set up in app/api/main.py) and when a research run is deleted
+    with its account (its report may never have reached the registry). An analysis still running for it is not saved.
+    Never raises: a failure is logged and the deletion of the report goes on."""
+    try:
+        jobs = getattr(app.state, "analysis_jobs", None)
+        if jobs is not None:
+            jobs.forget(report_id)
+        store_of(app).delete(report_id)
+    except InvalidReportId:
+        pass  # no analysis can be saved under such an id
+    except Exception:
+        logger.exception("Deleting the analysis of report %s failed", report_id)
+
+
+def get_jobs(request: Request, store: AnalysisStore = Depends(get_store)) -> AnalysisJobs:
+    with _setup_lock:
+        jobs = getattr(request.app.state, "analysis_jobs", None)
+        if jobs is None:
+            jobs = request.app.state.analysis_jobs = AnalysisJobs(store)
+        return jobs
+
+
+def current_report(request: Request, report_id: str, runner: ResearchRunner) -> tuple[Report, int | None]:
+    """The report as it is now, and its version (see the module docstring)."""
+    if not SAFE_ID.fullmatch(report_id):
+        raise error(404, E_REPORT_NOT_FOUND)
+    data = None
+    status: str | None = None
+    try:
+        status = runner.status(report_id)["status"]
+    except ResearchError as exc:
+        if exc.code != E_RUN_NOT_FOUND:
+            raise
+    else:
+        if status in WORKING:
+            raise error(409, E_REPORT_NOT_READY)
+        data = runner.report(report_id)
+    if data:
         try:
-            work()
-        except AnalysisNotUpdated as exc:
-            logger.warning("Analysis of report %s not saved: %s", report_id, exc.message)
-            with self._lock:
-                self._failed[report_id] = exc.message
-        except Exception:
-            logger.exception("Analysis of report %s failed", report_id)
-            with self._lock:
-                self._failed[report_id] = FAILED_MESSAGE
-        finally:
-            with self._lock:
-                self._running.pop(report_id, None)
-
-    def state(self, report_id: str) -> tuple[str | None, str]:
-        """("running", message), ("failed", message) or (None, "")."""
-        with self._lock:
-            if report_id in self._running:
-                return "running", RUNNING_MESSAGE
-            if report_id in self._failed:
-                return "failed", self._failed[report_id]
-            return None, ""
-
-    def wait(self, report_id: str, timeout: float = 10.0) -> None:
-        """Block until the report's analysis thread ends (tests and scripts)."""
-        with self._lock:
-            thread = self._running.get(report_id)
-        if thread is not None:
-            thread.join(timeout)
-
-
-JOBS = AnalysisJobs()
-
-
-def get_jobs() -> AnalysisJobs:
-    return JOBS
-
-
-def get_store() -> AnalysisStore:
-    return default_store()
-
-
-def forget_analysis(report_id: str) -> None:
-    """Delete the report's analysis (the report registry calls this after deleting the report)."""
-    get_store().delete(report_id)
-
-
-def report_version(request: Request, report_id: str) -> int | None:
-    """The report's version from the research run (the registry's copy has none); None when it cannot be read."""
-    try:
-        from app.api.research import get_runner  # here, not at the top: app.api.research imports this module
-
-        factory = request.app.dependency_overrides.get(get_runner, get_runner)
-        data = factory().report(report_id)
-        version = data.get("version") if isinstance(data, dict) else None
-        return version if isinstance(version, int) and not isinstance(version, bool) else None
-    except Exception:  # a report sent straight to the chatbot has no research run: no version, not an error
-        return None
-
-
-def needs_ai(report: Report) -> bool:
-    """True when some section has text to judge (an all-empty report is analysed without any AI call)."""
-    return any(not is_fixed_text(section.text) for section in report.sections)
-
-
-def get_analysis_llm() -> Runnable | None:
-    """The AI model for analyses: None means the team layer's default (tests put a fake model here)."""
-    return None
-
-
-def _report(request: Request, report_id: str) -> Report:
+            report = parse_report(data)
+        except ReportValidationError:
+            raise error(409, E_REPORT_INVALID) from None
+        version = data.get("version")
+        return report, version if isinstance(version, int) and not isinstance(version, bool) else None
     registry = getattr(request.app.state, "report_registry", None)
-    try:
-        if registry is None:
-            raise ReportNotFoundError(report_id)
-        return registry.get(report_id)
-    except (ReportNotFoundError, ReportValidationError):
-        raise HTTPException(404, detail={"code": E_REPORT_NOT_FOUND, "message": REPORT_NOT_FOUND_MESSAGE}) from None
+    if registry is not None and registry.exists(report_id):
+        return registry.get(report_id), None
+    if status is not None:  # the run exists but has no report (yet): never "does not exist" (PR #30 review)
+        waiting = status == "awaiting_outline"
+        raise error(409, E_REPORT_NOT_READY, AWAITING_OUTLINE if waiting else NO_REPORT)
+    raise error(404, E_REPORT_NOT_FOUND)
 
 
 @router.post("/{report_id}", status_code=202)
-def start_analysis(
+def start(
     report_id: str,
     request: Request,
+    runner: ResearchRunner = Depends(get_runner),
     jobs: AnalysisJobs = Depends(get_jobs),
-    store: AnalysisStore = Depends(get_store),
-    llm: Runnable | None = Depends(get_analysis_llm),
 ) -> dict[str, str]:
-    report = _report(request, report_id)
-    version = report_version(request, report_id)
-
-    def work() -> None:
-        info = CallInfo()
-        analysis = run_analysis(report, llm=llm, report_version=version, info=info)
-        if needs_ai(report) and not info.models:  # no AI call got an answer: keep any earlier analysis
-            raise AnalysisNotUpdated(NO_AI_MESSAGE)
-        store.save(analysis)
-
-    if not jobs.start(report_id, work):
-        message = "An analysis of this report is already running. Please wait for it to finish."
-        raise HTTPException(409, detail={"code": E_ANALYSIS_RUNNING, "message": message})
+    report, version = current_report(request, report_id, runner)
+    if not jobs.start(report, version):
+        raise error(409, E_ANALYSIS_RUNNING)
     return {"status": "running"}
 
 
 @router.get("/{report_id}")
-def get_analysis(
+def get(
     report_id: str,
     request: Request,
+    runner: ResearchRunner = Depends(get_runner),
     jobs: AnalysisJobs = Depends(get_jobs),
-    store: AnalysisStore = Depends(get_store),
 ) -> dict[str, Any]:
-    report = _report(request, report_id)
-    state, message = jobs.state(report_id)
-    saved = store.load(report_id)
-    if state is None and saved is None:
-        message = "This report has not been analysed yet."
-        raise HTTPException(404, detail={"code": E_ANALYSIS_NOT_FOUND, "message": message})
+    try:
+        report, _ = current_report(request, report_id, runner)
+        current_hash: str | None = report_hash(report)
+    except HTTPException as exc:
+        if exc.status_code == 404:
+            raise
+        current_hash = None  # being written or unreadable now: any saved analysis counts as out of date
+    saved = jobs.store.load(report_id)
+    job = jobs.state(report_id)
+    if job is None and saved is None:
+        raise error(404, E_ANALYSIS_NOT_FOUND)
+    status = job.status if job is not None else "done"
     return {
-        "status": state or "done",
+        "status": status,
         "analysis": saved.model_dump() if saved is not None else None,
-        "stale": bool(saved is not None and is_stale(saved, report)),
-        "message": message,
+        "stale": saved is not None and saved.report_hash != current_hash,
+        "message": job.message if job is not None and job.message else None,
     }

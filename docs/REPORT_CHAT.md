@@ -127,7 +127,7 @@ report, identical refusal decisions in every round; p50 227 ms and p95 320 ms un
 ## Checks to run
 
 ```text
-uv run pytest                          # everything offline (1400+ tests)
+uv run pytest                          # everything offline (2300+ tests)
 uv run pytest -m contract              # the chatbot's public contract
 uv run ruff check .
 uv run python scripts/integration_smoke.py        # real search stack on the sample reports

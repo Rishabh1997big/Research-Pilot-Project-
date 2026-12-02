@@ -24,8 +24,7 @@ extraction, parse errors, the retry note), imported, not copied:
 from __future__ import annotations
 
 import logging
-import threading
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, TypeVar
 
 from langchain_core.language_models import BaseChatModel
@@ -47,13 +46,11 @@ logger = logging.getLogger(__name__)
 RETRIES = 1
 E_LLM_NOT_CONFIGURED = "E_LLM_NOT_CONFIGURED"
 E_LLM_REJECTED = "E_LLM_REJECTED"
-E_LLM_CALL_LIMIT = "E_LLM_CALL_LIMIT"
 
 M = TypeVar("M", bound=BaseModel)
 
 __all__ = [
     "CallInfo",
-    "LLMCallLimitReached",
     "LLMNotConfigured",
     "LLMOutputError",
     "LLMRequestRejected",
@@ -83,36 +80,9 @@ class LLMRequestRejected(LLMOutputError):
 
 @dataclass
 class CallInfo:
-    """Shared by the calls of one analysis (thread-safe): the model that answered last ("provider/model", the spare
-    one included), every model that answered, the number of AI calls sent, and an optional hard cap on them."""
+    """Filled in by structured_call: the model that really answered ("provider/model"), the spare one included."""
 
     model: str = ""
-    models: list[str] = field(default_factory=list)
-    calls: int = 0
-    max_calls: int | None = None
-    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
-
-    def take_call(self) -> None:
-        """Count one AI call; LLMCallLimitReached when the cap is used up (nothing is sent then)."""
-        with self._lock:
-            if self.max_calls is not None and self.calls >= self.max_calls:
-                raise LLMCallLimitReached()
-            self.calls += 1
-
-    def answered(self, model: str) -> None:
-        with self._lock:
-            self.model = model
-            if model and model not in self.models:
-                self.models.append(model)
-
-
-class LLMCallLimitReached(LLMUnavailable):
-    """The analysis used up its cap on AI calls. Caught as LLMUnavailable (the step fails soft)."""
-
-    code = E_LLM_CALL_LIMIT
-
-    def __init__(self) -> None:
-        super().__init__(message="The limit on AI calls for this analysis was reached.")
 
 
 def structured_call(
@@ -133,8 +103,6 @@ def structured_call(
     history: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT), HumanMessage(prompt)]
     last_error: Exception | None = None
     for _ in range(retries + 1):
-        if info is not None:
-            info.take_call()
         _wait_for_room(model, throttle, history)
         try:
             reply = model.invoke(history)
@@ -144,7 +112,7 @@ def structured_call(
                 raise LLMUnavailable() from exc
             raise LLMRequestRejected() from exc
         if info is not None:
-            info.answered(answered_by(reply) or info.model or model_name(model))
+            info.model = answered_by(reply) or info.model or model_name(model)
         text = getattr(reply, "text", None)
         text = text if isinstance(text, str) else str(getattr(reply, "content", reply))
         try:

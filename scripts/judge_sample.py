@@ -1,18 +1,18 @@
-"""E8 (B6): check the judge: 20 of its decisions, spread over the kinds, for a person to check.
+"""E8 (B6): check the judge by hand. Picks judge decisions from the judge's cache, a person checks each one.
 
-    uv run python scripts/judge_sample.py v2-dec                         # writes eval/judge_check.md (round 1)
-    uv run python scripts/judge_sample.py v2-dec --round 2 --append      # a fresh sample after a prompt change
-    uv run python scripts/judge_sample.py --score                        # agreement from the filled-in file
+    uv run python scripts/judge_sample.py pick --sample 20 --seed 7      # writes eval/judge_check.json (new round)
+    uv run python scripts/judge_sample.py report                         # writes eval/judge_check.md with agreement
 
-Decisions come from a real run's detail files (eval/results/<run>/<topic>.json, written by eval/run_eval.py):
-citation support (E3), claim support (E4), coverage per aspect and structure per criterion (E5). The sample is drawn
-with a fixed seed, so the same seed gives the same sample; it takes 5 per kind (fewer only when a kind has fewer, then
-filled from the others). For each decision it writes what the judge saw (the sentence or claim and the exact page
-excerpt it was given, rebuilt with the same deterministic excerpt function; the aspect; the criterion), the judge's
-answer and reason, and empty "Person" columns.
+A decision is one judged item: a sentence's support by its cited page (citation, E3; the hallucination rate, E4, is
+built from the same verdicts), one aspect's coverage (E5), or one structure criterion (E5). Only answers of a real
+model are picked (never the stand-in), spread over the kinds (half citations, a quarter each of coverage and structure),
+at random with a fixed seed, so the same seed gives the same sample.
 
-Agreement = decisions where the final (person-checked) answer matches the judge / all checked decisions, overall and
-per kind. A row counts only when its Person answer is filled in.
+In eval/judge_check.json every decision has the input the judge saw (shortened for reading), the judge's answer and
+reason, and three answers to fill: "claude" (a first reading), "person" (a team member's, which decides) and their
+reasons. Agreement = decisions where the final answer (the person's; Claude's while the person's is missing, marked
+provisional) equals the judge's, overall and per kind. Under 80%: change that prompt in eval/prompts.py, raise its
+version, rerun that metric, and pick a new round (rounds are kept).
 """
 
 from __future__ import annotations
@@ -29,275 +29,209 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from eval.config import RESEARCH_CACHE_DIR, RESULTS_DIR  # noqa: E402
+from eval.config import JUDGE_CACHE  # noqa: E402
 
-CHECK_FILE = ROOT / "eval" / "judge_check.md"
-KINDS = ("citation_support", "claim_support", "coverage", "structure")
-PER_KIND = 5
-SAMPLE_SIZE = 20
-DEFAULT_SEED = 20261201
-ROW = re.compile(r"^\| (\d+) \| (\w+) \| ([^|]*) \| ([^|]*) \| ([^|]*) \| ([^|]*) \|$")
-
-
-NEGATIVE = {"citation_support": {"partial", "no"}, "claim_support": {"partly", "unsupported"},
-            "coverage": {"not covered"}}  # fmt: skip
+CHECK_JSON = ROOT / "eval" / "judge_check.json"
+CHECK_MD = ROOT / "eval" / "judge_check.md"
+SHARES = {"citation": 0.5, "coverage": 0.25, "structure": 0.25}
+WINDOW = 700
+THRESHOLD = 0.8
 
 
-def is_negative(item: dict[str, Any]) -> bool:
-    """A decision where the judge found a problem (structure: a score of 3 or lower)."""
-    if item["kind"] == "structure":
-        return int(item["answer"]) <= 3
-    return item["answer"] in NEGATIVE[item["kind"]]
-
-
-def decisions(run_name: str, results_dir: Path = RESULTS_DIR) -> list[dict[str, Any]]:
-    """Every judged decision in a run's detail files (judge errors and unjudged items are left out)."""
+def decisions(cache_dir: Path = JUDGE_CACHE) -> list[dict[str, Any]]:
+    """Every checkable decision in the judge's cache (real models only), in a stable order."""
     found: list[dict[str, Any]] = []
-    for path in sorted((results_dir / run_name).glob("t*.json")):
-        d = json.loads(path.read_text(encoding="utf-8"))
-        topic = d["topic_id"]
-        before = len(found)
-        for c in (d.get("citations") or {}).get("citations", []):
-            if c.get("verdict"):
-                found.append({"kind": "citation_support", "topic": topic, "section": c["section_id"],
-                              "sentence": c["sentence"], "sources": [c["source_id"]], "urls": [c["url"]],
-                              "answer": c["verdict"], "reason": c.get("reason", "")})  # fmt: skip
-        sources = {int(s["id"]): s.get("url") for s in d.get("report", {}).get("sources", [])}
-        for c in (d.get("grounding") or {}).get("claims", []):
-            if c.get("verdict"):
-                found.append({"kind": "claim_support", "topic": topic, "section": c["section_id"],
-                              "sentence": c["claim"], "sources": c["pages_used"],
-                              "urls": [sources.get(s) for s in c["pages_used"]], "answer": c["verdict"],
-                              "reason": c.get("reason", "")})  # fmt: skip
-        cov = d.get("coverage") or {}
-        if cov.get("score") is not None:
-            for aspect in cov.get("covered", []) + cov.get("missing", []):
-                covered = aspect in cov.get("covered", [])
-                found.append({"kind": "coverage", "topic": topic, "aspect": aspect,
-                              "answer": "covered" if covered else "not covered",
-                              "reason": (cov.get("evidence") or {}).get(aspect, "")})  # fmt: skip
-        st = d.get("structure") or {}
-        for criterion, score in (st.get("scores") or {}).items():
-            if score is not None:
-                found.append({"kind": "structure", "topic": topic, "criterion": criterion, "answer": str(score),
-                              "reason": (st.get("reasons") or {}).get(criterion, "")})  # fmt: skip
-        for item in found[before:]:
-            item["run"] = run_name
-            item["report"] = d.get("report", {})
+    for path in sorted(cache_dir.glob("*.json")):
+        try:
+            entry = json.loads(path.read_text(encoding="utf-8")).get("value") or {}
+        except (OSError, ValueError):
+            continue
+        model, prompt, answer = str(entry.get("model", "")), str(entry.get("prompt", "")), entry.get("answer") or {}
+        if not prompt or model in ("", "stand-in", "fake/judge"):
+            continue
+        kind, version = entry.get("kind"), entry.get("version", "")
+        base = {"kind": kind, "version": version, "model": model, "cache": path.stem[:12]}
+        if kind == "citation":
+            page = _between(prompt, "<<<", ">>>")
+            title = _between(prompt, 'Page "', '"')
+            sentences = dict(re.findall(r"^(\d+)\. (.+)$", prompt.split("Sentences:\n", 1)[-1], flags=re.M))
+            for item in answer.get("verdicts", []):
+                sentence = sentences.get(str(item.get("n")), "")
+                found.append(
+                    base
+                    | {
+                        "item": f"{title} #{item.get('n')}",
+                        "question": f"Does the page support: {sentence}",
+                        "input": _window(page, sentence),
+                        "judge": item.get("verdict"),
+                        "judge_reason": item.get("reason", ""),
+                    }
+                )
+        elif kind == "coverage":
+            report = prompt.split("Report:\n", 1)[-1]
+            for item in answer.get("aspects", []):
+                aspect = str(item.get("aspect", ""))
+                found.append(
+                    base
+                    | {
+                        "item": aspect,
+                        "question": f"Does the report cover the aspect: {aspect}",
+                        "input": _window(report, str(item.get("evidence", "")) or aspect),
+                        "judge": "covered" if item.get("covered") else "not covered",
+                        "judge_reason": str(item.get("evidence", "")),
+                    }
+                )
+        elif kind == "structure":
+            title = _between(prompt, 'titled "', '"')
+            for criterion in ("order", "clarity", "no_repetition", "focus"):
+                grade = answer.get(criterion) or {}
+                found.append(
+                    base
+                    | {
+                        "item": f"{title}: {criterion}",
+                        "question": f"Score 1-5 for {criterion}",
+                        "input": prompt.split("<<<", 1)[-1][: WINDOW * 2],
+                        "judge": str(grade.get("score")),
+                        "judge_reason": grade.get("reason", ""),
+                    }
+                )
     return found
 
 
-def decisions_many(run_names: list[str], results_dir: Path = RESULTS_DIR) -> list[dict[str, Any]]:
-    return [item for name in run_names for item in decisions(name, results_dir)]
-
-
-def sample(items: list[dict[str, Any]], seed: int = DEFAULT_SEED, size: int = SAMPLE_SIZE) -> list[dict[str, Any]]:
-    """`size` decisions with a fixed seed: PER_KIND of each kind, topped up from the rest when a kind is short."""
+def pick(found: list[dict[str, Any]], size: int, seed: int) -> list[dict[str, Any]]:
     rng = random.Random(seed)
     by_kind: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for item in items:
-        by_kind[item["kind"]].append(item)
+    for d in found:
+        by_kind[d["kind"]].append(d)
     chosen: list[dict[str, Any]] = []
-    for kind in KINDS:
+    for kind, share in SHARES.items():
         pool = by_kind.get(kind, [])
-        chosen += rng.sample(pool, min(PER_KIND, len(pool)))
-    rest = [i for i in items if i not in chosen]
-    if len(chosen) < size and rest:
-        chosen += rng.sample(rest, min(size - len(chosen), len(rest)))
-    return sorted(chosen[:size], key=lambda i: (KINDS.index(i["kind"]), i["topic"]))
+        chosen += rng.sample(pool, min(len(pool), round(size * share)))
+    rest = [d for d in found if d not in chosen]
+    chosen += rng.sample(rest, min(len(rest), size - len(chosen)))
+    return [
+        d | {"n": n, "claude": "", "claude_reason": "", "person": "", "person_reason": ""}
+        for n, d in enumerate(chosen, start=1)
+    ]
 
 
-def judge_input(item: dict[str, Any], page_text: Any = None) -> str:
-    """What the judge saw for a decision, rebuilt exactly (the page excerpt comes from the same function)."""
-    from eval.metrics.citations import PAGE_MAX_CHARS, excerpt
-    from eval.metrics.grounding import MIN_EXCERPT_CHARS
-
-    if item["kind"] == "coverage":
-        return f"Aspect: {item['aspect']} (the judge read the whole report: {item['topic']})" + coverage_context(item)
-    if item["kind"] == "structure":
-        return (f"Criterion: {item['criterion']} (the judge read all section titles and texts of {item['topic']})"
-                + structure_context(item))  # fmt: skip
-    finder = page_text or _page_finder()
-    texts = [(sid, finder(url)) for sid, url in zip(item["sources"], item["urls"], strict=False) if url]
-    size = PAGE_MAX_CHARS if len(texts) <= 1 else max(MIN_EXCERPT_CHARS, PAGE_MAX_CHARS // len(texts))
-    pages = "\n\n".join(f"[{sid}] {excerpt(page.text, item['sentence'], size) if page else '(no page text)'}"
-                        for sid, page in texts)  # fmt: skip
-    where = f"{item['topic']} {item['section']}"
-    return f"Sentence ({where}): {item['sentence']}\n\nPage excerpt(s) the judge was given:\n{pages}"
+def agreement(items: list[dict[str, Any]]) -> dict[str, Any]:
+    """Share of decisions whose final answer equals the judge's, overall and per kind."""
+    rows = []
+    for d in items:
+        final = (d.get("person") or "").strip() or (d.get("claude") or "").strip()
+        if final:
+            rows.append((d["kind"], final.lower() == str(d["judge"]).lower(), bool((d.get("person") or "").strip())))
+    result: dict[str, Any] = {"checked": len(rows), "by_person": sum(1 for r in rows if r[2])}
+    result["overall"] = round(sum(r[1] for r in rows) / len(rows), 3) if rows else None
+    for kind in sorted({r[0] for r in rows}):
+        group = [r for r in rows if r[0] == kind]
+        result[kind] = round(sum(r[1] for r in group) / len(group), 3)
+    result["provisional"] = result["by_person"] < len(items)
+    return result
 
 
-ASPECT_STOPWORDS = frozenset("and or of the a an in on for to with by key its their how what main".split())
-
-
-def coverage_context(item: dict[str, Any]) -> str:
-    """The report text a person needs to check a coverage decision: where the judge's evidence is, or, for "not
-    covered", the report sentences that share the most words with the aspect."""
-    from eval.metrics.report_metrics import plain_text, sentences
-
-    report = item.get("report") or {}
-    rows = [(s["section_id"], plain_text(x)) for s in report.get("sections", []) for x in sentences(s.get("text", ""))]
-    if not rows:
-        return ""
-    evidence = (item.get("reason") or "").strip()
-    if evidence:
-        hit = next(((sid, text) for sid, text in rows if evidence[:40] in text), None)
-        where = f"in {hit[0]}: \"{hit[1]}\"" if hit else "NOT found word for word in the report"
-        return f"\n\nThe judge's evidence, {where}"
-    def stems(text: str) -> set[str]:  # first 6 letters: "classify" ~ "classification", "taxonomy" ~ "taxonomies"
-        return {w[:6] for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in ASPECT_STOPWORDS}
-
-    words = stems(item["aspect"])
-    scored = sorted(((len(words & stems(t)), sid, t) for sid, t in rows), key=lambda r: -r[0])
-    close = [f"- {sid}: {t}" for n, sid, t in scored[:3] if n >= 2]
-    return ("\n\nReport sentences closest to the aspect (to check that it is really missing):\n" + "\n".join(close)
-            if close else "\n\nNo report sentence shares two or more words with the aspect.")  # fmt: skip
-
-
-def structure_context(item: dict[str, Any]) -> str:
-    """Section titles, sizes, repeated-sentence count and each section's opening, to check a structure score."""
-    from eval.metrics.report_metrics import measure_report, plain_text
-
-    report = item.get("report") or {}
-    if not report.get("sections"):
-        return ""
-    m = measure_report(report)
-    lines = [f"\n\nRepeated sentences between sections (plain count): {len(m['repeated_sentences'])}"]
-    for s in report["sections"]:
-        lines.append(f"- {s['section_id']} {s.get('title', '')} ({m['words_per_section'].get(s['section_id'])} words): "
-                     f"{plain_text(s.get('text', ''))[:220]}...")  # fmt: skip
+def markdown(rounds: list[dict[str, Any]]) -> str:
+    lines = [
+        "# Judge check (E8)",
+        "",
+        "**A team member must read every line and confirm or change the answer in the `person` field of",
+        "`eval/judge_check.json`, then run `uv run python scripts/judge_sample.py report`.** Until then the agreement",
+        "below uses Claude's first reading and is provisional. The numbers in docs/EVALUATION_REPORT.md are trusted",
+        f"only when the final agreement is at least {int(THRESHOLD * 100)}% overall and for every kind.",
+        "",
+    ]
+    for r in rounds:
+        score = agreement(r["items"])
+        status = "provisional (Claude's reading)" if score["provisional"] else "final (checked by a person)"
+        lines += [
+            f"## Round {r['round']} (seed {r['seed']}): agreement {_pct(score['overall'])}, {status}",
+            "",
+            "Per kind: "
+            + ", ".join(f"{k} {_pct(v)}" for k, v in score.items() if k in ("citation", "coverage", "structure")),
+            "",
+            f"Checked by: {r.get('checked_by') or '(not yet)'}",
+            "",
+            f"Notes: {r.get('notes') or '-'}",
+            "",
+            "| # | kind | item | judge | Claude | person | agrees |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
+        ]
+        for d in r["items"]:
+            final = (d.get("person") or d.get("claude") or "").strip()
+            agrees = "" if not final else ("yes" if final.lower() == str(d["judge"]).lower() else "**no**")
+            lines.append(
+                f"| {d['n']} | {d['kind']} | {_cell(d['item'])} | {d['judge']} | {d.get('claude') or ''} | "
+                f"{d.get('person') or ''} | {agrees} |"
+            )
+        lines.append("")
+        for d in r["items"]:
+            lines += [
+                f"### {r['round']}.{d['n']} {d['kind']}: {_cell(d['item'])}",
+                "",
+                f"- Question: {d['question']}",
+                f"- Judge: **{d['judge']}**. {d['judge_reason']}",
+                f"- Claude: {d.get('claude') or '-'}. {d.get('claude_reason') or ''}",
+                f"- Person: {d.get('person') or '(to fill)'}. {d.get('person_reason') or ''}",
+                "",
+                "```text",
+                d["input"].strip(),
+                "```",
+                "",
+            ]
     return "\n".join(lines)
 
 
-def _page_finder() -> Any:
-    """Offline page text: the research cache first, then the pages E3 fetched during the run (eval/cache/pages/),
-    which is where the judge's page came from when the research cache had none. Never the web."""
-    from app.tools.cache import DiskCache
-    from app.tools.reader import READER_VERSION
-    from app.tools.search import canonical_url
-    from eval.metrics.citations import FETCH_CACHE_DIR, PageText, page_finder
-
-    research = page_finder(RESEARCH_CACHE_DIR / "pages", fetch=False)
-    fetched = DiskCache(FETCH_CACHE_DIR, ttl_hours=0, mode="readonly")
-
-    def find(url: str) -> Any:
-        page = research(url)
-        if page is not None:
-            return page
-        value = fetched.get(f"page|v{READER_VERSION}|{canonical_url(url)}")
-        if isinstance(value, dict) and value.get("status") == "ok" and value.get("text"):
-            return PageText(value["text"], "fetched")
-        return None
-
-    return find
+def _between(text: str, start: str, end: str) -> str:
+    head = text.split(start, 1)
+    return head[1].split(end, 1)[0] if len(head) == 2 else ""
 
 
-def render_round(run_name: str, seed: int, round_no: int, chosen: list[dict[str, Any]], page_text: Any = None,
-                 note: str = "") -> str:  # fmt: skip
-    lines = [f"## Round {round_no}: run {run_name}, seed {seed}", ""] + ([note, ""] if note else []) + [
-             "| # | Kind | Judge | Person | Person's reason | Agree |", "|---|---|---|---|---|---|"]  # fmt: skip
-    for n, item in enumerate(chosen, 1):
-        lines.append(f"| {n} | {item['kind']} | {item['answer']} |  |  |  |")
-    lines.append("")
-    for n, item in enumerate(chosen, 1):
-        quoted = judge_input(item, page_text).replace("\n", "\n> ")
-        where = item["topic"] + (f", {item['run']}" if item.get("run") else "")
-        lines += [f"### {n}. {item['kind']} ({where})", "", f"> {quoted}", "",
-                  f"**Judge:** {item['answer']}. {item['reason']}", ""]  # fmt: skip
-    return "\n".join(lines)
+def _window(text: str, anchor: str) -> str:
+    """The part of `text` around the words it shares with `anchor` (at most 2 * WINDOW characters)."""
+    lower = text.lower()
+    hits = sorted(i for w in re.findall(r"[A-Za-z0-9.%$]{4,}", anchor) if (i := lower.find(w.lower())) >= 0)
+    centre = hits[len(hits) // 2] if hits else 0
+    start = max(0, centre - WINDOW)
+    end = start + 2 * WINDOW
+    return ("..." if start else "") + text[start:end] + ("..." if end < len(text) else "")
 
 
-HEADER = """# Judge check (E8)
-
-**This check is not finished until a team member has read every decision of every round and confirmed or changed
-each Person answer.** The Person columns are first PRE-FILLED by the assistant (Claude) that ran E8, from the inputs
-shown here and the full report texts (eval/results/<run>/<topic>.json); no Person answer counts as a person's
-check until a team member has confirmed it and signed below.
-
-Checked by: ____________________   Date (YYYY-MM-DD): __________
-Person check: ___ of the decisions confirmed unchanged; changed: ______________________ (row numbers and why)
-
-How to read a row: Judge = the judge's answer; Person = the checked answer (citation support: yes / partial / no;
-claim support: supported / partly / unsupported; coverage: covered / not covered; structure: 1-5, and within 1 of the
-judge counts as agreeing). Agree = yes when Person matches the judge. Agreement must be 80% or more overall and for
-every kind; otherwise the prompt of that kind is changed (with a new version), the metric rerun on the same topics
-and a fresh sample taken, as a new round below.
-"""
+def _cell(text: str) -> str:
+    return str(text).replace("|", "/").replace("\n", " ")[:90]
 
 
-def agrees(kind: str, judge: str, person: str) -> bool:
-    if kind == "structure":
-        try:
-            return abs(int(judge) - int(person)) <= 1
-        except ValueError:
-            return False
-    return judge.strip().lower() == person.strip().lower()
+def _pct(value: float | None) -> str:
+    return "-" if value is None else f"{value * 100:.0f}%"
 
 
-def agreement(rows: list[tuple[str, str, str]]) -> dict[str, Any]:
-    """rows: (kind, judge, person) for checked rows. Overall and per-kind agreement (None when a kind has no rows)."""
-    per: dict[str, list[bool]] = defaultdict(list)
-    for kind, judge, person in rows:
-        per[kind].append(agrees(kind, judge, person))
-    flat = [ok for oks in per.values() for ok in oks]
-    return {
-        "checked": len(flat),
-        "overall": round(sum(flat) / len(flat), 3) if flat else None,
-        "per_kind": {k: round(sum(v) / len(v), 3) for k, v in sorted(per.items())},
-    }
-
-
-def read_rounds(text: str) -> list[list[tuple[str, str, str]]]:
-    """The checked rows of every round in judge_check.md: (kind, judge, person) where Person is filled in."""
-    rounds: list[list[tuple[str, str, str]]] = []
-    for line in text.splitlines():
-        if line.startswith("## Round "):
-            rounds.append([])
-        match = ROW.match(line.strip())
-        if match and rounds:
-            _, kind, judge, person, _, _ = (g.strip() for g in match.groups())
-            if person:
-                rounds[-1].append((kind, judge, person))
-    return rounds
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("runs", nargs="*", help="run name(s) whose detail files to sample")
-    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
-    parser.add_argument("--round", type=int, default=1)
-    parser.add_argument("--append", action="store_true", help="add a round to the existing file")
-    parser.add_argument("--negative", action="store_true",
-                        help="only decisions where the judge found a problem (to test its negative answers)")
-    parser.add_argument("--exclude-topics", default="", help="comma-separated topic ids to leave out")
-    parser.add_argument("--score", action="store_true", help="print agreement from the filled-in file")
-    parser.add_argument("--file", type=Path, default=CHECK_FILE)
-    args = parser.parse_args(argv)
-
-    if args.score:
-        for n, rows in enumerate(read_rounds(args.file.read_text(encoding="utf-8")), 1):
-            print(f"Round {n}: {agreement(rows)}")
-        return 0
-    if not args.runs:
-        parser.error("give one or more run names, or --score")
-    excluded = {t.strip() for t in args.exclude_topics.split(",") if t.strip()}
-    pool = [i for i in decisions_many(args.runs) if i["topic"] not in excluded]
-    if args.negative:
-        pool = [i for i in pool if is_negative(i)]
-    chosen = sample(pool, args.seed)
-    if not chosen:
-        print(f"No judge decisions in {', '.join(args.runs)} with these filters")
-        return 1
-    note = ("Follow-up sample of decisions where the judge found a problem (no / partial / partly / unsupported / not "
-            "covered / structure 3 or lower)" if args.negative else "")  # fmt: skip
-    if excluded:
-        note += f"{'; ' if note else ''}topics left out: {', '.join(sorted(excluded))}"
-    block = render_round(" + ".join(args.runs), args.seed, args.round, chosen, note=note)
-    if args.append and args.file.exists():
-        args.file.write_text(args.file.read_text(encoding="utf-8").rstrip() + "\n\n" + block + "\n", encoding="utf-8")
-    else:
-        args.file.write_text(HEADER + "\n" + block + "\n", encoding="utf-8")
-    kinds = {k: sum(i["kind"] == k for i in chosen) for k in KINDS}
-    print(f"Wrote {len(chosen)} decisions to {args.file} {kinds}")
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    choose = sub.add_parser("pick")
+    choose.add_argument("--sample", type=int, default=20)
+    choose.add_argument("--seed", type=int, default=7)
+    sub.add_parser("report")
+    args = parser.parse_args()
+    rounds = json.loads(CHECK_JSON.read_text(encoding="utf-8")) if CHECK_JSON.exists() else []
+    if args.command == "pick":
+        found = decisions()
+        if not found:
+            print("No real judge decisions in eval/cache/judge yet: run an evaluation with the real model first.")
+            return 1
+        rounds.append(
+            {
+                "round": len(rounds) + 1,
+                "seed": args.seed,
+                "checked_by": "",
+                "items": pick(found, args.sample, args.seed),
+            }
+        )
+        CHECK_JSON.write_text(json.dumps(rounds, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"Round {len(rounds)}: {len(rounds[-1]['items'])} decisions written to {CHECK_JSON.name}")
+    CHECK_MD.write_text(markdown(rounds), encoding="utf-8")
+    for r in rounds:
+        print(f"Round {r['round']}: {agreement(r['items'])}")
     return 0
 
 

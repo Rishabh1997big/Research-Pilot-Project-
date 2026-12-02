@@ -1,185 +1,231 @@
 {
-  "report_id": "8f7c0f456961",
-  "title": "Solid-State Battery Technology and Automotive Commercialization",
-  "topic": "How solid-state batteries work and their commercial timeline for automotive applications",
-  "version": 1,
-  "status": "completed",
-  "updated_at": "2026-11-30T09:52:26+00:00",
-  "sections": [
-    {
-      "section_id": "s1",
-      "index": 1,
-      "title": "Fundamentals of Solid-State Battery Architecture",
-      "text": "Solid-state batteries are electrochemical energy storage devices that utilize a solid material as an electrolyte, whereas conventional lithium-ion batteries typically employ a liquid solution containing lithium salts [1]. The structure of a solid-state battery consists of a cathode, an anode, and a solid electrolyte positioned between them, through which lithium ions move during operation [1]. While conventional batteries often rely on graphite anodes, solid-state designs may incorporate lithium metal anodes, which offer a higher theoretical capacity [1]. Solid-state batteries can also utilize oxides or sulfides for the cathode to improve energy density [2].\n\nA primary difference in architecture is the use of solid electrolytes to replace flammable liquid or gel polymer electrolytes, which is intended to improve safety [2][3]. However, a critical challenge for solid-state systems is that lithium ions cannot move as freely within a solid medium as they do in liquid electrolytes [3]. Principal researcher Lee Young-ju noted that the rotation of surrounding anions assists lithium-ion transport, providing a potential design criterion for enhancing ionic conductivity [3]. The solid electrolyte acts as a separator that allows only lithium ions to pass, potentially addressing issues such as voltage range, cycling performance, and mechanical strength found in liquid electrolyte batteries [2].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "2589683127ad8c793cbf302dfa4cafa4ab183f1e78cd8b700b83b4abbfb2b113",
-      "word_count": 201
-    },
-    {
-      "section_id": "s2",
-      "index": 2,
-      "title": "Strategic Drivers and Industry Participants",
-      "text": "Solid-state batteries are attracting interest as a potential next-generation energy storage technology due to their potential to improve safety, increase energy density, and support longer driving ranges for electric vehicles [4]. Industry participants are currently focused on improving energy density, charging performance, safety, and manufacturing scalability to address the limitations of conventional lithium-ion batteries [5]. While solid-state technology offers long-term potential, large-scale commercialization is currently constrained by manufacturing complexity, production costs, and material supply challenges [5].\n\nVirtually every major automaker is investing in solid-state technology, with many forming strategic partnerships to secure access [6]. Key global leaders include Toyota, which partners with Panasonic, and Samsung and LG, which are investing billions into research [6]. In the United States and Europe, notable participants include QuantumScape, backed by VW, and Solid Power, which has agreements with Ford, BMW, and Samsung SDI [5][6]. Factorial Energy has received investment from Stellantis, Hyundai, and Mercedes, while other Chinese firms like CATL, Qing Tao, and WeLion are also actively developing solid-state or hybrid designs [6].\n\nLuxury vehicles, drones, and specialized industrial products are currently viewed as the most realistic early markets because customers can justify higher prices for better performance [7]. Although startups are building production lines, most remain years away from supplying electric vehicles in large volumes [7]. The late 2020s will likely see the first solid-state powered vehicles, with potential for widespread adoption in the electric vehicle industry by 2035 if costs drop sufficiently [6].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "24d758bebe53764b1018d5bed3657a15ca269f480bbc10f53190fcc2fe337d1b",
-      "word_count": 241
-    },
-    {
-      "section_id": "s3",
-      "index": 3,
-      "title": "Manufacturing and Scalability Hurdles",
-      "text": "Turning solid-state batteries into reliable mass-produced products remains difficult due to electrochemical interface instability and manufacturing scalability barriers [8]. Manufacturing adds complexity because it requires the production of thin, defect-free solid electrolyte layers, precise interface engineering, and processing under inert conditions [9]. These requirements increase costs and hinder scalability [9].\n\nAccording to Varnika Agarwal, senior new battery technology analyst at Benchmark Mineral Intelligence, higher initial production costs and manufacturing scalability continue to hinder full commercialization [8]. Solid materials must remain tightly connected as a battery charges and discharges, unlike liquid electrolytes which naturally maintain contact with electrode surfaces [8]. Interrelated electrochemical, mechanical, and manufacturing challenges continue to limit the practical deployment of solid-state batteries [9].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "a26f2aadaf936ec1e4e714cd629e7ec1fb69662e1606f3865b2a1cc078240264",
-      "word_count": 115
-    },
-    {
-      "section_id": "s4",
-      "index": 4,
-      "title": "Safety and Performance Reliability",
-      "text": "All-solid-state batteries (ASSBs) are considered a promising technology due to their potential for intrinsic safety, wider operating temperature windows, and compatibility with high-energy-density electrodes compared to conventional liquid lithium-ion batteries [10]. Solid electrolytes are generally nonflammable, which reduces the risk of thermal runaway and lowers fire hazards compared to liquid electrolytes [2]. Studies indicate that heat generation during thermal runaway in solid-state batteries is approximately 20-30% of that observed in conventional liquid electrolyte batteries [2].\n\nDespite these benefits, replacing liquid electrolytes with solid-state electrolytes does not eliminate thermal runaway risks entirely [11]. Solid-state systems can still experience severe thermal failure due to interfacial instabilities, exothermic reactions between electrodes and electrolytes, dendrite penetration, and localized heat accumulation [11]. Specifically, lithium metal anodes can form dendrites that penetrate the electrolyte, causing electrical short circuits, overheating, and potential fires or explosions [2]. Unlike the sudden thermal runaway events in liquid batteries, catastrophic failure in ASSBs is often the result of long-term degradation preceded by traceable structural and performance signatures [10]. These failures arise from coupled chemical, electrochemical, and mechanical interactions, such as interfacial delamination, solid electrolyte fracture, or localized lithium deposition [10]. Consequently, thermal safety in solid-state systems requires engineering through coordinated advances in interface stabilization, electrolyte chemistry, and cell-level thermal management [11].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "9fd2a576599208c30e9360a7d61d34fa4af4fc6cd6e9b73fc80b3ee542034804",
-      "word_count": 210
-    },
-    {
-      "section_id": "s5",
-      "index": 5,
-      "title": "Commercialization Roadmap and Future Outlook",
-      "text": "The commercialization of solid-state batteries is projected to follow a phased timeline, with small-scale production and pilot deployments occurring between 2026 and 2028 [8][12][13]. Niche commercialization is expected from 2028 to 2030, followed by full-scale mass manufacturing from 2030 onwards [12][13]. China is identified as the closest major market to commercialization as of 2026, with trials involving manufacturers such as Dongfeng, GAC, BYD, Geely, and FAW [8]. CATL plans small-scale trial production of a sulfide-based battery in 2027, with mass production anticipated by 2030 [8][13]. Toyota targets commercialization of all-solid-state batteries in 2027-2028, while Mercedes Benz is testing batteries developed with Factorial Energy, aiming for market introduction before 2030 [8][13].\n\nInitial adoption is expected to focus on high-end electric vehicles, drones, and robots where performance outweighs price, before expanding into the mass market [8]. Despite these developments, Agarwal projects that lithium-metal all-solid-state batteries will account for only 2% of total battery demand by 2040, with anodeless designs contributing 1%, as conventional lithium-ion technology remains dominant [8].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "81b8426d3ea54977c0a2fffab20ed36237b994cc6db144b8a4a145bf4a4bab5c",
-      "word_count": 166
-    }
-  ],
-  "sources": [
-    {
-      "id": 1,
-      "url": "https://www.azom.com/article.aspx?ArticleID=25069",
-      "title": "Why Solid-State Batteries Haven't Replaced Lithium-Ion Yet",
-      "domain": "azom.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 2,
-      "url": "https://en.wikipedia.org/wiki/Solid-state_battery",
-      "title": "Solid-state battery",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 3,
-      "url": "https://finance.biggo.com/news/223c97d4-db09-455c-a1c5-2e83a414bd05",
-      "title": "New Design Approach to Boost Solid-State Battery Performance: Mechanism of Anion Rotation in Solid Electrolytes Identified",
-      "domain": "finance.biggo.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 4,
-      "url": "https://www.powrivo.com/2026/10/27/solid-state-batteries-explained-benefits-and-challenges",
-      "title": "Solid-State Batteries Explained: Benefits and Challenges",
-      "domain": "powrivo.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 5,
-      "url": "https://www.grandviewresearch.com/industry-analysis/solid-state-car-battery-market-report",
-      "title": "Solid State Car Battery Market Size, Growth Report, 2026-2033",
-      "domain": "grandviewresearch.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 6,
-      "url": "https://inetictraction.com/emerging-battery-technologies",
-      "title": "Emerging Battery Technologies",
-      "domain": "inetictraction.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 7,
-      "url": "https://newmarketpitch.com/blogs/news/solid-state-battery-top-startups",
-      "title": "Which top solid-state battery startups will mass-produce?",
-      "domain": "newmarketpitch.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 8,
-      "url": "https://english.ckgsb.edu.cn/knowledge/article/chinas-solid-state-battery-ev-market",
-      "title": "Solid-State Batteries: China's Next EV Race",
-      "domain": "english.ckgsb.edu.cn",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 9,
-      "url": "https://www.goodfellow.com/global/resources/solid-state-batteries-materials-and-key-innovations",
-      "title": "Solid-State Batteries – Materials & Advances",
-      "domain": "goodfellow.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 10,
-      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/bte2.70112",
-      "title": "Failure Mechanisms and Fault Evolution in All‐Solid‐State Batteries: From Materials to Cell‐Level Degradation - Du - 2026 - Battery Energy - Wiley Online Library",
-      "domain": "onlinelibrary.wiley.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 11,
-      "url": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/advs.76228",
-      "title": "A Review of Failure Modes and Safety Strategies of Lithium‐Ion Batteries from Materials to Systems - Yang - 2026 - Advanced Science - Wiley Online Library",
-      "domain": "advanced.onlinelibrary.wiley.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 12,
-      "url": "https://www.fastmarkets.com/insights/the-future-of-solid-state-batteries-in-electric-vehicles-from-innovation-to-commercial-reality",
-      "title": "The future of solid-state batteries in electric vehicles: from innovation to commercial reality",
-      "domain": "fastmarkets.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 13,
-      "url": "https://www.evinfrastructurenews.com/ev-battery/solid-state-vs-lithium-ion-batteries",
-      "title": "Solid-state vs lithium-ion batteries: EV timeline compared",
-      "domain": "evinfrastructurenews.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    }
-  ],
-  "removed_sources": [],
-  "verification": {
-    "enabled": true,
-    "claims_total": 40,
-    "supported": 40,
-    "partial": 0,
-    "dropped": 0,
-    "off_topic": 0
-  },
-  "warnings": [],
+  "topic_id": "t18",
+  "topic": "How solid-state batteries work and when they will reach cars",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:59:23+00:00",
   "metrics": {
-    "latency_s": 78.797,
-    "llm_calls": 17,
-    "input_tokens": 19301,
-    "output_tokens": 5501,
-    "searches": 15,
-    "fetches": 25,
-    "pages_ok": 24
+    "llm_calls": 17.0,
+    "input_tokens": 16894.0,
+    "output_tokens": 5235.0,
+    "claims_total": 37.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 29.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 25.0,
+    "pages_from_search_text": 4.0,
+    "pages_failed": 3.0,
+    "pages_failed.empty": 2.0,
+    "pages_ok": 25.0,
+    "sources": 20.0,
+    "passages": 66.0,
+    "pages_failed.timeout": 1.0,
+    "latency_s": 63.585,
+    "seconds": 67.3
+  },
+  "report": {
+    "report_id": "e35c9ac889b2",
+    "title": "Solid-State Battery Technology and Automotive Commercialization",
+    "topic": "How solid-state batteries work and their commercial timeline for automotive applications",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:59:23+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Fundamentals of Solid-State Battery Architecture",
+        "text": "Solid-state batteries are electrochemical energy storage devices that replace the liquid electrolyte found in conventional lithium-ion batteries with a solid material [1][2][3]. While conventional lithium-ion batteries typically rely on graphite anodes and liquid solutions containing lithium salts, solid-state systems may utilize lithium metal anodes [3]. These lithium metal anodes offer a higher theoretical capacity than graphite anodes, potentially allowing for greater energy storage within the same physical space [3].\n\nThe core architecture of a solid-state battery consists of a cathode, an anode, and a solid electrolyte positioned between them [3]. During operation, lithium ions move through the solid electrolyte, while electrons travel through an external circuit to power a device [3]. The solid electrolyte acts as a separator that allows only lithium ions to pass, which can address issues associated with liquid electrolytes such as flammability, voltage range, and mechanical strength [1][2]. Additionally, replacing liquid electrolytes with solid materials may allow for lighter batteries that require less mass per unit of energy delivered [2]. Theoretically, solid-state batteries offer higher energy density than typical lithium-ion or lithium polymer batteries [1].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "f24cc83e04ec7c1b4ed8869e71e04cbbed771d7ca12131b58a22b29ec127e088",
+        "word_count": 179
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Strategic Drivers and Industry Participants",
+        "text": "The primary motivation for adopting solid-state battery technology is the potential to address barriers to electric vehicle adoption, such as range anxiety and long fast-charging times, by offering higher energy density, improved safety, longer life cycles, and shorter charging durations [4]. This technology is also expected to provide better performance across extreme temperatures and more sustainable material options [4][5]. Luxury vehicles, drones, and specialized industrial products are identified as the most realistic early markets because customers in these sectors can justify higher prices for improved battery performance [6].\n\nGlobal investment in solid-state battery development is being driven by companies including Toyota, BMW, and Samsung, alongside various research institutions [7]. Key entities currently leading development and identified as challengers in the space include ProLogium, Factorial Energy, QuantumScape, and Solid Power [6]. While some startups demonstrate energy density and charging performance, no leading startup has publicly proven that its technology outperforms conventional lithium-ion batteries across the combined metrics of performance, lifespan, and manufacturing cost [6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "68b7e923cf22aec64c2fb4b9673c3c85580bf9623d3225cf062a6c36550758ed",
+        "word_count": 163
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Manufacturing and Scalability Hurdles",
+        "text": "Electrochemical interface instability and manufacturing scalability are identified as the dominant, interlocked barriers to commercial deployment of solid-state batteries [8]. Solid electrolytes must remain tightly connected to electrode surfaces during charge-discharge cycles, unlike liquid electrolytes that naturally maintain contact [8]. Turning solid-state batteries into reliable mass-produced products is described as extraordinarily difficult despite numerous prototypes and performance targets [8]. Lithium-metal anodes offer ten times the theoretical specific capacity of traditional graphite anodes, but interfacial stability, dendrite formation, manufacturing scalability and higher initial production costs hinder full commercialization [8]. Current estimates place all-solid-state batteries at three to five times the cost of conventional lithium-ion batteries with liquid electrolytes [9]. Key materials such as sulphide-based solid electrolytes and compatible high-performance electrodes are substantially more costly, and production requires strictly controlled dry rooms immune to moisture and oxygen, necessitating specialised and expensive equipment [9]. The absence of a mature supply chain prevents economies of scale, keeping costs high [9].\n\nResearch and industrialisation of all-solid-state batteries remain largely at the pilot and validation stage, with mass production not anticipated before around 2030 [9]. Several key challenges—including interface stability, dendrite suppression, cost reduction and supply-chain development—must be addressed before large-scale adoption becomes feasible [9].",
+        "status": "written",
+        "warnings": [
+          "weak_support"
+        ],
+        "content_hash": "8366148672feacdff70555a097357c505cbf9a76e099b349970ce602ccef09c9",
+        "word_count": 199
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Safety and Performance Reliability",
+        "text": "All-solid-state batteries are considered a core development for next-generation energy storage due to their potential for higher safety and a wider operating temperature window compared to conventional liquid lithium-ion batteries [10]. By replacing flammable liquid electrolytes with solid alternatives, these systems reduce the risk of spontaneous combustion and thermal runaway, which are primary causes of battery fires in conventional units [1][11]. Heat generation during thermal runaway in solid-state batteries is estimated to be only 20-30% of that observed in conventional liquid electrolyte batteries [1]. These features mitigate major triggers of thermal runaway, such as internal short circuits and rapid heat-releasing chemical reactions [11].\n\nDespite these safety benefits, all-solid-state batteries face performance and reliability challenges arising from coupled chemical, electrochemical, and mechanical interactions [10]. Unlike the sudden onset of thermal runaway in liquid batteries, catastrophic failure in all-solid-state systems is typically the result of long-term degradation, often preceded by traceable structural signatures like interfacial delamination or solid electrolyte fracture [10]. Additionally, the use of lithium metal anodes can lead to the growth of lithium dendrites, which may penetrate the electrolyte and cause electrical short circuits, overheating, or fires [1]. Operational reliability is further impacted by temperature sensitivity, as these batteries may struggle to maintain performance in extremely cold climates [12].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "77aa050a741b2109c43f3d208e9ec5426b76573ad5aefdbeb7c40109078bdca5",
+        "word_count": 209
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Commercialization Roadmap and Future Outlook",
+        "text": "Industry analysts have designated 2026 as the verification year for all-solid-state batteries, a period involving prototype trials and vehicle integration testing [13]. Following this, a phased commercialization pathway is expected, with demonstration and pilot deployment occurring between 2026 and 2028 [13][14]. Small-scale mass production is anticipated from 2027 to 2028, primarily targeting premium models from manufacturers such as CATL, BYD, and QuantumScape [13]. Niche commercialization is projected to follow from 2028 to 2030, while widespread, affordable mass-market adoption is expected after 2030, contingent on meeting cost and scale milestones [13][14].\n\nTo support this transition, the International Electrotechnical Commission has approved a Chinese-proposed international standard for automotive solid-state batteries [15]. This framework, developed with input from technical experts in France, Japan, South Korea, and other countries, aims to standardize testing specifications, application guidelines, and conditions for rechargeable lithium-ion solid-state batteries used in electric vehicles [15].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "11675ca258dee05cf01f7d797e00e3f958628c4988c86224c511277f51513706",
+        "word_count": 144
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://en.wikipedia.org/wiki/Solid-state_battery",
+        "title": "Solid-state battery",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.construction-physics.com/p/why-is-everyone-trying-to-build-a",
+        "title": "Why Is Everyone Trying to Build a Solid-State Battery?",
+        "domain": "construction-physics.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.azom.com/article.aspx?ArticleID=25069",
+        "title": "Why Solid-State Batteries Haven't Replaced Lithium-Ion Yet",
+        "domain": "azom.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.endesa.com/en/blogs/endesa-s-blog/mobility/from-lithium-ion-to-solid-state-batteries",
+        "title": "From lithium-ion to solid-state: the future of the electric car",
+        "domain": "endesa.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.gridserve.com/solid-state-batteries-a-glimpse-into-the-possible-future-of-ev-charging",
+        "title": "Solid-state batteries: a glimpse into the future of EV charging",
+        "domain": "gridserve.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://newmarketpitch.com/blogs/news/solid-state-battery-top-startups",
+        "title": "Which top solid-state battery startups will mass-produce?",
+        "domain": "newmarketpitch.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.thebatterymagazine.com/the-future-of-solid-state-batteries-are-we-close-to-mass-adoption",
+        "title": "Future of Solid-State Batteries and Mass Adoption Timeline",
+        "domain": "thebatterymagazine.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://english.ckgsb.edu.cn/knowledge/article/chinas-solid-state-battery-ev-market",
+        "title": "Solid-State Batteries: China's Next EV Race",
+        "domain": "english.ckgsb.edu.cn",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2771749-viewpoint-will-solid-state-batteries-upend-the-sector",
+        "title": "Viewpoint: Will solid-state batteries upend the sector?",
+        "domain": "argusmedia.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/bte2.70112",
+        "title": "Failure Mechanisms and Fault Evolution in All‐Solid‐State Batteries: From Materials to Cell‐Level Degradation - Du - 2026 - Battery Energy - Wiley Online Library",
+        "domain": "onlinelibrary.wiley.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://theconversation.com/will-your-electric-car-burst-into-flames-a-solid-state-battery-would-reduce-the-risk-277042",
+        "title": "Will your electric car burst into flames? A solid-state battery would reduce the risk",
+        "domain": "theconversation.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.powerelectronicsnews.com/solid-state-batteries-increase-energy-density-while-enhancing-safety-and-ev-range",
+        "title": "Solid-State Batteries: The Next EV Breakthrough - Power Electronics News",
+        "domain": "powerelectronicsnews.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://theelectricviking.com/first-verified-all-solid-state-battery-hits-mass-production-heres-the-real-timeline-for-cars",
+        "title": "First Verified All-Solid-State Battery Hits Mass Production — Here's the Real Timeline for Cars",
+        "domain": "theelectricviking.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://www.fastmarkets.com/insights/the-future-of-solid-state-batteries-in-electric-vehicles-from-innovation-to-commercial-reality",
+        "title": "The future of solid-state batteries in electric vehicles: from innovation to commercial reality",
+        "domain": "fastmarkets.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://www.scmp.com/economy/global-economy/article/3365211/writing-rulebook-china-steer-worlds-first-solid-state-battery-standards",
+        "title": "Writing the rulebook? China to steer world’s first solid-state battery standards",
+        "domain": "scmp.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 37,
+      "supported": 36,
+      "partial": 1,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s3: some claims are only partly supported by their sources"
+    ],
+    "metrics": {
+      "latency_s": 63.585,
+      "llm_calls": 17,
+      "input_tokens": 16894,
+      "output_tokens": 5235,
+      "searches": 15,
+      "fetches": 29,
+      "pages_ok": 25
+    }
   }
 }

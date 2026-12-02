@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AccountMenu } from "@/components/account/AccountKit";
 import AnalysisPanel from "@/components/app/AnalysisPanel";
+import ChangeRequest from "@/components/app/ChangeRequest";
 import LiveDesk from "@/components/app/LiveDesk";
 import {
   ApiError,
@@ -276,7 +277,9 @@ export default function ResearchApp() {
             onRestart={restart}
           />
         )}
-        {stage === "report" && report && <ReportStep report={report} runId={runId} chatId={chatId} onRestart={restart} />}
+        {stage === "report" && report && (
+          <ReportStep report={report} runId={runId} chatId={chatId} onRestart={restart} onReportChanged={setReport} />
+        )}
       </main>
     </div>
   );
@@ -623,11 +626,13 @@ function ReportStep({
   runId,
   chatId,
   onRestart,
+  onReportChanged,
 }: {
   report: Report;
   runId: string;
   chatId: string | null;
   onRestart: () => void;
+  onReportChanged: (report: Report) => void;
 }) {
   return (
     <section className="grid gap-16 pt-[8vh] lg:grid-cols-12" aria-labelledby="report-title">
@@ -637,6 +642,9 @@ function ReportStep({
           {report.title}
         </h1>
         <Downloads runId={runId} />
+        {/* keyed by version: after a change request it checks again, and shows "out of date" for an older analysis */}
+        <AnalysisPanel key={report.version ?? 0} reportId={runId} sections={report.sections} />
+        <ChangeRequest runId={runId} report={report} onChanged={onReportChanged} />
         {report.sections.map((s) => (
           <section key={s.section_id} id={`section-${s.section_id}`} className="mt-16 scroll-mt-24 border-t border-ink/15 pt-8">
             <h2 className="display text-[clamp(1.6rem,2.6vw,2.4rem)]">
@@ -650,7 +658,6 @@ function ReportStep({
             ))}
           </section>
         ))}
-        <AnalysisPanel report={report} />
         <section className="mt-20 border-t border-ink/15 pt-8" aria-labelledby="sources-title">
           <h2 id="sources-title" className="eyebrow text-slate">
             Sources
@@ -681,6 +688,9 @@ function ReportStep({
 }
 
 function Chat({ report, runId, chatId }: { report: Report; runId: string; chatId: string | null }) {
+  // the chat depends on the report's id, not on the object: a new version after a change request keeps the
+  // conversation (the chatbot already answers from the new version)
+  const reportId = report.report_id;
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [ready, setReady] = useState(false); // the chatbot has the report: questions can be asked
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -695,7 +705,7 @@ function Chat({ report, runId, chatId }: { report: Report; runId: string; chatId
     // a new chat starts with the first question (not here: every opening of a report used to leave an empty chat)
     const earlier = chatId
       ? getChat(chatId)
-          .then((chat) => (chat.report_id === report.report_id ? chat : null))
+          .then((chat) => (chat.report_id === reportId ? chat : null))
           .catch(() => null)
       : Promise.resolve(null);
     earlier
@@ -707,14 +717,14 @@ function Chat({ report, runId, chatId }: { report: Report; runId: string; chatId
           setReady(true);
           return;
         }
-        await prepareChat(runId, report);
+        await prepareChat(runId, { report_id: reportId });
         if (alive) setReady(true);
       })
       .catch((e) => alive && setError(e instanceof Error ? e.message : String(e)));
     return () => {
       alive = false;
     };
-  }, [runId, report, chatId]);
+  }, [runId, reportId, chatId]);
 
   useEffect(() => {
     // braces on purpose: an effect must return nothing or a clean-up function, and newer browsers make

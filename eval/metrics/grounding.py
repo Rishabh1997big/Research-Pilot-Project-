@@ -1,151 +1,68 @@
-"""E4 (B2, part 2): hallucination rate: how many of a report's claims are not supported by the pages they cite?
+"""E4 (B2): hallucination rate, the share of claims that none of their cited pages supports.
 
-    pages = page_finder(research_cache_dir=RESEARCH_CACHE_DIR)     # E3's page loading
-    result = hallucination_rate(report, pages, judge)              # judge: eval.judge.Judge
-    result.rate, result.counts, result.unsupported
+    cites = citation_validity(report, judge, pages, check)        # E3 (the AI calls happen there, cached)
+    result = hallucination_rate(report, cites)                    # no AI call
+    result["rate"]           # unsupported claims / judged claims
+    result["unsupported"]    # the claims, with their sources and the judge's reasons
 
-- A claim is a sentence with at least one [n]. A sentence without one is counted apart as "uncited" (the report
-  rules say every claim must be cited, so this should be 0). Empty sections (the fixed texts in
-  app/agents/research/prompts.py: no information, failed, skipped) have no claims and no uncited sentences.
-- The judge reads the claim and the text of ALL the pages it cites together and answers supported, partly or
-  unsupported. A claim citing ONE source is asked E3's question with E3's prompt (citation-support), the same
-  sentence and the same page excerpt, so the answer E3 already cached is reused with no new AI call (yes, partial
-  and no map to supported, partly and unsupported). A claim citing several sources uses claim-grounding.
-- Status of each claim: supported, partly, unsupported; no_page (none of its sources has page text: not judged,
-  counted apart); error (the judge gave no valid answer: null with the reason).
+A claim is a report sentence with at least one [n] citation. It is SUPPORTED when at least one page it cites says
+"yes" for it, PARTLY when the best answer is "partial", UNSUPPORTED when every cited page it could be judged against
+says "no", and UNKNOWN when none of its pages could be judged (no page text, or no usable judge answer). Partly
+supported claims are reported apart and are not counted as hallucinations. Sentences in written sections with no
+citation at all are counted as "uncited" (the report rules say every claim is cited, so this should be 0). Empty
+sections (the fixed texts) have no claims.
 
-rate = unsupported / (claims - error - no_page)    (partly is reported apart and is NOT counted as unsupported)
-None when no claim could be judged. JudgeLimitReached is not caught: the run saves and stops.
+The verdicts are E3's, one per (sentence, page), so each page is judged once for both metrics.
 """
 
 from __future__ import annotations
 
-from collections import Counter
-from typing import Any, Literal
+from collections import defaultdict
+from typing import Any
 
-from pydantic import BaseModel, Field
-
-from app.agents.research.prompts import FIXED_TEXTS
-from eval.judge import Judge
-from eval.metrics.citations import PAGE_MAX_CHARS, PageFinder, PageText, SupportAnswer, excerpt
 from eval.metrics.report_metrics import cited_numbers, plain_text, sentences
-from eval.prompts import CITATION_SUPPORT, CLAIM_GROUNDING
 
-MIN_EXCERPT_CHARS = 2000  # with several pages, each gets PAGE_MAX_CHARS / n characters, but never fewer than this
-FROM_E3 = {"yes": "supported", "partial": "partly", "no": "unsupported"}
+FIXED_STARTS = ("No reliable information found", "This section could not be written", "This section was not researched")
+RANK = {"yes": 2, "partial": 1, "no": 0}
 
-Verdict = Literal["supported", "partly", "unsupported"]
-Status = Literal["supported", "partly", "unsupported", "no_page", "error"]
+__all__ = ["hallucination_rate"]
 
 
-class GroundingAnswer(BaseModel):
-    verdict: Verdict
-    reason: str = Field(min_length=1, max_length=300)
-
-
-class Claim(BaseModel):
-    section_id: str
-    claim: str  # without citation markers
-    source_ids: list[int]
-    pages_used: list[int]  # sources whose page text the judge saw
-    pages_missing: list[int]  # cited sources with no page text (or not in the report)
-    prompt_version: str | None  # which prompt judged it (None: not judged)
-    verdict: Verdict | None = None
-    status: Status
-    reason: str = ""
-
-
-class Grounding(BaseModel):
-    rate: float | None
-    counts: dict[str, int]  # claims, supported, partly, unsupported, no_page, error, uncited, sentences
-    unsupported: list[Claim]
-    claims: list[Claim]
-    uncited: list[dict[str, str]]  # {"section_id", "sentence"} for sentences without a citation
-    judge_model: str
-    prompt_versions: dict[str, str]
-    errors: list[str] = Field(default_factory=list)
-
-
-def is_empty_section(section: dict[str, Any]) -> bool:
-    text = " ".join(section.get("text", "").split())
-    return not text or text in FIXED_TEXTS
-
-
-def hallucination_rate(report: dict[str, Any], pages: PageFinder, judge: Judge) -> Grounding:
-    urls = {int(s["id"]): s.get("url") for s in report.get("sources", [])}
-    page_memo: dict[str, PageText | None] = {}
-    claims: list[Claim] = []
-    uncited: list[dict[str, str]] = []
-    sentence_count = 0
+def hallucination_rate(report: dict[str, Any], citation_result: dict[str, Any]) -> dict[str, Any]:
+    verdicts: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for row in citation_result.get("rows", []):
+        verdicts[(row["section_id"], row["sentence"])].append(row)
+    known = {int(s["id"]) for s in report.get("sources", [])}
+    counts = {"supported": 0, "partly": 0, "unsupported": 0, "unknown": 0, "uncited": 0}
+    unsupported: list[dict[str, Any]] = []
     for section in report.get("sections", []):
-        if is_empty_section(section):
+        text = section.get("text", "")
+        if text.strip().startswith(FIXED_STARTS):
             continue
-        for raw in sentences(section.get("text", "")):
-            sentence_count += 1
-            source_ids = list(dict.fromkeys(cited_numbers(raw)))
-            if not source_ids:
-                uncited.append({"section_id": section["section_id"], "sentence": plain_text(raw)})
+        for sentence in sentences(text):
+            ids = [n for n in dict.fromkeys(cited_numbers(sentence)) if n in known]
+            if not ids:
+                if plain_text(sentence).strip():
+                    counts["uncited"] += 1
                 continue
-            claims.append(_judge_claim(section["section_id"], plain_text(raw), source_ids, urls, pages, page_memo,
-                                       judge))  # fmt: skip
-
-    counts = Counter(c.status for c in claims)
-    judged = len(claims) - counts["error"] - counts["no_page"]
-    keys = ("supported", "partly", "unsupported", "no_page", "error")
-    return Grounding(
-        rate=round(counts["unsupported"] / judged, 4) if judged else None,
-        counts={"claims": len(claims), **{k: counts.get(k, 0) for k in keys}, "uncited": len(uncited),
-                "sentences": sentence_count},  # fmt: skip
-        unsupported=[c for c in claims if c.status == "unsupported"],
-        claims=claims,
-        uncited=uncited,
-        judge_model=judge.model_name,
-        prompt_versions={p.kind: p.version for p in (CITATION_SUPPORT, CLAIM_GROUNDING)},
-        errors=[f"{c.section_id}: {c.reason}" for c in claims if c.status == "error"],
-    )
-
-
-def _judge_claim(
-    section_id: str,
-    claim: str,
-    source_ids: list[int],
-    urls: dict[int, str | None],
-    pages: PageFinder,
-    page_memo: dict[str, PageText | None],
-    judge: Judge,
-) -> Claim:
-    texts: dict[int, str] = {}
-    for source_id in source_ids:
-        url = urls.get(source_id)
-        if not url:
-            continue
-        if url not in page_memo:
-            page_memo[url] = pages(url)
-        if page_memo[url] is not None:
-            texts[source_id] = page_memo[url].text
-    base = {
-        "section_id": section_id, "claim": claim, "source_ids": source_ids,
-        "pages_used": list(texts), "pages_missing": [s for s in source_ids if s not in texts],
-    }  # fmt: skip
-    if not texts:
-        return Claim(**base, prompt_version=None, status="no_page", reason="no page text for any cited source")
-
-    if len(source_ids) == 1:  # E3's question exactly: E3's cached answer is reused
-        prompt = CITATION_SUPPORT.render(sentence=claim, page=excerpt(texts[source_ids[0]], claim))
-        answer = judge.ask(CITATION_SUPPORT.kind, CITATION_SUPPORT.version, prompt, SupportAnswer)
-        version = CITATION_SUPPORT.version
-        verdict = FROM_E3[answer.verdict] if answer is not None else None
-    else:
-        size = max(MIN_EXCERPT_CHARS, PAGE_MAX_CHARS // len(texts))
-        joined = "\n\n".join(f"[{sid}]\n{excerpt(text, claim, size)}" for sid, text in texts.items())
-        prompt = CLAIM_GROUNDING.render(claim=claim, pages=joined)
-        answer = judge.ask(CLAIM_GROUNDING.kind, CLAIM_GROUNDING.version, prompt, GroundingAnswer)
-        version = CLAIM_GROUNDING.version
-        verdict = answer.verdict if answer is not None else None
-
-    if answer is None:
-        return Claim(**base, prompt_version=version, status="error", reason=judge.last_error or "no valid judge answer")
-    reason = answer.reason
-    if base["pages_missing"]:
-        reason += f" (no page text for [{', '.join(map(str, base['pages_missing']))}])"
-    return Claim(**base, prompt_version=version, verdict=verdict, status=verdict, reason=reason)
+            rows = verdicts.get((section.get("section_id", ""), plain_text(sentence)), [])
+            judged = [r for r in rows if r.get("verdict") in RANK]
+            if not judged:
+                counts["unknown"] += 1
+                continue
+            best = max(RANK[r["verdict"]] for r in judged)
+            label = {2: "supported", 1: "partly", 0: "unsupported"}[best]
+            counts[label] += 1
+            if label == "unsupported":
+                unsupported.append(
+                    {"section_id": section.get("section_id", ""), "sentence": plain_text(sentence), "sources": ids,
+                     "reasons": [r.get("reason", "") for r in judged]}
+                )  # fmt: skip
+    judged_claims = counts["supported"] + counts["partly"] + counts["unsupported"]
+    return {
+        "rate": round(counts["unsupported"] / judged_claims, 4) if judged_claims else None,
+        "claims": judged_claims + counts["unknown"],
+        "judged_claims": judged_claims,
+        **counts,
+        "unsupported_claims": unsupported,
+    }

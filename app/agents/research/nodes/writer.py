@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Collection
 from dataclasses import dataclass, field
 
 from langchain_core.messages import HumanMessage
@@ -32,7 +33,7 @@ from app.agents.research.errors import LLMOutputError
 from app.agents.research.prompts import FAILED_TEXT, WRITER_FIX, WRITER_PROMPT
 from app.agents.research.schemas import OutlineItem, SectionState, SentenceOut, WriterOutput
 from app.agents.research.state import cited_ids, text_hash
-from app.agents.research.text import strip_footnotes
+from app.agents.research.text import strip_footnotes, strip_working_notes
 
 logger = logging.getLogger(__name__)
 DRAFT_MARKERS = re.compile(r"\s*\[S\d+(?:\s*,\s*S\d+)*\]")  # internal source markers, removed from the draft
@@ -149,6 +150,9 @@ def validate_output(output: WriterOutput, section: SectionState) -> tuple[list[l
     # Groq's gpt-oss models often cite the passage ("P8") instead of its source ("S3"): every sentence then had no
     # source and the whole section was removed. A passage id of THIS section names exactly one fetched source.
     source_of_passage = {p.passage_id.upper(): p.source_id for p in section.passages}
+    # the ids the model was given: only these can be its working notes ("[P8]", "according to S15"); any other P#/S#
+    # in a sentence is real text (a product "(P38)", a car "S500") and stays
+    known_ids = allowed | set(source_of_passage)
     numbers_by_source: dict[str, set[str]] = {}
     words_by_passage: list[list[str]] = []
     for passage in section.passages:
@@ -163,7 +167,7 @@ def validate_output(output: WriterOutput, section: SectionState) -> tuple[list[l
         for sentence in paragraph:
             stats.total += 1
             ids = cited_source_ids(sentence.source_ids, allowed, source_of_passage)
-            finished = _check_sentence(sentence, ids, numbers_by_source, words_by_passage, seen, stats)
+            finished = _check_sentence(sentence, ids, numbers_by_source, words_by_passage, seen, stats, known_ids)
             if finished:
                 kept.append(finished)
         if kept:
@@ -191,9 +195,13 @@ def _check_sentence(
     words_by_passage: list[list[str]],
     seen: set[str],
     stats: WriteStats,
+    known_ids: Collection[str] = (),
 ) -> str | None:
     # Models copy non-breaking hyphens (U+2011) from web pages; plain hyphens keep search and number checks consistent.
-    text = " ".join(strip_footnotes(MARKER.sub("", sentence.text)).replace("\u2011", "-").split())
+    # The model's working notes ("(source_ids: [...])", "【P8】", "according to S15") are removed first, so their ids
+    # never count as numbers to check and never reach a report. Only ids the model was given count as notes.
+    notes_removed = strip_working_notes(strip_footnotes(MARKER.sub("", sentence.text)), known_ids)
+    text = " ".join(notes_removed.replace("\u2011", "-").split())
     if not text:
         stats.drop("empty")
         return None

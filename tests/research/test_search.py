@@ -380,3 +380,20 @@ def test_the_last_provider_is_never_skipped():
         with pytest.raises(SearchUnavailable):
             search.search("q", 5)
     assert [h.url for h in search.search("q", 5)] == ["https://example.com/a"]
+
+
+def test_a_frozen_cache_never_searches_live(config, tmp_path):
+    # PR #30 review: a query that was not saved gives no hits in the v1/v2 evaluation, never a live search
+    search = FakeSearch()
+    search.add("scooters", "https://example.com/a")
+    search.add("bikes", "https://example.com/b")
+    search_many(search, ["scooters"], config, {}, cache=DiskCache(tmp_path / "search"))
+    search.queries.clear()
+    counters: dict[str, float] = {}
+
+    frozen = DiskCache(tmp_path / "search", mode="frozen")
+    hits = search_many(search, ["scooters", "bikes"], config, counters, cache=frozen)
+
+    assert [h.url for h in hits] == ["https://example.com/a"]
+    assert search.queries == [] and counters == {"frozen_misses": 1}
+    assert search_many(search, ["bikes"], config, {}, cache=DiskCache(tmp_path / "search", mode="frozen")) == []

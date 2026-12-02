@@ -1,201 +1,221 @@
 {
-  "report_id": "4300a6788f50",
-  "title": "EU AI Act Compliance Framework for Startups",
+  "topic_id": "t16",
   "topic": "EU AI Act obligations for startups",
-  "version": 1,
-  "status": "completed",
-  "updated_at": "2026-11-30T09:48:59+00:00",
-  "sections": [
-    {
-      "section_id": "s1",
-      "index": 1,
-      "title": "Regulatory Context and Scope",
-      "text": "The EU AI Act (Regulation 2024/1689) is a comprehensive regulatory framework that entered into force on August 1, 2024, with requirements phasing in through 2028 [1][2]. The regulation applies to providers, deployers, importers, and distributors of AI systems used in the European Union, regardless of where the organization is headquartered [2]. It utilizes an extraterritorial scope, meaning organizations without a physical presence in the EU fall under the law if their AI system's output is used by people in the EU [2][3].\n\nThe act distinguishes between developers of foundation models, who qualify as providers of general purpose AI (GPAI) models under Article 3(63), and application-layer startups building downstream systems [1]. The EU AI Act operates on a strict binary approach to enforcement, where provisions do not apply in the pre-deployment stage but apply in full force once the system reaches the post-deployment stage [1]. Risk tiers are determined by the intended purpose and operational context of the AI system rather than the underlying technology, meaning two systems built on the same model may fall into different risk categories [2].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "8eec7e8884f565c5db7e3e4281c86cc5dc3b0e714e1c831a3c6f1fc402090693",
-      "word_count": 179
-    },
-    {
-      "section_id": "s2",
-      "index": 2,
-      "title": "Risk-Based Classification System",
-      "text": "The EU AI Act establishes a risk-based framework that regulates AI systems according to the risk they pose to health, safety, and fundamental rights [4]. The Act defines four levels of risk: prohibited or unacceptable, high-risk, limited-risk, and minimal-risk, with an additional category for general-purpose AI [4][5][6]. Applications with unacceptable risks are banned, while high-risk applications must comply with security, transparency, and quality obligations and undergo conformity assessments [6].\n\nHigh-risk classification is determined through two distinct pathways [7]. For example, an AI component integrated into a medical device requiring third-party conformity assessment under the Medical Devices Regulation is automatically classified as high-risk under Pathway 1 [7]. Startups are required to run each system through a classification flowchart and document their reasoning for every system, including those determined not to be high-risk [7]. Rules for high-risk AI systems embedded into regulated products have an extended transition period until 2 August 2028, while rules for high-risk use cases in sensitive areas have been extended to 2 December 2027 [5].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "f041788526ed0838a7ccdfcf2f444a2e907aff730e7900a6bc69b14a1febabbd",
-      "word_count": 167
-    },
-    {
-      "section_id": "s3",
-      "index": 3,
-      "title": "Operational Compliance Obligations",
-      "text": "The EU AI Act mandates that providers of general-purpose AI models maintain up-to-date technical documentation covering training, testing, and evaluation results, as specified in Annex XI [8]. Providers must also supply documentation to downstream providers to ensure they understand model capabilities and limitations, with minimum content defined in Annex XII [8]. While small and medium-sized enterprises may use a simplified form of technical documentation, they remain obligated to provide all necessary information for high-risk AI systems [8].\n\nFor high-risk AI systems, Article 10 requires specific data governance practices for training, validation, and testing datasets, which apply from 2 December 2027 [9]. Additionally, Article 14 mandates that high-risk systems be designed to enable effective human oversight [10]. General-purpose AI model providers must publish training data summaries, adopt copyright compliance policies, and provide technical documentation to authorities [6]. Models posing systemic risk face further requirements, including model evaluations, adversarial testing, risk mitigation for bias and security, incident reporting, and cybersecurity measures [6].\n\nRegulatory duties under the Act are assigned to providers and deployers, increasing in demand based on the potential impact on health, safety, or fundamental rights [6]. Non-compliance with these obligations carries a statutory maximum penalty of €15 million or 3% of global annual turnover, whichever is higher, or whichever is lower for SMEs [9].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "02cf8eb90fb6403ebf89bc0faf4b1ee09afe3a600948d0302c5d989f0407c31e",
-      "word_count": 214
-    },
-    {
-      "section_id": "s4",
-      "index": 4,
-      "title": "Implementation Challenges for Startups",
-      "text": "The EU AI Act imposes a significant financial burden on early-stage companies, with compliance costs for high-risk systems estimated between €320,000 and €600,000 [11]. Some startups have argued that these additional regulations could render European startups uncompetitive when compared with American and Chinese counterparts [6]. Legal analysis suggests that the detailed requirements of the Act may introduce significant compliance complexity for providers operating across multiple jurisdictions [6].\n\nOrganizations face a compressing window to act before the binding enforcement date in August 2026 [12]. Compliance requires architectural changes to the design, documentation, and testing of AI systems rather than a one-time legal sign-off [11]. For companies outside the EU, challenges center on risk classification, technical documentation, conformity assessment, and database registration, with non-compliance potentially resulting in fines of up to €35 million [11].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "f2857f089afcd4a7a04732387dc323f4c63b6f7a0f890d00c8388b928f339c4d",
-      "word_count": 132
-    },
-    {
-      "section_id": "s5",
-      "index": 5,
-      "title": "Future Outlook and Strategic Adaptation",
-      "text": "The EU AI Act, adopted in 2024, requires companies to engage in forward-looking planning and establish robust governance structures to adapt to ongoing regulatory developments [13][14]. From 2026 to 2030, central obligations under the Act will gradually become binding as the EU drives the establishment of comprehensive AI governance [14]. Startups face specific strategic challenges, as they often lack the capacity of large technology incumbents to sequence market entry across jurisdictions or relocate to avoid compliance burdens [1]. Investors anticipate that the Act may lead to higher compliance costs and slower innovation, which could weaken the global competitiveness of European AI startups [13]. Some founders may choose to relocate to non-EU markets with lower compliance requirements, potentially resulting in the loss of talent, capital, and future profits for the European economy [1]. To support long-term competitiveness, European industries must leverage coordinated action on capital, regulation, and public-private collaboration to transform business models and foster AI-led innovation [15].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "317ef51f381da5f4484b1a89132a54425e74de7fe68dc79c8444d39be4d767e7",
-      "word_count": 157
-    }
-  ],
-  "sources": [
-    {
-      "id": 1,
-      "url": "https://hdsr.mitpress.mit.edu/pub/wm4txfq0/release/2?readingCollection=3974b7e6",
-      "title": "Recalibrating Artificial Intelligence Regulation: The EU AI Act, Data Network Effects, and the AI Safety Paradox",
-      "domain": "hdsr.mitpress.mit.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 2,
-      "url": "https://www.cyberhaven.com/infosec-essentials/eu-ai-act",
-      "title": "EU AI Act: Risk Levels, Rules, and Compliance Deadlines",
-      "domain": "cyberhaven.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 3,
-      "url": "https://primumlaw.com/how-does-the-eu-ai-act-affect-a-us-startup-after-the-2026-deadline-changes",
-      "title": "How Does the EU AI Act Affect a US Startup After the 2026 Deadline Changes?",
-      "domain": "primumlaw.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 4,
-      "url": "https://www.orbiqhq.com/eu-regulations/eu-ai-act-compliance",
-      "title": "EU AI Act Compliance: Complete Guide for 2026",
-      "domain": "orbiqhq.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 5,
-      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
-      "title": "AI Act",
-      "domain": "digital-strategy.ec.europa.eu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 6,
-      "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
-      "title": "Artificial Intelligence Act",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 7,
-      "url": "https://www.legalithm.com/en/blog/is-my-ai-system-high-risk-classification-guide",
-      "title": "Is My AI System High-Risk Under the EU AI Act?",
-      "domain": "legalithm.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 8,
-      "url": "https://legalitgroup.com/en/technical-documentation-under-the-eu-ai-act-what-providers-must-prepare-before-entering-the-market",
-      "title": "Technical Documentation under the EU AI Act: Requirements for Providers",
-      "domain": "legalitgroup.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 9,
-      "url": "https://aivigilia.com/blog/eu-ai-act-article-10-data-governance-requirements",
-      "title": "EU AI Act Article 10: Data Governance Requirements Explained",
-      "domain": "aivigilia.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 10,
-      "url": "https://www.ai-agentree.com/eu-ai-act/article-14-human-oversight",
-      "title": "EU AI Act Article 14: Human Oversight Implementation Guide",
-      "domain": "ai-agentree.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 11,
-      "url": "https://www.jaggaer.com/blog/eu-ai-act-non-eu-companies",
-      "title": "EU AI Act: Does It Apply to Non-EU Companies?",
-      "domain": "jaggaer.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 12,
-      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-compliance-deadline-20",
-      "title": "EU AI Act High-Risk Deadline: Enterprise Readiness Gap",
-      "domain": "labs.cloudsecurityalliance.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 13,
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=6314258",
-      "title": "European Union's AI Act: Protecting the Public at the Cost of Innovation? by Elizabeth F. Gutierrez, Maria Rykaczewski, Maria Vulcheva :: SSRN",
-      "domain": "papers.ssrn.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 14,
-      "url": "https://banking.vision/en/2025-the-first-year-of-ai-regulation-in-europe",
-      "title": "2025: The first year of AI regulation in Europe - taking stock and looking ahead",
-      "domain": "banking.vision",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 15,
-      "url": "https://jabr.sbs.edu/article/view/323",
-      "title": "The Impact of AI on Startup Ecosystems and Opportunities for Broader Economic Development in Europe",
-      "domain": "jabr.sbs.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    }
-  ],
-  "removed_sources": [],
-  "verification": {
-    "enabled": true,
-    "claims_total": 34,
-    "supported": 34,
-    "partial": 0,
-    "dropped": 0,
-    "off_topic": 0
-  },
-  "warnings": [],
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:58:16+00:00",
   "metrics": {
-    "latency_s": 75.485,
-    "llm_calls": 17,
-    "input_tokens": 17923,
-    "output_tokens": 4777,
-    "searches": 15,
-    "fetches": 24,
-    "pages_ok": 21
+    "llm_calls": 17.0,
+    "input_tokens": 16411.0,
+    "output_tokens": 4995.0,
+    "claims_total": 31.0,
+    "claims_dropped": 1.0,
+    "searches": 13.0,
+    "fetches": 27.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 22.0,
+    "pages_ok": 21.0,
+    "sources": 16.0,
+    "passages": 55.0,
+    "pages_failed": 1.0,
+    "pages_failed.empty": 1.0,
+    "pages_from_search_text": 1.0,
+    "latency_s": 73.089,
+    "seconds": 105.5
+  },
+  "report": {
+    "report_id": "6a8806227a1d",
+    "title": "EU AI Act Obligations for Startups",
+    "topic": "EU AI Act obligations for startups",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:58:16+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Scope of the EU AI Act",
+        "text": "The regulation applies to any AI system placed on the EU market or whose output is used in the EU, regardless of whether the provider is based in the Union or a third country, such as the United States [1][2]. An AI system is defined as a machine-based system designed to operate with varying levels of autonomy that infers from input how to generate outputs like predictions, content, or decisions that influence environments [1].\n\nThe Act employs a risk-based approach, categorizing systems into tiers including unacceptable, high, minimal, and no risk, alongside systemic risks for general-purpose AI [1][2]. While the regulation includes specific relief provisions for startups and SMEs, these calibrate rather than cancel obligations [3]. Startups are treated as SMEs, defined by staff and financial thresholds, though these are assessed by counting partner and linked enterprises [3]. Eligible startups with a registered office or branch in the Union may receive priority, free access to regulatory sandboxes for developing and testing systems [3].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:1",
+          "drop_reasons:number_mismatch=1"
+        ],
+        "content_hash": "2162e002850b92375764dd10937dec3de030f38386d5f35b0c47ab9455936fc0",
+        "word_count": 163
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Stakeholders and Drivers",
+        "text": "The European Commission is actively seeking feedback to reduce the regulatory load on startups that find compliance with the EU AI Act challenging, as noted in a Commission document seen by Reuters [4]. Tech watchdogs warn that loopholes in the law could let large tech monopolies strengthen their AI dominance or lobby for weaker rules, while some startups appreciate the clarification the Act offers but others fear it will make European startups less competitive against American and Chinese rivals [5]. La Quadrature du Net criticises the Act as being designed for the tech industry and European police forces, arguing that its self-regulation provisions and exemptions limit its ability to prevent social, political and environmental harms linked to AI proliferation [5].\n\nThe AI Act Impact Survey, co-initiated by AI Austria and several European AI organisations, highlights startups' concerns that the current law could erode Europe’s competitiveness and deter investment, noting that only 6% of global private AI investments go to Europe compared with 53% in the US and 23% in China [6]. Startups and investors have voiced alarm that the law, instead of fostering innovation, may hinder Europe’s AI growth, prompting the survey authors to share their data with the European Parliament to encourage balanced regulation [6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "12115f754571e9bae198f8347f675af816a2ac2fbbb054d668e700f09b533b78",
+        "word_count": 206
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Core Obligations for Startup AI Products",
+        "text": "The EU AI Act employs a risk-based framework that assigns regulatory duties to providers and deployers based on the potential impact of an AI system on health, safety, or fundamental rights [5]. Systems are categorized into tiers: unacceptable risk, which are banned; high-risk, which require security, transparency, quality obligations, and conformity assessments; limited-risk, which have transparency obligations; and minimal-risk, which are not regulated [5][7][8]. Startups must maintain an AI system inventory and a matrix of roles and risk tiers to guide documentation, transparency, and vendor diligence [7].\n\nProviders of high-risk AI systems are subject to post-market monitoring obligations under Article 72, requiring them to proactively collect, record, and analyze performance data throughout the system's operational lifetime [9]. While both providers and deployers have monitoring duties, providers bear the heavier burden of documentation and reporting to national authorities [9]. General-purpose AI model providers must publish training data summaries, adopt copyright compliance policies, and provide technical documentation [5]. Models posing systemic risk must additionally conduct adversarial testing, mitigate bias and security failures, and ensure cybersecurity [5].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "8689908be21e137cfab1b3f0698e10c83f83ad960b0a8c2abd8dc29c41121789",
+        "word_count": 174
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges and Risks in Implementation",
+        "text": "Startups and small-scale providers face significant challenges in complying with the EU AI Act, particularly regarding high-risk AI systems [10]. These compliance measures include the implementation of risk management systems, data quality assurance, documentation, and human oversight, which can be especially taxing for startups that typically operate with limited resources [10]. To address these difficulties, the government is encouraged to provide clear, practical guidance to support startups during the initial implementation stage [10].\n\nRegulation (EU) 2024/1689 incorporates specific support measures for startups, SMEs, and microenterprises, including regulatory sandboxes, reduced fines, and simplified documentation [11]. By planning early, startups may treat compliance as an engineering problem rather than a company-ending legal risk [11].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "f315198ad035a035075f2ff0e515e4612a249f7e703caaba516532299f9887db",
+        "word_count": 112
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Strategic Recommendations",
+        "text": "Startups that align early with the EU AI Act can position themselves as leaders in ethical AI development and gain a competitive edge [12][13]. This proactive approach can attract investors seeking responsible companies and build trust with consumers and partners [12]. By integrating ethical principles, transparency mechanisms, and risk mitigation strategies, businesses can unlock new revenue streams in AI governance and risk management [13].\n\nCompliance with the EU AI Act facilitates smoother expansion into other markets with similar regulations, such as upcoming US AI policies [12]. The regulatory clarity provided by the Act serves as a strategic asset for startups targeting regulated sectors like healthcare, finance, and government services [14]. Furthermore, the framework creates barriers to entry for competitors unprepared for compliance, while European companies operating natively within these frameworks gain a first-mover advantage [13][14]. To manage this implementation, businesses should consider establishing cross-functional AI governance teams [13].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "a9e8166838e69e51b9448f7f218cb3a26fe8e192d4bc7421629b0da0e5a13410",
+        "word_count": 148
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://www.internationalaffairs.org.au/australianoutlook/the-eu-ai-act-and-the-normative-challenge-to-regulate-emerging-technologies",
+        "title": "The EU AI Act and the Normative Challenge to Regulate Emerging Technologies",
+        "domain": "internationalaffairs.org.au",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://techbriefed.com/blog/eu-ai-act-startup-compliance-guide",
+        "title": "EU AI Act Explained: Startup Compliance Guide for 2026",
+        "domain": "techbriefed.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://freeaileadershiptraining.com/eu-ai-act-sme-startup-guide",
+        "title": "EU AI Act SME & Startup Guide: Compliance Relief Explained",
+        "domain": "freeaileadershiptraining.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://cio.economictimes.indiatimes.com/news/artificial-intelligence/europe-wants-to-lighten-ai-compliance-burden-for-startups/120113449",
+        "title": "Europe wants to lighten AI compliance burden for startups",
+        "domain": "cio.economictimes.indiatimes.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "title": "Artificial Intelligence Act",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.actuia.com/en/news/ai-act-will-slow-down-innovation-in-europes-ai-ecosystem-survey-finds",
+        "title": "AI Act will slow down innovation in Europe's AI ecosystem, survey finds",
+        "domain": "actuia.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://blog.promise.legal/startup-central/the-eu-ai-act-compliance-guide-for-startups-and-ai-companies",
+        "title": "The EU AI Act Compliance Guide for Startups and AI Companies",
+        "domain": "blog.promise.legal",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://codeandclause.ai/eu-ai-act-risk-assessment-guide",
+        "title": "EU AI Act Risk Assessment: Complete Classification Guide 2025",
+        "domain": "codeandclause.ai",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.getactcomply.com/resources/eu-ai-act-post-market-monitoring",
+        "title": "EU AI Act post-market monitoring obligations",
+        "domain": "getactcomply.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.forbes.com/councils/forbestechcouncil/2025/01/23/the-eu-ai-act-a-double-edged-sword-for-europes-ai-innovation-future",
+        "title": "The EU AI Act: A Double-Edged Sword For Europe’s AI Innovation Future",
+        "domain": "forbes.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes",
+        "title": "EU AI Act for Startups and SMEs: Compliance Guide",
+        "domain": "legalithm.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://startupwatch.org/2024/08/understanding-the-eu-ai-act-opportunities-and-challenges-for-startups-in-the-new-regulatory-landscape",
+        "title": "Understanding the EU AI Act: Opportunities and Challenges for Startups in the New Regulatory Landscape - Startup Watch",
+        "domain": "startupwatch.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://ai-advy.com/news/how-the-eu-ai-act-impacts-business-opportunities-and-challenges",
+        "title": "How the EU AI Act impacts Business Opportunities and Challenges",
+        "domain": "ai-advy.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://aimegazine.com/european-ai-startups-challenging-silicon-valley",
+        "title": "European AI Startups Challenging Silicon Valley",
+        "domain": "aimegazine.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 30,
+      "supported": 30,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 73.089,
+      "llm_calls": 17,
+      "input_tokens": 16411,
+      "output_tokens": 4995,
+      "searches": 13,
+      "fetches": 27,
+      "pages_ok": 21
+    }
   }
 }

@@ -1,51 +1,42 @@
-"""D7 (H5): an analysis as extra sections of a report download (app/export adds them under an "Analysis" heading).
+"""D7 (H5): a saved analysis as extra sections of a report download (PDF, Word, Markdown; see docs/DOWNLOADS.md).
 
-    sections = download_sections(analysis, report_json)   # overall first, then recommendations by kind
+    sections = analysis_sections(analysis, report)   # list[app.export.common.Section], under "Analysis"
 
-Section ids and source ids become what a reader can use: section titles, and [n] markers that match the report's
-numbered source list.
+Order: the overall sentiment, the sentiment of each section, then the recommendations by kind (takeaways,
+opportunities, risks, next steps). Sources are written as the report writes them, "[1, 3]". Empty groups are left out.
 """
 
 from __future__ import annotations
 
-from typing import Any
-
 from app.agents.analysis.recommendations import KINDS
 from app.agents.analysis.schema import Analysis
+from app.chatbot.kb.schema import Report
 from app.export.common import Section
 
 KIND_TITLES = {"takeaway": "Takeaways", "opportunity": "Opportunities", "risk": "Risks", "next_step": "Next steps"}
-LABEL_WORDS = {
-    "positive": "Positive",
-    "negative": "Negative",
-    "neutral": "Neutral",
-    "mixed": "Mixed",
-    "insufficient": "Not enough information",
-}
 
-__all__ = ["download_sections"]
+__all__ = ["analysis_sections"]
 
 
-def download_sections(analysis: Analysis, report: dict[str, Any]) -> list[Section]:
-    titles = {
-        str(s.get("section_id")): str(s.get("title") or s.get("section_id")) for s in report.get("sections") or []
-    }
+def analysis_sections(analysis: Analysis, report: Report) -> list[Section]:
+    titles = {s.section_id: s.title for s in report.sections}
     overall = analysis.overall
-    lines = [f"{LABEL_WORDS[overall.label]}. {overall.justification}".strip()]
-    judged = [s for s in analysis.sections if s.label != "insufficient"]
-    if judged:
-        lines.append(
-            "By section: " + "; ".join(f"{titles.get(s.section_id, s.section_id)}: {s.label}" for s in judged) + "."
-        )
-    sections = [Section(number=1, title="Overall sentiment", paragraphs=lines)]
+    groups: list[tuple[str, list[str]]] = [
+        (
+            "Overall sentiment",
+            [f"{overall.label.capitalize()}. {overall.justification}{_cite(overall.evidence_source_ids)}"],
+        ),
+        (
+            "Sentiment by section",
+            [f"{titles.get(s.section_id, s.section_id)}: {s.label}. {s.justification}" for s in analysis.sections],
+        ),
+    ]
     for kind in KINDS:
-        items = [r for r in analysis.recommendations if r.kind == kind]
-        if not items:
-            continue
-        paragraphs = []
-        for item in items:
-            markers = "".join(f"[{n}]" for n in item.source_ids)
-            based_on = ", ".join(titles.get(sid, sid) for sid in item.section_ids)
-            paragraphs.append(f"{item.text} {markers}".strip() + f" (from: {based_on})")
-        sections.append(Section(number=len(sections) + 1, title=KIND_TITLES[kind], paragraphs=paragraphs))
-    return sections
+        items = [f"{r.text}{_cite(r.source_ids)}" for r in analysis.recommendations if r.kind == kind]
+        groups.append((KIND_TITLES[kind], items))
+    kept = [(title, paragraphs) for title, paragraphs in groups if paragraphs]
+    return [Section(number=n, title=title, paragraphs=paragraphs) for n, (title, paragraphs) in enumerate(kept, 1)]
+
+
+def _cite(ids: list[int]) -> str:
+    return f" [{', '.join(str(i) for i in ids)}]" if ids else ""

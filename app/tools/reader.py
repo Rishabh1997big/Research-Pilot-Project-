@@ -495,6 +495,10 @@ def fetch_page(
                 return PageResult.model_validate(cached)
             except ValueError:
                 pass
+        if cache.frozen:  # the evaluation's frozen cache: a page that was not saved is not read live
+            if counters is not None:
+                counters["frozen_misses"] = counters.get("frozen_misses", 0) + 1
+            return _failure(url, url, "error", reason="not in the frozen cache")
     safe, reason = is_public_url(url, resolve=False)  # the fetcher checks the resolved addresses on every hop
     if not safe:
         return _failure(url, url, "unsafe_url", reason=reason)

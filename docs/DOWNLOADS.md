@@ -32,8 +32,7 @@ address. Word and PDF have page numbers.
 
 ## H5: the analysis
 
-When the report has a saved analysis that is still fresh (its `report_hash` matches the report's sections), every format
-adds an "Analysis" part before the sources: the overall sentiment (with a line per section), then takeaways,
-opportunities, risks and next steps, each with its `[n]` sources and the titles of the sections it comes from
-(`app/agents/analysis/export.py`). Without an analysis, or with a stale one, the files are exactly as before. A problem
-reading the analysis never stops a download; the analysis is then left out (logged).
+When a report has an analysis that is not stale (see `docs/ANALYSIS.md`), every download adds an "Analysis" part
+before the sources: the overall sentiment, the sentiment of each section, then takeaways, opportunities, risks and
+next steps with their `[n]` sources (`app/agents/analysis/export.py`). Without one, or when the report changed after
+it, the files are exactly as before. A saved analysis that cannot be read never breaks a download.

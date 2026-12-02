@@ -22,27 +22,25 @@ topic.
 
 ## `qa_set.json`: 90 chatbot questions
 
-Three per topic: two the report should answer (60), and one it should refuse (30, "I don't know" handling).
+Three per topic: two the report should answer, and one it should refuse ("I don't know" handling).
 
-    {"id": "q02", "topic_id": "t01", "question": "Which government schemes support ...?", "answerable": true, "aspect": "government subsidies and policy (FAME, PM E-DRIVE)", "expected_answer": "The PM E-Drive scheme ...", "expected_sections": ["s2", "s1"]}
+    {"id": "q01", "topic_id": "t01", "question": "Which companies lead ...?", "answerable": true, "aspect": "key manufacturers and market share", "expected_answer": null}
     {"id": "q03", "topic_id": "t01", "question": "What colour options does the Ather 450X come in?", "answerable": false, "reason": "Product trim details are outside a market-level report"}
 
 - An **answerable** question names the expected aspect it checks, so a report that covers its aspects can answer it.
 - An **unanswerable** question is close to the topic, so a careless chatbot is tempted to make something up, but its
   answer is something no report on the topic would contain. `reason` says why.
 
-## Expected answers and the frozen reports
+## Expected answers (filled on 30 Nov 2026 from the frozen reports)
 
-The chatbot answers from the report, so an expected answer comes from the report, not from general knowledge. The
-reports are frozen in `fixtures/topic_reports/` (one per topic; see its README: when, which model, known defects).
-Every chatbot evaluation uses these, so a change to the research agent does not change the chatbot scores.
+The chatbot answers from the report, so an expected answer comes from the report, not from general knowledge.
 
-- Every answerable question has an `expected_answer` (one or two sentences, numbers and names copied exactly from the
-  report) and `expected_sections`, the report sections it comes from.
-- 19 questions the reports did not answer were rewritten to something the report does say, keeping their aspect; none
-  was flipped to `answerable: false` (unanswerable questions must be unanswerable for every report on the topic).
-- Every refuse question was checked against its report: none is answered there.
-- Checks: `uv run pytest tests/test_eval_datasets.py`; `load_qa_set(require_answers=True)` passes and checks every
-  expected section against its frozen report.
-
-A new freeze (`scripts/freeze_topic_reports.py` into a new folder) needs new expected answers written from it.
+1. The 30 reports are frozen in `fixtures/topic_reports/` (see its README). Every chatbot evaluation uses these, so a
+   change to the research agent does not change the chatbot scores.
+2. Every answerable question has `expected_answer` (one or two sentences from its topic's frozen report) and
+   `expected_sections` (the report sections it comes from).
+3. Where a report did not answer a question, the question was rewritten for something the report does say, keeping
+   one of the topic's expected aspects (15 of 60). Unanswerable questions stayed unanswerable; each was checked
+   against its frozen report.
+4. Check: `uv run pytest tests/test_eval_datasets.py` (every answer present, every expected section exists in its
+   frozen report).

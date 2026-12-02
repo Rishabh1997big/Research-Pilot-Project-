@@ -1,45 +1,39 @@
-"""E1 (B0): where evaluation keeps its files, the default limits for real runs, and the two versions compared.
+"""E1 (B0): where the evaluation keeps its files, its default caps, and the two versions it compares.
 
-    from eval.config import RESULTS_DIR, version_config
-
-    overrides = version_config("v2", cache_mode="readonly")   # pass to run_research_sync(topic, overrides)
-
-Evaluation files stay apart from the app's: caches under eval/cache/ (git-ignored), results under eval/results/.
-Nothing here writes into data/.
+Evaluation only READS the app: it never writes into data/, and its caches stay under eval/cache/ (git-ignored).
 """
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
 EVAL_DIR = Path(__file__).resolve().parent
-CACHE_DIR = EVAL_DIR / "cache"
-JUDGE_CACHE_DIR = CACHE_DIR / "judge"  # judge answers, one file per input hash
-RESEARCH_CACHE_DIR = CACHE_DIR / "research"  # the research agent's saved searches and pages for evaluation runs
-RESULTS_DIR = EVAL_DIR / "results"
+ROOT = EVAL_DIR.parent
+CACHE_DIR = EVAL_DIR / "cache"  # judge answers, link checks, page texts, research pages (git-ignored)
+JUDGE_CACHE = CACHE_DIR / "judge"
+URL_CACHE = CACHE_DIR / "urls"
+RESEARCH_CACHE = CACHE_DIR / "research"  # pages and searches read by the frozen and evaluated research runs
+RUNS_DIR = EVAL_DIR / "results" / "runs"  # one JSON file per evaluation run (kept in git)
+TOPIC_REPORTS = EVAL_DIR / "fixtures" / "topic_reports"  # E2: one frozen report per test topic
 
-# Free AI limits are small and the app uses the same keys: a real run stops cleanly at the cap and can resume.
-DEFAULT_MAX_LLM_CALLS = 200  # judge calls per run
-DEFAULT_CALLS_PER_MINUTE = 10  # pacing between judge calls; 0 = no pacing (20 hit Gemini's free-tier limit with RAGAS)
+# Default caps for real runs (free tiers: about 1000 Groq and 500 Gemini calls a day, shared with the app).
+MAX_JUDGE_CALLS = 300
+JUDGE_RPM = 20
 
-# The two versions compared (run_research_sync config overrides).
-VERSIONS: dict[str, dict[str, Any]] = {
-    "v1": {"verify_enabled": False, "version_tag": "v1"},  # research agent without the verifier
-    "v2": {"verify_enabled": True, "version_tag": "v2"},  # with the verifier
+# The two versions the evaluation compares (RA17): v1 writes without the self-check, v2 with it. Both read the
+# pages and searches saved in RESEARCH_CACHE and nothing else: "frozen" turns a page or search that is not saved into
+# a miss instead of a live fetch or search ("readonly" still went to the web on a miss, so the two versions could see
+# different pages; PR #30 review). The runner also turns off the switch to a spare AI provider (LLM_SPARE), so one
+# model answers every call of both versions.
+VERSIONS: dict[str, dict] = {
+    "v1": {"verify_enabled": False, "version_tag": "v1"},
+    "v2": {"verify_enabled": True, "version_tag": "v2"},
 }
-CACHE_MODES = ("readwrite", "readonly", "off")
+SHARED_RESEARCH_SETTINGS = {"kb_mode": "off", "cache_dir": str(RESEARCH_CACHE), "cache_mode": "frozen"}
 
 
-def version_config(tag: str, cache_mode: str | None = None, cache_dir: Path | str | None = None) -> dict[str, Any]:
-    """The research config overrides for a version, optionally with a cache. "readonly" makes a run read only the
-    saved search results and pages, so both versions see exactly the same material."""
-    if tag not in VERSIONS:
-        raise ValueError(f"Unknown version {tag!r}; versions are {', '.join(VERSIONS)}")
-    overrides = dict(VERSIONS[tag])
-    if cache_mode is not None:
-        if cache_mode not in CACHE_MODES:
-            raise ValueError(f"Unknown cache mode {cache_mode!r}; modes are {', '.join(CACHE_MODES)}")
-        overrides["cache_mode"] = cache_mode
-        overrides["cache_dir"] = str(cache_dir or RESEARCH_CACHE_DIR)
-    return overrides
+def version_config(version: str) -> dict:
+    """The research settings of one version, plus the settings both share."""
+    if version not in VERSIONS:
+        raise ValueError(f"unknown version {version!r}; choose one of {', '.join(VERSIONS)}")
+    return {**VERSIONS[version], **SHARED_RESEARCH_SETTINGS}

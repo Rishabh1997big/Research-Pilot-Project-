@@ -1,211 +1,200 @@
 {
-  "report_id": "04e95dfae542",
-  "title": "Post-Pandemic Remote and Hybrid Work Evolution",
-  "topic": "Remote and hybrid work trends after the COVID-19 pandemic",
-  "version": 1,
-  "status": "completed",
-  "updated_at": "2026-11-30T09:27:42+00:00",
-  "sections": [
-    {
-      "section_id": "s1",
-      "index": 1,
-      "title": "The Shift in Workplace Paradigms",
-      "text": "The global workplace has undergone a transformation since the onset of the COVID-19 pandemic, which catalyzed a rapid transition to remote work for white-collar workers in 2020 [1][2]. While remote work for large employers began on a small scale in the 1970s and became more common in the 1990s and 2000s, the pandemic established hybrid work as a cornerstone of modern organizational strategy [1][2]. During the pandemic, 62% of employees worked fully on-site, 30% were hybrid, and 8% were remote, compared with post-pandemic figures of 37% fully on-site, 52% hybrid, and 11% remote [1].\n\nSix years after the new work paradigm took root, a growing number of businesses are shifting away from full-time remote work [3]. Although large numbers of employers continue with hybrid work, the percentage of people working completely remotely has dropped sharply [3]. Following the end of the public health emergency in May 2023, discussions regarding the return to work and hybrid schedules have increased as companies evaluate the future of the physical office [4].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "6d48a37170caefc24969b2d2e90d9f346759399f34fb706c6c05088854e20631",
-      "word_count": 168
-    },
-    {
-      "section_id": "s2",
-      "index": 2,
-      "title": "Primary Drivers of Flexible Work",
-      "text": "Employee preferences serve as the primary catalyst for the adoption of hybrid work models, with many workers demanding arrangements that combine in-office and remote work [5]. Following the COVID-19 pandemic, the percentage of employees working fully on-site decreased from 62% to 37%, while hybrid work increased from 30% to 52% and remote work rose from 8% to 11% [1].\n\nBusiness leaders are also significant drivers of flexible work, with 84% citing increased productivity as a factor in their decision to change workplace models [5]. Additionally, 62% of leaders identify the ability to recruit talent more broadly as a key motivation for adopting flexible arrangements [5]. Technological advancements have played a pivotal role in these shifts, enabling employees to work from anywhere and facilitating the connectivity and collaboration necessary for remote and hybrid settings [5][6].",
-      "status": "written",
-      "warnings": [
-        "dropped_claims:1",
-        "drop_reasons:number_mismatch=1"
-      ],
-      "content_hash": "71a18d3c2b1feafe2c87350f7a4a8af3d13b8badc7703f9c69c3bf8e34d2a466",
-      "word_count": 134
-    },
-    {
-      "section_id": "s3",
-      "index": 3,
-      "title": "Operational and Cultural Challenges",
-      "text": "Organizations face interconnected challenges in maintaining cohesion and productivity in hybrid and remote environments, including managing performance without direct visibility and ensuring equitable access to information [7]. Managers must address communication and coordination difficulties while fostering organizational belonging and balancing trust with performance expectations [7]. The need for strong virtual team leadership skills has increased, requiring leaders to reinforce culture through regular check-ins, inclusive practices, and the clear communication of shared values [8]. Establishing psychological safety is a key aspect of remote culture, ensuring employees feel safe to participate without fear of judgment [9].\n\nAlways-on culture, characterized by constant connectivity and digital notifications, creates challenges regarding task-switching and attention management [10]. Remote work can intensify these conditions when physical boundaries between home and office are blurred, making it harder for employees to disconnect [10]. Perceptyx research indicates that a -2.8 point drop in organizational pride reflects a growing disconnection between employees and their organizations, potentially signaling dissatisfaction with corporate values [10]. To mitigate these issues, organizations are encouraged to set clear expectations regarding availability and ensure remote workers have access to the same support resources as on-site staff [10].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "fa4d0eac702ad47a2dafefd4007b4dc13f8fe4e989c9f22c7c94d9aab671d7b1",
-      "word_count": 189
-    },
-    {
-      "section_id": "s4",
-      "index": 4,
-      "title": "Risks to Workforce Well-being",
-      "text": "Remote work presents complex risks to individual well-being, as it can strain mental health through isolation, loneliness, anxiety, exhaustion, and burnout when employees struggle to disconnect or face unclear expectations [11]. A 2021 report by the World Health Organization and the International Labour Organization noted that working more than 55 hours per week in remote settings can increase health risks, including heightened anxiety, sleep disruption, and stress [1]. The transition to remote work has also been linked to physical health challenges, such as increased time spent sitting at workstations by up to two hours per day and a lack of dedicated workspaces [1].\n\nProfessional development may be hindered by remote work, as reduced visibility to managers can limit promotion opportunities and weaken workplace interactions [12]. While some research indicates that remote work can negatively impact promotion prospects, a 2007 study found no overall detrimental effects on career outcomes, noting that high-intensity remote work—defined as more than 2.5 days per week—was associated with weaker coworker relationships but reduced work-family conflict [1][12]. To mitigate these risks, experts suggest that organizations should prioritize training, mentoring, and feedback to ensure that flexibility does not unintentionally slow career progression [12].",
-      "status": "written",
-      "warnings": [
-        "weak_support"
-      ],
-      "content_hash": "d09a5415f42b19a3d23ba791e7300e85bbada824e1bc7f3e7e6d22d8d6769abe",
-      "word_count": 195
-    },
-    {
-      "section_id": "s5",
-      "index": 5,
-      "title": "Future Outlook and Sustainability",
-      "text": "Hybrid work is becoming a long-term norm rather than a temporary fix, with hybrid approaches replacing both fully on-site and fully remote-first policies [13]. Only 5% of firms now operate with fully on-site policies, while almost 0% maintain fully remote-first policies at scale [13]. Post-pandemic, the share of employees working fully on-site decreased to 37%, while hybrid models increased to 52% and remote work to 11% [1]. Despite this shift, 34% of U.S. CEOs expect a full return to the office within the next 3 years [13].\n\nOrganizations are increasingly integrating remote work into broader digital workplace ecosystems to reshape business operations [14]. Companies implementing hybrid models report 30-70% reductions in real estate expenses [14]. Sustained improvements in productivity and efficiency have reinforced hybrid working as a long-term strategic advantage for employers [15]. Successful implementation requires organizations to build digital infrastructure, including video conferencing tools, collaboration platforms, and secure remote access solutions [15]. Furthermore, the flexibility to divide time between home and the office is linked to higher motivation, stronger engagement, and reduced burnout, which can reduce long-term absenteeism [15].",
-      "status": "written",
-      "warnings": [
-        "weak_support"
-      ],
-      "content_hash": "95c1c8f02831e95883a29169f9e871795d3b787ee0684e3bb57b699528efcbc2",
-      "word_count": 180
-    }
-  ],
-  "sources": [
-    {
-      "id": 1,
-      "url": "https://en.wikipedia.org/wiki/Remote_work",
-      "title": "Remote work",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 2,
-      "url": "https://bessearch.com/redefining-work",
-      "title": "Redefining Work: Navigating Hybrid Models in a Post-Pandemic World",
-      "domain": "bessearch.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 3,
-      "url": "https://www.asahi.com/ajw/articles/16852039",
-      "title": "Calls to return-to-office grow as some shift to a hybrid style",
-      "domain": "asahi.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 4,
-      "url": "https://guides.loc.gov/office-history/remote-work",
-      "title": "Research Guides: History of the Office and Office Equipment: A Resource Guide: Remote Work",
-      "domain": "guides.loc.gov",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 5,
-      "url": "https://www.zoom.com/en/blog/hybrid-work-trends?cms_guid=false",
-      "title": "12 must-know hybrid work trends in 2026",
-      "domain": "zoom.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 6,
-      "url": "https://www.isi-next.org/abstracts/submission/2013/view",
-      "title": "IAOS-ISI 2024, Mexico City",
-      "domain": "isi-next.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 7,
-      "url": "https://www.eurofound.europa.eu/en/publications/all/the-shift-to-hybrid-working-management-challenges",
-      "title": "The shift to hybrid working: Management challenges | Eurofound",
-      "domain": "eurofound.europa.eu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 8,
-      "url": "https://www.stu.edu/news/how-to-manage-teams-remotely-best-practices-for-virtual-leadership",
-      "title": "How to Manage Teams Remotely: Best Practices for Virtual Leadership",
-      "domain": "stu.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 9,
-      "url": "https://www.phoenix.edu/blog/how-to-build-company-culture-in-a-work-from-home-world.html",
-      "title": "Company Culture When You Work From Home",
-      "domain": "phoenix.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 10,
-      "url": "https://blog.perceptyx.com/assessing-the-people-cost-of-an-always-on-work-culture",
-      "title": "Always-On Culture: Employee Engagement and Burnout",
-      "domain": "blog.perceptyx.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 11,
-      "url": "https://www.springhealth.com/blog/how-to-help-remote-employees-work-life-balance",
-      "title": "How to Help Remote Employees Create Healthy Work-Life Balance",
-      "domain": "springhealth.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 12,
-      "url": "https://www.businessthink.unsw.edu.au/articles/remote-work-wage-growth-career-progression",
-      "title": "What remote work means for wage growth and career progression",
-      "domain": "businessthink.unsw.edu.au",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 13,
-      "url": "https://archieapp.co/blog/hybrid-workplace-stats",
-      "title": "80+ Hybrid Work Statistics in 2026: Productivity & Preferences",
-      "domain": "archieapp.co",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 14,
-      "url": "https://www.techtimes.com/articles/314266/20260124/digital-workplace-revolution-why-hybrid-work-real-remote-work-future.htm",
-      "title": "The Digital Workplace Revolution: Why Hybrid Work Is the Real Remote Work Future",
-      "domain": "techtimes.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 15,
-      "url": "https://www.consulting.us/news/13463/the-rapid-rise-of-hybrid-work-and-its-key-benefits",
-      "title": "The rapid rise of hybrid work and its key benefits",
-      "domain": "consulting.us",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    }
-  ],
-  "removed_sources": [],
-  "verification": {
-    "enabled": true,
-    "claims_total": 34,
-    "supported": 32,
-    "partial": 2,
-    "dropped": 0,
-    "off_topic": 0
-  },
-  "warnings": [
-    "section s4: some claims are only partly supported by their sources",
-    "section s5: some claims are only partly supported by their sources"
-  ],
+  "topic_id": "t05",
+  "topic": "Remote and hybrid work after the pandemic",
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:38:32+00:00",
   "metrics": {
-    "latency_s": 66.11,
-    "llm_calls": 17,
-    "input_tokens": 15897,
-    "output_tokens": 4868,
-    "searches": 15,
-    "fetches": 29,
-    "pages_ok": 21
+    "llm_calls": 17.0,
+    "input_tokens": 17619.0,
+    "output_tokens": 6385.0,
+    "claims_total": 34.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 28.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 22.0,
+    "pages_from_search_text": 4.0,
+    "pages_ok": 22.0,
+    "sources": 15.0,
+    "passages": 59.0,
+    "latency_s": 143.584,
+    "seconds": 147.1
+  },
+  "report": {
+    "report_id": "7a2aee97dc7a",
+    "title": "Post-Pandemic Remote and Hybrid Work Evolution",
+    "topic": "Remote and hybrid work trends after the COVID-19 pandemic",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:38:32+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "The Shift in Workplace Paradigms",
+        "text": "Remote work for large employers originated on a small scale in the 1970s when technology enabled satellite offices to connect to downtown mainframes via dumb terminals and telephone lines [1]. The practice became more common in the 1990s and 2000s as internet technologies such as cloud-based collaborative software and videotelephony facilitated broader adoption [1]. The arrival of COVID-19 in 2020 accelerated this trajectory, with workplace hazard controls prompting a rapid transition to remote work for white-collar workers worldwide [1]. Even after pandemic restrictions were lifted, the shift largely persisted, marking a lasting change from traditional office-centric arrangements [1].\n\nThe end of the public health emergency in May 2023 renewed discussions about returning to physical offices and the future shape of hybrid schedules [2]. Simultaneously, large-scale layoffs, especially in the technology sector, have forced companies to reassess the role of the physical office in a post-pandemic economy [2].\n\nTogether, these developments illustrate a historical transition from a limited, technology-driven remote work experiment in the 1970s to a widespread, pandemic-catalyzed shift that continues to reshape workplace paradigms toward flexible and hybrid arrangements [1][2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "dc94d35d1a760c7ad497393c499aa92ba01921271840736528a6a514ba9510cd",
+        "word_count": 181
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Primary Drivers of Flexible Work",
+        "text": "Technological advancements and the COVID-19 pandemic have accelerated the transition toward hybrid workplaces [3]. Following the pandemic, the percentage of employees working fully on-site decreased from 62% to 37%, while hybrid work increased from 30% to 52% and remote work rose from 8% to 11% [1]. Professor Choudhury notes that hybrid work is not a single model and its success depends on intentional design [4].\n\nLabor market dynamics are a primary driver, as more than 75% of Gen Z and Millennials in remote or hybrid roles would consider seeking new employment if required to work on-site full-time, according to Deloitte (2023) [3]. Wigert et al. (2023) state that the focus on work-life balance necessitates that companies develop new workplace value propositions and talent retention strategies to remain competitive [3]. Organizations like LARI have shifted toward models of trust and distributed leadership, which require robust technological infrastructure and digital tools to sustain new work practices [3].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "227d1b2e61ba56c16efe2e3114c44cbf6396e37638ec19a59b740bf4386f82be",
+        "word_count": 155
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Operational and Cultural Challenges",
+        "text": "Managers face interconnected challenges in hybrid work, including fostering team cohesion, ensuring equity and inclusion, and managing performance without direct visibility [5]. Hybrid work reshapes managerial tasks, creating difficulties in communication and coordination while raising concerns about trust and digital monitoring [5]. Organizations operating remotely may become out of touch with their people and culture because it is easy to drop the informal interactions that occurred in an office environment [6]. A drop of -2.8 points in pride in the organization indicates a growing disconnection between employees and their organizations [7].\n\nConstant connectivity and the expectation of immediate responses create a culture of multitasking and frequent disruptions that diminish work quality [7]. Remote work can intensify this always-on culture when physical boundaries between home and office are blurred, making it harder for employees to disconnect [7]. To address these issues, organizations must set clear expectations regarding availability and ensure that remote workers have access to the same support resources as on-site staff [7].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "0c3b134df906e54e9b13e8a64cb637fa285e93383dc06a55b6265821098d5af3",
+        "word_count": 163
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Risks to Workforce Well-being",
+        "text": "Remote work has been associated with greater social isolation, anxiety and depression compared with in-person office work [8]. Workers in remote jobs report spending more hours alone during the workday and making more visits to mental-health care providers [8]. The effect is strongest for remote employees who live alone, who experienced an 83% increase in the likelihood of spending their days with no social contact [8]. A 2021 WHO and ILO report warns that remote work can raise health risks when weekly hours exceed 55, linking such overload to poorer health, well-being and sleep [1]. The abrupt shift to remote work also heightened physical and mental health issues and added up to two extra hours of daily sitting time [1].\n\nResearch indicates that remote workers receive fewer workplace interactions and face reduced promotion prospects, disadvantaging employees who are less visible to managers [9]. Maintaining professional visibility, seeking mentorship and pursuing development opportunities therefore requires more deliberate effort in remote settings than in shared workplaces [9].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "5f88038b294f8729ebdeb344465eda9a455bd2986a33fec0c78f212389e09325",
+        "word_count": 165
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Sustainability",
+        "text": "Hybrid work is no longer a temporary solution but has become the norm, with many organizations formalizing policies to establish a sustainable balance between remote and on-site work [5][10]. As of 2024, approximately 24% of the EU workforce are hybrid employees, with 48% in fully flexible arrangements, 17% in location-flexible arrangements, 13% in time-flexible arrangements, and 22% in controlled hybrid arrangements [5]. While some specialists questioned if this was a short-term fad, office occupancy rates remain at 47.8% of pre-pandemic levels, indicating a long-term shift to a hybrid culture [11].\n\nFuture office design trends for 2026 prioritize human-centered spaces that focus on comfort, well-being, and experience, transforming the office into a destination rather than a daily obligation [10]. Sustainable office interiors in 2026 will emphasize long-term use, adaptability, and reduced waste through flexible layouts and hybrid-ready environments [10]. For Australian businesses, the traditional approach to office planning has become obsolete, as organizations shift toward 2-3 days in-office models that require smaller, more sophisticated spaces prioritizing collaboration [12]. Successful hybrid relocations require extended planning periods, stakeholder consultation, and the integration of technology and cultural change to ensure long-term workplace satisfaction [12].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "f712eb7d641708a3a689a1752928ff2efd69cebb781672041d3b88c63f37b7be",
+        "word_count": 190
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://en.wikipedia.org/wiki/Remote_work",
+        "title": "Remote work",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://guides.loc.gov/office-history/remote-work",
+        "title": "Research Guides: History of the Office and Office Equipment: A Resource Guide: Remote Work",
+        "domain": "guides.loc.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/1748-8583.70040",
+        "title": "Integrating Hybrid Work in Organizations: A Strategic HRM Perspective to Pursue Vertical and Horizontal Alignment - Bonesso - 2026 - Human Resource Management Journal - Wiley Online Library",
+        "domain": "onlinelibrary.wiley.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.lse.ac.uk/research/research-for-the-world/economics/remote-jobs-are-transforming-work",
+        "title": "Work from anywhere: how remote work is transforming jobs | LSE Research",
+        "domain": "lse.ac.uk",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.eurofound.europa.eu/en/publications/all/the-shift-to-hybrid-working-management-challenges",
+        "title": "The shift to hybrid working: Management challenges | Eurofound",
+        "domain": "eurofound.europa.eu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.analytics-365.com/blog/challenges-when-managing-remote-teams",
+        "title": "7 Challenges When Managing Remote Teams",
+        "domain": "analytics-365.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://blog.perceptyx.com/assessing-the-people-cost-of-an-always-on-work-culture",
+        "title": "Always-On Culture: Employee Engagement and Burnout",
+        "domain": "blog.perceptyx.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.npr.org/2026/06/08/nx-s1-5848125/remote-work-mental-health-isolation",
+        "title": "People love working from home. But does it love them back? A new study says no",
+        "domain": "npr.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.businessthink.unsw.edu.au/articles/remote-work-wage-growth-career-progression",
+        "title": "What remote work means for wage growth and career progression",
+        "domain": "businessthink.unsw.edu.au",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://ecolution.squarespace.com/blog/office-design-trends-for-2026-what-to-expect",
+        "title": "Office Design Trends 2026 | Future-Proof, Hybrid & Sustainable Workspaces",
+        "domain": "ecolution.squarespace.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.workhuman.com/blog/hybrid-work-model",
+        "title": "Successful Hybrid Work Models & What Makes Them Work",
+        "domain": "workhuman.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.grace.com.au/hybrid-work-office-relocations",
+        "title": "How Hybrid Work Is Changing Office Relocations",
+        "domain": "grace.com.au",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 34,
+      "supported": 34,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 143.584,
+      "llm_calls": 17,
+      "input_tokens": 17619,
+      "output_tokens": 6385,
+      "searches": 15,
+      "fetches": 28,
+      "pages_ok": 22
+    }
   }
 }

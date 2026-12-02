@@ -28,7 +28,7 @@ _PATH_KINDS = (("run_id", REPORT), ("report_id", REPORT), ("session_id", CHAT))
 _NOT_FOUND = {
     "/api/research": ("E_RUN_NOT_FOUND", "No research run with this id exists."),
     "/api/reports": ("E_REPORT_NOT_FOUND", "That report does not exist."),
-    "/api/analysis": ("E_REPORT_NOT_FOUND", "That report does not exist."),  # D7: same reply as a missing report
+    "/api/analysis": ("E_REPORT_NOT_FOUND", "That report does not exist."),
     "/api/sessions": ("E_SESSION_NOT_FOUND", "Session not found"),
 }
 T = TypeVar("T")

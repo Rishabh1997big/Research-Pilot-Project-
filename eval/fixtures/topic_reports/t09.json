@@ -1,220 +1,225 @@
 {
-  "report_id": "02915aa5a586",
-  "title": "Microplastics and Human Health: A Comprehensive Research Report",
+  "topic_id": "t09",
   "topic": "Microplastics and human health",
-  "version": 1,
-  "status": "completed",
-  "updated_at": "2026-11-30T09:37:05+00:00",
-  "sections": [
-    {
-      "section_id": "s1",
-      "index": 1,
-      "title": "Defining Microplastics and Environmental Presence",
-      "text": "Microplastics are defined as plastic particles smaller than 5 mm in size, though some definitions specify a range from 1 μm to 5 mm [1][2][3]. These particles are categorized as primary, when manufactured intentionally for products like cosmetics, or secondary, when resulting from the fragmentation of larger plastic debris through physical abrasion and photo-degradation [1][2]. Secondary microplastics, such as those from tires or footwear, are estimated to be more significant than primary microplastics by two orders of magnitude [3].\n\nMicroplastics are ubiquitous in the global ecosystem, present in land, oceans, freshwater systems, and the atmosphere [1]. Densities in sediments are at least an order of magnitude higher than in the water column, with mean densities highest in Asia, tropical regions, and mangroves [4]. Research indicates that microplastic densities significantly increase as the minimum detectable particle size decreases [4].",
-      "status": "written",
-      "warnings": [
-        "dropped_claims:1",
-        "drop_reasons:number_mismatch=1"
-      ],
-      "content_hash": "ae0561a5ab1b79f472ad1a79b85ec36bf4301e0c0a9e5f94bb837764ca00572a",
-      "word_count": 138
-    },
-    {
-      "section_id": "s2",
-      "index": 2,
-      "title": "Pathways of Human Exposure",
-      "text": "Microplastics enter the human body primarily through ingestion, inhalation, and to a lesser extent, dermal contact [5][6][7]. Dietary ingestion is recognized as the primary route of human exposure, with particles detected in seafood, drinking water, fruits, vegetables, meat, dairy products, table salt, and processed foods [5][6][7]. Marine products are significant sources of exposure, as fish and shellfish ingest microplastics that accumulate in their tissues, which are then consumed by humans [6][7]. Inhalation of airborne particles from urban, industrial, and indoor environments, such as those from textiles and upholstery, serves as another major exposure pathway [5][6][7][8]. While dermal contact is a recognized pathway, intact skin generally acts as a barrier to the particles themselves, though it may allow for the absorption of chemical additives like flame retardants and PFAS [6][8]. Enhanced dermal absorption of particles may occur under specific conditions, such as the presence of skin lesions or in environments where workers handle textiles and fiber products [6].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "b9edbf490029efe6c075b7438db4377d7534290c05744028f10978a19c988b5d",
-      "word_count": 157
-    },
-    {
-      "section_id": "s3",
-      "index": 3,
-      "title": "Biological Interactions and Physiological Impact",
-      "text": "Microplastics have been consistently observed in human organs, including the placenta, blood, lungs, liver, and kidneys, where they may accumulate and interact with biological systems [9]. The biological impact of these particles is heavily influenced by their size, as nanoplastics are capable of penetrating biological membranes and circumventing cellular defenses more effectively than larger microplastics [10]. Once internalized, nanoparticles can bind to plasma proteins, leading to structural perturbations that alter cellular signaling pathways and immune responses [10].\n\nEvidence suggests that microplastics may modulate immune functions, potentially contributing to autoimmunity, immunosuppression, and chronic inflammatory conditions [9][11]. Furthermore, microplastics are linked to metabolic homeostasis disorders affecting hormone regulation, glucose, and lipid levels, as well as the development of endocrine disorders, respiratory diseases, and various cancers [9][12]. Microplastics may also exacerbate pre-existing health vulnerabilities by acting as vectors for harmful substances, such as endocrine-disrupting chemicals [11]. Despite these findings, the combined effects of microplastic exposure on human health remain largely under-researched, with a critical need for more comprehensive studies on their molecular-level mechanisms [9][11].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "d027fb59760d8f9441c95ba2459a8866a15ad1642965fd4ead348eae6ebe86cb",
-      "word_count": 171
-    },
-    {
-      "section_id": "s4",
-      "index": 4,
-      "title": "Methodological Challenges in Health Research",
-      "text": "Researchers face significant methodological challenges in quantifying and assessing the health risks of microplastics due to a lack of standardized methods for detection, characterization, and analysis [3][6][13][14]. Variability in sampling techniques, such as the use of different mesh sizes in water samples, leads to inconsistent data and the potential underestimation of smaller particle sizes [3][6]. Technical difficulties in measuring nanoplastics are compounded by risks of sample contamination during collection and the challenge of differentiating the effects of microplastics from those of absorbed pollutants [3][6].\n\nEvaluating human health risks is further complicated because laboratory studies often utilize newly manufactured particles at concentrations higher than those encountered in daily life, and these particles differ from environmental microplastics in shape, composition, and degradation state [3]. The United Kingdom's Committee on the Medical Effects of Air Pollutants concluded there was insufficient evidence to assess the health risks of airborne microplastics, while the World Health Organization has noted that standardized measurement methods and risks have not yet been established [3][6]. Future research priorities include the development of reliable risk assessment frameworks, the integration of ecological data with human health assessments, and the use of advanced technologies like machine learning and high-resolution imaging to improve consistency [13][14].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "a0f78f4ad0355078e445e830d755e44af753f5acc0800b2986531b740ac7d195",
-      "word_count": 201
-    },
-    {
-      "section_id": "s5",
-      "index": 5,
-      "title": "Future Directions and Mitigation Strategies",
-      "text": "Addressing the health risks of microplastics requires coordinated action across research, policy, industry, and community sectors to strengthen governance and expand scientific understanding [15]. A unified global framework is likely necessary to address the transboundary nature of microplastic pollution, with experts suggesting a One Health framework for policy design [15]. Future research priorities include establishing adverse outcome pathways, improving particle characterization for toxicity testing, and developing appropriate experimental study designs to derive dose-response curves [16]. Disentangling the physical and chemical characteristics that cause toxicity will facilitate more targeted management strategies, such as prioritizing the assessment of chemical additive alternatives [16].\n\nIn the United States, the ARPA-H STOMP program aims to measure microplastic exposure, identify risk sources, and develop targeted solutions to reduce human health threats [17]. The EPA has elevated microplastics to priority group status under the Safe Drinking Water Act to drive research and future regulatory decisions [17]. While some jurisdictions like Vietnam and Argentina have implemented bans on imports or production, developing regions face challenges such as data limitations and enforcement capacity constraints that slow regulation [15]. Future empirical research is needed to evaluate the implementation, compliance, and real-world public health outcomes of these diverse policy frameworks [15].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "de3acefe2a3a82408b5f72d91c4eb6e5972a0388e708197a197860140454ad6d",
-      "word_count": 200
-    }
-  ],
-  "sources": [
-    {
-      "id": 1,
-      "url": "https://www.mdpi.com/2073-4441/15/11/1987",
-      "title": "A Global Perspective on Microplastic Occurrence in Sediments and Water with a Special Focus on Sources, Analytical Techniques, Health Risks, and Remediation Technologies",
-      "domain": "mdpi.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 2,
-      "url": "https://www.sciencedirect.com/science/article/pii/S0025326X17304265",
-      "title": "Ubiquity of microplastics in coastal seafloor sediments - ScienceDirect",
-      "domain": "sciencedirect.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 3,
-      "url": "https://en.wikipedia.org/wiki/Microplastics",
-      "title": "Microplastics",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 4,
-      "url": "https://research.bangor.ac.uk/en/publications/global-microplastic-pollution-at-levels-harmful-to-marine-life",
-      "title": "Global microplastic pollution at levels harmful to marine life",
-      "domain": "research.bangor.ac.uk",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 5,
-      "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
-      "title": "pdfs.semanticscholar.org",
-      "domain": "pdfs.semanticscholar.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 6,
-      "url": "https://en.wikipedia.org/wiki/Microplastics_and_human_health",
-      "title": "Microplastics and human health",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 7,
-      "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
-      "title": "Microplastics in the Human Food Chain: Emerging Public Health Challenges, Biological Mechanisms, Health Consequences and Future Directions",
-      "domain": "jpmsonline.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 8,
-      "url": "https://getplasticproof.com/blog/does-skin-absorb-microplastics",
-      "title": "Does Skin Absorb Microplastics? What Dermal-Absorption Studies Actually Show (2026)",
-      "domain": "getplasticproof.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 9,
-      "url": "https://www.mdpi.com/2076-3417/15/22/12289",
-      "title": "Microplastics in Humans: A Critical Review of Biomonitoring Evidence and Immune–Metabolic Associations",
-      "domain": "mdpi.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 10,
-      "url": "https://research.mental-momentum.ai/r/microplastics-human-organs-tissues-69oskw",
-      "title": "Microplastics in human organs and tissues",
-      "domain": "research.mental-momentum.ai",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 11,
-      "url": "https://www.preprints.org/manuscript/202503.1255/v1",
-      "title": "Microplastics in Aquatic Environments: Environmental Data and Potential Health Implications for Immunosuppressed Populations[v1] | Preprints.org",
-      "domain": "preprints.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 12,
-      "url": "https://www.sciencedirect.com/science/article/pii/S0013935124004390",
-      "title": "The potential impact of nano- and microplastics on human health: Understanding human health risks.",
-      "domain": "sciencedirect.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 13,
-      "url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2025.1606332/full",
-      "title": "A review of microplastic pollution and human health risk assessment: current knowledge and future outlook",
-      "domain": "frontiersin.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 14,
-      "url": "https://www.frontiersin.org/journals/toxicology/articles/10.3389/ftox.2026.1766103/full",
-      "title": "Microplastic toxicity: mechanisms, assessment methods, and future research directions",
-      "domain": "frontiersin.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 15,
-      "url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2026.1878679/full",
-      "title": "Microplastic pollution policy and one health: a critical perspective on California legislation as a case study",
-      "domain": "frontiersin.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 16,
-      "url": "https://plymsea.ac.uk/id/eprint/9778/1/Research%20Recommendations_Manuscript_Revised2.pdf",
-      "title": "plymsea.ac.uk",
-      "domain": "plymsea.ac.uk",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 17,
-      "url": "https://www.epa.gov/newsreleases/epa-hhs-announce-historic-actions-protect-americans-microplastics-and-safeguard",
-      "title": "EPA, HHS Announce Historic Actions to Protect Americans from Microplastics and Safeguard Drinking Water",
-      "domain": "epa.gov",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    }
-  ],
-  "removed_sources": [],
-  "verification": {
-    "enabled": true,
-    "claims_total": 33,
-    "supported": 33,
-    "partial": 0,
-    "dropped": 0,
-    "off_topic": 0
-  },
-  "warnings": [],
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:45:43+00:00",
   "metrics": {
-    "latency_s": 109.343,
-    "llm_calls": 18,
-    "input_tokens": 27451,
-    "output_tokens": 5019,
-    "searches": 15,
-    "fetches": 31,
-    "pages_ok": 20
+    "llm_calls": 18.0,
+    "input_tokens": 28012.0,
+    "output_tokens": 7055.0,
+    "claims_total": 41.0,
+    "claims_dropped": 3.0,
+    "searches": 15.0,
+    "fetches": 32.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 32.0,
+    "pages_from_search_text": 8.0,
+    "pages_ok": 24.0,
+    "sources": 20.0,
+    "passages": 89.0,
+    "pages_failed": 12.0,
+    "pages_failed.empty": 8.0,
+    "pages_failed.robots": 4.0,
+    "latency_s": 205.754,
+    "seconds": 215.1
+  },
+  "report": {
+    "report_id": "8fca0441b1ec",
+    "title": "Microplastics and Human Health: A Comprehensive Research Report",
+    "topic": "Microplastics and human health",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:45:43+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Defining Microplastics and Environmental Presence",
+        "text": "Microplastics are defined as synthetic solid particles or polymeric matrices, with regular or irregular shape and size ranging from 1 μm to 5 mm, originating from primary (manufactured) or secondary (weathered) sources and insoluble in water [1]. They are routinely described as fragments measuring less than 5 mm in length, and are further classified into large microplastics (5 mm to 1 mm), small microplastics (1 mm to 1 μm), and nanoplastics (<1 μm) [2]. Primary microplastics are intentionally produced for uses such as cosmetics, personal care products, and industrial applications, whereas secondary microplastics result from the breakdown of larger plastic items through UV irradiation, mechanical stress, wind, waves, and temperature changes [3]. Global marine microplastic abundance shows significant spatial heterogeneity, with distribution patterns influenced by offshore distance, population density, and economic development, and small-size microplastics (<1 mm) accounting for the majority of particles in seawater and sediment [4]. Environmental microplastics interact with biotic and abiotic components, leading to entrainment, settlement, biofouling, degradation, fragmentation and entry into food webs, and their abundance is linked to population density and urbanization, while tidal cycles, storms, floods and human activities further affect their distribution [5].\n\nNevertheless, the documented presence of microplastics across all major ecosystems underscores their status as a global pollutant of concern [1].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:2",
+          "drop_reasons:no_source=2"
+        ],
+        "content_hash": "1f6054b83cb995156e0f6abc9484b1f68276c83af849983e18dc6ef6f845e58e",
+        "word_count": 211
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Pathways of Human Exposure",
+        "text": "Microplastics enter the human body primarily through ingestion, inhalation, and to a lesser extent dermal contact, with ingestion of contaminated food, beverages and water identified as the most significant pathway while inhalation poses a serious risk especially in urban and industrial environments [6]. Evidence of ingestion includes detection of microplastics in human stool, blood and placental tissue, indicating absorption from the gastrointestinal tract [6]. Inhalation of airborne particles from indoor sources such as textiles, carpets and upholstery and outdoor sources like high-traffic areas and industrial activities provides another major route of exposure [6]. Dermal exposure occurs via contact with contaminated soil, water and personal-care products, but intact skin generally blocks particle penetration, making this a minor route for the particles themselves [7].\n\nDietary ingestion is recognized as the primary exposure route, with microplastics detected in seafood, drinking water, fruits, vegetables, meat, dairy, table salt and processed foods, and food packaging further contributing to contamination [8]. A 2022 study found microplastics in the blood of 17 of 22 healthy adults, supporting the view that ingestion and inhalation, rather than skin, are the main routes by which particles reach systemic circulation [7].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:1",
+          "drop_reasons:no_source=1"
+        ],
+        "content_hash": "a10ddb252a5c0de9057d914e4ab318e828ceaaeced90f8138c3e4d0b785b8c5c",
+        "word_count": 190
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Biological Interactions and Physiological Impact",
+        "text": "Cellular uptake of microplastics depends strongly on particle size, with 50 nm and 500 nm polystyrene particles adhering to model membranes via hydrophobic and Van der Waals forces and penetrating cells, while 5 µm particles do not internalize because of their large size and weak Brownian motion (source_ids: [\"P20\"]) [9]. The smaller particles enter cells through passive membrane partitioning and active endocytosis, the latter involving clathrin-mediated, caveolin-mediated pathways and macropinocytosis for 50 nm particles, whereas 500 nm particles are taken up mainly by macropinocytosis (source_ids: [\"P20\"]) [9]. Once inside, both 50 nm and 500 nm particles accumulate preferentially in lysosomal compartments (source_ids: [\"P20\"]) [9].\n\nIn vitro studies have shown that polystyrene micro- and nanoplastics can provoke pro-inflammatory activity due to their large surface area, and polyethylene debris from prosthetic joints has been linked to inflammatory factors in human joints (source_ids: [\"P55\"]) [10]. Human tissue analyses reveal that microplastics are present in the brain, heart, urine, placenta, and breast milk, indicating widespread distribution throughout the body (source_ids: [\"P56\"]) [10]. Microplastic exposure has been associated with oxidative stress, apoptosis, necrosis, and immune responses, as demonstrated in multiple in vitro and in vivo investigations (source_ids: [\"P53\"]) [10].\n\nAnimal and cellular studies connect microplastic exposure to inflammation of the gastrointestinal tract, alterations of the intestinal microbiome—characterized by increased Proteobacteria and decreased Firmicutes and Bacteroidetes—and histopathological changes in the intestinal epithelium (source_ids: [\"P54\"]) [10]. Microplastics can also induce chronic inflammation by stimulating cytokines such as interleukin-1β, interleukin-6, and tumor necrosis factor-α, creating a tumor-promoting environment and generating oxidative DNA damage marked by 8-hydroxy-2-deoxyguanosine and γ-H2AX foci (source_ids: [\"P57\"]) [11]. Nanoplastics below 100 nm cause greater oxidative stress and mitochondrial dysfunction than larger particles, further contributing to cellular injury (source_ids: [\"P58\"]) [11].\n\nLysosomal sequestration of internalized microplastics provides a protective barrier but also generates cellular stress because the synthetic polymers resist enzymatic degradation, leading to persistent accumulation that can be inherited by daughter cells (source_ids: [\"P59\"]) [11]. In cancer cells, this lysosomal burden has been linked to increased migratory behavior and potential metastasis, as observed in nanoplastic-exposed colorectal cancer cells and three-dimensional tumor spheroid models (source_ids: [\"P59\"]) [11].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "b747918ab3b32b73fa2e6e866d6f4cb13450ad987e4bff74d2c85041bfe51cd1",
+        "word_count": 352
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Methodological Challenges in Health Research",
+        "text": "The lack of a standardized approach for the collection and analysis of microplastics has led to a scarcity of comparable data in the scientific literature [12]. Variability in analytical methods and the absence of consensus on standards have hindered the acquisition of reliable figures regarding microplastic concentrations in drinking water [12]. A recent meta-analysis of studies from 2019 to 2023 highlighted the disparity in results and emphasized the necessity for standardizing analytical techniques for quantifying and characterizing microplastics [12]. Microplastics range in size from 1 μm to 5 mm, with particles smaller than 1 μm classified as nanoplastics, a size spectrum that complicates detection and quantification [12]. The most significant challenge in microplastic detection, similar to extraction and sampling, is the lack of a singular identification protocol due to the plethora of polymer compositions and complex environmental matrices [13]. Different instruments provide varying physico-chemical property information, each with its own advantages and limitations, and their availability and the expertise of technicians further influence method selection [13].\n\nAlthough standards and sample-collection procedures for microplastic analysis exist, many protocols vary with available resources and tend to be researcher-specific [13]. These methodological inconsistencies impede the generation of comparable, high-quality data needed for robust health-risk assessments of microplastics [12][13].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "b33efebb0574d61f47d7330e3587872abc0710ed648c425c62d198f4d7fe1e40",
+        "word_count": 205
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Directions and Mitigation Strategies",
+        "text": "Future research should prioritize human epidemiological studies, investigations of microplastic toxicity mechanisms, and policy development to fill critical knowledge gaps and enable evidence-based decision-making [14]. Current evidence is mainly experimental, with limited robust epidemiological data and inconsistencies in sampling, analysis, and exposure assessment, highlighting the need for coordinated multidisciplinary studies integrating toxicology, epidemiology, environmental science, food safety, analytical chemistry, and public health [8]. Standardized biomonitoring, longitudinal cohort studies, and international collaboration are recommended to generate reliable evidence for public-health interventions and regulatory policies [8].\n\nPolicy actions include the European Commission's Circular Economy Action Plan, which mandates recycling and waste-reduction requirements, restricts the addition of microplastics to products, and proposes measures to capture microplastics throughout product lifecycles such as reducing releases from tires and textiles [10]. The plan also foresees updates to the Urban Waste Water Treatment Directive and a provisional revision of the EU Drinking Water Directive to require regular monitoring of microplastics and obligate member states to propose solutions when problems are identified [10]. Strengthening surveillance of microplastics in food, drinking water, and environmental media, establishing standardized monitoring programs, safer food-contact materials, and improved food-processing practices are advocated as public-health priorities [8]. Long-term mitigation strategies emphasize sustainable product design, circular-economy approaches, enhanced recycling, and reduced reliance on single-use plastics to protect both environmental and human health [8].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "76b80fbcc72a526761e6afb43d0aee0a14643bdc235c2bb2c73d472259dfac16",
+        "word_count": 218
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563659",
+        "title": "A microplastic size classification scheme aligned with universal plankton survey methods",
+        "domain": "pmc.ncbi.nlm.nih.gov",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.preventionweb.net/understanding-disaster-risk/terminology/hips/ch0504",
+        "title": "Microplastics (CH0504)",
+        "domain": "preventionweb.net",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://greenprintproducts.com/types-of-microplastics-primary-vs-secondary",
+        "title": "Types of Microplastics: Primary vs Secondary Explained",
+        "domain": "greenprintproducts.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0301479722025348",
+        "title": "Global occurrence, drivers, and environmental risks of microplastics in marine environments - ScienceDirect",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0048969720310238",
+        "title": "Microplastics in the freshwater and terrestrial environments: Prevalence, fates, impacts and sustainable solutions - ScienceDirect",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://pdfs.semanticscholar.org/e388/5a9d4cfb47d8b79cf6bb9fdfa76c0f3b90bd.pdf",
+        "title": "pdfs.semanticscholar.org",
+        "domain": "pdfs.semanticscholar.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://getplasticproof.com/blog/does-skin-absorb-microplastics",
+        "title": "Does Skin Absorb Microplastics? What Dermal-Absorption Studies Actually Show (2026)",
+        "domain": "getplasticproof.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://jpmsonline.com/article/microplastics-in-the-human-food-chain-emerging-public-health-challenges-biological-mechanisms-health-consequences-and-future-directions-1201",
+        "title": "Microplastics in the Human Food Chain: Emerging Public Health Challenges, Biological Mechanisms, Health Consequences and Future Directions",
+        "domain": "jpmsonline.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0048969721015916?via%3Dihub=",
+        "title": "Cellular internalization and release of polystyrene microplastics and nanoplastics - ScienceDirect",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://en.wikipedia.org/wiki/Microplastics",
+        "title": "Microplastics",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://marcdeller.com/cellular-uptake-of-microplastics-pathways-persistence-and-therapeutic-potential",
+        "title": "Cellular Uptake of Microplastics: Pathways, Persistence, and Therapeutic Potential for Intracellular Targeting of PETase",
+        "domain": "marcdeller.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://www.mdpi.com/2073-4441/16/22/3170",
+        "title": "Standardization of FTIR-Based Methodologies for Microplastics Detection in Drinking Water: A Meta-Analysis Indeed and Practical Approach",
+        "domain": "mdpi.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://www.tandfonline.com/doi/full/10.1080/21622515.2025.2475258",
+        "title": "Full article: Convention and beyond: an insight into current methods of microplastic detection",
+        "domain": "tandfonline.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2026.1778576/full",
+        "title": "Microplastic exposure and human health risks across the life cycle: a focus on reproduction, development, and aging",
+        "domain": "frontiersin.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 38,
+      "supported": 38,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 205.754,
+      "llm_calls": 18,
+      "input_tokens": 28012,
+      "output_tokens": 7055,
+      "searches": 15,
+      "fetches": 32,
+      "pages_ok": 24
+    }
   }
 }

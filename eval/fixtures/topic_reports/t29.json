@@ -1,193 +1,119 @@
 {
-  "report_id": "d8a6fa085504",
-  "title": "GLP-1 Weight-Loss Drugs",
+  "topic_id": "t29",
   "topic": "GLP-1 weight-loss drugs: effectiveness and side effects",
-  "version": 1,
-  "status": "completed",
-  "updated_at": "2026-11-30T10:13:26+00:00",
-  "sections": [
-    {
-      "section_id": "s1",
-      "index": 1,
-      "title": "Context and Market Overview",
-      "text": "The global obesity GLP-1 market was valued at USD 15.7 billion in 2024 and is projected to reach USD 42.1 billion by 2030, representing an 18.1% compound annual growth rate [1]. This rapid expansion is driven by the increasing use of GLP-1 therapeutics for obesity treatment and weight-management needs [1].\n\nGLP-1 drugs originated as diabetes treatments, with the first receptor agonist, exenatide (Byetta), receiving FDA approval on April 28 2005, followed by liraglutide (Victoza) in 2010, semaglutide (Ozempic) in 2017, oral semaglutide (Rybelsus) in 2019, semaglutide for weight loss (Wegovy) in 2021, tirzepatide (Mounjaro) in 2022 and its weight-loss formulation Zepbound in 2023 [2]. Two decades of clinical use and multiple cardiovascular outcome trials have built a substantial evidence base that now supports their use beyond glycemic control [2].\n\nOver the past 24 months, nearly every major pharmaceutical company and several biotech disruptors have reoriented their metabolic R&D pipelines around GLP-1-based compounds, turning what began as a class of diabetes drugs into the anchor of next-generation obesity therapy [1]. This shift reflects a broader move toward chronic obesity-care models rather than short-term interventions, shaped by evolving clinical guidelines and long-term weight-management needs [1].\n\nThe market structure is organized by differentiated therapy formats, delivery routes, and distribution ecosystems, each influencing patient adherence, treatment duration, and care accessibility [1].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "c0191cd0efdbced4c6d9b64f20e1f9d3eaef3b0d8d47a2d992e687b8befb598e",
-      "word_count": 217
-    },
-    {
-      "section_id": "s2",
-      "index": 2,
-      "title": "Key Drivers and Major Players",
-      "text": "The global rise in obesity and type 2 diabetes prevalence is identified as a major driver of GLP-1 adoption (source_ids: [\"P23\"]) [3]. MarketsandMarkets highlights these conditions as key market catalysts (source_ids: [\"P23\"]) [3]. Additional, unspecified factors are also reported to be contributing to market expansion (source_ids: [\"P24\"]) [3].\n\nThe GLP-1 market comprises established pharmaceutical companies that already have commercially available products (source_ids: [\"P26\"]) [3]. Biotechnology firms are also active, developing new GLP-1-based therapies across injectable, oral, combination, and next-generation formats (source_ids: [\"P26\"]) [3]. An overview of major GLP-1 agonist manufacturers, their product portfolios, and development strategies is provided in industry analyses (source_ids: [\"P25\"]) [3].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "af79f0681362210d05c0560cbce158f9318d5026e7044e4304fb2805e298c474",
-      "word_count": 104
-    },
-    {
-      "section_id": "s3",
-      "index": 3,
-      "title": "Regulatory Landscape and Policy Influences",
-      "text": "Regulatory approval processes for GLP-1 peptide drugs are stringent and differ across regions, creating major entry barriers that require extensive clinical data on safety and efficacy [4]. In the United States, the Institute for Clinical and Economic Review issued a white paper on policy options for affordable GLP-1 access on April 9, 2025, highlighting the role of value assessment in shaping coverage decisions [5]. European Union and Asian markets also follow distinct approval pathways and reimbursement policies that influence commercialization strategies [6].\n\nReimbursement models vary regionally, with healthcare system structures and economic conditions driving differences in pricing and access [4]. Japan’s Ministry of Health conducts thorough clinical and budget impact evaluations, enabling faster inclusion of GLP-1 therapies in national insurance compared with other regions [4]. Conversely, India applies government-imposed price caps on essential medicines, simplifying formulary access but limiting manufacturer profitability [4].\n\nU.S. federal policy options discussed include Medicare coverage for obesity drugs, actions by the Preventive Services Task Force, aggressive drug-price negotiation, subsidies for private-insurance coverage, and licensing arrangements [7]. Stakeholders express ambivalence toward aggressive federal intervention, preferring to observe market dynamics before pursuing extensive policy reforms [7]. One proposed approach is open prescribing by primary-care providers, which could broaden access and integrate GLP-1 treatment with management of diabetes and hypertension [7].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "df8714edffa8e5a04c2377d55c2b992963dfc8e733d5e7fe0aaa19e5337b77ee",
-      "word_count": 213
-    },
-    {
-      "section_id": "s4",
-      "index": 4,
-      "title": "Challenges, Risks, and Safety Concerns",
-      "text": "Nearly 95% of patients experience early gastrointestinal side effects such as nausea or diarrhea when initiating GLP-1 therapy or increasing the dose, which often leads to premature discontinuation [8]. Between 45% and 65% of patients stop GLP-1 treatment within the first year, and almost 75% discontinue within two years, resulting in weight regain and loss of cardiovascular and kidney benefits [8]. Long-term safety concerns include lean muscle loss, bone density loss, and gallbladder disease occurring in 2.6% of semaglutide users versus 1.2% with placebo, as well as rare pancreatitis and persistent gastroparesis [9]. When patients do not engage in resistance training, 25–40% of total weight loss on a GLP-1 can derive from lean mass, and rapid weight loss may also reduce hip and lumbar spine bone mineral density [9].\n\nEconomic evaluations indicate that the high acquisition costs of GLP-1 receptor agonists generally render them not cost-effective compared with lifestyle interventions or no treatment from a healthcare-payer perspective [10]. Cost-effectiveness outcomes vary widely with assumptions about treatment duration, long-term weight maintenance, and model time horizon, creating a barrier to access and widespread use in many health systems [10].\n\nA 2024 study of over 54,000 U.S. adolescents found a 33% reduction in the risk of suicidal thoughts and attempts among those using GLP-1 weight-loss medications compared with non-users [10]. In January 2026 the U.S. Food and Drug Administration requested removal of suicidal behavior and ideation warnings from GLP-1 receptor agonist labels, reflecting the study’s findings [10].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "3ead7bc29db99f3c88770058b4ff7dd5c6069977718b7e1d66154e5e5ed96a99",
-      "word_count": 244
-    },
-    {
-      "section_id": "s5",
-      "index": 5,
-      "title": "Future Outlook and Strategic Implications",
-      "text": "Future research on GLP-1RAs will need to address long-term safety, durability of weight loss, and real-world effectiveness across diverse populations, including low- and middle-income countries, while also evaluating rare adverse effects and cardiometabolic outcomes through pharmacovigilance programs and registries [11]. Policy-driven studies are called for to assess cost-containment models, equitable access strategies, and the public-health impact of widespread GLP-1RA adoption [11].\n\nStarting in 2026, one to two GLP-1RA drug launches are expected each year, with the first oral version anticipated by 2027 and about seven U.S. launches projected by 2030, reflecting ongoing evolution of both oral and injectable formulations [11]. Current agents semaglutide and tirzepatide achieve 15 to 21% weight loss, and the pipeline includes triple agonists, oral peptide formulations, monthly injectables, and combination products targeting weight, muscle preservation, and obesity complications [12]. Phase 2 data for the oral non-peptide GLP-1 agonist orforglipron showed approximately 14.7% weight loss at 36 weeks, comparable to injectable semaglutide, with Phase 3 results expected in 2026 and plans for FDA submission thereafter [13]. Tri-agonists targeting GLP-1, GIP, and glucagon are reporting around 24% weight loss in Phase 2, while amylin-based combinations are delivering outcomes that rival bariatric surgery and may help preserve lean muscle mass [13].\n\nThe global GLP-1 obesity drug market is projected to grow at a 23.1% compound annual growth rate, reaching $65 billion by 2035, driven by rapid adoption, oral formulation emergence, and expanding partnerships and clinical trials [14]. Investors view the sector as transitioning from a niche therapeutic category to a cornerstone of modern healthcare, with success contingent on navigating regulatory, commercial, and technological challenges while maintaining patient-centric innovation [14].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "dab3ea7da454acf0181a88137a3386486989107d187304ebf64aeaa784423401",
-      "word_count": 270
-    }
-  ],
-  "sources": [
-    {
-      "id": 1,
-      "url": "https://www.strategicmarketresearch.com/market-report/obesity-glp-1-market",
-      "title": "Obesity GLP-1 Market Report, Industry and Market Size & Revenue, Share, Forecast 2024–2030",
-      "domain": "strategicmarketresearch.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 2,
-      "url": "https://plexusdx.com/blogs/learn/history-of-glp-1-drugs-plexusdx",
-      "title": "History of GLP-1 Drugs: Complete Timeline From Exenatide (2005) to Tir – PlexusDx",
-      "domain": "plexusdx.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 3,
-      "url": "https://www.reportsnreports.com/healthcare/pharmaceuticals-reports/glp-1-agonist-manufacturers-leading-companies-and-the-future-of-glp-1-therapies",
-      "title": "GLP-1 Agonist Manufacturers: Leading Companies and the Future of GLP-1 Therapies",
-      "domain": "reportsnreports.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 4,
-      "url": "https://pmarketresearch.com/hc/glp-1-peptide-drugs-market",
-      "title": "https://pmarketresearch.com/hc/glp-1-peptide-drugs-market/",
-      "domain": "pmarketresearch.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 5,
-      "url": "https://catalyst.nejm.org/doi/full/10.1056/CAT.25.0158",
-      "title": "GLP-1 Access and Affordability: Policy Options and Market Strategies | NEJM Catalyst",
-      "domain": "catalyst.nejm.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 6,
-      "url": "https://www.skpharmteco.com/news-insights/white-paper/global-glp-1-peptide-development-across-the-us-eu-and-asia",
-      "title": "Global GLP-1 Peptide Development Across The US, EU, and Asia",
-      "domain": "skpharmteco.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 7,
-      "url": "https://www.scienceopen.com/document/read?vid=92d4a5bd-1e93-4cc6-83b0-ffdae5d2c47e",
-      "title": "Affordable access to GLP-1 obesity medications: strategies to guide market action and policy solutions in the US – ScienceOpen",
-      "domain": "scienceopen.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 8,
-      "url": "https://www.drugtopics.com/view/how-dtc-glp-1s-improve-access-but-hurt-adherence",
-      "title": "How DTC GLP-1s Improve Access But Hurt Adherence",
-      "domain": "drugtopics.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 9,
-      "url": "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
-      "title": "GLP-1 Long Term Side Effects: 5-Year Safety Data (2026 Update)",
-      "domain": "middlewaynutrition.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 10,
-      "url": "https://en.wikipedia.org/wiki/GLP-1_receptor_agonist",
-      "title": "GLP-1 receptor agonist",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 11,
-      "url": "https://onlinelibrary.wiley.com/doi/10.1155/jobe/9919810",
-      "title": "Harnessing GLP‐1 Receptor Agonists for Obesity Treatment: Prospects and Obstacles on the Horizon - Abdelrahman - 2025 - Journal of Obesity - Wiley Online Library",
-      "domain": "onlinelibrary.wiley.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 12,
-      "url": "https://trimrx.com/blog/next-gen-glp1-pipeline",
-      "title": "Next-Generation GLP-1 Drugs: What’s in the Pipeline for 2026-2030",
-      "domain": "trimrx.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 13,
-      "url": "https://glp-1compoundpharmacy.com/blog/glp1-pipeline-drugs-march-2026.html",
-      "title": "Beyond Ozempic: The Next-Generation GLP-1 Drugs Arriving in 2026–2028 (March 2026 Pipeline Update)",
-      "domain": "glp-1compoundpharmacy.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 14,
-      "url": "https://www.ainvest.com/news/2026-obesity-pill-boom-glp-1-market-transformation-strategic-investment-opportunities-2601",
-      "title": "The 2026 Obesity Pill Boom: GLP-1 Market Transformation and Strategic Investment Opportunities",
-      "domain": "ainvest.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    }
-  ],
-  "removed_sources": [],
-  "verification": {
-    "enabled": true,
-    "claims_total": 38,
-    "supported": 38,
-    "partial": 0,
-    "dropped": 0,
-    "off_topic": 0
-  },
-  "warnings": [],
-  "metrics": {
-    "latency_s": 213.047,
-    "llm_calls": 18,
-    "input_tokens": 23562,
-    "output_tokens": 8129,
-    "searches": 15,
-    "fetches": 36,
-    "pages_ok": 20
+  "source": "saved report 05580a1c6e8b",
+  "made_at": "2026-11-30T08:32:33+00:00",
+  "metrics": {},
+  "report": {
+    "report_id": "05580a1c6e8b",
+    "title": "GLP-1 Weight-Loss Drugs",
+    "topic": "GLP-1 weight-loss drugs: effectiveness and side effects",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Background and Clinical Context",
+        "text": "GLP-1 receptor agonists are medications that mimic a natural hormone released in the gastrointestinal tract to regulate blood sugar levels and appetite [1][2]. Initially prescribed for Type 2 diabetes starting in 2005, these drugs were later approved for weight management after patients exhibited weight loss and improved cardiovascular health [1][3]. They function by slowing stomach emptying, increasing feelings of fullness, and reducing appetite through actions on brain and gut receptors [1][2]. In the hypothalamus, they stimulate satiety-inducing neurons while inhibiting appetite-inducing neurons and counteracting obesity-induced leptin resistance [4].\n\nCommon brand names include Wegovy, Ozempic, Zepbound, Trulicity, and Saxenda, which are typically self-administered via injection, though Rybelsus is available in pill form [1][4]. Clinical guidelines include these medications for obesity management due to their efficacy in weight loss and cardiometabolic risk improvement, including benefits for obstructive sleep apnea and metabolic-associated steatohepatitis [1][4]. For maximum benefit, experts recommend incorporating these drugs with a reduced-calorie diet, increased physical activity, and behavioral interventions [2]. While effective, most people regain weight after stopping the medication, and high acquisition costs remain a barrier to access in many healthcare systems [2][4]."
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Stakeholders and Market Drivers",
+        "text": "The active user base for GLP-1 medications in the United States has approximately tripled since 2022, reaching about 16 million individuals [5]. Projections indicate this base will grow to between 30 million and 35 million by 2030, supported by expanded Medicare coverage for obesity treatments starting in 2026 and increased adoption by employer plans [5]. As of 2025, 43% of firms with over 5,000 employees provide coverage for these medications, up from 28% the previous year [6]. Two out of three large employers offering such coverage report a significant impact on total prescription drug spending [6].\n\nJ.P. Morgan research suggests the global incretin market could reach $200 billion annually by 2030 [6]. Market growth is driven by rising obesity rates, expanding uses, and increased access, though high acquisition costs remain a barrier to widespread use [4][6]. Patents and regulatory exclusivities, which include a median of 20 patents per drug with protection periods averaging 18 years, delay generic competition and maintain high prices [4]. While semaglutide's main patent expired in 2026 in several countries, it remains protected until the early 2030s in many others [4]."
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Effectiveness Evidence Overview",
+        "text": "Clinical evidence indicates that GLP-1 receptor agonists are more effective at inducing weight loss than placebo, with tirzepatide and semaglutide demonstrating the greatest relative efficacy among available agents [7][8]. Subcutaneous semaglutide currently holds the strongest evidence for reductions in mortality and major cardiovascular outcomes [8].\n\nWhile network meta-analyses have been used to compare the benefits and harms of obesity drugs, direct head-to-head trials between most agents are lacking [8]. Researchers have emphasized that reliance on weight loss alone may oversimplify treatment success, noting that outcomes such as quality of life, functional status, and kidney events are also critical for health technology assessments [8]. Emerging research is exploring combination therapies, such as the use of enobosarm to prevent muscle wasting and augment fat loss in patients receiving GLP-1 receptor agonists [9]."
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Safety Profile and Potential Risks",
+        "text": "This section could not be written. Please try a change request for this section."
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Research Gaps",
+        "text": "Future research aims to address gaps in long-term safety data for adolescents, particularly regarding reproductive health and psychosocial development, as current integration into care has outpaced available evidence [10]. Future adolescent trials would benefit from standardised longitudinal assessments of pubertal staging, menstrual history, reproductive hormone measures, and assessments of mood, anxiety, and disordered eating [10]. While larger randomized controlled trials may provide more precise estimates for serious adverse events, uncertainties regarding rare events are likely to persist [11]. Conducting trials in high-risk populations, such as patients with previous pancreatitis, NAION, or self-harm, remains difficult due to ethical and practical considerations [11]. Pharmaceutical companies are investigating oral versions of GLP-1s, with new delivery approaches designed to protect peptide-based drugs from stomach destruction, though early clinical trial results show reduced efficacy [12]. Researchers also envision a wider array of potential uses for these delivery approaches beyond GLP-1s [12]."
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://nam.edu/product/health-basics-glp-1s",
+        "title": "GLP-1 Key Facts",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.airforcemedicine.af.mil/News/Display/Article/4634465/understanding-how-glp-1-medications-work-for-weight-loss",
+        "title": "Understanding how GLP-1 medications work for weight loss > Air Force Medical Service > Display",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://news.cuanschutz.edu/news-stories/how-glp-1-drugs-went-from-lab-discovery-to-weight-loss-breakthroughs",
+        "title": "How GLP-1 Drugs Went From Lab Discovery to Weight-Loss Breakthroughs",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://en.wikipedia.org/wiki/GLP-1_receptor_agonist",
+        "title": "GLP-1 receptor agonist",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.bcg.com/publications/2026/glp-1-consumer-behavior-shift",
+        "title": "The Unexpected Ways GLP-1s Are Transforming Consumer Behavior",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.forbes.com/health/weight-loss/glp-1-statistics",
+        "title": "GLP-1 Statistics & Trends: Usage, Market Size, Pricing & Research (2026) – Forbes Health",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12991648",
+        "title": "GLP-1 receptor agonists for weight loss: A systematic review and meta-analysis of randomized controlled trials",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.bmj.com/content/394/bmj-2026-372161",
+        "title": "Comparative effects of drugs for adults with overweight or obesity: systematic review and network meta-analysis",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://en.wikipedia.org/wiki/Enobosarm",
+        "title": "Enobosarm",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://considerations.bmj.com/content/4/1/e000096",
+        "title": "GLP-1 receptor agonists and adolescent reproductive health: current evidence, unanswered questions and clinical considerations | Considerations in Medicine",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/joim.70170",
+        "title": "GLP‐1 receptor agonists and serious adverse events: Evidence, uncertainty and clinical implications - Ueda - 2026 - Journal of Internal Medicine - Wiley Online Library",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://pratt.duke.edu/news/oral-glp-1",
+        "title": "Oral GLP-1s Without Fasting or Reduced Efficacy",
+        "status": "verified"
+      }
+    ],
+    "updated_at": "2026-11-28T07:45:47+00:00"
   }
 }

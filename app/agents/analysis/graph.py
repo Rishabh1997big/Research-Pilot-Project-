@@ -1,252 +1,180 @@
-"""D7 (A6): the analysis flow, its own LangGraph graph (never a step of the research graph, so it can re-run on any
-finished or edited report without searching the web again, and a failure here never blocks a report).
+"""D7 (A6): the analysis agent's own LangGraph flow.
 
-    START -> load -> section_sentiment (groups of sections in parallel) -> source_sentiment -> overall
-          -> recommendations -> finalize -> END
+    analysis = run_analysis(report_json)                     # an Analysis (schema.py); never raises for AI trouble
+    analysis = run_analysis(report, llm=fake, ctx=ctx)       # tests: a fake model; ctx counts the AI calls
 
-    analysis = run_analysis(report)                    # an Analysis (app/agents/analysis/schema.py)
-    analysis = run_analysis(report, llm=fake_model)    # tests
-    analysis = run_analysis(report, info=CallInfo(max_calls=15))   # a hard cap on AI calls (scripts/analysis_smoke.py)
+    START -> load -> section (one per section, in parallel) -> sources -> overall -> recommendations -> finalize -> END
 
-Every step fails soft: an exception inside a step becomes a warning plus "insufficient" results for that step, and the
-flow goes on, so a run always ends with an Analysis. finalize sets report_hash (sha256 of every section's
-section_id + text), report_version, model (every model that answered) and created_at.
-
-load cuts a section longer than MAX_SECTION_CHARS (at a sentence end where possible) before any AI call, with a
-warning; its word count (the weight in the overall sentiment) and its cited sources stay those of the full section.
+A separate graph, not a step of the research graph: it runs again on any finished or edited report without searching
+the web, it is tested alone, and a failure here never touches a report. Every step fails soft (rule R5): an error in
+a step gives that step's "not judged" result and a warning, and the next steps still run. finalize sets report_hash
+(see `report_hash`), report_version, the model that really answered, created_at, and the warnings.
 """
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import operator
+from collections.abc import Mapping
 from datetime import UTC, datetime
 from typing import Annotated, Any, TypedDict
 
-from langchain_core.runnables import Runnable, RunnableConfig
+from langchain_core.runnables import Runnable
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
-from app.agents.analysis import recommendations as recommendations_step
-from app.agents.analysis import sentiment
-from app.agents.analysis.input import SectionView, citation_warnings, section_views
-from app.agents.analysis.llm import CallInfo, model_name
-from app.agents.analysis.schema import (
-    OVERALL_ID,
-    Analysis,
-    Recommendation,
-    SectionSentiment,
-    SourceSentiment,
+from app.agents.analysis.context import AnalysisContext
+from app.agents.analysis.input import SectionView, citation_warnings, load_report, section_views
+from app.agents.analysis.llm import model_name
+from app.agents.analysis.recommendations import recommendations
+from app.agents.analysis.schema import Analysis, Recommendation, SectionSentiment, SourceSentiment
+from app.agents.analysis.sentiment import (
+    insufficient,
+    overall_sentiment,
+    section_sentiment,
+    source_sentiment,
 )
-from app.agents.analysis.store import report_hash
 from app.chatbot.kb.schema import Report
 
 logger = logging.getLogger(__name__)
 
-MAX_SECTION_CHARS = 6000  # about 1,000 words; real report sections are under 2,000 characters
-STEP_FAILED = "The {step} step failed and was skipped; its results are marked insufficient."
-RECOMMENDATIONS_FAILED = "The recommendations step failed and was skipped; no recommendations were made."
+MAX_PARALLEL_SECTIONS = 4  # sections judged at the same time (the free tiers are paced as well)
+STEP_FAILED = "The {step} step failed, so that part of the analysis is missing."
 
-__all__ = ["MAX_SECTION_CHARS", "build_graph", "clip_view", "run_analysis"]
-
-
-def _merge(left: dict[str, SectionSentiment] | None, right: dict[str, SectionSentiment] | None) -> dict:
-    return {**(left or {}), **(right or {})}
+__all__ = ["build_graph", "report_hash", "run_analysis"]
 
 
 class AnalysisState(TypedDict, total=False):
     report: Report
-    report_version: int | None
     views: list[SectionView]
-    section_results: Annotated[dict[str, SectionSentiment], _merge]  # filled by the parallel section groups
+    section_results: Annotated[list[SectionSentiment], operator.add]  # one per section, from the parallel steps
     sources: list[SourceSentiment]
     overall: SectionSentiment
     recommendations: list[Recommendation]
-    warnings: Annotated[list[str], operator.add]
     analysis: Analysis
 
 
-class GroupTask(TypedDict):
-    group: list[SectionView]
+class SectionTask(TypedDict):
+    view: SectionView
     topic: str
 
 
-def _llm(config: RunnableConfig) -> Runnable | None:
-    return (config.get("configurable") or {}).get("llm")
+def report_hash(report: Report) -> str:
+    """sha256 of every section's section_id + text, in report order. A saved analysis whose hash differs from the
+    report's current one is stale. (The same rule as the example in docs/ANALYSIS.md.)"""
+    sections = sorted(report.sections, key=lambda s: s.index)
+    return hashlib.sha256("".join(s.section_id + s.text for s in sections).encode("utf-8")).hexdigest()
 
 
-def _info(config: RunnableConfig) -> CallInfo | None:
-    return (config.get("configurable") or {}).get("info")
+def run_analysis(
+    report: Mapping[str, Any] | Report,
+    *,
+    llm: Runnable | None = None,
+    report_version: int | None = None,
+    ctx: AnalysisContext | None = None,
+) -> Analysis:
+    """Analyse one report. Raises ReportValidationError only when the report itself breaks the format."""
+    parsed = load_report(report)
+    if report_version is None and isinstance(report, Mapping):
+        report_version = _version(report.get("version"))
+    ctx = ctx or AnalysisContext(llm=llm)
+    graph = build_graph(ctx, report_version)
+    state = graph.invoke({"report": parsed}, config={"max_concurrency": MAX_PARALLEL_SECTIONS})
+    return state["analysis"]
 
 
-def clip_view(view: SectionView, limit: int = MAX_SECTION_CHARS) -> tuple[SectionView, str | None]:
-    """The view with its text cut to `limit` characters (at the last sentence end before it, else a space), and a
-    warning; unchanged (and no warning) when it fits."""
-    if len(view.text) <= limit:
-        return view, None
-    cut = view.text[:limit]
-    end = max(cut.rfind(". "), cut.rfind(".\n"), cut.rfind("? "), cut.rfind("! "))
-    cut = cut[: end + 1] if end > limit // 2 else cut.rsplit(" ", 1)[0]
-    plain_limit = min(len(view.text_plain), len(cut))
-    clipped = view.model_copy(update={"text": cut, "text_plain": view.text_plain[:plain_limit]})
-    warning = f"Section {view.section_id} is very long; only its first {len(cut):,} characters were analysed."
-    return clipped, warning
+def build_graph(ctx: AnalysisContext, report_version: int | None = None):
+    """The compiled flow for one run; `ctx` carries the model, the counters and the warnings."""
 
+    def load(state: AnalysisState) -> dict[str, Any]:
+        report = state["report"]
+        for warning in citation_warnings(report):
+            ctx.warn(warning)
+        return {"views": section_views(report)}
 
-# --- nodes ---
+    def fan_out(state: AnalysisState) -> list[Send] | str:
+        tasks = [Send("section", SectionTask(view=v, topic=state["report"].topic)) for v in state["views"]]
+        return tasks or "sources"
 
+    def section(task: SectionTask) -> dict[str, Any]:
+        view = task["view"]
+        try:
+            result = section_sentiment(view, task["topic"], ctx)
+        except Exception:
+            logger.exception("Analysis: section %s failed", view.section_id)
+            ctx.warn(f"Section {view.section_id} could not be judged because of an error.")
+            result = insufficient(view.section_id, "This section could not be judged.")
+        return {"section_results": [result]}
 
-def load(state: AnalysisState) -> dict[str, Any]:
-    report = state["report"]
-    try:
-        views, warnings = [], list(citation_warnings(report))
-        for view in section_views(report):
-            view, warning = clip_view(view)
-            views.append(view)
-            if warning:
-                warnings.append(warning)
-        return {"views": views, "warnings": warnings}
-    except Exception:
-        logger.exception("Analysis load step failed for report %s", report.report_id)
-        return {"views": [], "warnings": [STEP_FAILED.format(step="reading")]}
+    def sources(state: AnalysisState) -> dict[str, Any]:
+        results = _in_order(state)
+        found = _safe("source", lambda: source_sentiment(state["report"], state["views"], results, ctx), [])
+        return {"sources": found}
 
-
-def dispatch(state: AnalysisState) -> list[Send] | str:
-    groups = sentiment.plan_section_groups(state.get("views") or [])
-    if not groups:
-        return "source_sentiment"
-    topic = sentiment.report_topic(state["report"])
-    return [Send("section_sentiment", GroupTask(group=group, topic=topic)) for group in groups]
-
-
-def section_sentiment(task: GroupTask, config: RunnableConfig) -> dict[str, Any]:
-    warnings: list[str] = []
-    try:
-        results = sentiment.judge_section_group(
-            task["group"], task["topic"], _llm(config), warnings=warnings, info=_info(config)
+    def overall(state: AnalysisState) -> dict[str, Any]:
+        topic = state["report"].topic
+        result = _safe(
+            "overall sentiment",
+            lambda: overall_sentiment(_in_order(state), state["views"], ctx, topic=topic),
+            None,
         )
-    except Exception:
-        logger.exception("Analysis section step failed")
-        results = {v.section_id: sentiment.insufficient(v.section_id, sentiment.FAILED_REASON) for v in task["group"]}
-        warnings.append(STEP_FAILED.format(step="section sentiment"))
-    return {"section_results": results, "warnings": warnings}
+        return {"overall": result or insufficient("overall", "The overall sentiment could not be judged.")}
 
-
-def source_sentiment(state: AnalysisState, config: RunnableConfig) -> dict[str, Any]:
-    report, views = state["report"], state.get("views") or []
-    warnings: list[str] = []
-    try:
-        sources = sentiment.source_sentiment(
-            report, views, _llm(config), section_results=_ordered(state), warnings=warnings, info=_info(config)
+    def recommend(state: AnalysisState) -> dict[str, Any]:
+        items = _safe(
+            "recommendations",
+            lambda: recommendations(state["report"], state["views"], _in_order(state), ctx),
+            [],
         )
-    except Exception:
-        logger.exception("Analysis source step failed for report %s", report.report_id)
-        sources = [
-            SourceSentiment(
-                source_id=s.id,
-                label="insufficient",
-                justification=sentiment.SOURCE_FAILED_REASON,
-                section_ids=[v.section_id for v in views if s.id in v.cited_source_ids],
-            )
-            for s in sorted(report.sources, key=lambda s: s.id)
-        ]
-        warnings.append(STEP_FAILED.format(step="source sentiment"))
-    return {"sources": sources, "warnings": warnings}
+        return {"recommendations": items}
 
-
-def overall(state: AnalysisState, config: RunnableConfig) -> dict[str, Any]:
-    warnings: list[str] = []
-    try:
-        result = sentiment.overall_sentiment(
-            _ordered(state), state.get("views") or [], _llm(config), warnings=warnings, info=_info(config)
+    def finalize(state: AnalysisState) -> dict[str, Any]:
+        report = state["report"]
+        analysis = Analysis(
+            report_id=report.report_id,
+            report_version=report_version,
+            report_hash=report_hash(report),
+            overall=state["overall"],
+            sections=_in_order(state),
+            sources=state.get("sources", []),
+            recommendations=state.get("recommendations", []),
+            warnings=list(ctx.warnings),
+            model=ctx.info.model or model_name(ctx.llm),
+            created_at=datetime.now(UTC).isoformat(timespec="seconds"),
         )
-    except Exception:
-        logger.exception("Analysis overall step failed")
-        result = sentiment.insufficient(OVERALL_ID, sentiment.OVERALL_FAILED_REASON)
-        warnings.append(STEP_FAILED.format(step="overall sentiment"))
-    return {"overall": result, "warnings": warnings}
+        return {"analysis": analysis}
 
+    def _safe(step: str, fn, fallback):
+        try:
+            return fn()
+        except Exception:
+            logger.exception("Analysis: the %s step failed", step)
+            ctx.warn(STEP_FAILED.format(step=step))
+            return fallback
 
-def recommendations(state: AnalysisState, config: RunnableConfig) -> dict[str, Any]:
-    try:
-        items, warnings = recommendations_step.recommendations(
-            state["report"], state.get("views") or [], _ordered(state), _llm(config), info=_info(config)
-        )
-    except Exception:
-        logger.exception("Analysis recommendations step failed")
-        items, warnings = [], [RECOMMENDATIONS_FAILED]
-    return {"recommendations": items, "warnings": warnings}
-
-
-def finalize(state: AnalysisState, config: RunnableConfig) -> dict[str, Any]:
-    report = state["report"]
-    info = _info(config)
-    models = ", ".join(info.models) if info is not None and info.models else ""
-    analysis = Analysis(
-        report_id=report.report_id,
-        report_version=state.get("report_version"),
-        report_hash=report_hash(report),
-        overall=state.get("overall") or sentiment.insufficient(OVERALL_ID, sentiment.OVERALL_FAILED_REASON),
-        sections=_ordered(state),
-        sources=state.get("sources") or [],
-        recommendations=state.get("recommendations") or [],
-        warnings=list(dict.fromkeys(state.get("warnings") or [])),
-        model=models or model_name(_llm(config)),
-        created_at=datetime.now(UTC).isoformat(timespec="seconds"),
-    )
-    return {"analysis": analysis}
-
-
-def _ordered(state: AnalysisState) -> list[SectionSentiment]:
-    """The section results in section order; a section with no result (its step crashed) is insufficient."""
-    results = state.get("section_results") or {}
-    return [
-        results.get(v.section_id) or sentiment.insufficient(v.section_id, sentiment.FAILED_REASON)
-        for v in state.get("views") or []
-    ]
-
-
-# --- the graph ---
-
-
-def build_graph() -> Any:
     builder = StateGraph(AnalysisState)
     builder.add_node("load", load)
-    builder.add_node("section_sentiment", section_sentiment)
-    builder.add_node("source_sentiment", source_sentiment)
+    builder.add_node("section", section)
+    builder.add_node("sources", sources)
     builder.add_node("overall", overall)
-    builder.add_node("recommendations", recommendations)
+    builder.add_node("recommendations", recommend)
     builder.add_node("finalize", finalize)
     builder.add_edge(START, "load")
-    builder.add_conditional_edges("load", dispatch, ["section_sentiment", "source_sentiment"])
-    builder.add_edge("section_sentiment", "source_sentiment")
-    builder.add_edge("source_sentiment", "overall")
+    builder.add_conditional_edges("load", fan_out, ["section", "sources"])
+    builder.add_edge("section", "sources")
+    builder.add_edge("sources", "overall")
     builder.add_edge("overall", "recommendations")
     builder.add_edge("recommendations", "finalize")
     builder.add_edge("finalize", END)
     return builder.compile()
 
 
-_GRAPH = None
+def _in_order(state: AnalysisState) -> list[SectionSentiment]:
+    """The section results in report order (parallel steps finish in any order)."""
+    order = {v.section_id: n for n, v in enumerate(state.get("views", []))}
+    return sorted(state.get("section_results", []), key=lambda r: order.get(r.section_id, len(order)))
 
 
-def run_analysis(
-    report: Report,
-    *,
-    llm: Runnable | None = None,
-    report_version: int | None = None,
-    info: CallInfo | None = None,
-) -> Analysis:
-    """Analyse `report` (a validated Report) and return the Analysis. Never raises for a failing step."""
-    global _GRAPH
-    if _GRAPH is None:
-        _GRAPH = build_graph()
-    info = info if info is not None else CallInfo()
-    config: RunnableConfig = {
-        "configurable": {"llm": llm, "info": info},
-        "run_name": "analysis",
-        "tags": ["analysis"],
-        "metadata": {"report_id": report.report_id},
-    }
-    state = _GRAPH.invoke({"report": report, "report_version": report_version, "warnings": []}, config=config)
-    return state["analysis"]
+def _version(value: Any) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) else None

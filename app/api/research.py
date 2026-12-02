@@ -23,15 +23,17 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.agents.analysis.export import download_sections
-from app.agents.analysis.store import AnalysisStore, is_stale
+from app.agents.analysis.export import analysis_sections
+from app.agents.analysis.graph import report_hash
+from app.agents.analysis.store import AnalysisStore
 from app.agents.research import errors
 from app.agents.research.errors import ResearchError, public_message
 from app.agents.research.events import TERMINAL_TYPES
 from app.agents.research.runner import ResearchRunner
 from app.api.access import REPORT, Viewer, guard, record, visible
-from app.api.analysis import get_store as get_analysis_store
-from app.export import FORMATS, Section, export_report, filename_for
+from app.chatbot.kb.schema import parse_report
+from app.export import FORMATS, export_report, filename_for
+from app.export.common import Section
 
 logger = logging.getLogger(__name__)
 
@@ -218,19 +220,18 @@ def report(run_id: str, runner: ResearchRunner = Depends(get_runner)) -> dict[st
 @router.get("/{run_id}/report/download")
 def download(
     run_id: str,
+    request: Request,
     fmt: str = Query(default="pdf", alias="format"),
     runner: ResearchRunner = Depends(get_runner),
-    store: AnalysisStore = Depends(get_analysis_store),
 ) -> Response:
-    """H1 to H5: the report as a file (pdf, docx or md). Like every route here it is owner-only when accounts are on.
-    H5: when a fresh (not stale) analysis of the report exists, it is added as an "Analysis" part; without one the
-    file is exactly as before."""
+    """H1 to H5: the report as a file (pdf, docx or md), with its analysis when an up-to-date one is saved. Like every
+    route here it is owner-only when accounts are on."""
     fmt = fmt.strip().lower()
     if fmt not in FORMATS:
         message = "Choose a download format: pdf, docx or md."
         raise HTTPException(422, detail={"code": "E_INVALID_INPUT", "message": message})
     result = report(run_id, runner)
-    analysis = fresh_analysis_sections(run_id, result, store)
+    analysis = _analysis_for_download(request, run_id, result)
     try:
         body = export_report(result, fmt, analysis=analysis) if analysis else export_report(result, fmt)
     except Exception:
@@ -245,16 +246,20 @@ def download(
     return Response(content=body, media_type=FORMATS[fmt], headers=headers)
 
 
-def fresh_analysis_sections(run_id: str, report_json: dict[str, Any], store: AnalysisStore) -> list[Section]:
-    """The saved analysis of this report as download sections, or [] when there is none or the report changed since
-    (stale). A problem here never stops a download: it only leaves the analysis out (logged)."""
+def _analysis_for_download(request: Request, run_id: str, result: dict[str, Any]) -> list[Section]:
+    """H5: the saved analysis as extra sections, only when it matches the report as it is now (not stale). Anything
+    going wrong here only leaves the analysis out: the download itself never fails because of it."""
     try:
-        analysis = store.load(run_id)
-        if analysis is None or is_stale(analysis, report_json):
+        store = getattr(request.app.state, "analysis_store", None) or AnalysisStore()
+        saved = store.load(run_id)
+        if saved is None:
             return []
-        return download_sections(analysis, report_json)
+        current = parse_report(result)
+        if saved.report_hash != report_hash(current):
+            return []
+        return analysis_sections(saved, current)
     except Exception:
-        logger.exception("Could not add the analysis to the download of run %s", run_id)
+        logger.warning("The analysis of run %s was left out of its download", run_id, exc_info=True)
         return []
 
 

@@ -442,3 +442,25 @@ def test_duplicate_and_near_duplicate_pages_are_detected(config):
 
 def test_reader_version_is_part_of_the_cache_key():
     assert reader_module.READER_VERSION >= 3
+
+
+def test_a_frozen_cache_reads_saved_pages_and_never_fetches_a_missing_one(cfg, tmp_path):
+    # PR #30 review: the v1/v2 evaluation must not read the live web when a page is not saved ("readonly" did)
+    from tests.research.fakes import FakeFetcher
+
+    fetcher = FakeFetcher()
+    fetcher.add("https://example.com/saved", "Saved text about scooters.")
+    fetch_page("https://example.com/saved", cfg, fetcher=fetcher, cache=DiskCache(tmp_path / "pages"))
+    frozen = DiskCache(tmp_path / "pages", mode="frozen")
+    fetcher.add("https://example.com/missing", "Live text that must not be read.")
+    fetcher.fetched.clear()
+    counters: dict[str, float] = {}
+
+    saved = fetch_page("https://example.com/saved", cfg, fetcher=fetcher, cache=frozen, counters=counters)
+    missing = fetch_page("https://example.com/missing", cfg, fetcher=fetcher, cache=frozen, counters=counters)
+
+    assert saved.status == "ok" and saved.text == "Saved text about scooters."
+    assert missing.status == "error" and missing.reason == "not in the frozen cache" and missing.text == ""
+    assert fetcher.fetched == [] and counters == {"frozen_misses": 1}
+    frozen.put("k", {"a": 1})
+    assert frozen.get("k") is None  # never writes either

@@ -1,246 +1,191 @@
-"""E3 (B2, part 1): citation validity: do the report's links work, and do the cited pages support the sentences?
+"""E3 (B2): citation validity. For every citation: the link works AND the cited page really supports the sentence.
 
-    pages = page_finder(research_cache_dir=RESEARCH_CACHE_DIR)          # research cache first, then a cached fetch
-    result = citation_validity(report, pages, judge)                    # judge: eval.judge.Judge
-    result.score, result.score_checked, result.counts, result.citations
+    result = citation_validity(report, judge, pages=PageTexts(), check=link_checker())
+    result["score"]              # passes / all citations
+    result["score_checkable"]    # passes / citations that could be checked (no blocked link, page text, judged)
+    result["citations"]          # one row per citation: sentence, source, link status, page origin, verdict, reason
 
-A citation is one (sentence, source id) pair: a sentence citing [2, 5] is two citations. For each one:
-(a) the link: check_url (app/tools/urlcheck.py), each URL once per run and cached in eval/cache/urls/; "ok" passes,
-    "blocked" (the site refuses automated requests) is counted apart, "broken" and "timeout" fail;
-(b) the page: the judge reads the sentence and a fixed-length excerpt of the cited page and answers yes, partial or
-    no; only "yes" passes. One sentence and one page per call.
-
-Status of each citation, in this order:
-    fail      the source id is not in the report, or the link is broken or timed out (not judged: it fails anyway)
-    no_page   no page text anywhere (counted apart)
-    error     the judge gave no valid answer: the citation is null, with the reason (left out of both scores)
-    blocked   the link is blocked (counted apart; the verdict is still recorded when the page text is known)
-    pass      link ok and verdict "yes"
-    fail      link ok and verdict "partial" or "no"
-
-score         = pass / (all citations - error)
-score_checked = pass / (all citations - error - blocked - no_page)   (only citations that could be fully checked)
-Both are None when nothing is left to divide by. JudgeLimitReached is not caught: the run saves and stops.
+A citation is one (sentence, source) pair: a sentence citing [2, 5] gives two. It PASSES when its link answers ("ok")
+and the judge says the page supports the sentence ("yes"; "partial" does not pass). Counted apart, never as a
+failure of the report: a link the site refuses to robots ("blocked"), a page with no text to judge ("no page") and a
+judge answer that could not be used ("unjudged"). The judge sees each cited page ONCE with all the sentences citing
+it (one AI call per cited page, cached). A long page is not simply cut: the judge gets the parts of it that best match
+the sentences being judged (relevant_parts), at most MAX_PAGE_CHARS in page order, so evidence deep in a long page
+(a 100,000-character Wikipedia article) is still seen. Links are checked once per run with the app's own checker
+(app/tools/urlcheck.check_url: private addresses refused) and cached in eval/cache/urls.
 """
 
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import defaultdict
 from collections.abc import Callable
-from dataclasses import dataclass
-from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
-from eval.config import CACHE_DIR
+from app.tools.cache import DiskCache
+from eval.config import URL_CACHE
 from eval.judge import Judge
 from eval.metrics.report_metrics import cited_numbers, plain_text, sentences
-from eval.prompts import CITATION_SUPPORT
+from eval.pages import PageTexts
+from eval.prompts import CITATION_PROMPT, CITATION_VERSION
 
-URL_CACHE_DIR = CACHE_DIR / "urls"
-FETCH_CACHE_DIR = CACHE_DIR / "pages"
-PAGE_MAX_CHARS = 6000  # the page excerpt sent with each sentence
-WINDOW_STEP = 1500  # excerpt candidates start every WINDOW_STEP characters
-WORD = re.compile(r"[a-z0-9]+")
-STOPWORDS = frozenset("the a an and or of to in on for with by as at from is are was were be that this its it".split())
+MAX_PAGE_CHARS = 12000
+PART_CHARS = 1500  # a long page is split into parts of about this size, the best-matching ones are kept
+_TOKEN = re.compile(r"[a-z0-9]+(?:[.,%][0-9]+)?%?")
+_STOP = frozenset(
+    "the and for with that this from are was were has have its into over than which their about while".split()
+)
+MAX_SENTENCES_PER_CALL = 25
+URL_CACHE_HOURS = 24 * 7
 
-UrlStatus = Literal["ok", "broken", "blocked", "timeout"]
-Status = Literal["pass", "fail", "blocked", "no_page", "error"]
-PageOrigin = Literal["research_cache", "fetched", "none"]
+LinkCheck = Callable[[str], str]  # url -> "ok" | "broken" | "blocked" | "timeout"
+
+__all__ = ["citation_validity", "citations_of", "link_checker", "relevant_parts"]
 
 
-class SupportAnswer(BaseModel):
+class SupportItem(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    n: int
     verdict: Literal["yes", "partial", "no"]
-    reason: str = Field(min_length=1, max_length=300)
-
-
-class Citation(BaseModel):
-    section_id: str
-    sentence: str  # without citation markers
-    source_id: int
-    url: str | None
-    link: UrlStatus | None  # None: no such source
-    page_source: PageOrigin
-    verdict: Literal["yes", "partial", "no"] | None = None
-    status: Status
-    passed: bool | None  # None for "error": the citation has no value
     reason: str = ""
 
 
-class CitationValidity(BaseModel):
-    score: float | None
-    score_checked: float | None
-    counts: dict[str, int]  # citations, pass, fail, blocked, no_page, error, page_research_cache, page_fetched, ...
-    citations: list[Citation]
-    judge_model: str
-    prompt_version: str
-    errors: list[str] = Field(default_factory=list)  # one line per citation with no value
+class SupportVerdicts(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    verdicts: list[SupportItem] = Field(default_factory=list)
 
 
-@dataclass
-class PageText:
-    text: str
-    origin: PageOrigin
+def citations_of(report: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every (section, sentence, source) citation of a report, in reading order; markers with no source are skipped
+    (the report contract forbids them; measure_report counts them as invalid_citations)."""
+    known = {int(s["id"]) for s in report.get("sources", [])}
+    rows = []
+    for section in report.get("sections", []):
+        for sentence in sentences(section.get("text", "")):
+            for source_id in dict.fromkeys(cited_numbers(sentence)):
+                if source_id in known:
+                    rows.append(
+                        {"section_id": section.get("section_id", ""), "sentence": plain_text(sentence),
+                         "source_id": source_id}
+                    )  # fmt: skip
+    return rows
 
 
-PageFinder = Callable[[str], PageText | None]
-
-
-class UrlChecker:
-    """check_url once per URL per run, remembered in eval/cache/urls/ so a re-run makes no request."""
-
-    def __init__(self, check: Callable[[str], UrlStatus], cache_dir: Path | str = URL_CACHE_DIR) -> None:
-        from app.tools.cache import DiskCache
-
-        self.check = check
-        self.cache = DiskCache(Path(cache_dir), ttl_hours=0)  # ttl 0: entries never expire (a frozen evaluation)
-        self.seen: dict[str, UrlStatus] = {}
-        self.requests = 0
-        self.cache_hits = 0
-
-    def __call__(self, url: str) -> UrlStatus:
-        if url in self.seen:
-            return self.seen[url]
-        cached = self.cache.get(f"url|{url}")
-        if cached in ("ok", "broken", "blocked", "timeout"):
-            self.cache_hits += 1
-            status: UrlStatus = cached
-        else:
-            self.requests += 1
-            status = self.check(url)
-            self.cache.put(f"url|{url}", status)
-        self.seen[url] = status
-        return status
-
-
-def default_check() -> Callable[[str], UrlStatus]:
-    """check_url with the research config (SSRF-safe, private addresses blocked). Scripts only: it uses the network."""
+def link_checker(cache_dir=URL_CACHE) -> LinkCheck:
+    """The app's link check, each URL checked once and remembered for a week."""
     from app.agents.research.config import ResearchConfig
     from app.tools.urlcheck import check_url
 
     config = ResearchConfig.from_env()
-    return lambda url: check_url(url, config)
+    cache = DiskCache(cache_dir, ttl_hours=URL_CACHE_HOURS, mode="readwrite")
+
+    def check(url: str) -> str:
+        saved = cache.get(url)
+        if isinstance(saved, str):
+            return saved
+        status = check_url(url, config)
+        cache.put(url, status)
+        return status
+
+    return check
 
 
-def page_finder(
-    research_cache_dir: Path | str | None,
-    fetch_cache_dir: Path | str = FETCH_CACHE_DIR,
-    fetch: bool = True,
-) -> PageFinder:
-    """Page text for a URL: first the research cache the run used (the pages the agent read), then a fetch through
-    the app's reader (robots, SSRF guard, limits), cached in eval/cache/pages/. None when neither has text."""
-    from app.agents.research.config import ResearchConfig
-    from app.tools.cache import DiskCache
-    from app.tools.reader import READER_VERSION, HttpFetcher, fetch_page
-    from app.tools.search import canonical_url
-
-    research = DiskCache(Path(research_cache_dir), mode="readonly") if research_cache_dir else None
-    fetched = DiskCache(Path(fetch_cache_dir), ttl_hours=0)
-    config = ResearchConfig.from_env() if fetch else None
-    fetcher = HttpFetcher(config) if config is not None else None
-
-    def find(url: str) -> PageText | None:
-        key = f"page|v{READER_VERSION}|{canonical_url(url)}"
-        if research is not None:
-            value = research.get(key)
-            if isinstance(value, dict) and value.get("status") == "ok" and value.get("text"):
-                return PageText(value["text"], "research_cache")
-        if config is None:
-            return None
-        try:
-            page = fetch_page(url, config, fetcher=fetcher, cache=fetched)
-        except Exception:  # fail soft: a page that cannot be read is "no page"
-            return None
-        return PageText(page.text, "fetched") if page.status == "ok" and page.text else None
-
-    return find
+def citation_validity(report: dict[str, Any], judge: Judge, pages: PageTexts, check: LinkCheck) -> dict[str, Any]:
+    sources = {int(s["id"]): s for s in report.get("sources", [])}
+    rows = citations_of(report)
+    by_source: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        by_source[row["source_id"]].append(row)
+    links: dict[str, str] = {}
+    for source_id, cited in by_source.items():
+        url = str(sources[source_id].get("url", ""))
+        if url not in links:
+            try:
+                links[url] = check(url) if url.lower().startswith(("http://", "https://")) else "broken"
+            except Exception:  # a checker failure is a link we could not confirm, never a crash
+                links[url] = "timeout"
+        text, origin = pages.text(url)
+        for row in cited:
+            row.update(url=url, link=links[url], page_origin=origin, verdict=None, reason="")
+        if not text:
+            for row in cited:
+                row["status"] = "no page"
+            continue
+        _judge_page(judge, sources[source_id], text, cited)
+    for row in rows:
+        row.setdefault("status", _status(row))
+    return _score(rows)
 
 
-def citation_validity(
-    report: dict[str, Any],
-    pages: PageFinder,
-    judge: Judge,
-    check: Callable[[str], UrlStatus] | None = None,
-    url_cache_dir: Path | str = URL_CACHE_DIR,
-) -> CitationValidity:
-    links = check if isinstance(check, UrlChecker) else UrlChecker(check or default_check(), url_cache_dir)
-    urls = {int(s["id"]): s.get("url") for s in report.get("sources", [])}
-    page_memo: dict[str, PageText | None] = {}
-    citations: list[Citation] = []
-    for section in report.get("sections", []):
-        for raw in sentences(section.get("text", "")):
-            text = plain_text(raw)
-            for source_id in dict.fromkeys(cited_numbers(raw)):  # [2, 5] -> 2 and 5, each once
-                citations.append(_one(section["section_id"], text, source_id, urls, links, pages, page_memo, judge))
-
-    counts = Counter(c.status for c in citations)
-    counts.update(f"page_{c.page_source}" for c in citations)
-    counts["citations"] = len(citations)
-    valued = len(citations) - counts["error"]
-    checked = valued - counts["blocked"] - counts["no_page"]
-    return CitationValidity(
-        score=round(counts["pass"] / valued, 4) if valued else None,
-        score_checked=round(counts["pass"] / checked, 4) if checked else None,
-        counts={k: counts.get(k, 0) for k in ("citations", "pass", "fail", "blocked", "no_page", "error")}
-        | {k: v for k, v in counts.items() if k.startswith("page_")},
-        citations=citations,
-        judge_model=judge.model_name,
-        prompt_version=CITATION_SUPPORT.version,
-        errors=[f"{c.section_id} [{c.source_id}]: {c.reason}" for c in citations if c.status == "error"],
-    )
+def _judge_page(judge: Judge, source: dict[str, Any], text: str, cited: list[dict[str, Any]]) -> None:
+    page = relevant_parts(text, [row["sentence"] for row in cited])
+    title = " ".join(str(source.get("title", "")).split()).replace('"', "'")
+    for start in range(0, len(cited), MAX_SENTENCES_PER_CALL):
+        chunk = cited[start : start + MAX_SENTENCES_PER_CALL]
+        listing = "\n".join(f"{n}. {row['sentence']}" for n, row in enumerate(chunk, start=1))
+        prompt = CITATION_PROMPT.format(title=title, page=_fence(page), sentences=_fence(listing))
+        verdict = judge.ask("citation", CITATION_VERSION, prompt, SupportVerdicts)
+        answers = {item.n: item for item in verdict.value.verdicts} if verdict.value else {}
+        for n, row in enumerate(chunk, start=1):
+            item = answers.get(n)
+            if item is None:
+                row["status"] = "unjudged"
+                row["reason"] = verdict.error or "the judge left this sentence out"
+            else:
+                row["verdict"], row["reason"] = item.verdict, item.reason[:200]
 
 
-def _one(
-    section_id: str,
-    sentence: str,
-    source_id: int,
-    urls: dict[int, str | None],
-    links: UrlChecker,
-    pages: PageFinder,
-    page_memo: dict[str, PageText | None],
-    judge: Judge,
-) -> Citation:
-    base = {"section_id": section_id, "sentence": sentence, "source_id": source_id}
-    url = urls.get(source_id)
-    if not url:
-        return Citation(**base, url=None, link=None, page_source="none", status="fail", passed=False,
-                        reason=f"no source [{source_id}] in the report")  # fmt: skip
-    link = links(url)
-    if link in ("broken", "timeout"):
-        return Citation(**base, url=url, link=link, page_source="none", status="fail", passed=False,
-                        reason=f"link {link}; not judged")  # fmt: skip
-    if url not in page_memo:
-        page_memo[url] = pages(url)
-    page = page_memo[url]
-    if page is None:
-        return Citation(**base, url=url, link=link, page_source="none", status="no_page", passed=False,
-                        reason="no page text in the research cache or from a fetch")  # fmt: skip
-    prompt = CITATION_SUPPORT.render(sentence=sentence, page=excerpt(page.text, sentence))
-    answer = judge.ask(CITATION_SUPPORT.kind, CITATION_SUPPORT.version, prompt, SupportAnswer)
-    if answer is None:
-        return Citation(**base, url=url, link=link, page_source=page.origin, status="error", passed=None,
-                        reason=judge.last_error or "no valid judge answer")  # fmt: skip
-    if link == "blocked":
-        return Citation(**base, url=url, link=link, page_source=page.origin, verdict=answer.verdict,
-                        status="blocked", passed=False, reason=answer.reason)  # fmt: skip
-    ok = answer.verdict == "yes"
-    return Citation(**base, url=url, link=link, page_source=page.origin, verdict=answer.verdict,
-                    status="pass" if ok else "fail", passed=ok, reason=answer.reason)  # fmt: skip
+def relevant_parts(text: str, sentences: list[str], limit: int = MAX_PAGE_CHARS) -> str:
+    """The page as it is when short enough; otherwise its opening part plus the parts sharing the most words with the
+    sentences (numbers count three times), up to `limit` characters, in page order, joined by " [...] ".
+    Deterministic, no AI."""
+    if len(text) <= limit:
+        return text
+    wanted = {t for s in sentences for t in _TOKEN.findall(s.lower()) if t not in _STOP and len(t) > 2}
+    parts = [text[i : i + PART_CHARS] for i in range(0, len(text), PART_CHARS)]
+
+    def score(n: int) -> int:
+        found = set(_TOKEN.findall(parts[n].lower())) & wanted
+        return sum(3 if any(c.isdigit() for c in t) else 1 for t in found)
+
+    budget = max(1, limit // PART_CHARS)
+    best = sorted(range(1, len(parts)), key=lambda n: (-score(n), n))[: budget - 1]
+    return " [...] ".join(parts[n] for n in sorted([0, *best]))
 
 
-def excerpt(page: str, sentence: str, size: int = PAGE_MAX_CHARS) -> str:
-    """A fixed-length window of the page: the one sharing the most words with the sentence (first window on a tie),
-    so a supporting passage deep in a long page is still seen. Deterministic, so the judge cache stays valid."""
-    if len(page) <= size:
-        return page
-    wanted = {w for w in WORD.findall(sentence.lower()) if w not in STOPWORDS}
-    best_start, best_score = 0, -1
-    last = len(page) - size
-    for start in [*range(0, last, WINDOW_STEP), last]:  # every window is exactly `size` long
-        window = page[start : start + size]
-        score = len(wanted & set(WORD.findall(window.lower())))
-        if score > best_score:
-            best_start, best_score = start, score
-    return page[best_start : best_start + size]
+def _status(row: dict[str, Any]) -> str:
+    if row["link"] == "blocked":
+        return "blocked"
+    return "pass" if row["link"] == "ok" and row["verdict"] == "yes" else "fail"
+
+
+def _score(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    count = defaultdict(int)
+    for row in rows:
+        count[row["status"]] += 1
+    total = len(rows)
+    checkable = count["pass"] + count["fail"]
+    verdicts = [row["verdict"] for row in rows if row["verdict"]]
+    return {
+        "score": round(count["pass"] / total, 4) if total else None,
+        "score_checkable": round(count["pass"] / checkable, 4) if checkable else None,
+        "citations": total,
+        "passed": count["pass"],
+        "failed": count["fail"],
+        "blocked": count["blocked"],
+        "no_page": count["no page"],
+        "unjudged": count["unjudged"],
+        "links_ok": sum(1 for row in rows if row.get("link") == "ok"),
+        "supported_yes": verdicts.count("yes"),
+        "supported_partial": verdicts.count("partial"),
+        "supported_no": verdicts.count("no"),
+        "rows": rows,
+    }
+
+
+def _fence(text: str) -> str:
+    return text.replace("<<<", "<< <").replace(">>>", "> >>")

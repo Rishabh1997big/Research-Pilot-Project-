@@ -1,131 +1,105 @@
-"""E6: chat quality (faithfulness, answer relevancy, context precision and recall) on real reports.
+"""E6: chat quality (faithfulness, answer relevancy, context precision and recall) on the frozen reports.
 
     uv run python scripts/eval_chat_quality.py                                  # stand-ins: checks the plumbing only
-    uv run python scripts/eval_chat_quality.py --real-llm --max-calls 200       # real chat model and judge, capped
-    uv run python scripts/eval_chat_quality.py --real-llm --backend judge --topics t01,t02 --no-real-reports
+    uv run python scripts/eval_chat_quality.py --real-llm --max-calls 120       # the real chat model and judge
+    uv run python scripts/eval_chat_quality.py --real-llm --topics t01,t07 --backend ragas   # needs --extra eval
 
-Reports: the frozen topic reports from E2 (eval/fixtures/topic_reports/, questions from eval/qa_set.json with their
-expected answers) and the 6 real reports in eval/fixtures/real_reports/ (questions with expected facts in
-eval/fixtures/questions/). The chat runs as in scripts/eval_report_chat.py, in a temporary data folder.
-
---max-calls caps the chat model AND the judge (each); RAGAS needs the optional group: uv sync --group eval.
-Without --real-llm the chat is the extractive stand-in and the judge a fixed fake: the numbers mean nothing, it only
-checks that every piece connects. Results go to eval/results/chat_quality_<time>.json. A judge cap stop saves what is
-done and exits with code 2.
+Questions: the answerable questions of eval/qa_set.json on their topic's frozen report (eval/fixtures/topic_reports),
+and, with --fixtures, the answerable and follow-up questions of the 6 frozen real reports (eval/fixtures/questions).
+Everything runs in a temporary chat data folder (never data/chatbot). Without --real-llm, the chat model is the free
+extractive stand-in and the judge a stand-in too: the numbers then mean nothing; it only proves the run works.
+--max-calls caps the judge's AI calls, --max-chat-calls the chat model's. Results go to
+eval/results/chat_quality_<time>.json and a table is printed. Never prints keys.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+os.environ["CHATBOT_DATA_DIR"] = tempfile.mkdtemp(prefix="researchpilot-chatquality-")
+os.environ["LANGSMITH_TRACING"] = "false"
+os.environ.setdefault("GRAPH_ROUTER", "true")
+os.environ.setdefault("GUARDRAIL", "warn")
 
-from eval.chat_eval import prepare_env  # noqa: E402
-
-prepare_env()
-
-from langchain_core.messages import AIMessage  # noqa: E402
-
-from eval.chat_eval import ask_report, make_components, topic_questions  # noqa: E402
+from eval.chat_eval import ask_report, chat_components, fixture_references, topic_questions  # noqa: E402
 from eval.chatbot_runner import CallCap, ExtractiveFakeLLM, load_questions  # noqa: E402
-from eval.config import JUDGE_CACHE_DIR, RESULTS_DIR  # noqa: E402
-from eval.datasets import REPORTS_DIR, load_qa_set  # noqa: E402
-from eval.judge import Judge, JudgeLimitReached  # noqa: E402
-from eval.metrics.chatbot_metrics import chat_quality, references_from_qa, references_from_questions  # noqa: E402
+from eval.datasets import frozen_report, load_topics  # noqa: E402
+from eval.judge import Judge, JudgeStop  # noqa: E402
+from eval.metrics.chatbot_metrics import METRICS, chat_quality, samples_from  # noqa: E402
 
-REAL_REPORTS = ROOT / "eval" / "fixtures" / "real_reports"
-FIXTURE_QUESTIONS = ROOT / "eval" / "fixtures" / "questions"
+FIXTURE_TYPES = {"answerable", "followup"}
 
 
-class FakeJudgeModel:
-    """A fixed, valid chat-quality answer for every prompt: only proves that the pieces connect."""
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--real-llm", action="store_true", help="the real chat model and judge (keys in .env)")
+    parser.add_argument("--backend", choices=("judge", "ragas"), default="judge")
+    parser.add_argument("--topics", help="comma-separated topic ids (default: every frozen topic)")
+    parser.add_argument("--fixtures", action="store_true", help="also the 6 frozen real reports' questions")
+    parser.add_argument("--max-calls", type=int, default=120, help="cap on the judge's AI calls")
+    parser.add_argument("--max-chat-calls", type=int, default=150, help="cap on the chat model's AI calls")
+    args = parser.parse_args()
 
-    def invoke(self, messages, config=None, **kwargs):
-        return AIMessage(content=json.dumps({
-            "answer_statements": [{"statement": "stand-in", "supported": True}], "excerpt_relevant": [True],
-            "reference_statements": [{"statement": "stand-in", "in_excerpts": True}], "relevancy": 4,
-            "reason": "fake judge",
-        }))  # fmt: skip
+    from app.llm import provider
+    from eval.fake_models import PlumbingJudge
 
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--real-llm", action="store_true", help="real chat model and judge (needs keys in .env)")
-    parser.add_argument("--max-calls", type=int, default=200, help="cap on chat-model calls and on judge calls")
-    parser.add_argument("--rpm", type=float, default=10, help="chat-model calls per minute at most (0 = no pacing)")
-    parser.add_argument("--backend", choices=("ragas", "judge"), default=None,
-                        help="default: ragas with --real-llm, judge without")  # fmt: skip
-    parser.add_argument("--topics", help="comma-separated topic ids (default: all frozen topics)")
-    parser.add_argument("--no-real-reports", action="store_true", help="skip the 6 real reports")
-    args = parser.parse_args(argv)
-    backend = args.backend or ("ragas" if args.real_llm else "judge")
-
-    if args.real_llm:
-        from app.chatbot import deps
-
-        inner = getattr(deps.shared_components().engine, "llm", None)
-        if inner is None:
-            print("No real chat model is configured (set the keys in .env).")
-            return 1
-        chat_llm = CallCap(inner=inner, limit=args.max_calls, min_interval=60 / args.rpm if args.rpm > 0 else 0.0)
-        judge = Judge.from_provider(max_calls=args.max_calls)
-    else:
-        chat_llm = ExtractiveFakeLLM()
-        judge = Judge(llm=FakeJudgeModel(), model_name="fake/judge", cache_dir=JUDGE_CACHE_DIR.parent / "judge-fake",
-                      calls_per_minute=0)  # fmt: skip
-    components = make_components(chat_llm)
-    print(f"Chat model: {'real' if args.real_llm else 'stand-in'} | judge: {judge.model_name} | backend: {backend}\n")
-
-    qa = load_qa_set()
-    wanted = {t.strip() for t in (args.topics or "").split(",") if t.strip()}
-    jobs: list[tuple[str, dict, list, dict]] = []
-    for path in sorted(REPORTS_DIR.glob("t*.json")):
-        if wanted and path.stem not in wanted:
+    chat_llm = (
+        CallCap(inner=provider.get_llm(temperature=0.0), limit=args.max_chat_calls, min_interval=3.0)
+        if args.real_llm
+        else ExtractiveFakeLLM()
+    )
+    components = chat_components(chat_llm)
+    judge = Judge(max_calls=args.max_calls) if args.real_llm else Judge(llm=PlumbingJudge(), model_name="stand-in")
+    wanted = set(args.topics.split(",")) if args.topics else None
+    outcomes, references = [], {}
+    for topic in load_topics():
+        report = frozen_report(topic.id)
+        if report is None or (wanted and topic.id not in wanted):
             continue
-        questions = topic_questions(qa, path.stem)
-        jobs.append((path.stem, json.loads(path.read_text(encoding="utf-8")), questions, references_from_qa(
-            q for q in qa if q.topic_id == path.stem)))
-    if not args.no_real_reports:
-        for path in sorted(REAL_REPORTS.glob("*.json")):
-            report = json.loads(path.read_text(encoding="utf-8"))
-            questions = load_questions(FIXTURE_QUESTIONS / f"{path.stem}.json", report)
-            jobs.append((path.stem, report, questions, references_from_questions(questions)))
+        questions, refs = topic_questions(topic.id)
+        asked = [q for q in questions if not q.must_refuse]
+        outcomes += ask_report(report, asked, components)
+        references.update(refs)
+    if args.fixtures:
+        for path in sorted((ROOT / "eval" / "fixtures" / "questions").glob("*.json")):
+            report_path = ROOT / "eval" / "fixtures" / "real_reports" / path.name
+            if not report_path.exists():
+                continue
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            questions = [q for q in load_questions(path, report) if q.type in FIXTURE_TYPES]
+            outcomes += ask_report(report, questions, components)
+            references.update(fixture_references(questions))
 
-    results: dict[str, dict] = {}
-    status = 0
+    samples = samples_from(outcomes, references)
     try:
-        for name, report, questions, references in jobs:
-            outcomes, summary = ask_report(report, questions, components)
-            quality = chat_quality(outcomes, references, judge, embeddings=components.embedder, backend=backend)
-            results[name] = {"summary": summary, "quality": quality.model_dump()}
-            print(f"{name}: {quality.counts} {quality.averages}")
-    except JudgeLimitReached as exc:
-        print(f"\nStopped: {exc}. Run again later (cached answers cost nothing).")
-        status = 2
-
-    averages = {m: _mean([r["quality"]["averages"][m] for r in results.values()]) for m in
-                ("faithfulness", "answer_relevancy", "context_precision", "context_recall")}  # fmt: skip
-    out = RESULTS_DIR / f"chat_quality_{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}.json"
+        if args.backend == "ragas":
+            result = chat_quality(samples, backend="ragas", llm=provider.get_llm(temperature=0.0),
+                                  embeddings=components.embedder)  # fmt: skip
+        else:
+            result = chat_quality(samples, judge=judge)
+    except JudgeStop as stop:
+        print(f"Stopped: {stop}")
+        return 1
+    print(f"Backend: {args.backend} | model: {'real' if args.real_llm else 'stand-ins (plumbing only)'} | "
+          f"questions scored: {len(samples)} of {len(outcomes)} asked | judge calls {judge.stats.calls}, "
+          f"cache hits {judge.stats.cache_hits}")  # fmt: skip
+    print(f"  {'type':12} {'n':>3}  " + "  ".join(f"{m[:18]:>18}" for m in METRICS))
+    for kind, means in [("OVERALL", result["overall"]), *result["by_type"].items()]:
+        cells = "  ".join(f"{'-' if means[m] is None else f'{means[m]:.3f}':>18}" for m in METRICS)
+        print(f"  {kind:12} {means['questions']:>3}  {cells}")
+    out = ROOT / "eval" / "results" / f"chat_quality_{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "real_llm": args.real_llm, "backend": backend, "judge_model": judge.model_name,
-        "judge_stats": judge.stats.as_dict(), "averages": averages, "reports": results,
-        "created": datetime.now(UTC).isoformat(),
-    }  # fmt: skip
-    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print("\nAVERAGES", averages, "| judge", judge.stats.as_dict())
+    out.write_text(json.dumps({"real_llm": args.real_llm, **result}, indent=2), encoding="utf-8")
     print("Results:", out)
-    return status
-
-
-def _mean(values: list[float | None]) -> float | None:
-    present = [v for v in values if v is not None]
-    return round(sum(present) / len(present), 4) if present else None
+    return 0
 
 
 if __name__ == "__main__":

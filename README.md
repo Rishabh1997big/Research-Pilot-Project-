@@ -5,23 +5,26 @@ writes a report where every claim is cited. You approve the outline before writi
 single sections afterwards. It also gives a sentiment analysis with recommendations, lets you chat with the report,
 and comes with an evaluation setup that scores all of this.
 
-Built with LangGraph, LangChain, FastAPI, Streamlit, Chroma and LangSmith.
+Built with LangGraph, LangChain, FastAPI, Chroma and LangSmith, with a Next.js web app.
 
 ## 1. Install the tools
 
-Install [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 and all dependencies for you):
+- [uv](https://docs.astral.sh/uv/): it installs Python 3.12 and all Python dependencies for you.
+- [Node.js](https://nodejs.org/) 20.9 or newer, for the web app.
 
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh                                    # macOS / Linux
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"  # Windows
 ```
 
 ## 2. Set up the project
 
-```powershell
+```bash
 git clone <repo-url>
 cd researchpilot
 uv sync
-copy .env.example .env
+cp .env.example .env          # Windows: copy .env.example .env
+cd web && npm install && cd ..
 ```
 
 Then fill in `.env`:
@@ -34,16 +37,41 @@ Then fill in `.env`:
 | `TAVILY_API_KEY` | <https://app.tavily.com> (optional, but recommended: free search engines often rate-limit, and Tavily then takes over) |
 | `READER_CONTACT` | Optional: an email or project URL the page reader sends so sites know who reads them. Wikipedia blocks readers without one. |
 
-`LLM_PROVIDER` and `SEARCH_PROVIDER` switch providers without code changes. Embeddings run locally and need no key.
+`LLM_PROVIDER` and `SEARCH_PROVIDER` switch providers without code changes; when both AI keys are set, the other
+provider is the automatic spare. Embeddings run locally and need no key. Other useful settings in `.env`:
+`ACCOUNTS_REQUIRED=true` (sign-in, each user sees only their own reports), `API_KEY` (protects the API),
+`LANGSMITH_TRACING=true` (traces every run in LangSmith, see section 7). Never commit `.env`.
 
 ## 3. Run
 
-```powershell
-uv run uvicorn app.api.main:app      # API at http://localhost:8000 (docs at /docs)
-uv run streamlit run ui/streamlit_app.py      # UI at http://localhost:8501 (UI_USE_MOCK=1 = fake data, no API)
-uv run pytest                                 # tests (add --cov to see coverage; the gate is 90%)
-uv run ruff check .                           # lint
+Two terminals, from the project root:
+
+```bash
+uv run uvicorn app.api.main:app          # 1. the API at http://localhost:8000 (every route: http://localhost:8000/docs)
+cd web && npm run dev                    # 2. the web app at http://localhost:3000
 ```
+
+Open <http://localhost:3000/app>. Then:
+
+1. Type a topic and start. Read the proposed outline: edit, add or remove sections, ask for a revision, or approve it.
+2. Watch the sections being written; each one appears as soon as it is finished.
+3. Read the report: every claim has a numbered citation, and the sources are listed at the end.
+4. Ask for a change ("make section 3 more detailed", "add a section on government policy"): the app shows the plan,
+   you confirm it, and only those sections are rewritten. Earlier versions are kept.
+5. Run the analysis (sentiment per section, per source and overall, with recommendations).
+6. Chat with the report: answers cite the report's sections and sources, or say "This is not in the report".
+7. Download the report as PDF, Word or Markdown.
+
+Checks:
+
+```bash
+uv run pytest                    # 2,300+ offline tests: fake AI and fake web, no keys (add --cov for coverage)
+uv run pytest -m live            # the live tests: they call the real AI with the keys in .env
+uv run ruff check .              # lint
+cd web && npx tsc --noEmit && npm run lint   # web app type check and lint
+```
+
+The older Streamlit UI still runs (`uv run streamlit run ui/streamlit_app.py`, port 8501), but the web app replaces it.
 
 Do not add `--reload` while a report is being written: it restarts the server whenever a `.py` file is saved (even a test) and the running research stops (it can be resumed, but it is lost time). Use `--reload` only while editing code.
 
@@ -59,13 +87,14 @@ Do not add `--reload` while a report is being written: it restarts the server wh
 | `app/kb/` | The first knowledge base (chunking, embeddings, Chroma; T09). Chat runs on `app/chatbot/` below | T09 |
 | `app/chatbot/` | The report chatbot: chats tied to one report, section and source on every answer, refuses what the report does not say, guardrails, `/api/reports` | T14, T19, T20 |
 | `app/api/` | FastAPI routes | T24 |
-| `ui/` | Streamlit screens | T10, T15, T25 |
-| `eval/` | Test topics, Q&A set, metrics, evaluation runs | T05, T22, T26, T29 |
-| `docs/` | Architecture doc and evaluation report | T29, T30 |
+| `web/` | The web app (Next.js): landing page and the app at `/app` (`web/README.md`) | T10, T15, T25 |
+| `ui/` | The first Streamlit UI (replaced by `web/`) | T10, T15, T25 |
+| `eval/` | Test topics, frozen reports, Q&A set, the AI judge, metrics, the v1/v2 runner, results | T05, T22, T26, T29 |
+| `docs/` | One document per stage (index: `docs/README.md`), architecture, API reference, evaluation report | T29, T30 |
 | `tests/` | Tests | all |
 | `data/` | Local Chroma DB and checkpoints (not committed) | |
 
-Each placeholder file names its task ID and owner. The full task list is in the project tracker sheet.
+The documentation has one document per stage; start at `docs/README.md`.
 
 ## 5. Git workflow
 
@@ -93,3 +122,16 @@ Real-services check without any AI calls: `uv run python scripts/integration_smo
 New here? Start with `docs/EASY_GUIDE.md` (the whole flow in plain words, with analogies).
 How the chat works, endpoints, error codes, settings, tuning and latency numbers: `docs/REPORT_CHAT.md`.
 Evaluate it: `uv run python scripts/eval_report_chat.py` (add `--real-llm` once keys are in `.env`). Where this came from and every decision: `docs/INTEGRATION.md`. Task lists: `docs/tasks/`.
+
+## 7. Evaluation and tracing
+
+```bash
+uv run python -m eval.run_eval --version v2 --topics t01,t04 --run-name my-run   # report, chat and system metrics (real AI)
+uv run python -m eval.run_eval --version v2 --topics t01 --run-name plumbing --fake   # stand-ins: free, no keys
+uv run python scripts/compare_runs.py v1-final v2-final                          # compare two versions
+uv run python scripts/eval_report_chat.py                                        # the 346-question chat exam (stand-in)
+```
+
+Results, method and the v1 against v2 comparison: `docs/EVALUATION_REPORT.md`. For LangSmith, set
+`LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env`, restart the API, and every research run, analysis and chat
+answer appears in the `researchpilot` project at <https://smith.langchain.com>.

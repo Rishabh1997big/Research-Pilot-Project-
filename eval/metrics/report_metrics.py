@@ -44,28 +44,8 @@ def plain_text(text: str) -> str:
     return re.sub(r"\s+([.,;:!?])", r"\1", " ".join(CITATION.sub("", text).split()))
 
 
-CURRENCY_END = re.compile(r"\bRs\.$")  # "about Rs. 310 crore": the analysis splitter cuts after "Rs."
-WORDLESS = re.compile(r"\w")  # a piece is wordless when this finds nothing outside its citation markers
-
-
 def sentences(text: str) -> list[str]:
-    """The sentences of a section, split like the analysis agent does (app/agents/analysis/input.py): abbreviations
-    and initials ("U.S.", "M. S. Swaminathan") do not end a sentence, and markers written after a full stop ("rose.
-    [1] Prices ...") stay with the sentence they cite. Two more joins: "Rs." before a number, and a piece with no
-    words (only markers and brackets, e.g. a malformed "[ [5][6]." after a full stop) goes to the sentence before
-    it, which it cites. (The old split on every ". " cut sentences at "U.S." and moved such markers to the next
-    sentence, so E3 and E4 judged half sentences.)"""
-    from app.agents.analysis.input import split_sentences
-
-    result: list[str] = []
-    for part in split_sentences(text):
-        after_currency = bool(result) and bool(CURRENCY_END.search(result[-1])) and part[:1].isdigit()
-        wordless = not WORDLESS.search(CITATION.sub("", part))
-        if result and (after_currency or wordless):
-            result[-1] = f"{result[-1]} {part}"
-        else:
-            result.append(part)
-    return result
+    return [s.strip() for s in SENTENCE.split(" ".join(text.split())) if s.strip()]
 
 
 def _words(text: str) -> set[str]:
@@ -146,7 +126,8 @@ def judge_coverage(report: dict[str, Any], aspects: list[str], ask: Callable[[st
     """Which expected aspects the report covers, judged by one AI call. `ask(prompt)` returns the reply text.
 
     Never raises: an unreadable reply gives {"error": ...} and no score, never a made-up number."""
-    prompt = COVERAGE_PROMPT.format(aspects="\n".join(f"- {a}" for a in aspects), report=coverage_body(report))
+    body = "\n\n".join(f"## {s.get('title', '')}\n{plain_text(s.get('text', ''))}" for s in report.get("sections", []))
+    prompt = COVERAGE_PROMPT.format(aspects="\n".join(f"- {a}" for a in aspects), report=body)
     try:
         reply = ask(prompt)
         start, end = reply.find("{"), reply.rfind("}")
@@ -154,17 +135,6 @@ def judge_coverage(report: dict[str, Any], aspects: list[str], ask: Callable[[st
         verdicts = {str(i["aspect"]).strip().lower(): bool(i.get("covered")) for i in items}
     except Exception as exc:  # noqa: BLE001 - a judge failure must not stop an evaluation run
         return {"score": None, "covered": [], "missing": [], "error": f"{type(exc).__name__}: unreadable judge reply"}
-    return coverage_from_verdicts(aspects, verdicts)
-
-
-def coverage_body(report: dict[str, Any]) -> str:
-    """The report text the coverage judge reads: each section's title and text without citation markers."""
-    return "\n\n".join(f"## {s.get('title', '')}\n{plain_text(s.get('text', ''))}" for s in report.get("sections", []))
-
-
-def coverage_from_verdicts(aspects: list[str], verdicts: dict[str, bool]) -> dict[str, Any]:
-    """The coverage score from {aspect (lower case): covered}: covered aspects / all aspects. Shared by judge_coverage
-    and the E1-judge wrapper in eval/metrics/structure.py, so both measure exactly the same thing."""
     covered = [a for a in aspects if verdicts.get(a.strip().lower())]
     missing = [a for a in aspects if a not in covered]
     return {"score": round(len(covered) / len(aspects), 3) if aspects else None, "covered": covered, "missing": missing}

@@ -1,94 +1,84 @@
-"""D8: run the REAL analysis (real AI calls) on one report and print how it went. Not part of `uv run pytest`.
+"""D8: run the REAL analysis on one saved report and print how it went (needs the AI keys in .env; costs AI calls).
 
-    uv run python scripts/analysis_smoke.py --report <report_id>            # a report saved in the app (ReportRegistry)
-    uv run python scripts/analysis_smoke.py --file eval/fixtures/real_reports/666e0edbbee4.json
-    uv run python scripts/analysis_smoke.py --list                          # the saved reports
-    options: --max-calls N (hard cap on AI calls, default 15), --save (store the result like the app does)
+    uv run python scripts/analysis_smoke.py --report 999055e8cfc9                 # a research run id or report id
+    uv run python scripts/analysis_smoke.py --report 999055e8cfc9 --max-calls 10
+    uv run python scripts/analysis_smoke.py --file eval/fixtures/reports/synthetic-ev-2w.json
 
-Prints the time taken, the number of AI calls, the models that answered and a short summary. The AI keys come from
-.env through the team settings; they are never read or printed here. Speed target: a normal report finishes in under
-60 seconds with at most 15 AI calls (exit code 1 when a run misses it).
+The report comes from the chatbot's report registry (delivered reports), or from --file. Read only.
+A hard cap on AI calls (--max-calls, default 15) stops the run cleanly. Prints the time, the AI calls, the model and a
+short summary. Nothing is saved unless --save is given (then it goes where the app keeps analyses, data/analysis/).
+Not part of `uv run pytest`. Never prints keys. Exit code 1 when the AI could not be used at all.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import logging
 import sys
 import time
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from app.agents.analysis.context import AnalysisContext  # noqa: E402
 from app.agents.analysis.graph import run_analysis  # noqa: E402
-from app.agents.analysis.input import load_report  # noqa: E402
-from app.agents.analysis.llm import CallInfo  # noqa: E402
-from app.agents.analysis.store import default_store  # noqa: E402
-from app.chatbot.config import get_settings  # noqa: E402
-from app.chatbot.kb.registry import ReportNotFoundError, ReportRegistry  # noqa: E402
+from app.agents.analysis.store import AnalysisStore  # noqa: E402
 
-TARGET_SECONDS = 60.0
-TARGET_CALLS = 15
+SPEED_TARGET_S = 60
+CALL_TARGET = 15
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run the real analysis on one report.")
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--report", help="id of a report saved in the app")
-    source.add_argument("--file", type=Path, help="a report JSON file (the frozen report format)")
-    source.add_argument("--list", action="store_true", help="list the saved reports and stop")
-    parser.add_argument("--max-calls", type=int, default=TARGET_CALLS, help="hard cap on AI calls (default 15)")
-    parser.add_argument("--save", action="store_true", help="save the analysis where the app keeps analyses")
-    args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
+def load(report_id: str | None, file: Path | None) -> dict[str, Any]:
+    """Read only: a report file, or a report delivered to the chatbot's report registry (where every report that was
+    chatted with or delivered lives). The research runner is not started here: starting it would touch runs."""
+    if file is not None:
+        data = json.loads(file.read_text(encoding="utf-8"))
+        return data.get("report", data)
+    from app.chatbot.config import get_settings
+    from app.chatbot.kb.registry import ReportRegistry
 
     registry = ReportRegistry(get_settings().reports_path)
-    if args.list:
-        for summary in registry.list():
-            print(f"{summary.report_id}  {summary.section_count} sections  {summary.title}")
-        return 0
-    try:
-        if args.file:
-            report = load_report(json.loads(args.file.read_text(encoding="utf-8")))
-        else:
-            report = registry.get(args.report)
-    except (OSError, ValueError, ReportNotFoundError) as exc:
-        print(f"Could not read the report: {type(exc).__name__}: {exc}", file=sys.stderr)
-        return 2
+    if report_id and registry.exists(report_id):
+        return registry.get(report_id).model_dump()
+    raise SystemExit(f"No delivered report with id {report_id!r}; pass the report as --file instead.")
 
-    info = CallInfo(max_calls=max(args.max_calls, 0))
-    started = time.monotonic()
-    analysis = run_analysis(report, info=info)
-    seconds = time.monotonic() - started
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--report", help="a research run id or report id")
+    source.add_argument("--file", type=Path, help="a report JSON file")
+    parser.add_argument("--max-calls", type=int, default=CALL_TARGET, help="hard cap on AI calls (default 15)")
+    parser.add_argument("--save", action="store_true", help="save the analysis where the app keeps analyses")
+    args = parser.parse_args()
+
+    report = load(args.report, args.file)
+    ctx = AnalysisContext(max_requests=max(args.max_calls, 1))
+    started = time.perf_counter()
+    analysis = run_analysis(report, ctx=ctx)
+    seconds = time.perf_counter() - started
+
+    titles = {s["section_id"]: s.get("title", "") for s in report.get("sections", [])}
+    print(f"Report      {analysis.report_id}  {report.get('title', '')[:70]}")
+    print(f"Model       {analysis.model}")
+    print(f"Time        {seconds:.1f} s   (target under {SPEED_TARGET_S} s)")
+    print(f"AI calls    {ctx.requests} (cap {args.max_calls}; usable answers {ctx.answered})")
+    print(f"Overall     {analysis.overall.label} ({analysis.overall.confidence:.2f}): {analysis.overall.justification}")
+    for s in analysis.sections:
+        print(f"  {s.section_id:4} {s.label:12} {titles.get(s.section_id, '')[:60]}")
+    print(f"Sources     {dict(Counter(s.label for s in analysis.sources))}")
+    print(f"Recommend.  {dict(Counter(r.kind for r in analysis.recommendations))}")
+    for r in analysis.recommendations[:4]:
+        print(f"  - {r.kind}: {r.text[:100]}  sections {r.section_ids} sources {r.source_ids}")
+    for w in analysis.warnings:
+        print(f"Warning     {w}")
     if args.save:
-        default_store().save(analysis)
-
-    print(f"Report:      {report.report_id}  {report.title}")
-    print(f"Sections:    {len(report.sections)}   sources: {len(report.sources)}")
-    print(f"Time:        {seconds:.1f} s")
-    print(f"AI calls:    {info.calls} (cap {info.max_calls})")
-    print(f"Models:      {analysis.model}")
-    print(
-        f"Overall:     {analysis.overall.label} ({analysis.overall.confidence:.2f}): {analysis.overall.justification}"
-    )
-    for section in analysis.sections:
-        print(f"  {section.section_id:<4} {section.label:<12} {section.justification}")
-    source_labels = Counter(s.label for s in analysis.sources)
-    print("Sources:     " + ", ".join(f"{count} {label}" for label, count in source_labels.most_common()))
-    kinds = Counter(r.kind for r in analysis.recommendations)
-    print("Recommend.:  " + (", ".join(f"{count} {kind}" for kind, count in kinds.items()) or "none"))
-    for item in analysis.recommendations[:4]:
-        print(f"  - [{item.kind}] {item.text}  (sections {', '.join(item.section_ids)}; sources {item.source_ids})")
-    print("Warnings:    " + ("; ".join(analysis.warnings) or "none"))
-    on_target = seconds < TARGET_SECONDS and info.calls <= TARGET_CALLS
-    print(
-        f"Target:      {'met' if on_target else 'MISSED'} "
-        f"(under {TARGET_SECONDS:.0f} s and at most {TARGET_CALLS} calls)"
-    )
-    return 0 if on_target else 1
+        AnalysisStore().save(analysis)
+        print("Saved.")
+    return 1 if ctx.unavailable and ctx.answered == 0 else 0
 
 
 if __name__ == "__main__":

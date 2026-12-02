@@ -1,196 +1,234 @@
 {
-  "report_id": "d98c866eb5af",
-  "title": "Global Semiconductor Supply Chain Analysis",
+  "topic_id": "t04",
   "topic": "Global semiconductor supply chain",
-  "version": 1,
-  "status": "completed",
-  "updated_at": "2026-11-30T09:26:26+00:00",
-  "sections": [
-    {
-      "section_id": "s1",
-      "index": 1,
-      "title": "Foundations of the Semiconductor Industry",
-      "text": "Semiconductors serve as the foundational technology for the modern digital economy, national security infrastructure, and global technological innovation [1]. These components are essential for advanced computing, telecommunications, energy systems, and defense platforms, with global industry sales reaching $630.5 billion in 2024 [1][2]. The industry is evolving from a cyclical market into a structural growth engine that influences nearly all areas of technological progress [3].\n\nManufacturing, particularly front-end wafer fabrication, is a critical segment of the supply chain that involves both foundries and specialized equipment manufacturers [1][3]. To rebuild domestic production capacity and reduce geographic concentration risk, the United States passed the CHIPS and Science Act of 2022, which pairs industrial incentives with research and workforce development [1].",
-      "status": "written",
-      "warnings": [
-        "dropped_claims:2",
-        "drop_reasons:number_mismatch=2"
-      ],
-      "content_hash": "90e6121fcaf4699d73c69b82ecd994b9e8f10aecabaa790309378b2d2b151027",
-      "word_count": 117
-    },
-    {
-      "section_id": "s2",
-      "index": 2,
-      "title": "Key Stakeholders and Regional Roles",
-      "text": "Taiwan maintains a dominant position in the global semiconductor industry, with TSMC producing over 50% of the world's advanced semiconductors and accounting for more than 50% of the global market [4]. The United States serves as a key country of fabrication for commodity types such as analog/mixed signal ICs, CPUs, and interface ICs, while European nations including Germany, Ireland, and France also maintain a presence on the global fabrication map [5].\n\nSoutheast Asian nations are increasingly central to assembly, testing, and packaging (ATP) operations as companies relocate these processes to reduce costs and mitigate risks [6]. Malaysia currently holds 13% of the global ATP market, while the Philippines captures 10% [5]. Vietnam is also striving to become a significant node in the supply chain, leveraging lower labor and electricity costs compared to Malaysia, Thailand, and Singapore [4][6]. These emerging hubs are solidifying relationships with global chipmakers such as Intel, Infineon, GlobalFoundries, and Texas Instruments, with some nations developing infrastructure that may eventually support front-end fabrication [5].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "c2c11fef2aef50087665496aee04a7f7ede9c9232da4b299c1b1b815dec0507d",
-      "word_count": 166
-    },
-    {
-      "section_id": "s3",
-      "index": 3,
-      "title": "Drivers of Supply Chain Complexity",
-      "text": "Semiconductor manufacturing has evolved into a highly interconnected international industry, driven by the need to process, store, and act on massive amounts of data [7][8]. This industry is shaped by five interconnected demand drivers: AI, data centers and cloud computing, automotive chips, consumer electronics, and new government initiatives [8]. The integration of AI into consumer electronics is reigniting demand and adding new layers of complexity to semiconductor design and production, as manufacturers must balance power consumption, performance, and cost within smaller form factors [8].\n\nGlobal semiconductor supply chains influence investment decisions, sourcing strategies, production locations, and product development [7]. Changes in trade policies, geopolitical conditions, production capacity, and transportation networks are reshaping traditional manufacturing strategies and making supply chain management an increasingly important business priority [7]. Governments are investing in manufacturing to reduce reliance on global supply chains and strengthen technological sovereignty, which is driving new fab construction and reshaping where and how chips are produced [8]. In 2026, global semiconductor capital expenditure shows a strategic shift, with Asian regions accelerating supply chain restructuring to form a new industry landscape [9].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "f4900217d32d0cfc7c9e1fec230c28fc202c571b523666018c6bf0f1d4bdd161",
-      "word_count": 181
-    },
-    {
-      "section_id": "s4",
-      "index": 4,
-      "title": "Vulnerabilities and Strategic Risks",
-      "text": "The semiconductor supply chain faces significant vulnerabilities due to extreme geographic concentration, reliance on specialized intellectual property, and long product qualification cycles [10]. Geographic bottlenecks, such as the Taiwan Strait, pose risks where disruptions could immediately halt global electronics shipments [10]. A blockade scenario in such regions could disrupt 90% of advanced chip production [11]. Furthermore, the industry is exposed to geological disasters, climatic pressures like water droughts, and political instability [10].\n\nGeopolitical rivalry between the US and China is reconfiguring the supply chain, with US export controls and sanctions restricting China's access to advanced technologies like EUV lithography [12]. These measures risk fragmenting the global supply chain into two distinct factions, which could reduce operational efficiency and increase production costs [12]. Conversely, China's central role in legacy node production and its control over more than 38% of global assembly, testing, and packaging capacity creates a dependency that acts as a strategic vulnerability [12]. Potential retaliatory measures by China, such as restricting exports of critical materials like gallium, germanium, and antimony, could further destabilize the ecosystem [11][12].\n\nLogistics operations are vulnerable to air freight capacity constraints, jet fuel price fluctuations, and congested customs services [10]. Shipping risks in strategic choke points have increased logistics costs by 15% to 22% [10]. To address these systemic risks, the industry is shifting from just-in-time manufacturing toward a model of resilience and strategic redundancy, such as the US-India partnership aimed at distributing capacity across trusted democracies [10][11].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "563ac47723cd86ef34e0f36191bc92e15ac8627f1bc01b11076c761d058dfc89",
-      "word_count": 243
-    },
-    {
-      "section_id": "s5",
-      "index": 5,
-      "title": "Future Outlook and Strategic Shifts",
-      "text": "Governments are increasingly prioritizing the security of AI models, chip design intellectual property, and leading AI accelerators to bolster national security and tech sovereignty [13]. To achieve these goals, many governments are implementing export control measures while seeking to balance the limitation of strategic technology exports with the expansion of local manufacturing capabilities [13]. In the United States, the CHIPS and Science Act of 2022 aims to rebuild domestic front-end wafer fabrication capacity to reduce geographic concentration risks [1]. This initiative pairs industrial incentives with investments in research infrastructure and workforce development, as fabrication facilities require a steady pipeline of specialized workers to operate at scale [1]. Fiscal year 2026 marks the final year for CHIPS Act appropriations to the Department of Commerce for domestic production incentives, and the 35% investment tax credit for manufacturing equipment is restricted to facilities beginning construction before December 31, 2026 [14].\n\nIndustry capital allocation strategies are shifting toward capability-driven models that emphasize AI system-level differentiation [13]. Strategic alliances between AI, semiconductor, and cloud infrastructure providers are creating a new computing capital cycle, where companies invest in startups to accelerate product development in exchange for the purchase of computing resources [13]. This vertical integration is projected to manage systemic risks in a high-margin, low-volume paradigm, though severe shortages in components like memory are expected to drive 50% price spikes by mid-2026 [13].",
-      "status": "written",
-      "warnings": [],
-      "content_hash": "1750d40b392a30b8974804825a817046abefda687c0f40066ac7154cc0f17ce2",
-      "word_count": 227
-    }
-  ],
-  "sources": [
-    {
-      "id": 1,
-      "url": "https://cset.georgetown.edu/wp-content/uploads/CSET-Strengthening-the-U.S.-Semiconductor-Manufacturing-Workforce.pdf",
-      "title": "Strengthening the U.S. Semiconductor Manufacturing Workforce",
-      "domain": "cset.georgetown.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 2,
-      "url": "https://metl.engineering.ucsb.edu/blog/metl-stories/what-are-semiconductors-and-why-are-they-so-important",
-      "title": "What Are Semiconductors and Why Are They So Important? | METL",
-      "domain": "metl.engineering.ucsb.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 3,
-      "url": "https://www.morganstanley.com.au/ideas/semiconductors-the-rise-of-a-global-super-sector",
-      "title": "Semiconductors: The Rise of a Global Super Sector",
-      "domain": "morganstanley.com.au",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 4,
-      "url": "https://en.wikipedia.org/wiki/Semiconductor_industry_in_Taiwan",
-      "title": "Semiconductor industry in Taiwan",
-      "domain": "en.wikipedia.org",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 5,
-      "url": "https://www.z2data.com/insights/which-countries-does-the-world-rely-on-for-chip-assembly-packaging",
-      "title": "Which Countries Does the World Rely On for Chip Assembly & Packaging?",
-      "domain": "z2data.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 6,
-      "url": "https://vnchip.edu.vn/hr-service/global-semiconductor-industry-growth-trends",
-      "title": "GLOBAL SEMICONDUCTOR INDUSTRY GROWTH TRENDS",
-      "domain": "vnchip.edu.vn",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 7,
-      "url": "https://www.globaltrademag.com/how-global-semiconductor-supply-chains-are-reshaping-electronics-manufacturing",
-      "title": "How Global Semiconductor Supply Chains Are Reshaping Electronics Manufacturing",
-      "domain": "globaltrademag.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 8,
-      "url": "https://www.cognizant.com/us/en/insights/insights-blog/semiconductor-industry-demand-drivers",
-      "title": "Soaring chip demand is reshaping the semiconductor industry",
-      "domain": "cognizant.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 9,
-      "url": "https://www.setphi.asia/global-semiconductor-capital-expenditure-strategic-shift",
-      "title": "Setphi Semi",
-      "domain": "setphi.asia",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 10,
-      "url": "https://www.bisinfotech.com/understanding-modern-semiconductor-supply-chain-challenges",
-      "title": "Understanding Modern Semiconductor Supply Chain Challenges",
-      "domain": "bisinfotech.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 11,
-      "url": "https://saisreview.sais.jhu.edu/strategic-redundancy-in-semiconductor-supply-chains-how-us-india-cooperation-transforms-global-chip-resilience",
-      "title": "Strategic Redundancy in Semiconductor Supply Chains: How US-India Cooperation Transforms Global Chip Resilience - The SAIS Review of International Affairs",
-      "domain": "saisreview.sais.jhu.edu",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 12,
-      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/app5.70046",
-      "title": "Global Semiconductor Supply Chain Risks: Challenges and Strategic Resilience - Jeong - 2026 - Asia & the Pacific Policy Studies - Wiley Online Library",
-      "domain": "onlinelibrary.wiley.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 13,
-      "url": "https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/semiconductor-industry-outlook.html",
-      "title": "2026 Global Semiconductor Industry Outlook",
-      "domain": "deloitte.com",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    },
-    {
-      "id": 14,
-      "url": "https://www.congress.gov/crs-product/R49031",
-      "title": "Semiconductor Fabrication Facilities Funded by the CHIPS Act: Project Status and Considerations for Congress | Congress.gov | Library of Congress",
-      "domain": "congress.gov",
-      "accessed_at": "2026-11-30",
-      "status": "verified"
-    }
-  ],
-  "removed_sources": [],
-  "verification": {
-    "enabled": true,
-    "claims_total": 37,
-    "supported": 37,
-    "partial": 0,
-    "dropped": 0,
-    "off_topic": 0
-  },
-  "warnings": [],
+  "source": "run_research_sync v2",
+  "made_at": "2026-11-30T08:36:05+00:00",
   "metrics": {
-    "latency_s": 71.64,
-    "llm_calls": 17,
-    "input_tokens": 19762,
-    "output_tokens": 5304,
-    "searches": 15,
-    "fetches": 30,
-    "pages_ok": 22
+    "llm_calls": 17.0,
+    "input_tokens": 21472.0,
+    "output_tokens": 6042.0,
+    "claims_total": 33.0,
+    "claims_dropped": 0.0,
+    "searches": 15.0,
+    "fetches": 31.0,
+    "prefetched_sections": 5.0,
+    "prefetched_pages": 21.0,
+    "pages_from_search_text": 5.0,
+    "pages_ok": 20.0,
+    "sources": 17.0,
+    "passages": 60.0,
+    "pages_failed": 2.0,
+    "pages_failed.robots": 2.0,
+    "latency_s": 76.457,
+    "seconds": 79.9
+  },
+  "report": {
+    "report_id": "520a91cc244f",
+    "title": "Global Semiconductor Supply Chain Analysis",
+    "topic": "Global semiconductor supply chain",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-11-30T08:36:05+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Foundations of the Semiconductor Industry",
+        "text": "Semiconductors form the essential foundation of the digital world, powering consumer electronics, advanced defense systems and virtually all modern technology [1]. In 2024 global semiconductor industry sales reached $630.5 billion, illustrating the scale of dependence on these components [1].\n\nThe semiconductor value chain is highly concentrated in a limited number of regions, creating vulnerability to disruptions and prompting economies to develop local ecosystems for greater resilience [2]. The transition to 300 mm wafer manufacturing began in July 2000, marking a significant technological shift in the industry [3].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "c122e92a5ff1703154dd010fe760916862efc5e12923154c277fa6a71e02dbcb",
+        "word_count": 87
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Stakeholders and Regional Roles",
+        "text": "The United States and South Korea concentrate on chip design and development while Taiwan’s TSMC dominates fabrication, and Japan together with the Netherlands supplies key manufacturing equipment, with Silicon Valley serving as a talent hub [4]. Taiwan produces about 90% of the world’s most advanced chips and 41% of processor chips, making it the central manufacturing node in the supply chain [4]. TSMC alone accounts for over 50% of global advanced semiconductor output and more than 50% of the overall market share for advanced chips [5].\n\nFabrication capacity is heavily weighted toward Taiwan (60%) and South Korea (18%), while assembly, testing and packaging are even more concentrated, with 95% of facilities located in the Indo-Pacific region and 28% of those in China [6]. Equipment dependencies create additional chokepoints, as Japan provides 50% of semiconductor manufacturing materials and ASML supplies 100% of the extreme ultraviolet lithography systems required for sub-7 nm chips [6].\n\nTo reduce geopolitical risk, TSMC has pledged a $100 billion investment in three new fabs and two packaging facilities in Arizona, marking a significant shift of advanced production capacity toward the United States [5]. Emerging regional hubs such as Vietnam, Malaysia and India are attracting assembly and mid-tier fabrication projects, but infrastructure and talent constraints limit their ability to substitute for the established leaders in Taiwan, South Korea and China in the near term [7].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "76109ff0c9214b58a94aee241ae8b9ca5cf14f089fddb46b88195a87c1196e32",
+        "word_count": 227
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Drivers of Supply Chain Complexity",
+        "text": "The semiconductor manufacturing industry is characterized by a highly interconnected global network that has evolved from basic silicon processing into sophisticated manufacturing systems [8][9]. This structure is driven by high capital intensity, significant economies of scale, and rapid technological depreciation, which historically favored concentration to achieve efficiency [8]. Manufacturing facilities require billion-dollar investments with multi-year payback periods, creating substantial barriers to entry and exit [8]. Advanced manufacturing is concentrated in a few regions and dominated by a small group of firms, such as TSCM with a market share close to 70% and Samsung with around 7% [10].\n\nTechnical challenges, including the increasing complexity of advanced manufacturing processes and the integration of heterogeneous materials, necessitate continued investment in research, development, and skilled personnel [8]. While international specialization provides significant advantages, the industry must balance these economic realities and efficiency objectives with the need for supply chain resilience [8][9]. Geopolitical conditions, trade policy changes, and transportation networks further influence how manufacturers organize operations, as export controls and licensing rules can rapidly constrain supply routes [9][10]. Although companies are pursuing diversification strategies like developing regional manufacturing capabilities, the highly specialized nature of leading-edge technologies and the multi-year timescales required for capability building limit these options [8].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "186f301e400bfe76c30327f3d7700dfbbeb0a3ccf870d9e9963f46c8a217a40e",
+        "word_count": 203
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Vulnerabilities and Strategic Risks",
+        "text": "The semiconductor supply chain faces systemic risks due to extreme market concentration, long product qualification cycles, and acute geographic bottlenecks that can cause immediate, widespread disruptions to downstream industries [11]. Geopolitical tensions, particularly the rivalry between the U.S. and China, have fragmented the supply chain through export controls and sanctions that restrict access to advanced technologies like EUV lithography [7]. These measures threaten to cleave the global ecosystem into two factions, potentially escalating costs and reducing operational efficiency [7]. Furthermore, critical dependencies on China for materials such as tungsten, which accounts for 79% of global production, and reliance on Middle East energy for South Korean manufacturing create strategic vulnerabilities for defense and technology infrastructure [12].\n\nOperational threats include logistical vulnerabilities, as the high value of advanced chips necessitates air freight, making the industry susceptible to capacity constraints, jet fuel price fluctuations, and airport congestion [11]. Shipping risks in strategic choke points like the Taiwan Strait or the Red Sea have increased logistics costs by 15% to 22% [11]. Geographical concentration also exposes the supply chain to climatic pressures, such as water droughts, and geological disasters [11]. According to Moody's, these structural factors now represent the primary bottleneck for delivery reliability, surpassing traditional manufacturing challenges [12].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "cbfd81e90788881b10a778862c3e3d9ce8336a45d3e1f3538e43a3d61b7f52f8",
+        "word_count": 205
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Strategic Shifts",
+        "text": "Global semiconductor supply chains are currently transitioning from a focus on efficiency to one of resilience, driven by increasing export controls and a strategic push for manufacturing diversification [13]. Governments are implementing multi-pronged strategies to subsidize domestic ecosystems, while China is pursuing dual-track strategies, though achieving material self-sufficiency remains a persistent challenge [13].\n\nIn the United States, the CHIPS and Science Act of 2022 represents a major effort to rebuild domestic front-end wafer fabrication capacity, which declined from 37% of global production in 1990 to approximately 12% by 2020 and 2023 [14][15][16]. This legislation aims to reduce geographic concentration risks and improve supply chain security by pairing industrial incentives with investments in research infrastructure and workforce development [14][15]. While the full impact of the act will take years to reveal, research indicates it has already contributed to an increase of roughly 15,000 jobs in semiconductor production-related roles [15]. However, industry stakeholders note that scaling fabrication facilities requires a steady pipeline of workers with specialized skills and experience to operate in high-reliability cleanroom environments [14].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "fd4e51ed08020782dd4d5dfd1c5c57210b598721a068ffe6284c4730c770d667",
+        "word_count": 174
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://metl.engineering.ucsb.edu/blog/metl-stories/what-are-semiconductors-and-why-are-they-so-important",
+        "title": "What Are Semiconductors and Why Are They So Important?",
+        "domain": "metl.engineering.ucsb.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.oecd.org/en/publications/promoting-the-development-of-the-semiconductor-ecosystem-in-viet-nam_f2037017-en.html",
+        "title": "Promoting the Development of the Semiconductor Ecosystem in Viet Nam | OECD",
+        "domain": "oecd.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://en.wikipedia.org/wiki/Semiconductor_device_fabrication",
+        "title": "Semiconductor device fabrication",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://hir.harvard.edu/silicon-sovereignty-the-rise-of-individualism-in-global-semiconductor-manufacturing/amp",
+        "title": "Silicon Sovereignty: The Rise of Individualism in Global Semiconductor Manufacturing",
+        "domain": "hir.harvard.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://en.wikipedia.org/wiki/Semiconductor_industry_in_Taiwan",
+        "title": "Semiconductor industry in Taiwan",
+        "domain": "en.wikipedia.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://saisreview.sais.jhu.edu/strategic-redundancy-in-semiconductor-supply-chains-how-us-india-cooperation-transforms-global-chip-resilience",
+        "title": "Strategic Redundancy in Semiconductor Supply Chains: How US-India Cooperation Transforms Global Chip Resilience - The SAIS Review of International Affairs",
+        "domain": "saisreview.sais.jhu.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/app5.70046",
+        "title": "Global Semiconductor Supply Chain Risks: Challenges and Strategic Resilience - Jeong - 2026 - Asia & the Pacific Policy Studies - Wiley Online Library",
+        "domain": "onlinelibrary.wiley.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.jeires.com/article_237268_3a142e5d1666c3285ea383543d1a5964.pdf",
+        "title": "A Review of Semiconductor Manufacturing Supply Chains",
+        "domain": "jeires.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.globaltrademag.com/how-global-semiconductor-supply-chains-are-reshaping-electronics-manufacturing",
+        "title": "How Global Semiconductor Supply Chains Are Reshaping Electronics Manufacturing",
+        "domain": "globaltrademag.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.moodys.com/web/en/us/insights/corporations/semiconductors-in-2026-why-supply-chains-are-a-major-bottleneck.html",
+        "title": "Semiconductors in 2026: Why supply chains are a major bottleneck",
+        "domain": "moodys.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://www.bisinfotech.com/understanding-modern-semiconductor-supply-chain-challenges",
+        "title": "Understanding Modern Semiconductor Supply Chain Challenges",
+        "domain": "bisinfotech.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://informedclearly.com/en/technology/47191/semiconductor-supply-chain-bottlenecks-2026",
+        "title": "Semiconductor Supply Chain Bottlenecks 2026: Why Structural Constraints Outpace Manufacturing Solutions",
+        "domain": "informedclearly.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://www.trendforce.com/research/download/RP260618KV",
+        "title": "2026 Outlook: Global Semiconductor Supply Chain Diversification and Materials Strategy",
+        "domain": "trendforce.com",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "url": "https://cset.georgetown.edu/wp-content/uploads/CSET-Strengthening-the-U.S.-Semiconductor-Manufacturing-Workforce.pdf",
+        "title": "CSET - Strengthening the U.S. Semiconductor Manufacturing Workforce",
+        "domain": "cset.georgetown.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "url": "https://www.brookings.edu/articles/has-the-chips-act-created-jobs",
+        "title": "Has the CHIPS Act created jobs?",
+        "domain": "brookings.edu",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      },
+      {
+        "id": 16,
+        "url": "https://www.factorysettings.org/p/did-the-chips-act-trigger-the-manufacturing",
+        "title": "Did the CHIPS Act Trigger the Manufacturing Construction Boom?",
+        "domain": "factorysettings.org",
+        "accessed_at": "2026-11-30",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 33,
+      "supported": 33,
+      "partial": 0,
+      "dropped": 0,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 76.457,
+      "llm_calls": 17,
+      "input_tokens": 21472,
+      "output_tokens": 6042,
+      "searches": 15,
+      "fetches": 31,
+      "pages_ok": 20
+    }
   }
 }

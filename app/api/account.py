@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 
 from app.api import auth
 from app.api.access import CHAT, REPORT, Viewer, visible
+from app.api.analysis import forget_analysis
 from app.api.research import get_runner
 from app.auth import passwords
 from app.auth.store import User
@@ -99,6 +100,9 @@ def _delete_run(request: Request, runner: Any, run_id: str) -> bool:
         deleted = bool(runner.delete(run_id))
     except Exception:
         logger.exception("Deleting research run %s failed", run_id)
+    # its analysis too, also when the report never reached the knowledge base (the registry's delete listener then
+    # never runs); forget_analysis never raises
+    forget_analysis(request.app, run_id)
     registry = get_registry(request)
     if registry.exists(run_id):
         try:
