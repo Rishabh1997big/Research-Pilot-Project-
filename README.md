@@ -61,7 +61,7 @@ Do not add `--reload` while a report is being written: it restarts the server wh
 | `app/api/` | FastAPI routes | T24 |
 | `ui/` | Streamlit screens | T10, T15, T25 |
 | `eval/` | Test topics, Q&A set, metrics, evaluation runs | T05, T22, T26, T29 |
-| `docs/` | Architecture doc and evaluation report | T29, T30 |
+| `docs/` | One document per stage (index: `docs/README.md`), architecture, API reference, evaluation report | T29, T30 |
 | `tests/` | Tests | all |
 | `data/` | Local Chroma DB and checkpoints (not committed) | |
 

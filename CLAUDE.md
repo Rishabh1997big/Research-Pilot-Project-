@@ -43,10 +43,10 @@ uv run streamlit run ui/streamlit_app.py     # the UI
 7. **Tests use fakes, no network, no keys.** Never read, print or commit `.env`.
 8. **Run `uv run pytest` and `uv run ruff check .` before every merge.** Each person works on a branch in their own area; nothing goes straight to `main`.
 
-## Status (27 Nov 2026)
+## Status (2 Dec 2026)
 
 Done: research agent RA1 to RA19 (his audit: `docs/RESEARCH_AGENT_AUDIT.md`); chatbot T0 to T16 and T18 (how it works: `docs/REPORT_CHAT.md`); the hand-off
-between them; 1479 offline tests, coverage 96%; the UI runs on the real API (topic to report to chat). Waiting for the AI key and real reports: chatbot T17 (final tuning). Open work and known issues: `docs/INTEGRATION.md` ("Open"). Change history of the chatbot work (every task, every decision):
+between them; the analysis agent D1 to D9 (`docs/ANALYSIS.md`); the evaluation E1 to E11 with the v1 against v2 results (`docs/EVALUATION_REPORT.md`); 2357 offline tests, coverage 96% (27 Nov); the web app in `web/` runs on the real API. Docs index: `docs/README.md`. Waiting for the AI key and real reports: chatbot T17 (final tuning). Open work and known issues: `docs/INTEGRATION.md` ("Open"). Change history of the chatbot work (every task, every decision):
 the "Ragbot Change Log" document (shared by the user).
 
 ## Handing a task to an assistant

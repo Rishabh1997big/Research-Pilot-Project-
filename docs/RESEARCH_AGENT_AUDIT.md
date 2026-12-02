@@ -109,7 +109,7 @@ with `uv add --dev pytest-cov` and run `uv run pytest --cov=app/agents --cov=app
 ## Open points for the team
 
 - **README and `docs/architecture.md`** (RA20) still describe the old graph (plan → search → read) and the old caches.
-- **`docs/t11-outline-approval.md`** describes the T11 resume format `{"sections": [...]}`. The approval is now
+- **The T11 resume format** `{"sections": [...]}` (its old note was removed) is replaced: the approval is now
   `{"action": "approve" | "revise" | "cancel", "outline", "note"}` (spec RA7).
 - **The Streamlit UI** (`ui/api_client.py`, T10) calls the proposed `/research` routes. The API is now
   `/api/research` (spec 3.7), and outline items need a `goal`.
