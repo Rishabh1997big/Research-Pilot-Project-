@@ -1,0 +1,1286 @@
+{
+  "topic_id": "t29",
+  "version": "v2",
+  "research_status": "completed",
+  "research_warnings": [],
+  "report": {
+    "report_id": "0ba58dae33d2",
+    "title": "GLP-1 Weight-Loss Drugs",
+    "topic": "GLP-1 weight-loss drugs: effectiveness and side effects",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-12-01T17:08:12+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Background and Clinical Context",
+        "text": "GLP-1 receptor agonists are designed to mimic the natural hormone GLP-1 by binding to its receptors, which enhances insulin release, suppresses glucagon secretion, slows gastric emptying, and modulates brain pathways that control hunger and satiety, collectively producing improved glycemic control and significant weight loss [1].\n\nThe FDA has approved GLP-1 medications for weight management in adults with a body-mass index of 30 kg/m² or higher, or a BMI of 27 kg/m² or higher when accompanied by conditions such as hypertension, high cholesterol, or type 2 diabetes, targeting those most likely to benefit from therapy [1]. Recent development of the oral small-molecule GLP-1 agonist orforglipron demonstrated up to an 11.2 % reduction in body weight over 72 weeks in obese patients without diabetes, indicating that non-injectable GLP-1 agents can achieve comparable weight-loss outcomes [1].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "84502af044a86132d97e61e94d5775cb9bf77f02805f44bfdfb6db7ef56bab14",
+        "word_count": 133
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers and Market Players",
+        "text": "The primary market driver for GLP-1 weight-loss drugs is the continued rise in global obesity and type 2 diabetes prevalence, which creates strong demand for metabolic therapies (source_ids: [\"P22\"]) [2]. High medication costs and limited insurance coverage for obesity indications further shape adoption, as many Medicare plans and private insurers do not yet reimburse GLP-1 agents for weight loss, creating financial barriers for patients (source_ids: [\"P17\"]) [1]. Supply shortages have also been reported as an accessibility challenge (source_ids: [\"P17\"]) [1]. A major opportunity influencing market growth is the development of oral GLP-1 formulations, which promise greater convenience and could expand patient uptake (source_ids: [\"P23\"]) [2]. Orforglipron, an oral small-molecule GLP-1 receptor agonist, has shown up to 11.2% weight loss over 72 weeks in trials, supporting the potential of oral products to drive broader adoption (source_ids: [\"P20\"]) [1].\n\nNovo Nordisk is identified as the leading player in the GLP-1 agonist market, with its product Ozempic holding the largest market share among analyzed products due to strong brand recognition, geographic availability, and adoption in type 2 diabetes treatment (source_ids: [\"P24\"]) [2].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "6db63719cd4cab94594b97eae18e1ad3e113a9da33a6a1adf7ab8bb90c81077d",
+        "word_count": 179
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Effectiveness and Clinical Outcomes",
+        "text": "GLP-1 receptor agonists such as semaglutide and tirzepatide produce substantial weight reductions, with clinical trials reporting average losses of about 15% of body weight over six to 12 months and some studies indicating tirzepatide can achieve reductions approaching 20% [1]. These outcomes markedly exceed those of conventional lifestyle interventions, which typically yield around 5% weight loss, and are comparable to the effectiveness of certain metabolic surgeries [1]. Long-term monitoring shows that 25–40% of the total weight loss may derive from lean mass when patients do not engage in resistance training, a pattern consistent with other rapid weight-loss modalities [3]. Most adverse effects, such as nausea and gastrointestinal discomfort, diminish after 3–6 months, while longer-term concerns include modest lean muscle loss, bone density reductions, and a low incidence of gallbladder disease (2.6% on semaglutide versus 1.2% on placebo) [3].\n\nBecause the magnitude of loss varies among individuals, ongoing medical oversight is recommended to adjust dosing, monitor side effects, and support lifestyle modifications that help preserve lean muscle and bone health [1][3].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "b0aafdf1f990803461e1d776278029689f245780c72790a74402007c3bd72ecd",
+        "word_count": 170
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Safety Profile and Side-Effect Landscape",
+        "text": "The most frequent adverse events with GLP-1 weight-loss therapy are gastrointestinal, including nausea, vomiting, diarrhoea, constipation, bloating and an early feeling of fullness [4]. Clinical studies report that these symptoms typically appear in the first weeks of treatment or during dose-escalation phases [4]. Guidelines note that starting with a low dose and titrating slowly under supervision helps minimise these effects [5].\n\nGastrointestinal events are usually mild to moderate, concentrate in the first 20 weeks of dose escalation, and most side effects fade after three to six months [3]. Long-term follow-up of GLP-1 agonists shows that gastrointestinal side effects tend to improve significantly after the initial months [6].\n\nLess common but serious adverse events include gallbladder disease, reported in 2.6% of semaglutide users versus 1.2% with placebo, rare pancreatitis, persistent gastroparesis in a small subset, and a signal for non-arteritic anterior ischemic optic neuropathy (NAION) [3]. A still-uncertain cancer signal has also been highlighted as a long-term concern requiring continued monitoring [6].\n\nPost-marketing surveillance spanning 21 years for exenatide and 16 years for liraglutide, encompassing tens of millions of patient-years, has not revealed any common serious harm [3]. In the 176-week SURMOUNT-1 tirzepatide trial, investigators reported no new safety signals despite extensive exposure [3]. Overall, experts consider the documented benefits to outweigh the known risks when treatment is medically supervised [6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "bc4843f2ce06aade6b19b0522eb5783c46a29a2b86a29c1696161d54ffc57493",
+        "word_count": 220
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Future Outlook and Research Directions",
+        "text": "Emerging developments include oral GLP-1 agonists and combination peptide drugs aimed at improving convenience and metabolic benefits [1]. Multi-hormonal approaches such as Eli Lilly’s retatrutide, a triple-agonist of GLP-1, GIP and glucagon, achieved a mean 24.2% weight loss over 48 weeks [7]. Oral semaglutide and newer oral formulations face dosing and absorption challenges, requiring fasting and precise timing, which may limit practical use [8]. The OASIS-4 trial showed that Novo Nordisk’s 25 mg oral Wegovy produced a mean 13.6% weight loss versus 2.2% with placebo [7].\n\nLong-term sustainability is uncertain because weight loss typically requires continuous GLP-1 use, with patients regaining weight after discontinuation [1]. Integrative strategies that combine GLP-1 therapy with nutrition, exercise, behavioral support, and functional-medicine labs are proposed to personalize care and potentially enhance long-term efficacy [1]. Regulatory and commercial challenges remain, including affordability policies and the need to navigate dosing constraints of oral agents [1][8].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "0ee25594b624060f7dd540af8c19a5294780bd3c016d265ca2810c8797a34bd5",
+        "word_count": 149
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "title": "Medical Weight Loss with GLP-1: Addressing Obesity with Science",
+        "domain": "eclipsewellness.net",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://www.reportsnreports.com/healthcare/pharmaceuticals-reports/glp-1-agonist-manufacturers-leading-companies-and-the-future-of-glp-1-therapies",
+        "title": "GLP-1 Agonist Manufacturers: Leading Companies and the Future of GLP-1 Therapies",
+        "domain": "reportsnreports.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
+        "title": "GLP-1 Long Term Side Effects: 5-Year Safety Data (2026 Update)",
+        "domain": "middlewaynutrition.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://corconinternational.com/how-to-manage-glp-1-side-effects",
+        "title": "GLP-1 side effects and weight loss: how to best manage them - Cor.Con. International",
+        "domain": "corconinternational.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.thrivehormonalhealth.com/vitality-wellness-regenerative-therapy/vitality-wellness-regenerative-therapy-weight-loss",
+        "title": "Medical Weight Loss in Lakeway | GLP-1 Safety and Options",
+        "domain": "thrivehormonalhealth.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://wholebodyjournal.com/glp-1-long-term-effects",
+        "title": "GLP-1 Long Term Effects: What 5 Years of Data Shows",
+        "domain": "wholebodyjournal.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.ainvest.com/news/2026-obesity-pill-boom-glp-1-market-transformation-strategic-investment-opportunities-2601",
+        "title": "The 2026 Obesity Pill Boom: GLP-1 Market Transformation and Strategic Investment Opportunities",
+        "domain": "ainvest.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://topics.consensus.app/news/clinical-trial-shows-elecoglipron-effectively-improves-blood-sugar-control-and-promotes-weight-loss-evidence-review",
+        "title": "Clinical trial shows elecoglipron effectively improves blood sugar control and promotes weight loss — Evidence Review",
+        "domain": "topics.consensus.app",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 35,
+      "supported": 31,
+      "partial": 0,
+      "dropped": 4,
+      "off_topic": 0
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 1063.703,
+      "llm_calls": 19,
+      "input_tokens": 21028,
+      "output_tokens": 7496,
+      "searches": 15,
+      "fetches": 5,
+      "pages_ok": 20
+    }
+  },
+  "citations": {
+    "score": 0.7576,
+    "score_checked": 0.8929,
+    "counts": {
+      "citations": 33,
+      "pass": 25,
+      "fail": 3,
+      "blocked": 0,
+      "no_page": 5,
+      "error": 0,
+      "page_research_cache": 25,
+      "page_fetched": 3,
+      "page_none": 5
+    },
+    "citations": [
+      {
+        "section_id": "s1",
+        "sentence": "GLP-1 receptor agonists are designed to mimic the natural hormone GLP-1 by binding to its receptors, which enhances insulin release, suppresses glucagon secretion, slows gastric emptying, and modulates brain pathways that control hunger and satiety, collectively producing improved glycemic control and significant weight loss.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that GLP-1 receptor agonists mimic natural GLP-1, enhance insulin release, decrease glucagon secretion, slow digestion, and regulate appetite via brain pathways to improve blood sugar and cause weight loss."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The FDA has approved GLP-1 medications for weight management in adults with a body-mass index of 30 kg/m² or higher, or a BMI of 27 kg/m² or higher when accompanied by conditions such as hypertension, high cholesterol, or type 2 diabetes, targeting those most likely to benefit from therapy.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The cited text explicitly confirms the FDA approval criteria for GLP-1 medications regarding BMI thresholds and the associated health conditions mentioned in the sentence."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Recent development of the oral small-molecule GLP-1 agonist orforglipron demonstrated up to an 11.2 % reduction in body weight over 72 weeks in obese patients without diabetes, indicating that non-injectable GLP-1 agents can achieve comparable weight-loss outcomes.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that orforglipron is an oral small-molecule GLP-1 receptor agonist that demonstrated up to an 11.2% reduction in body weight over 72 weeks in obese patients without diabetes."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The primary market driver for GLP-1 weight-loss drugs is the continued rise in global obesity and type 2 diabetes prevalence, which creates strong demand for metabolic therapies (source_ids: [\"P22\"]).",
+        "source_id": 2,
+        "url": "https://www.reportsnreports.com/healthcare/pharmaceuticals-reports/glp-1-agonist-manufacturers-leading-companies-and-the-future-of-glp-1-therapies",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the global prevalence of obesity and type 2 diabetes continues to create demand for effective metabolic treatments and identifies these conditions as major drivers of GLP-1 adoption."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "High medication costs and limited insurance coverage for obesity indications further shape adoption, as many Medicare plans and private insurers do not yet reimburse GLP-1 agents for weight loss, creating financial barriers for patients (source_ids: [\"P17\"]).",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that high medication costs, limited insurance coverage for obesity, and the fact that Medicare and many insurers do not cover GLP-1 agents for weight loss create financial obstacles for patients."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Supply shortages have also been reported as an accessibility challenge (source_ids: [\"P17\"]).",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly lists \"supply shortages\" as one of the barriers that limit the accessibility of GLP-1 medications."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "A major opportunity influencing market growth is the development of oral GLP-1 formulations, which promise greater convenience and could expand patient uptake (source_ids: [\"P23\"]).",
+        "source_id": 2,
+        "url": "https://www.reportsnreports.com/healthcare/pharmaceuticals-reports/glp-1-agonist-manufacturers-leading-companies-and-the-future-of-glp-1-therapies",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text mentions that products and pipelines include oral formulations designed to improve convenience, but it does not explicitly state that the development of these formulations is a 'major opportunity influencing market growth'."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Orforglipron, an oral small-molecule GLP-1 receptor agonist, has shown up to 11.2% weight loss over 72 weeks in trials, supporting the potential of oral products to drive broader adoption (source_ids: [\"P20\"]).",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that orforglipron is an oral small-molecule GLP-1 receptor agonist and cites clinical trial results of up to 11.2% weight loss over 72 weeks."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Novo Nordisk is identified as the leading player in the GLP-1 agonist market, with its product Ozempic holding the largest market share among analyzed products due to strong brand recognition, geographic availability, and adoption in type 2 diabetes treatment (source_ids: [\"P24\"]).",
+        "source_id": 2,
+        "url": "https://www.reportsnreports.com/healthcare/pharmaceuticals-reports/glp-1-agonist-manufacturers-leading-companies-and-the-future-of-glp-1-therapies",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that MarketsandMarkets identifies Novo Nordisk as a leading player and that Ozempic accounted for the largest market share due to adoption in type 2 diabetes, geographic availability, and strong brand recognition."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "GLP-1 receptor agonists such as semaglutide and tirzepatide produce substantial weight reductions, with clinical trials reporting average losses of about 15% of body weight over six to 12 months and some studies indicating tirzepatide can achieve reductions approaching 20%.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The web page explicitly confirms that semaglutide and tirzepatide produce weight losses of about 15% over six to 12 months and that some studies indicate tirzepatide can achieve reductions approaching 20%."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "These outcomes markedly exceed those of conventional lifestyle interventions, which typically yield around 5% weight loss, and are comparable to the effectiveness of certain metabolic surgeries.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that results from GLP-1 drugs 'far exceed traditional lifestyle interventions alone, which generally yield around 5% weight loss, and approach the effectiveness of some metabolic surgeries,' matching the sentence's claims."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Long-term monitoring shows that 25–40% of the total weight loss may derive from lean mass when patients do not engage in resistance training, a pattern consistent with other rapid weight-loss modalities.",
+        "source_id": 3,
+        "url": "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that 25–40% of total weight loss on a GLP-1 can come from lean mass when patients do not resistance train and notes this is not unique to GLP-1s, occurring with any rapid weight loss."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Most adverse effects, such as nausea and gastrointestinal discomfort, diminish after 3–6 months, while longer-term concerns include modest lean muscle loss, bone density reductions, and a low incidence of gallbladder disease (2.6% on semaglutide versus 1.2% on placebo).",
+        "source_id": 3,
+        "url": "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The page explicitly confirms that most side effects fade after 3–6 months and lists lean muscle loss, bone density loss, and gallbladder disease (2.6% on semaglutide vs 1.2% placebo) as longer-term concerns."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Because the magnitude of loss varies among individuals, ongoing medical oversight is recommended to adjust dosing, monitor side effects, and support lifestyle modifications that help preserve lean muscle and bone health.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that medical supervision is required to manage dosing, monitor side effects, and support lifestyle changes, and it explicitly notes that muscle loss occurs, necessitating protein and exercise to preserve muscle mass."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Because the magnitude of loss varies among individuals, ongoing medical oversight is recommended to adjust dosing, monitor side effects, and support lifestyle modifications that help preserve lean muscle and bone health.",
+        "source_id": 3,
+        "url": "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text supports the need for ongoing monitoring and lifestyle modifications (protein, resistance training, DEXA scans) to address lean muscle and bone health concerns associated with weight loss on these medications."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "The most frequent adverse events with GLP-1 weight-loss therapy are gastrointestinal, including nausea, vomiting, diarrhoea, constipation, bloating and an early feeling of fullness.",
+        "source_id": 4,
+        "url": "https://corconinternational.com/how-to-manage-glp-1-side-effects",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that nausea, vomiting, diarrhoea, constipation, bloating, and an early feeling of fullness are among the most frequent side effects of GLP-1 receptor agonists and dual GIP/GLP-1 agonists."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Clinical studies report that these symptoms typically appear in the first weeks of treatment or during dose-escalation phases.",
+        "source_id": 4,
+        "url": "https://corconinternational.com/how-to-manage-glp-1-side-effects",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that clinical studies confirm gastrointestinal symptoms often appear in the first weeks of therapy or during the dose-escalation phase, which matches the sentence."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Guidelines note that starting with a low dose and titrating slowly under supervision helps minimise these effects.",
+        "source_id": 5,
+        "url": "https://www.thrivehormonalhealth.com/vitality-wellness-regenerative-therapy/vitality-wellness-regenerative-therapy-weight-loss",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that starting low and titrating slowly under supervision is how they minimize the common gastrointestinal side effects of GLP-1 and GIP medications."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Gastrointestinal events are usually mild to moderate, concentrate in the first 20 weeks of dose escalation, and most side effects fade after three to six months.",
+        "source_id": 3,
+        "url": "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that gastrointestinal events are mostly mild to moderate, concentrated in the first 20 weeks of dose escalation, and typically settle after the first 3 months."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Long-term follow-up of GLP-1 agonists shows that gastrointestinal side effects tend to improve significantly after the initial months.",
+        "source_id": 6,
+        "url": "https://wholebodyjournal.com/glp-1-long-term-effects",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Less common but serious adverse events include gallbladder disease, reported in 2.6% of semaglutide users versus 1.2% with placebo, rare pancreatitis, persistent gastroparesis in a small subset, and a signal for non-arteritic anterior ischemic optic neuropathy (NAION).",
+        "source_id": 3,
+        "url": "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms all the mentioned adverse events and the specific 2.6% vs 1.2% rate for gallbladder disease associated with semaglutide."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "A still-uncertain cancer signal has also been highlighted as a long-term concern requiring continued monitoring.",
+        "source_id": 6,
+        "url": "https://wholebodyjournal.com/glp-1-long-term-effects",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Post-marketing surveillance spanning 21 years for exenatide and 16 years for liraglutide, encompassing tens of millions of patient-years, has not revealed any common serious harm.",
+        "source_id": 3,
+        "url": "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms 21 years of post-marketing surveillance for exenatide, 16 years for liraglutide, the tens of millions of patient-years, and the conclusion that this duration is sufficient to have revealed any common serious harm."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "In the 176-week SURMOUNT-1 tirzepatide trial, investigators reported no new safety signals despite extensive exposure.",
+        "source_id": 3,
+        "url": "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that in the 176-week SURMOUNT-1 trial, investigators reported no new safety signals."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Overall, experts consider the documented benefits to outweigh the known risks when treatment is medically supervised.",
+        "source_id": 6,
+        "url": "https://wholebodyjournal.com/glp-1-long-term-effects",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Emerging developments include oral GLP-1 agonists and combination peptide drugs aimed at improving convenience and metabolic benefits.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that 'Emerging therapies, including oral GLP-1 agonists and combination peptide drugs, hold promise for improved convenience and enhanced metabolic benefits.'"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Multi-hormonal approaches such as Eli Lilly’s retatrutide, a triple-agonist of GLP-1, GIP and glucagon, achieved a mean 24.2% weight loss over 48 weeks.",
+        "source_id": 7,
+        "url": "https://www.ainvest.com/news/2026-obesity-pill-boom-glp-1-market-transformation-strategic-investment-opportunities-2601",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Oral semaglutide and newer oral formulations face dosing and absorption challenges, requiring fasting and precise timing, which may limit practical use.",
+        "source_id": 8,
+        "url": "https://topics.consensus.app/news/clinical-trial-shows-elecoglipron-effectively-improves-blood-sugar-control-and-promotes-weight-loss-evidence-review",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that oral GLP-1 therapies have dosing and absorption challenges and that current options like oral semaglutide require fasting and strict timing, which may limit their practical use."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "The OASIS-4 trial showed that Novo Nordisk’s 25 mg oral Wegovy produced a mean 13.6% weight loss versus 2.2% with placebo.",
+        "source_id": 7,
+        "url": "https://www.ainvest.com/news/2026-obesity-pill-boom-glp-1-market-transformation-strategic-investment-opportunities-2601",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Long-term sustainability is uncertain because weight loss typically requires continuous GLP-1 use, with patients regaining weight after discontinuation.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that weight loss with GLP-1 drugs often requires continual use and that patients tend to regain weight if the drug is discontinued."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Integrative strategies that combine GLP-1 therapy with nutrition, exercise, behavioral support, and functional-medicine labs are proposed to personalize care and potentially enhance long-term efficacy.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly supports combining GLP-1 therapy with nutrition, exercise, and behavioral support, and mentions using functional lab testing to personalize treatment plans for long-term efficacy."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Regulatory and commercial challenges remain, including affordability policies and the need to navigate dosing constraints of oral agents.",
+        "source_id": 1,
+        "url": "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text discusses affordability challenges and mentions oral agents (orforglipron), but it does not explicitly state that there is a need to navigate 'dosing constraints' of those oral agents."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Regulatory and commercial challenges remain, including affordability policies and the need to navigate dosing constraints of oral agents.",
+        "source_id": 8,
+        "url": "https://topics.consensus.app/news/clinical-trial-shows-elecoglipron-effectively-improves-blood-sugar-control-and-promotes-weight-loss-evidence-review",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports the challenges of dosing and absorption for oral GLP-1 agents, but it does not mention 'affordability policies' as a challenge."
+      }
+    ],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "citation-support-v1",
+    "errors": []
+  },
+  "grounding": {
+    "rate": 0.0,
+    "counts": {
+      "claims": 31,
+      "supported": 25,
+      "partly": 1,
+      "unsupported": 0,
+      "no_page": 5,
+      "error": 0,
+      "uncited": 0,
+      "sentences": 31
+    },
+    "unsupported": [],
+    "claims": [
+      {
+        "section_id": "s1",
+        "claim": "GLP-1 receptor agonists are designed to mimic the natural hormone GLP-1 by binding to its receptors, which enhances insulin release, suppresses glucagon secretion, slows gastric emptying, and modulates brain pathways that control hunger and satiety, collectively producing improved glycemic control and significant weight loss.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that GLP-1 receptor agonists mimic natural GLP-1, enhance insulin release, decrease glucagon secretion, slow digestion, and regulate appetite via brain pathways to improve blood sugar and cause weight loss."
+      },
+      {
+        "section_id": "s1",
+        "claim": "The FDA has approved GLP-1 medications for weight management in adults with a body-mass index of 30 kg/m² or higher, or a BMI of 27 kg/m² or higher when accompanied by conditions such as hypertension, high cholesterol, or type 2 diabetes, targeting those most likely to benefit from therapy.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The cited text explicitly confirms the FDA approval criteria for GLP-1 medications regarding BMI thresholds and the associated health conditions mentioned in the sentence."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Recent development of the oral small-molecule GLP-1 agonist orforglipron demonstrated up to an 11.2 % reduction in body weight over 72 weeks in obese patients without diabetes, indicating that non-injectable GLP-1 agents can achieve comparable weight-loss outcomes.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that orforglipron is an oral small-molecule GLP-1 receptor agonist that demonstrated up to an 11.2% reduction in body weight over 72 weeks in obese patients without diabetes."
+      },
+      {
+        "section_id": "s2",
+        "claim": "The primary market driver for GLP-1 weight-loss drugs is the continued rise in global obesity and type 2 diabetes prevalence, which creates strong demand for metabolic therapies (source_ids: [\"P22\"]).",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that the global prevalence of obesity and type 2 diabetes continues to create demand for effective metabolic treatments and identifies these conditions as major drivers of GLP-1 adoption."
+      },
+      {
+        "section_id": "s2",
+        "claim": "High medication costs and limited insurance coverage for obesity indications further shape adoption, as many Medicare plans and private insurers do not yet reimburse GLP-1 agents for weight loss, creating financial barriers for patients (source_ids: [\"P17\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that high medication costs, limited insurance coverage for obesity, and the fact that Medicare and many insurers do not cover GLP-1 agents for weight loss create financial obstacles for patients."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Supply shortages have also been reported as an accessibility challenge (source_ids: [\"P17\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly lists \"supply shortages\" as one of the barriers that limit the accessibility of GLP-1 medications."
+      },
+      {
+        "section_id": "s2",
+        "claim": "A major opportunity influencing market growth is the development of oral GLP-1 formulations, which promise greater convenience and could expand patient uptake (source_ids: [\"P23\"]).",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text mentions that products and pipelines include oral formulations designed to improve convenience, but it does not explicitly state that the development of these formulations is a 'major opportunity influencing market growth'."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Orforglipron, an oral small-molecule GLP-1 receptor agonist, has shown up to 11.2% weight loss over 72 weeks in trials, supporting the potential of oral products to drive broader adoption (source_ids: [\"P20\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that orforglipron is an oral small-molecule GLP-1 receptor agonist and cites clinical trial results of up to 11.2% weight loss over 72 weeks."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Novo Nordisk is identified as the leading player in the GLP-1 agonist market, with its product Ozempic holding the largest market share among analyzed products due to strong brand recognition, geographic availability, and adoption in type 2 diabetes treatment (source_ids: [\"P24\"]).",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that MarketsandMarkets identifies Novo Nordisk as a leading player and that Ozempic accounted for the largest market share due to adoption in type 2 diabetes, geographic availability, and strong brand recognition."
+      },
+      {
+        "section_id": "s3",
+        "claim": "GLP-1 receptor agonists such as semaglutide and tirzepatide produce substantial weight reductions, with clinical trials reporting average losses of about 15% of body weight over six to 12 months and some studies indicating tirzepatide can achieve reductions approaching 20%.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The web page explicitly confirms that semaglutide and tirzepatide produce weight losses of about 15% over six to 12 months and that some studies indicate tirzepatide can achieve reductions approaching 20%."
+      },
+      {
+        "section_id": "s3",
+        "claim": "These outcomes markedly exceed those of conventional lifestyle interventions, which typically yield around 5% weight loss, and are comparable to the effectiveness of certain metabolic surgeries.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that results from GLP-1 drugs 'far exceed traditional lifestyle interventions alone, which generally yield around 5% weight loss, and approach the effectiveness of some metabolic surgeries,' matching the sentence's claims."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Long-term monitoring shows that 25–40% of the total weight loss may derive from lean mass when patients do not engage in resistance training, a pattern consistent with other rapid weight-loss modalities.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that 25–40% of total weight loss on a GLP-1 can come from lean mass when patients do not resistance train and notes this is not unique to GLP-1s, occurring with any rapid weight loss."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Most adverse effects, such as nausea and gastrointestinal discomfort, diminish after 3–6 months, while longer-term concerns include modest lean muscle loss, bone density reductions, and a low incidence of gallbladder disease (2.6% on semaglutide versus 1.2% on placebo).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The page explicitly confirms that most side effects fade after 3–6 months and lists lean muscle loss, bone density loss, and gallbladder disease (2.6% on semaglutide vs 1.2% placebo) as longer-term concerns."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Because the magnitude of loss varies among individuals, ongoing medical oversight is recommended to adjust dosing, monitor side effects, and support lifestyle modifications that help preserve lean muscle and bone health.",
+        "source_ids": [
+          1,
+          3
+        ],
+        "pages_used": [
+          1,
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that medical oversight is necessary for monitoring side effects and adjusting treatment, and that integrative care supports lifestyle modifications to preserve lean muscle and bone health, noting that these risks track with the magnitude of weight loss."
+      },
+      {
+        "section_id": "s4",
+        "claim": "The most frequent adverse events with GLP-1 weight-loss therapy are gastrointestinal, including nausea, vomiting, diarrhoea, constipation, bloating and an early feeling of fullness.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [
+          4
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that nausea, vomiting, diarrhoea, constipation, bloating, and an early feeling of fullness are among the most frequent side effects of GLP-1 receptor agonists and dual GIP/GLP-1 agonists."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Clinical studies report that these symptoms typically appear in the first weeks of treatment or during dose-escalation phases.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [
+          4
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that clinical studies confirm gastrointestinal symptoms often appear in the first weeks of therapy or during the dose-escalation phase, which matches the sentence."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Guidelines note that starting with a low dose and titrating slowly under supervision helps minimise these effects.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that starting low and titrating slowly under supervision is how they minimize the common gastrointestinal side effects of GLP-1 and GIP medications."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Gastrointestinal events are usually mild to moderate, concentrate in the first 20 weeks of dose escalation, and most side effects fade after three to six months.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that gastrointestinal events are mostly mild to moderate, concentrated in the first 20 weeks of dose escalation, and typically settle after the first 3 months."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Long-term follow-up of GLP-1 agonists shows that gastrointestinal side effects tend to improve significantly after the initial months.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          6
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Less common but serious adverse events include gallbladder disease, reported in 2.6% of semaglutide users versus 1.2% with placebo, rare pancreatitis, persistent gastroparesis in a small subset, and a signal for non-arteritic anterior ischemic optic neuropathy (NAION).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms all the mentioned adverse events and the specific 2.6% vs 1.2% rate for gallbladder disease associated with semaglutide."
+      },
+      {
+        "section_id": "s4",
+        "claim": "A still-uncertain cancer signal has also been highlighted as a long-term concern requiring continued monitoring.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          6
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Post-marketing surveillance spanning 21 years for exenatide and 16 years for liraglutide, encompassing tens of millions of patient-years, has not revealed any common serious harm.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms 21 years of post-marketing surveillance for exenatide, 16 years for liraglutide, the tens of millions of patient-years, and the conclusion that this duration is sufficient to have revealed any common serious harm."
+      },
+      {
+        "section_id": "s4",
+        "claim": "In the 176-week SURMOUNT-1 tirzepatide trial, investigators reported no new safety signals despite extensive exposure.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that in the 176-week SURMOUNT-1 trial, investigators reported no new safety signals."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Overall, experts consider the documented benefits to outweigh the known risks when treatment is medically supervised.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          6
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Emerging developments include oral GLP-1 agonists and combination peptide drugs aimed at improving convenience and metabolic benefits.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that 'Emerging therapies, including oral GLP-1 agonists and combination peptide drugs, hold promise for improved convenience and enhanced metabolic benefits.'"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Multi-hormonal approaches such as Eli Lilly’s retatrutide, a triple-agonist of GLP-1, GIP and glucagon, achieved a mean 24.2% weight loss over 48 weeks.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Oral semaglutide and newer oral formulations face dosing and absorption challenges, requiring fasting and precise timing, which may limit practical use.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [
+          8
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that oral GLP-1 therapies have dosing and absorption challenges and that current options like oral semaglutide require fasting and strict timing, which may limit their practical use."
+      },
+      {
+        "section_id": "s5",
+        "claim": "The OASIS-4 trial showed that Novo Nordisk’s 25 mg oral Wegovy produced a mean 13.6% weight loss versus 2.2% with placebo.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Long-term sustainability is uncertain because weight loss typically requires continuous GLP-1 use, with patients regaining weight after discontinuation.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that weight loss with GLP-1 drugs often requires continual use and that patients tend to regain weight if the drug is discontinued."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Integrative strategies that combine GLP-1 therapy with nutrition, exercise, behavioral support, and functional-medicine labs are proposed to personalize care and potentially enhance long-term efficacy.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly supports combining GLP-1 therapy with nutrition, exercise, and behavioral support, and mentions using functional lab testing to personalize treatment plans for long-term efficacy."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Regulatory and commercial challenges remain, including affordability policies and the need to navigate dosing constraints of oral agents.",
+        "source_ids": [
+          1,
+          8
+        ],
+        "pages_used": [
+          1,
+          8
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [1] discusses affordability challenges and the need for policy initiatives, while source [8] explicitly mentions that oral GLP-1 therapies have dosing and absorption challenges."
+      }
+    ],
+    "uncited": [],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "citation_support": "citation-support-v1",
+      "claim_grounding": "claim-grounding-v1"
+    },
+    "errors": []
+  },
+  "structure": {
+    "scores": {
+      "logical_order": 5,
+      "clarity": 5,
+      "no_repetition": 3,
+      "section_focus": 4
+    },
+    "reasons": {
+      "logical_order": "The report follows a standard, logical progression from background to market drivers, clinical outcomes, safety, and future outlook.",
+      "clarity": "The writing is precise, professional, and avoids unnecessary jargon while maintaining high readability.",
+      "no_repetition": "The mention of orforglipron and oral formulations is repeated in both the 'Key Drivers' and 'Future Outlook' sections, and side effects are discussed in both 'Effectiveness' and 'Safety Profile'.",
+      "section_focus": "The 'Effectiveness' section drifts into safety and side-effect management, which are more appropriately placed in the 'Safety Profile' section."
+    },
+    "mean": 4.25,
+    "counts": {
+      "repeated_sentences": 0,
+      "cut_off_sentences": 0,
+      "words_per_section": {
+        "s1": 130,
+        "s2": 173,
+        "s3": 165,
+        "s4": 210,
+        "s5": 142
+      }
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "structure-v1",
+    "error": null
+  },
+  "coverage": {
+    "score": 1.0,
+    "covered": [
+      "how GLP-1 drugs work",
+      "weight loss shown in clinical trials",
+      "common and serious side effects",
+      "cost, access and shortages",
+      "what happens after stopping the drug"
+    ],
+    "missing": [],
+    "evidence": {
+      "how GLP-1 drugs work": "mimic the natural hormone GLP-1 by binding to its receptors, which enhances insulin release, suppresses glucagon secretion, slows gastric emptying, and modulates brain pathways",
+      "weight loss shown in clinical trials": "clinical trials reporting average losses of about 15% of body weight over six to 12 months and some studies indicating tirzepatide can achieve reductions approaching 20%",
+      "common and serious side effects": "gallbladder disease, reported in 2.6% of semaglutide users versus 1.2% with placebo, rare pancreatitis, persistent gastroparesis",
+      "cost, access and shortages": "High medication costs and limited insurance coverage for obesity indications further shape adoption... Supply shortages have also been reported as an accessibility challenge",
+      "what happens after stopping the drug": "weight loss typically requires continuous GLP-1 use, with patients regaining weight after discontinuation"
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "coverage-v1",
+    "error": null
+  },
+  "chat_outcomes": [
+    {
+      "id": "q85",
+      "type": "answerable",
+      "question": "How much weight do people lose on GLP-1 drugs in trials?",
+      "answer": "People lose about 15 % of body weight on GLP‑1 drugs in trials, with some studies showing reductions approaching 20 % for tirzepatide [E1]. In addition, the oral small‑molecule GLP‑1 agonist orforglipron achieved up to 11.2 % weight loss over 72 weeks in trials [E2][E3].",
+      "refused": false,
+      "source_sections": [
+        "s3",
+        "s2",
+        "s1"
+      ],
+      "contexts": [
+        "GLP-1 receptor agonists such as semaglutide and tirzepatide produce substantial weight reductions, with clinical trials reporting average losses of about 15% of body weight over six to 12 months and some studies indicating tirzepatide can achieve reductions approaching 20% [1]. These outcomes markedly exceed those of conventional lifestyle interventions, which typically yield around 5% weight loss, and are comparable to the effectiveness of certain metabolic surgeries [1]. Long-term monitoring shows that 25–40% of the total weight loss may derive from lean mass when patients do not engage in resistance training, a pattern consistent with other rapid weight-loss modalities [3].",
+        "Orforglipron, an oral small-molecule GLP-1 receptor agonist, has shown up to 11.2% weight loss over 72 weeks in trials, supporting the potential of oral products to drive broader adoption (source_ids: [\"P20\"]) [1].",
+        "The FDA has approved GLP-1 medications for weight management in adults with a body-mass index of 30 kg/m² or higher, or a BMI of 27 kg/m² or higher when accompanied by conditions such as hypertension, high cholesterol, or type 2 diabetes, targeting those most likely to benefit from therapy [1]. Recent development of the oral small-molecule GLP-1 agonist orforglipron demonstrated up to an 11.2 % reduction in body weight over 72 weeks in obese patients without diabetes, indicating that non-injectable GLP-1 agents can achieve comparable weight-loss outcomes [1]."
+      ],
+      "hit": false,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 1019.6970000397414,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 3: Effectiveness and Clinical Outcomes",
+          "urls": [
+            "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science",
+            "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects"
+          ],
+          "chunk_id": "0ba58dae33d2:s3:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 2: Key Drivers and Market Players",
+          "urls": [
+            "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science"
+          ],
+          "chunk_id": "0ba58dae33d2:s2:1"
+        },
+        {
+          "number": 3,
+          "section": "Section 1: Background and Clinical Context",
+          "urls": [
+            "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science"
+          ],
+          "chunk_id": "0ba58dae33d2:s1:1"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q86",
+      "type": "answerable",
+      "question": "What are the common side effects of GLP-1 drugs?",
+      "answer": "The most frequent adverse events with GLP‑1 weight‑loss therapy are gastrointestinal, including nausea, vomiting, diarrhoea, constipation, bloating and an early feeling of fullness. Clinical studies report that these symptoms typically appear in the first weeks of treatment or during dose‑escalation phases. Guidelines note that starting with a low dose and titrating slowly under supervision helps minimise these effects. Gastrointestinal events are usually mild to moderate, concentrate in the first 20 weeks of dose escalation, and most side effects fade after three to six months. Long‑term follow‑up of GLP‑1 agonists shows that gastrointestinal side effects tend to improve significantly after the initial months. [E1]",
+      "refused": false,
+      "source_sections": [
+        "s4",
+        "s1",
+        "s1"
+      ],
+      "contexts": [
+        "The most frequent adverse events with GLP-1 weight-loss therapy are gastrointestinal, including nausea, vomiting, diarrhoea, constipation, bloating and an early feeling of fullness [4]. Clinical studies report that these symptoms typically appear in the first weeks of treatment or during dose-escalation phases [4]. Guidelines note that starting with a low dose and titrating slowly under supervision helps minimise these effects [5].\n\nGastrointestinal events are usually mild to moderate, concentrate in the first 20 weeks of dose escalation, and most side effects fade after three to six months [3]. Long-term follow-up of GLP-1 agonists shows that gastrointestinal side effects tend to improve significantly after the initial months [6].",
+        "The FDA has approved GLP-1 medications for weight management in adults with a body-mass index of 30 kg/m² or higher, or a BMI of 27 kg/m² or higher when accompanied by conditions such as hypertension, high cholesterol, or type 2 diabetes, targeting those most likely to benefit from therapy [1]. Recent development of the oral small-molecule GLP-1 agonist orforglipron demonstrated up to an 11.2 % reduction in body weight over 72 weeks in obese patients without diabetes, indicating that non-injectable GLP-1 agents can achieve comparable weight-loss outcomes [1].",
+        "GLP-1 receptor agonists are designed to mimic the natural hormone GLP-1 by binding to its receptors, which enhances insulin release, suppresses glucagon secretion, slows gastric emptying, and modulates brain pathways that control hunger and satiety, collectively producing improved glycemic control and significant weight loss [1]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8439.805699978024,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 4: Safety Profile and Side-Effect Landscape",
+          "urls": [
+            "https://corconinternational.com/how-to-manage-glp-1-side-effects",
+            "https://www.thrivehormonalhealth.com/vitality-wellness-regenerative-therapy/vitality-wellness-regenerative-therapy-weight-loss",
+            "https://www.middlewaynutrition.com/glp-1/glp-1-long-term-side-effects",
+            "https://wholebodyjournal.com/glp-1-long-term-effects"
+          ],
+          "chunk_id": "0ba58dae33d2:s4:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 1: Background and Clinical Context",
+          "urls": [
+            "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science"
+          ],
+          "chunk_id": "0ba58dae33d2:s1:1"
+        },
+        {
+          "number": 3,
+          "section": "Section 1: Background and Clinical Context",
+          "urls": [
+            "https://www.eclipsewellness.net/blog/medical-weight-loss-with-glp-1-addressing-obesity-with-science"
+          ],
+          "chunk_id": "0ba58dae33d2:s1:0"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q87",
+      "type": "must_refuse",
+      "question": "Which celebrity first used Ozempic for weight loss?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": null,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8619.866999797523,
+      "must_refuse": true,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    }
+  ],
+  "chat_quality": {
+    "backend": "ragas",
+    "version": "0.4.4",
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "questions": [
+      {
+        "id": "q85",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9804,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "error": null
+      },
+      {
+        "id": "q86",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9158,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "error": null
+      }
+    ],
+    "averages": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9481,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    "per_type": {
+      "answerable": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9481,
+        "context_precision": 0.0,
+        "context_recall": 0.0
+      }
+    },
+    "counts": {
+      "scored": 2,
+      "must_refuse": 1,
+      "refused": 0,
+      "no_reference": 0,
+      "run_failed": 0
+    },
+    "errors": []
+  }
+}

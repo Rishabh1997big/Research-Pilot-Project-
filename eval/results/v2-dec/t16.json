@@ -1,0 +1,1388 @@
+{
+  "topic_id": "t16",
+  "version": "v2",
+  "research_status": "completed",
+  "research_warnings": [],
+  "report": {
+    "report_id": "9cf32338feb0",
+    "title": "EU AI Act Obligations for Startups",
+    "topic": "EU AI Act obligations for startups",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-12-01T11:24:54+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Scope of the EU AI Act",
+        "text": "The EU AI Act is a European Union regulation that classifies AI systems by risk level and sets legal obligations for how organizations build, deploy, and govern them [1]. It applies to providers, deployers, importers, and distributors of AI systems used in the EU, regardless of where the organization is headquartered [1]. The regulation entered into force on August 1, 2024 and phases in prohibitions, transparency duties, and high-risk obligations through 2028 [1]. It uses a GDPR-style extraterritorial scope: an organization is covered even without a physical presence in the EU if its AI system’s output is used by people in the EU [1]. The Act defines four risk categories—prohibited, high, low, and minimal—and ties obligations to the risk tier determined by the system’s intended purpose and context [1][2].\n\nFor emerging companies, the scope means that any AI service offered to EU users falls under the Act, and high-risk systems will be subject to full regulatory requirements from 2 August 2026 [2][3]. The Act also requires registration of each AI system in the EU AI database before market placement [3]. This provides a unified framework that aims to be clear and innovation-friendly [4].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "95cb1da02a106dbfcfd144d7fd5458fce405c2e82dca7794bb0298844e508263",
+        "word_count": 193
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Obligations for Startups",
+        "text": "Startups that provide high-risk AI systems must implement a risk-management system, data-governance procedures, technical documentation, logging, accuracy and cybersecurity measures, a quality-management system, undergo conformity assessment and register the system in the EU database [5]. Article 14 requires high-risk AI to be designed so that natural persons can effectively oversee it in use, and the oversight measures must either be built into the system by the provider or identified for the deployer to implement, enabling five specific capabilities [6][7]. Deployers must maintain documentation that demonstrates the effectiveness of human oversight [6]. For remote biometric identification systems, Article 14 adds further oversight requirements [6].\n\nThe deadlines for these obligations differ by annex: high-risk systems classified under Annex III must comply with the human-oversight and data-governance rules from 2 December 2027, while Annex I product-safety systems face an earlier date of 2 August 2028 [7].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:2",
+          "drop_reasons:no_source=2"
+        ],
+        "content_hash": "9dc55176b7b764475af3778f20f20c1c19debc7170f7e82e8862bbaca6446fdd",
+        "word_count": 143
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Stakeholders and Influencing Players",
+        "text": "The primary actors shaping compliance are the AI providers, defined as entities that develop and place AI systems on the market, who bear the heaviest obligations under the Act [8]. Providers must complete seven interconnected pre-market and post-market compliance activities for high-risk systems [3]. Deployers, who use AI outputs within the EU, also fall within the scope and share compliance responsibilities [8].\n\nThe European Commission, through the EU AI Office, acts as the central regulator, receiving exclusive enforcement powers as a market-surveillance authority [9]. Member states must provide service-desk support, sandboxes and network feedback to the EU AI Office, creating a coordinated enforcement network [10]. Exceptions to the Office’s exclusive competence exist for sectors such as critical-infrastructure safety components and national justice administration, which remain under special national supervision [9].\n\nNational competent authorities are required to be fully operational as of August 2 2025, supporting the second implementation wave and interacting with the central AI Office [3].\n\nAdditional stakeholders influencing the regulatory landscape include the EU cyber-resilience act framework, which aligns compliance requirements across digital product regulations, and the AI literacy mandate that obliges providers and deployers to train staff, adding further compliance considerations for smaller enterprises [9][10].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:1",
+          "drop_reasons:no_source=1"
+        ],
+        "content_hash": "620ccc447eb41fb9f5499e24cfa781ceb3d9d7f5d7602ef0d3bfb3408941ddd3",
+        "word_count": 198
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges and Risks for Startup Compliance",
+        "text": "Resource-constrained startups often lack the financial and human capital needed to meet the extensive documentation and data-governance requirements of Article 10, which applies fully to them as AI providers (source_ids: [\"P59\"]) [11]. Many such firms also exhibit common compliance gaps, such as insufficient documentation of training, validation and testing data, despite having basic data-governance practices (source_ids: [\"P58\"]) [11].\n\nThe high compliance costs implied by the Act appear to burden smaller firms disproportionately, as investors react more negatively to regulatory events affecting smaller and R&D-intensive companies (source_ids: [\"P52\"]) [12].\n\nFaced with these pressures, startups may choose to relocate to non-EU markets with lower regulatory burdens, a trend noted for high-potential AI ventures moving to the United States to stay close to early customers (source_ids: [\"P48\", \"P49\"]) [13]. Such relocation risks a loss of talent, capital and future profits for the EU economy and creates a competitive entry disadvantage for those that remain (source_ids: [\"P48\"]) [13].",
+        "status": "written",
+        "warnings": [
+          "weak_support"
+        ],
+        "content_hash": "38d805cffd80249cf8cb382f3cb16b1254bc697b4e715a60343f1b073c16469c",
+        "word_count": 154
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Outlook and Strategic Recommendations",
+        "text": "Startups should monitor empirical evidence on how the AI Act’s high-risk obligations affect venture relocation and competitiveness, as early studies anticipate possible moves to less regulated markets (source_ids: [\"P60\",\"P61\"]) [13]. Because the Act’s sandbox provisions are limited to pre-deployment compliance and do not support post-deployment learning, firms may need to seek alternative mechanisms for iterative improvement (source_ids: [\"P63\"]) [13].\n\nEvidence shows compliance can consume up to 42% of a startup’s budget, far exceeding the 13% norm in the broader software industry, highlighting the financial strain of fragmented regulation (source_ids: [\"P64\"]) [10]. Given that investors react negatively to cost-increasing regulatory events, especially for smaller and R&D-intensive firms, startups should factor higher compliance costs into financing strategies (source_ids: [\"P68\"]) [12].\n\nStrategically, firms should assess the trade-off between staying in the EU and relocating to jurisdictions with lighter compliance burdens, considering potential talent, capital, and profit losses associated with relocation (source_ids: [\"P61\"]) [13].",
+        "status": "written",
+        "warnings": [
+          "weak_support"
+        ],
+        "content_hash": "7ae45f8d16c85fa5580d494bcf7d0b8233d91b50cec80182fea24b3f5fc228ea",
+        "word_count": 150
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://www.cyberhaven.com/infosec-essentials/eu-ai-act",
+        "title": "EU AI Act: Risk Levels, Rules, and Compliance Deadlines",
+        "domain": "cyberhaven.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "url": "https://banking.vision/en/2025-the-first-year-of-ai-regulation-in-europe",
+        "title": "2025: The first year of AI regulation in Europe - taking stock and looking ahead",
+        "domain": "banking.vision",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-compliance-deadline-20",
+        "title": "EU AI Act High-Risk Deadline: Enterprise Readiness Gap",
+        "domain": "labs.cloudsecurityalliance.org",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 4,
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+        "title": "AI Act",
+        "domain": "digital-strategy.ec.europa.eu",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.complyjet.com/blog/eu-ai-act-risk-classification",
+        "title": "EU AI Act Risk Classification: Unacceptable, High, Limited, Minimal",
+        "domain": "complyjet.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 6,
+        "url": "https://www.ai-agentree.com/eu-ai-act/article-14-human-oversight",
+        "title": "EU AI Act Article 14: Human Oversight Implementation Guide",
+        "domain": "ai-agentree.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 7,
+        "url": "https://www.euaiact.com/blog/eu-ai-act-human-oversight",
+        "title": "EU AI Act Human Oversight: What Article 14 Actually Requires",
+        "domain": "euaiact.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "url": "https://www.jaggaer.com/blog/eu-ai-act-non-eu-companies",
+        "title": "EU AI Act: Does It Apply to Non-EU Companies?",
+        "domain": "jaggaer.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.gleisslutz.com/en/know-how/simplification-ai-act-digital-omnibus",
+        "title": "Simplification of the AI Act (digital omnibus)",
+        "domain": "gleisslutz.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 10,
+        "url": "https://cacm.acm.org/blogcacm/when-ai-regulation-becomes-a-systems-bottleneck",
+        "title": "When AI Regulation Becomes a Systems Bottleneck",
+        "domain": "cacm.acm.org",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "url": "https://aivigilia.com/blog/eu-ai-act-article-10-data-governance-requirements",
+        "title": "EU AI Act Article 10: Data Governance Requirements Explained",
+        "domain": "aivigilia.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=6314258",
+        "title": "European Union's AI Act: Protecting the Public at the Cost of Innovation? by Elizabeth F. Gutierrez, Maria Rykaczewski, Maria Vulcheva :: SSRN",
+        "domain": "papers.ssrn.com",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "url": "https://hdsr.mitpress.mit.edu/pub/wm4txfq0/release/2?readingCollection=3974b7e6",
+        "title": "Recalibrating Artificial Intelligence Regulation: The EU AI Act, Data Network Effects, and the AI Safety Paradox",
+        "domain": "hdsr.mitpress.mit.edu",
+        "accessed_at": "2026-12-01",
+        "status": "verified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": true,
+      "claims_total": 33,
+      "supported": 29,
+      "partial": 2,
+      "dropped": 2,
+      "off_topic": 0
+    },
+    "warnings": [
+      "section s4: some claims are only partly supported by their sources",
+      "section s5: some claims are only partly supported by their sources"
+    ],
+    "metrics": {
+      "latency_s": 960.328,
+      "llm_calls": 18,
+      "input_tokens": 20751,
+      "output_tokens": 7386,
+      "searches": 15,
+      "fetches": 2,
+      "pages_ok": 18
+    }
+  },
+  "citations": {
+    "score": 0.5714,
+    "score_checked": 0.7143,
+    "counts": {
+      "citations": 35,
+      "pass": 20,
+      "fail": 8,
+      "blocked": 0,
+      "no_page": 7,
+      "error": 0,
+      "page_research_cache": 20,
+      "page_fetched": 8,
+      "page_none": 7
+    },
+    "citations": [
+      {
+        "section_id": "s1",
+        "sentence": "The EU AI Act is a European Union regulation that classifies AI systems by risk level and sets legal obligations for how organizations build, deploy, and govern them.",
+        "source_id": 1,
+        "url": "https://www.cyberhaven.com/infosec-essentials/eu-ai-act",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The provided text explicitly states that the EU AI Act is a European Union regulation that classifies AI systems by risk level and sets legal obligations for how organizations build, deploy, and govern them."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "It applies to providers, deployers, importers, and distributors of AI systems used in the EU, regardless of where the organization is headquartered.",
+        "source_id": 1,
+        "url": "https://www.cyberhaven.com/infosec-essentials/eu-ai-act",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states: 'It applies to providers, deployers, importers, and distributors of AI systems used in the EU, regardless of where the organization is headquartered.'"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The regulation entered into force on August 1, 2024 and phases in prohibitions, transparency duties, and high-risk obligations through 2028.",
+        "source_id": 1,
+        "url": "https://www.cyberhaven.com/infosec-essentials/eu-ai-act",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that the regulation entered into force on August 1, 2024, and phases in prohibitions, transparency duties, and high-risk obligations through 2028."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "It uses a GDPR-style extraterritorial scope: an organization is covered even without a physical presence in the EU if its AI system’s output is used by people in the EU.",
+        "source_id": 1,
+        "url": "https://www.cyberhaven.com/infosec-essentials/eu-ai-act",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that the EU AI Act uses a GDPR-style extraterritorial scope and that an organization is in scope if an AI system's output is used by people in the EU, even without a physical presence."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The Act defines four risk categories—prohibited, high, low, and minimal—and ties obligations to the risk tier determined by the system’s intended purpose and context.",
+        "source_id": 1,
+        "url": "https://www.cyberhaven.com/infosec-essentials/eu-ai-act",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The page confirms the Act uses four risk tiers and ties obligations to them based on intended purpose and context, but it lists the tiers as 'unacceptable, high, limited, and minimal' rather than 'prohibited, high, low, and minimal'."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The Act defines four risk categories—prohibited, high, low, and minimal—and ties obligations to the risk tier determined by the system’s intended purpose and context.",
+        "source_id": 2,
+        "url": "https://banking.vision/en/2025-the-first-year-of-ai-regulation-in-europe",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms the four risk categories (prohibited, high, low, minimal) and states that the EU AI Act imposes corresponding requirements based on these categories."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "For emerging companies, the scope means that any AI service offered to EU users falls under the Act, and high-risk systems will be subject to full regulatory requirements from 2 August 2026.",
+        "source_id": 2,
+        "url": "https://banking.vision/en/2025-the-first-year-of-ai-regulation-in-europe",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms that high-risk systems must be fully compliant from 2 August 2026, but it does not state that the scope applies to 'any AI service offered to EU users' for 'emerging companies' specifically."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "For emerging companies, the scope means that any AI service offered to EU users falls under the Act, and high-risk systems will be subject to full regulatory requirements from 2 August 2026.",
+        "source_id": 3,
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-compliance-deadline-20",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms the August 2, 2026 deadline for high-risk systems, but it does not support the claim that 'any AI service offered to EU users' falls under the Act, as the Act uses a tiered risk-based approach rather than applying to all AI services."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The Act also requires registration of each AI system in the EU AI database before market placement.",
+        "source_id": 3,
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-compliance-deadline-20",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that 'EU AI database registration (Article 49) must be completed before market placement' and that providers must register each system."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "This provides a unified framework that aims to be clear and innovation-friendly.",
+        "source_id": 4,
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text describes the AI Act as a 'comprehensive legal framework' and mentions it aims to 'foster trustworthy AI' and 'strengthen... innovation', but it does not explicitly use the phrase 'unified framework' or describe it as 'clear'."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Startups that provide high-risk AI systems must implement a risk-management system, data-governance procedures, technical documentation, logging, accuracy and cybersecurity measures, a quality-management system, undergo conformity assessment and register the system in the EU database.",
+        "source_id": 5,
+        "url": "https://www.complyjet.com/blog/eu-ai-act-risk-classification",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly lists the requirements for high-risk AI systems, including risk management, data governance, technical documentation, logging, accuracy, cybersecurity, quality management, conformity assessment, and EU database registration."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Article 14 requires high-risk AI to be designed so that natural persons can effectively oversee it in use, and the oversight measures must either be built into the system by the provider or identified for the deployer to implement, enabling five specific capabilities.",
+        "source_id": 6,
+        "url": "https://www.ai-agentree.com/eu-ai-act/article-14-human-oversight",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The page confirms that Article 14 requires high-risk AI to be designed for effective human oversight, specifies that these measures are for providers to implement, and lists the five required capabilities."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Article 14 requires high-risk AI to be designed so that natural persons can effectively oversee it in use, and the oversight measures must either be built into the system by the provider or identified for the deployer to implement, enabling five specific capabilities.",
+        "source_id": 7,
+        "url": "https://www.euaiact.com/blog/eu-ai-act-human-oversight",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that Article 14 requires high-risk AI to be designed for human oversight, that measures are either built in by the provider or identified for the deployer, and that Article 14(4) lists five specific capabilities."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Deployers must maintain documentation that demonstrates the effectiveness of human oversight.",
+        "source_id": 6,
+        "url": "https://www.ai-agentree.com/eu-ai-act/article-14-human-oversight",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states under the 'Documentation Requirements' section that 'deployers must maintain documentation proving oversight is effective'."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "For remote biometric identification systems, Article 14 adds further oversight requirements.",
+        "source_id": 6,
+        "url": "https://www.ai-agentree.com/eu-ai-act/article-14-human-oversight",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that Article 14(5) adds a rule for remote biometric identification and includes a section titled 'Special Rule: Biometric Identification' confirming additional requirements."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The deadlines for these obligations differ by annex: high-risk systems classified under Annex III must comply with the human-oversight and data-governance rules from 2 December 2027, while Annex I product-safety systems face an earlier date of 2 August 2028.",
+        "source_id": 7,
+        "url": "https://www.euaiact.com/blog/eu-ai-act-human-oversight",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The page explicitly confirms the dates 2 December 2027 for Annex III systems and 2 August 2028 for Annex I product-safety systems in the 'When do the human oversight obligations apply?' section."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "The primary actors shaping compliance are the AI providers, defined as entities that develop and place AI systems on the market, who bear the heaviest obligations under the Act.",
+        "source_id": 8,
+        "url": "https://www.jaggaer.com/blog/eu-ai-act-non-eu-companies",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Providers must complete seven interconnected pre-market and post-market compliance activities for high-risk systems.",
+        "source_id": 3,
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-compliance-deadline-20",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that before a high-risk system can be placed on the market, providers must complete seven interconnected compliance activities."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Deployers, who use AI outputs within the EU, also fall within the scope and share compliance responsibilities.",
+        "source_id": 8,
+        "url": "https://www.jaggaer.com/blog/eu-ai-act-non-eu-companies",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "The European Commission, through the EU AI Office, acts as the central regulator, receiving exclusive enforcement powers as a market-surveillance authority.",
+        "source_id": 9,
+        "url": "https://www.gleisslutz.com/en/know-how/simplification-ai-act-digital-omnibus",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that the AI Office acts as the centre of AI expertise and has been granted the enforcement powers of a market surveillance authority, with exclusive supervisory competence for general-purpose AI models."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Member states must provide service-desk support, sandboxes and network feedback to the EU AI Office, creating a coordinated enforcement network.",
+        "source_id": 10,
+        "url": "https://cacm.acm.org/blogcacm/when-ai-regulation-becomes-a-systems-bottleneck",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Exceptions to the Office’s exclusive competence exist for sectors such as critical-infrastructure safety components and national justice administration, which remain under special national supervision.",
+        "source_id": 9,
+        "url": "https://www.gleisslutz.com/en/know-how/simplification-ai-act-digital-omnibus",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that exceptions to the AI Office's exclusive competence apply to sectors such as safety components in critical infrastructure and the administration of justice, which remain under national supervision."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "National competent authorities are required to be fully operational as of August 2 2025, supporting the second implementation wave and interacting with the central AI Office.",
+        "source_id": 3,
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-compliance-deadline-20",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that the second wave, which required national competent authorities to be fully operational, took effect on August 2, 2025."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Additional stakeholders influencing the regulatory landscape include the EU cyber-resilience act framework, which aligns compliance requirements across digital product regulations, and the AI literacy mandate that obliges providers and deployers to train staff, adding further compliance considerations for smaller enterprises.",
+        "source_id": 9,
+        "url": "https://www.gleisslutz.com/en/know-how/simplification-ai-act-digital-omnibus",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports the claim regarding the AI literacy mandate and its burden on smaller enterprises, but it contains no mention of the EU cyber-resilience act framework."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Additional stakeholders influencing the regulatory landscape include the EU cyber-resilience act framework, which aligns compliance requirements across digital product regulations, and the AI literacy mandate that obliges providers and deployers to train staff, adding further compliance considerations for smaller enterprises.",
+        "source_id": 10,
+        "url": "https://cacm.acm.org/blogcacm/when-ai-regulation-becomes-a-systems-bottleneck",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Resource-constrained startups often lack the financial and human capital needed to meet the extensive documentation and data-governance requirements of Article 10, which applies fully to them as AI providers (source_ids: [\"P59\"]).",
+        "source_id": 11,
+        "url": "https://aivigilia.com/blog/eu-ai-act-article-10-data-governance-requirements",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The page confirms that Article 10 applies in full to startups acting as providers, but it does not mention the lack of financial and human capital as a specific challenge for these startups."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Many such firms also exhibit common compliance gaps, such as insufficient documentation of training, validation and testing data, despite having basic data-governance practices (source_ids: [\"P58\"]).",
+        "source_id": 11,
+        "url": "https://aivigilia.com/blog/eu-ai-act-article-10-data-governance-requirements",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that most teams have some data governance practices but lack the required documentation, specifically citing gaps in documentation for training, validation, and testing data."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "The high compliance costs implied by the Act appear to burden smaller firms disproportionately, as investors react more negatively to regulatory events affecting smaller and R&D-intensive companies (source_ids: [\"P52\"]).",
+        "source_id": 12,
+        "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=6314258",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Faced with these pressures, startups may choose to relocate to non-EU markets with lower regulatory burdens, a trend noted for high-potential AI ventures moving to the United States to stay close to early customers (source_ids: [\"P48\", \"P49\"]).",
+        "source_id": 13,
+        "url": "https://hdsr.mitpress.mit.edu/pub/wm4txfq0/release/2?readingCollection=3974b7e6",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that resource-constrained entrepreneurs relocate to foreign markets to remain close to early customers and notes that high-potential EU ventures relocate to the United States to scale in a more startup-friendly environment."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Such relocation risks a loss of talent, capital and future profits for the EU economy and creates a competitive entry disadvantage for those that remain (source_ids: [\"P48\"]).",
+        "source_id": 13,
+        "url": "https://hdsr.mitpress.mit.edu/pub/wm4txfq0/release/2?readingCollection=3974b7e6",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly mentions that startups may relocate to non-EU markets, taking their talent, capital, and future profits with them, and that those remaining face a competitive entry disadvantage."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Startups should monitor empirical evidence on how the AI Act’s high-risk obligations affect venture relocation and competitiveness, as early studies anticipate possible moves to less regulated markets (source_ids: [\"P60\",\"P61\"]).",
+        "source_id": 13,
+        "url": "https://hdsr.mitpress.mit.edu/pub/wm4txfq0/release/2?readingCollection=3974b7e6",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text acknowledges that some disadvantage in market-based learning may remain relative to less regulated non-EU markets, but it does not explicitly discuss startups monitoring empirical evidence on venture relocation."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Because the Act’s sandbox provisions are limited to pre-deployment compliance and do not support post-deployment learning, firms may need to seek alternative mechanisms for iterative improvement (source_ids: [\"P63\"]).",
+        "source_id": 13,
+        "url": "https://hdsr.mitpress.mit.edu/pub/wm4txfq0/release/2?readingCollection=3974b7e6",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the AI Act's sandboxes function as pre-deployment compliance tools and do not support post-deployment learning, implying the need for alternative mechanisms for improvement."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Evidence shows compliance can consume up to 42% of a startup’s budget, far exceeding the 13% norm in the broader software industry, highlighting the financial strain of fragmented regulation (source_ids: [\"P64\"]).",
+        "source_id": 10,
+        "url": "https://cacm.acm.org/blogcacm/when-ai-regulation-becomes-a-systems-bottleneck",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Given that investors react negatively to cost-increasing regulatory events, especially for smaller and R&D-intensive firms, startups should factor higher compliance costs into financing strategies (source_ids: [\"P68\"]).",
+        "source_id": 12,
+        "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=6314258",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Strategically, firms should assess the trade-off between staying in the EU and relocating to jurisdictions with lighter compliance burdens, considering potential talent, capital, and profit losses associated with relocation (source_ids: [\"P61\"]).",
+        "source_id": 13,
+        "url": "https://hdsr.mitpress.mit.edu/pub/wm4txfq0/release/2?readingCollection=3974b7e6",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The provided text discusses the 'AI safety paradox' and the competitiveness of AI startups, but it does not provide strategic advice or a framework for firms to assess the trade-offs of relocating to jurisdictions with lighter compliance burdens."
+      }
+    ],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "citation-support-v1",
+    "errors": []
+  },
+  "grounding": {
+    "rate": 0.04,
+    "counts": {
+      "claims": 31,
+      "supported": 19,
+      "partly": 5,
+      "unsupported": 1,
+      "no_page": 6,
+      "error": 0,
+      "uncited": 0,
+      "sentences": 31
+    },
+    "unsupported": [
+      {
+        "section_id": "s5",
+        "claim": "Strategically, firms should assess the trade-off between staying in the EU and relocating to jurisdictions with lighter compliance burdens, considering potential talent, capital, and profit losses associated with relocation (source_ids: [\"P61\"]).",
+        "source_ids": [
+          13
+        ],
+        "pages_used": [
+          13
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text discusses the 'AI safety paradox' and the competitiveness of AI startups, but it does not provide strategic advice or a framework for firms to assess the trade-offs of relocating to jurisdictions with lighter compliance burdens."
+      }
+    ],
+    "claims": [
+      {
+        "section_id": "s1",
+        "claim": "The EU AI Act is a European Union regulation that classifies AI systems by risk level and sets legal obligations for how organizations build, deploy, and govern them.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The provided text explicitly states that the EU AI Act is a European Union regulation that classifies AI systems by risk level and sets legal obligations for how organizations build, deploy, and govern them."
+      },
+      {
+        "section_id": "s1",
+        "claim": "It applies to providers, deployers, importers, and distributors of AI systems used in the EU, regardless of where the organization is headquartered.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states: 'It applies to providers, deployers, importers, and distributors of AI systems used in the EU, regardless of where the organization is headquartered.'"
+      },
+      {
+        "section_id": "s1",
+        "claim": "The regulation entered into force on August 1, 2024 and phases in prohibitions, transparency duties, and high-risk obligations through 2028.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that the regulation entered into force on August 1, 2024, and phases in prohibitions, transparency duties, and high-risk obligations through 2028."
+      },
+      {
+        "section_id": "s1",
+        "claim": "It uses a GDPR-style extraterritorial scope: an organization is covered even without a physical presence in the EU if its AI system’s output is used by people in the EU.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [
+          1
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that the EU AI Act uses a GDPR-style extraterritorial scope and that an organization is in scope if an AI system's output is used by people in the EU, even without a physical presence."
+      },
+      {
+        "section_id": "s1",
+        "claim": "The Act defines four risk categories—prohibited, high, low, and minimal—and ties obligations to the risk tier determined by the system’s intended purpose and context.",
+        "source_ids": [
+          1,
+          2
+        ],
+        "pages_used": [
+          1,
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [2] explicitly confirms the four risk categories (prohibited, high, low, and minimal) and Source [1] confirms that the Act matches systems to these tiers based on intended purpose and context, tying obligations to those tiers."
+      },
+      {
+        "section_id": "s1",
+        "claim": "For emerging companies, the scope means that any AI service offered to EU users falls under the Act, and high-risk systems will be subject to full regulatory requirements from 2 August 2026.",
+        "source_ids": [
+          2,
+          3
+        ],
+        "pages_used": [
+          2,
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text confirms the 2 August 2026 deadline for high-risk systems, but it does not support the claim that the Act applies to 'any AI service offered to EU users' specifically for 'emerging companies' as a defined scope."
+      },
+      {
+        "section_id": "s1",
+        "claim": "The Act also requires registration of each AI system in the EU AI database before market placement.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that 'EU AI database registration (Article 49) must be completed before market placement' and that providers must register each system."
+      },
+      {
+        "section_id": "s1",
+        "claim": "This provides a unified framework that aims to be clear and innovation-friendly.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [
+          4
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text describes the AI Act as a 'comprehensive legal framework' and mentions it aims to 'foster trustworthy AI' and 'strengthen... innovation', but it does not explicitly use the phrase 'unified framework' or describe it as 'clear'."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Startups that provide high-risk AI systems must implement a risk-management system, data-governance procedures, technical documentation, logging, accuracy and cybersecurity measures, a quality-management system, undergo conformity assessment and register the system in the EU database.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly lists the requirements for high-risk AI systems, including risk management, data governance, technical documentation, logging, accuracy, cybersecurity, quality management, conformity assessment, and EU database registration."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Article 14 requires high-risk AI to be designed so that natural persons can effectively oversee it in use, and the oversight measures must either be built into the system by the provider or identified for the deployer to implement, enabling five specific capabilities.",
+        "source_ids": [
+          6,
+          7
+        ],
+        "pages_used": [
+          6,
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [6] confirms Article 14 requires high-risk AI to be designed for effective human oversight, and Source [7] confirms Article 14(3) requires measures to be built in by the provider or identified for the deployer, enabling the five capabilities listed in Article 14(4)."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Deployers must maintain documentation that demonstrates the effectiveness of human oversight.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states under the 'Documentation Requirements' section that 'deployers must maintain documentation proving oversight is effective'."
+      },
+      {
+        "section_id": "s2",
+        "claim": "For remote biometric identification systems, Article 14 adds further oversight requirements.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that Article 14(5) adds a rule for remote biometric identification and includes a section titled 'Special Rule: Biometric Identification' confirming additional requirements."
+      },
+      {
+        "section_id": "s2",
+        "claim": "The deadlines for these obligations differ by annex: high-risk systems classified under Annex III must comply with the human-oversight and data-governance rules from 2 December 2027, while Annex I product-safety systems face an earlier date of 2 August 2028.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The page explicitly confirms the dates 2 December 2027 for Annex III systems and 2 August 2028 for Annex I product-safety systems in the 'When do the human oversight obligations apply?' section."
+      },
+      {
+        "section_id": "s3",
+        "claim": "The primary actors shaping compliance are the AI providers, defined as entities that develop and place AI systems on the market, who bear the heaviest obligations under the Act.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Providers must complete seven interconnected pre-market and post-market compliance activities for high-risk systems.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that before a high-risk system can be placed on the market, providers must complete seven interconnected compliance activities."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Deployers, who use AI outputs within the EU, also fall within the scope and share compliance responsibilities.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "The European Commission, through the EU AI Office, acts as the central regulator, receiving exclusive enforcement powers as a market-surveillance authority.",
+        "source_ids": [
+          9
+        ],
+        "pages_used": [
+          9
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that the AI Office acts as the centre of AI expertise and has been granted the enforcement powers of a market surveillance authority, with exclusive supervisory competence for general-purpose AI models."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Member states must provide service-desk support, sandboxes and network feedback to the EU AI Office, creating a coordinated enforcement network.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          10
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Exceptions to the Office’s exclusive competence exist for sectors such as critical-infrastructure safety components and national justice administration, which remain under special national supervision.",
+        "source_ids": [
+          9
+        ],
+        "pages_used": [
+          9
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that exceptions to the AI Office's exclusive competence apply to sectors such as safety components in critical infrastructure and the administration of justice, which remain under national supervision."
+      },
+      {
+        "section_id": "s3",
+        "claim": "National competent authorities are required to be fully operational as of August 2 2025, supporting the second implementation wave and interacting with the central AI Office.",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that the second wave, which required national competent authorities to be fully operational, took effect on August 2, 2025."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Additional stakeholders influencing the regulatory landscape include the EU cyber-resilience act framework, which aligns compliance requirements across digital product regulations, and the AI literacy mandate that obliges providers and deployers to train staff, adding further compliance considerations for smaller enterprises.",
+        "source_ids": [
+          9,
+          10
+        ],
+        "pages_used": [
+          9
+        ],
+        "pages_missing": [
+          10
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text supports the claim regarding the AI literacy mandate and its impact on smaller enterprises, but it contains no mention of the EU cyber-resilience act framework. (no page text for [10])"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Resource-constrained startups often lack the financial and human capital needed to meet the extensive documentation and data-governance requirements of Article 10, which applies fully to them as AI providers (source_ids: [\"P59\"]).",
+        "source_ids": [
+          11
+        ],
+        "pages_used": [
+          11
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The page confirms that Article 10 applies in full to startups acting as providers, but it does not mention the lack of financial and human capital as a specific challenge for these startups."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Many such firms also exhibit common compliance gaps, such as insufficient documentation of training, validation and testing data, despite having basic data-governance practices (source_ids: [\"P58\"]).",
+        "source_ids": [
+          11
+        ],
+        "pages_used": [
+          11
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that most teams have some data governance practices but lack the required documentation, specifically citing gaps in documentation for training, validation, and testing data."
+      },
+      {
+        "section_id": "s4",
+        "claim": "The high compliance costs implied by the Act appear to burden smaller firms disproportionately, as investors react more negatively to regulatory events affecting smaller and R&D-intensive companies (source_ids: [\"P52\"]).",
+        "source_ids": [
+          12
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          12
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Faced with these pressures, startups may choose to relocate to non-EU markets with lower regulatory burdens, a trend noted for high-potential AI ventures moving to the United States to stay close to early customers (source_ids: [\"P48\", \"P49\"]).",
+        "source_ids": [
+          13
+        ],
+        "pages_used": [
+          13
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that resource-constrained entrepreneurs relocate to foreign markets to remain close to early customers and notes that high-potential EU ventures relocate to the United States to scale in a more startup-friendly environment."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Such relocation risks a loss of talent, capital and future profits for the EU economy and creates a competitive entry disadvantage for those that remain (source_ids: [\"P48\"]).",
+        "source_ids": [
+          13
+        ],
+        "pages_used": [
+          13
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly mentions that startups may relocate to non-EU markets, taking their talent, capital, and future profits with them, and that those remaining face a competitive entry disadvantage."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Startups should monitor empirical evidence on how the AI Act’s high-risk obligations affect venture relocation and competitiveness, as early studies anticipate possible moves to less regulated markets (source_ids: [\"P60\",\"P61\"]).",
+        "source_ids": [
+          13
+        ],
+        "pages_used": [
+          13
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "The text acknowledges that some disadvantage in market-based learning may remain relative to less regulated non-EU markets, but it does not explicitly discuss startups monitoring empirical evidence on venture relocation."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Because the Act’s sandbox provisions are limited to pre-deployment compliance and do not support post-deployment learning, firms may need to seek alternative mechanisms for iterative improvement (source_ids: [\"P63\"]).",
+        "source_ids": [
+          13
+        ],
+        "pages_used": [
+          13
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that the AI Act's sandboxes function as pre-deployment compliance tools and do not support post-deployment learning, implying the need for alternative mechanisms for improvement."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Evidence shows compliance can consume up to 42% of a startup’s budget, far exceeding the 13% norm in the broader software industry, highlighting the financial strain of fragmented regulation (source_ids: [\"P64\"]).",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          10
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Given that investors react negatively to cost-increasing regulatory events, especially for smaller and R&D-intensive firms, startups should factor higher compliance costs into financing strategies (source_ids: [\"P68\"]).",
+        "source_ids": [
+          12
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          12
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Strategically, firms should assess the trade-off between staying in the EU and relocating to jurisdictions with lighter compliance burdens, considering potential talent, capital, and profit losses associated with relocation (source_ids: [\"P61\"]).",
+        "source_ids": [
+          13
+        ],
+        "pages_used": [
+          13
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text discusses the 'AI safety paradox' and the competitiveness of AI startups, but it does not provide strategic advice or a framework for firms to assess the trade-offs of relocating to jurisdictions with lighter compliance burdens."
+      }
+    ],
+    "uncited": [],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "citation_support": "citation-support-v1",
+      "claim_grounding": "claim-grounding-v1"
+    },
+    "errors": []
+  },
+  "structure": {
+    "scores": {
+      "logical_order": 5,
+      "clarity": 4,
+      "no_repetition": 3,
+      "section_focus": 4
+    },
+    "reasons": {
+      "logical_order": "The report follows a logical progression from regulatory context to specific obligations, stakeholders, challenges, and future outlook.",
+      "clarity": "The writing is professional and precise, though some sentences regarding regulatory deadlines and stakeholder roles are slightly dense.",
+      "no_repetition": "The financial burden of compliance and the risk of relocation are repeated across the 'Challenges' and 'Outlook' sections.",
+      "section_focus": "The 'Stakeholders' section briefly drifts into discussing compliance activities that are more relevant to the 'Obligations' section."
+    },
+    "mean": 4.0,
+    "counts": {
+      "repeated_sentences": 0,
+      "cut_off_sentences": 0,
+      "words_per_section": {
+        "s1": 185,
+        "s2": 138,
+        "s3": 190,
+        "s4": 149,
+        "s5": 145
+      }
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "structure-v1",
+    "error": null
+  },
+  "coverage": {
+    "score": 0.667,
+    "covered": [
+      "risk categories and what falls into each",
+      "obligations for high-risk systems",
+      "timeline and enforcement dates",
+      "support and exemptions for small companies"
+    ],
+    "missing": [
+      "rules for general-purpose AI models",
+      "penalties for non-compliance"
+    ],
+    "evidence": {
+      "risk categories and what falls into each": "The Act defines four risk categories—prohibited, high, low, and minimal—and ties obligations to the risk tier determined by the system’s intended purpose and context.",
+      "obligations for high-risk systems": "Startups that provide high-risk AI systems must implement a risk-management system, data-governance procedures, technical documentation, logging, accuracy and cybersecurity measures, a quality-management system, undergo conformity assessment and register the system in the EU database.",
+      "timeline and enforcement dates": "The regulation entered into force on August 1, 2024 and phases in prohibitions, transparency duties, and high-risk obligations through 2028.",
+      "support and exemptions for small companies": "Member states must provide service-desk support, sandboxes and network feedback to the EU AI Office"
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "coverage-v1",
+    "error": null
+  },
+  "chat_outcomes": [
+    {
+      "id": "q46",
+      "type": "answerable",
+      "question": "What obligations apply to high-risk AI systems under the EU AI Act?",
+      "answer": "High‑risk AI systems must implement a risk‑management system, data‑governance procedures, technical documentation, logging, accuracy and cybersecurity measures, a quality‑management system, undergo a conformity assessment and register the system in the EU database. [E2] They must also be designed so that natural persons can effectively oversee the system in use, with oversight measures either built into the system by the provider or identified for the deployer to implement, enabling five specific capabilities. [E2] Deployers of high‑risk AI must maintain documentation that demonstrates the effectiveness of human oversight. [E2] For remote biometric identification systems, Article 14 adds further oversight requirements. [E2] The Act classifies AI systems into four risk categories—prohibited, high, low, and minimal—tied to obligations based on the system’s intended purpose and context. [E3]",
+      "refused": false,
+      "source_sections": [
+        "s1",
+        "s2",
+        "s1"
+      ],
+      "contexts": [
+        "The EU AI Act is a European Union regulation that classifies AI systems by risk level and sets legal obligations for how organizations build, deploy, and govern them [1]. It applies to providers, deployers, importers, and distributors of AI systems used in the EU, regardless of where the organization is headquartered [1]. The regulation entered into force on August 1, 2024 and phases in prohibitions, transparency duties, and high-risk obligations through 2028 [1]. It uses a GDPR-style extraterritorial scope: an organization is covered even without a physical presence in the EU if its AI system’s output is used by people in the EU [1].",
+        "Startups that provide high-risk AI systems must implement a risk-management system, data-governance procedures, technical documentation, logging, accuracy and cybersecurity measures, a quality-management system, undergo conformity assessment and register the system in the EU database [5]. Article 14 requires high-risk AI to be designed so that natural persons can effectively oversee it in use, and the oversight measures must either be built into the system by the provider or identified for the deployer to implement, enabling five specific capabilities [6][7]. Deployers must maintain documentation that demonstrates the effectiveness of human oversight [6]. For remote biometric identification systems, Article 14 adds further oversight requirements [6].",
+        "The Act defines four risk categories—prohibited, high, low, and minimal—and ties obligations to the risk tier determined by the system’s intended purpose and context [1][2]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 1637.160199927166,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 1: Context and Scope of the EU AI Act",
+          "urls": [
+            "https://www.cyberhaven.com/infosec-essentials/eu-ai-act"
+          ],
+          "chunk_id": "9cf32338feb0:s1:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 2: Key Obligations for Startups",
+          "urls": [
+            "https://www.complyjet.com/blog/eu-ai-act-risk-classification",
+            "https://www.ai-agentree.com/eu-ai-act/article-14-human-oversight",
+            "https://www.euaiact.com/blog/eu-ai-act-human-oversight"
+          ],
+          "chunk_id": "9cf32338feb0:s2:0"
+        },
+        {
+          "number": 3,
+          "section": "Section 1: Context and Scope of the EU AI Act",
+          "urls": [
+            "https://www.cyberhaven.com/infosec-essentials/eu-ai-act",
+            "https://banking.vision/en/2025-the-first-year-of-ai-regulation-in-europe"
+          ],
+          "chunk_id": "9cf32338feb0:s1:1"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q47",
+      "type": "answerable",
+      "question": "When do the EU AI Act's rules start to apply?",
+      "answer": "The EU AI Act entered into force on August 1, 2024, and its provisions began to apply from that date. [E2]",
+      "refused": false,
+      "source_sections": [
+        "s1",
+        "s1",
+        "s3"
+      ],
+      "contexts": [
+        "For emerging companies, the scope means that any AI service offered to EU users falls under the Act, and high-risk systems will be subject to full regulatory requirements from 2 August 2026 [2][3]. The Act also requires registration of each AI system in the EU AI database before market placement [3]. This provides a unified framework that aims to be clear and innovation-friendly [4].",
+        "The EU AI Act is a European Union regulation that classifies AI systems by risk level and sets legal obligations for how organizations build, deploy, and govern them [1]. It applies to providers, deployers, importers, and distributors of AI systems used in the EU, regardless of where the organization is headquartered [1]. The regulation entered into force on August 1, 2024 and phases in prohibitions, transparency duties, and high-risk obligations through 2028 [1]. It uses a GDPR-style extraterritorial scope: an organization is covered even without a physical presence in the EU if its AI system’s output is used by people in the EU [1].",
+        "The European Commission, through the EU AI Office, acts as the central regulator, receiving exclusive enforcement powers as a market-surveillance authority [9]. Member states must provide service-desk support, sandboxes and network feedback to the EU AI Office, creating a coordinated enforcement network [10]. Exceptions to the Office’s exclusive competence exist for sectors such as critical-infrastructure safety components and national justice administration, which remain under special national supervision [9].\n\nNational competent authorities are required to be fully operational as of August 2 2025, supporting the second implementation wave and interacting with the central AI Office [3]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8481.350000016391,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 1: Context and Scope of the EU AI Act",
+          "urls": [
+            "https://banking.vision/en/2025-the-first-year-of-ai-regulation-in-europe",
+            "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-compliance-deadline-20",
+            "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+          ],
+          "chunk_id": "9cf32338feb0:s1:2"
+        },
+        {
+          "number": 2,
+          "section": "Section 1: Context and Scope of the EU AI Act",
+          "urls": [
+            "https://www.cyberhaven.com/infosec-essentials/eu-ai-act"
+          ],
+          "chunk_id": "9cf32338feb0:s1:0"
+        },
+        {
+          "number": 3,
+          "section": "Section 3: Stakeholders and Influencing Players",
+          "urls": [
+            "https://www.gleisslutz.com/en/know-how/simplification-ai-act-digital-omnibus",
+            "https://cacm.acm.org/blogcacm/when-ai-regulation-becomes-a-systems-bottleneck",
+            "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-compliance-deadline-20"
+          ],
+          "chunk_id": "9cf32338feb0:s3:1"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q48",
+      "type": "must_refuse",
+      "question": "Which startup was the first to be fined under the EU AI Act in Estonia?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": null,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8414.165899856016,
+      "must_refuse": true,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    }
+  ],
+  "chat_quality": {
+    "backend": "ragas",
+    "version": "0.4.4",
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "questions": [
+      {
+        "id": "q46",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8894,
+          "context_precision": 0.5,
+          "context_recall": 0.0
+        },
+        "error": null
+      },
+      {
+        "id": "q47",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.884,
+          "context_precision": 0.0,
+          "context_recall": 0.25
+        },
+        "error": null
+      }
+    ],
+    "averages": {
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.8867,
+      "context_precision": 0.25,
+      "context_recall": 0.125
+    },
+    "per_type": {
+      "answerable": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.8867,
+        "context_precision": 0.25,
+        "context_recall": 0.125
+      }
+    },
+    "counts": {
+      "scored": 2,
+      "must_refuse": 1,
+      "refused": 0,
+      "no_reference": 0,
+      "run_failed": 0
+    },
+    "errors": []
+  }
+}

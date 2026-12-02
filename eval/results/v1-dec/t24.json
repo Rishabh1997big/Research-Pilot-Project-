@@ -1,0 +1,1507 @@
+{
+  "topic_id": "t24",
+  "version": "v1",
+  "research_status": "completed",
+  "research_warnings": [],
+  "report": {
+    "report_id": "c6d589b94fe1",
+    "title": "Seaweed Farming in Gujarat",
+    "topic": "Seaweed farming in Gujarat",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-12-01T13:50:21+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Background",
+        "text": "India’s 11,099 km coastline offers favourable conditions for seaweed cultivation, with research institutions identifying 384 sites covering 24,707 hectares as suitable across the nation (source_ids: [\"P2\"]) [1]. National policy support is provided through the Department of Fisheries, which has established an Inter-Ministerial Committee and a Technical Advisory Committee to coordinate sector development (source_ids: [\"P1\"]) [1]. Financial assistance schemes cover installation of rafts, monolines, tubenets, seedbanks, pre-feasibility studies, awareness creation, training and capacity building (source_ids: [\"P1\"]) [1]. As a result, seaweed production in India rose from 18,890 tonnes in 2015 to 74,083 tonnes in 2024 (source_ids: [\"P1\"]) [1].\n\nThe Pradhan Mantri Matsya Sampada Yojana (PMMSY) designates seaweed cultivation as a priority activity to generate employment and additional income for fishermen and coastal communities (source_ids: [\"P2\"]) [1]. In Gujarat, the DoF approved fisheries development projects totaling ₹897.54 crore, which include installation of monoline/tubenets for seaweed cultivation (source_ids: [\"P3\"]) [1].\n\nCapacity-building activities have been undertaken locally, such as a training programme on seaweed culture for 250 villagers from ten Gulf of Kutch villages on 5 June 2023 (source_ids: [\"P4\"])) and a national conference on seaweed that attracted nearly 450 participants on 27 January 2024 (source_ids: [\"P4\"]) [1]. These initiatives reflect a coordinated effort to develop seaweed farming in Gujarat’s coastal and creek areas, linking government funding, research institutions and local communities (source_ids: [\"P3\", \"P4\"]) [1].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:2",
+          "drop_reasons:number_mismatch=2"
+        ],
+        "content_hash": "76fad165335ab79a03b44c8e2293197d716e2cf57fde84fe390e54e9f5c6f83f",
+        "word_count": 222
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers and Stakeholders",
+        "text": "Government financing is a primary driver, with the Ministry of Fisheries approving ₹897.54 crore for Gujarat projects over the last five years, including monoline and tubenet installations for seaweed farms (source_ids: [\"P13\"], \"is_claim\": true) [1]. Additional central support comes from the Pradhan Mantri Matsya Sampada Yojana, which has allocated ₹195 crore to seaweed initiatives nationwide during 2020-25, and Gujarat is the second-largest beneficiary of these funds (source_ids: [\"P15\",\"P18\"], \"is_claim\": true) [1][2]. State-level schemes complement the central effort; Gujarat has run a seaweed cultivation program since 2018 and approved a seaweed bank and processing unit for FY 2025-26 to strengthen market linkages (source_ids: [\"P16\"], \"is_claim\": true) [1].\n\nA network of research and technical institutions shapes the sector, notably CSIR-CSMCRI and ICAR-CMFRI, which collaborate with the State Fisheries Department and the Border Security Force on feasibility studies and training in Kutch and Kori Creeks (source_ids: [\"P13\",\"P18\"], \"is_claim\": true) [1][2]. Gujarat has also designated Kamdhenu University as a Center of Excellence in Seaweed Research and Utilization, and the state works with ICAR-CMFRI on GIS-driven spatial zonation and sea-space governance under the Viksit Gujarat Fund (source_ids: [\"P16\"], \"is_claim\": true) [1]. Key private sector participants identified for collaboration include Aquagri Processing, Sea6 Energy, Tata Chemicals, and several bio-packaging firms, reflecting interest from food, packaging, and biotechnology industries (source_ids: [\"P20\"], \"is_claim\": true) [2].\n\nInstitutional coordination is provided by the Inter-Ministerial Committee and the Technical Advisory Committee on Seaweed Development, established by the Department of Fisheries to align policies across ministries (source_ids: [\"P14\"], \"is_claim\": true) [1]. Stakeholder groups extend beyond government and industry to include local fishermen, coastal communities, universities, aspiring youths, and entrepreneurs, all targeted by awareness, training, and capacity-building programs (source_ids: [\"P13\",\"P21\"], \"is_claim\": true) [1][3].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "c4e052b4ef821c0786bf46ff6879fae3b65d4e3e1d5dc5cb5a5f0fdd1380c09e",
+        "word_count": 280
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Technology and Production Practices",
+        "text": "Seaweed cultivation in Gujarat primarily employs floating bamboo rafts, line (rope) culture and tube-net systems, with tube nets preferred in moderate wave conditions because they provide multiple support points and reduce biomass loss during rough water [4]. Good management practices (GMPs) for these techniques have been codified by ICAR-CMFRI and CSIR-CSMCRI and are disseminated through training programmes, including a master-trainer development programme held in Gujarat in early 2024 [1][4]. Site selection for farms follows criteria such as proximity to shoreline, intertidal and sub-tidal zones, favourable water quality, minimal silt deposition and adequate tidal exchange, as identified by research institutes [4].\n\nThe State Government of Gujarat supports these innovations through a scheme launched in 2018 that funds seaweed banks, processing units and the establishment of a Centre of Excellence in Seaweed Research at Kamdhenu University, while also collaborating with ICAR-CMFRI on GIS-driven spatial zonation and sea-space governance frameworks [1]. Financial assistance under the scheme covers installation of rafts and monolines/tube-nets, seed-bank creation and capacity-building activities for local fishermen and coastal communities [1]. Training events such as the 05 June 2023 seaweed culture programme in Lakki Village and the 27 January 2024 national conference in Kori Creek have engaged hundreds of villagers and farmers, reinforcing the adoption of the described cultivation methods [1].",
+        "status": "written",
+        "warnings": [
+          "dropped_claims:2",
+          "drop_reasons:no_source=2"
+        ],
+        "content_hash": "2ada3be510876106239e69069157e3f998a11fc6857375499dac845b7b9acb2f",
+        "word_count": 211
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges and Risks",
+        "text": "Coastal communities in India are currently grappling with the adverse impacts of climate change, including extreme temperatures, changing precipitation patterns, rising sea-levels, coastal flooding, erosion, and heightened risks of drought, which have significantly affected the productivity of fisheries, coastal agriculture and aquaculture [4]. A major challenge for seaweed farming is the lack of quality seeds, as hurdles in importing germplasm and wet seed materials, together with long-term vegetative propagation of Kappaphycus alvarezii, have led to loss of vigor, making seedlings prone to stress, disease and epiphyses and reducing the yield ratio from 1:7 in previous years to 1:4 at present [4].\n\nThe development of India’s seaweed sector faces a complex interplay of biological, ecological, institutional and socio-economic constraints that have prevented meaningful scale despite favorable natural endowments and substantial policy support [5]. These constraints, including market and extension gaps, limited access to good-quality germplasm and uncertainties in regulatory coverage, create significant risks and uncertainties for the success of seaweed farms in Gujarat [5].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "e6dc4f718397b23d23f99b8716de468e08b55be17ce86ac17bff879ada3f8c10",
+        "word_count": 163
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Outlook and Recommendations",
+        "text": "Recent government initiatives, including financial assistance for rafts, monolines, seedbanks and training, have helped raise national seaweed production from 18,890 tonnes in 2015 to 74,083 tonnes in 2024, indicating strong policy momentum for scaling up Gujarat’s sector [1]. Gujarat’s own scheme, active since 2018, approved a seaweed bank and processing unit for FY 2025-26 and partnered with ICAR-CMFRI on GIS-driven spatial zonation to improve mariculture governance under the Viksit Gujarat Fund [1]. The state also designated Kamdhenu University as a Center of Excellence in Seaweed Research and Utilization, providing a focal point for applied research and technology transfer [1]. Under the Pradhan Mantri Matsya Sampada Yojana, projects worth ₹195 crore have been approved in the last five years, including a ₹127 crore Seaweed Park in Tamil Nadu, demonstrating the scale of central funding available for similar infrastructure in Gujarat [1]. Training programmes such as the 2023 Lakki Village workshop for 250 villagers and the 2024 Kori Creek national conference for 450 participants have built local capacity and created a pool of master trainers to disseminate good management practices [1].\n\nA recent CSIR trial of Gracilaria dura in tube-nets projected an annual seaweed value of US $5,577 with a profit of $3,780, equating to $354.37 per person per month—substantially higher than earnings from other species cultivated by raft methods [6]. These earnings were described as a “significant amount in the coastal communities of Gujarat”, suggesting that commercial scaling could diversify fishermen’s livelihoods and reduce dependence on imported agarose [6]. Given the projected profitability, expanding tube-net and tissue-culture techniques, which have already yielded higher growth rates and better carrageenan quality in pilot farms, should be prioritized [7].\n\nTo sustain this trajectory, it is recommended that Gujarat formalize additional funding streams comparable to the central ₹195 crore allocation, target the establishment of at least one dedicated Seaweed Park in the state, and extend the existing training network to cover advanced tissue-culture and processing technologies [1][6][7]. Strengthening market linkages through the approved processing unit and leveraging the Center of Excellence at Kamdhenu University will help address supply-chain constraints identified as barriers to large-scale growth [1]. Finally, continuous monitoring of the Inter-Ministerial Committee and Technical Advisory Committee recommendations will ensure coordinated policy support and enable adaptive management as the sector expands [1].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "f82ff40ebedbfc27160ef6deff83c351ee1d2624d46af2c67fa011db1f87233a",
+        "word_count": 377
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "title": "Press Release Page | Press Information Bureau",
+        "domain": "pib.gov.in",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 2,
+        "url": "https://gaic.gujarat.gov.in/ViewFile?fileName=8VQmvd25XYWTZt88REXgQm6vV7RnzALSjkJXf3tYZ1HYpqka2FUpFvYBqOBqGIEmKttbalTK4QHC3yuIaCNvCTGCthu7meeVtAYGTu7AGuLC3D8Qo6Koo0vR%E2%9C%A4pvyI6oVVw9r%E2%9C%BFEpawB99%E2%9C%A4CJILsQxHQ%E2%99%AC%E2%99%AC",
+        "title": "PowerPoint Presentation",
+        "domain": "gaic.gujarat.gov.in",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 3,
+        "url": "https://www.niti.gov.in/node/2101",
+        "title": "NITI Aayog",
+        "domain": "niti.gov.in",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 4,
+        "url": "https://www.niti.gov.in/sites/default/files/2024-08/Strategy%20for%20the%20Development_04062024_compressed.pdf",
+        "title": "Strategy for the development of Seaweed Value Chain - NITI Aayog",
+        "domain": "niti.gov.in",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.frontiersin.org/journals/aquaculture/articles/10.3389/faquc.2026.1833554/full",
+        "title": "Turning the tide: India’s new seaweed import guidelines and their implications for sustainable aquaculture",
+        "domain": "frontiersin.org",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 6,
+        "url": "https://thefishsite.com/articles/study-makes-strong-commercial-case-for-seaweed-farming",
+        "title": "Study makes strong commercial case for seaweed farming | The Fish Site",
+        "domain": "thefishsite.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 7,
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202543532401.pdf",
+        "title": "static.pib.gov.in",
+        "domain": "static.pib.gov.in",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": false
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 875.0,
+      "llm_calls": 12,
+      "input_tokens": 16089,
+      "output_tokens": 5087,
+      "searches": 15,
+      "fetches": 1,
+      "pages_ok": 22
+    }
+  },
+  "citations": {
+    "score": 0.1163,
+    "score_checked": 0.5,
+    "counts": {
+      "citations": 43,
+      "pass": 5,
+      "fail": 5,
+      "blocked": 0,
+      "no_page": 33,
+      "error": 0,
+      "page_none": 33,
+      "page_research_cache": 7,
+      "page_fetched": 3
+    },
+    "citations": [
+      {
+        "section_id": "s1",
+        "sentence": "India’s 11,099 km coastline offers favourable conditions for seaweed cultivation, with research institutions identifying 384 sites covering 24,707 hectares as suitable across the nation (source_ids: [\"P2\"]).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "National policy support is provided through the Department of Fisheries, which has established an Inter-Ministerial Committee and a Technical Advisory Committee to coordinate sector development (source_ids: [\"P1\"]).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Financial assistance schemes cover installation of rafts, monolines, tubenets, seedbanks, pre-feasibility studies, awareness creation, training and capacity building (source_ids: [\"P1\"]).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "As a result, seaweed production in India rose from 18,890 tonnes in 2015 to 74,083 tonnes in 2024 (source_ids: [\"P1\"]).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The Pradhan Mantri Matsya Sampada Yojana (PMMSY) designates seaweed cultivation as a priority activity to generate employment and additional income for fishermen and coastal communities (source_ids: [\"P2\"]).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "In Gujarat, the DoF approved fisheries development projects totaling ₹897.54 crore, which include installation of monoline/tubenets for seaweed cultivation (source_ids: [\"P3\"]).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Capacity-building activities have been undertaken locally, such as a training programme on seaweed culture for 250 villagers from ten Gulf of Kutch villages on 5 June 2023 (source_ids: [\"P4\"])) and a national conference on seaweed that attracted nearly 450 participants on 27 January 2024 (source_ids: [\"P4\"]).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "These initiatives reflect a coordinated effort to develop seaweed farming in Gujarat’s coastal and creek areas, linking government funding, research institutions and local communities (source_ids: [\"P3\", \"P4\"]).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Government financing is a primary driver, with the Ministry of Fisheries approving ₹897.54 crore for Gujarat projects over the last five years, including monoline and tubenet installations for seaweed farms (source_ids: [\"P13\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Additional central support comes from the Pradhan Mantri Matsya Sampada Yojana, which has allocated ₹195 crore to seaweed initiatives nationwide during 2020-25, and Gujarat is the second-largest beneficiary of these funds (source_ids: [\"P15\",\"P18\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Additional central support comes from the Pradhan Mantri Matsya Sampada Yojana, which has allocated ₹195 crore to seaweed initiatives nationwide during 2020-25, and Gujarat is the second-largest beneficiary of these funds (source_ids: [\"P15\",\"P18\"], \"is_claim\": true).",
+        "source_id": 2,
+        "url": "https://gaic.gujarat.gov.in/ViewFile?fileName=8VQmvd25XYWTZt88REXgQm6vV7RnzALSjkJXf3tYZ1HYpqka2FUpFvYBqOBqGIEmKttbalTK4QHC3yuIaCNvCTGCthu7meeVtAYGTu7AGuLC3D8Qo6Koo0vR%E2%9C%A4pvyI6oVVw9r%E2%9C%BFEpawB99%E2%9C%A4CJILsQxHQ%E2%99%AC%E2%99%AC",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms Gujarat is the second-largest beneficiary of PMMSY funds, but it does not mention the ₹195 crore allocation or the 2020-25 timeframe for seaweed initiatives."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "State-level schemes complement the central effort; Gujarat has run a seaweed cultivation program since 2018 and approved a seaweed bank and processing unit for FY 2025-26 to strengthen market linkages (source_ids: [\"P16\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "A network of research and technical institutions shapes the sector, notably CSIR-CSMCRI and ICAR-CMFRI, which collaborate with the State Fisheries Department and the Border Security Force on feasibility studies and training in Kutch and Kori Creeks (source_ids: [\"P13\",\"P18\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "A network of research and technical institutions shapes the sector, notably CSIR-CSMCRI and ICAR-CMFRI, which collaborate with the State Fisheries Department and the Border Security Force on feasibility studies and training in Kutch and Kori Creeks (source_ids: [\"P13\",\"P18\"], \"is_claim\": true).",
+        "source_id": 2,
+        "url": "https://gaic.gujarat.gov.in/ViewFile?fileName=8VQmvd25XYWTZt88REXgQm6vV7RnzALSjkJXf3tYZ1HYpqka2FUpFvYBqOBqGIEmKttbalTK4QHC3yuIaCNvCTGCthu7meeVtAYGTu7AGuLC3D8Qo6Koo0vR%E2%9C%A4pvyI6oVVw9r%E2%9C%BFEpawB99%E2%9C%A4CJILsQxHQ%E2%99%AC%E2%99%AC",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text mentions CSIR-CSMCRI and ICAR-CMFRI in the context of seaweed production and research, but it does not mention the Border Security Force or any collaboration regarding feasibility studies and training in Kutch and Kori Creeks."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Gujarat has also designated Kamdhenu University as a Center of Excellence in Seaweed Research and Utilization, and the state works with ICAR-CMFRI on GIS-driven spatial zonation and sea-space governance under the Viksit Gujarat Fund (source_ids: [\"P16\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Key private sector participants identified for collaboration include Aquagri Processing, Sea6 Energy, Tata Chemicals, and several bio-packaging firms, reflecting interest from food, packaging, and biotechnology industries (source_ids: [\"P20\"], \"is_claim\": true).",
+        "source_id": 2,
+        "url": "https://gaic.gujarat.gov.in/ViewFile?fileName=8VQmvd25XYWTZt88REXgQm6vV7RnzALSjkJXf3tYZ1HYpqka2FUpFvYBqOBqGIEmKttbalTK4QHC3yuIaCNvCTGCthu7meeVtAYGTu7AGuLC3D8Qo6Koo0vR%E2%9C%A4pvyI6oVVw9r%E2%9C%BFEpawB99%E2%9C%A4CJILsQxHQ%E2%99%AC%E2%99%AC",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly lists Aquagri Processing, Sea6 Energy, and Tata Chemicals under 'Key Players' and mentions 'Collaboration with various food packaging firms' under 'Potential Collaboration Opportunities'."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Institutional coordination is provided by the Inter-Ministerial Committee and the Technical Advisory Committee on Seaweed Development, established by the Department of Fisheries to align policies across ministries (source_ids: [\"P14\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Stakeholder groups extend beyond government and industry to include local fishermen, coastal communities, universities, aspiring youths, and entrepreneurs, all targeted by awareness, training, and capacity-building programs (source_ids: [\"P13\",\"P21\"], \"is_claim\": true).",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s2",
+        "sentence": "Stakeholder groups extend beyond government and industry to include local fishermen, coastal communities, universities, aspiring youths, and entrepreneurs, all targeted by awareness, training, and capacity-building programs (source_ids: [\"P13\",\"P21\"], \"is_claim\": true).",
+        "source_id": 3,
+        "url": "https://www.niti.gov.in/node/2101",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Seaweed cultivation in Gujarat primarily employs floating bamboo rafts, line (rope) culture and tube-net systems, with tube nets preferred in moderate wave conditions because they provide multiple support points and reduce biomass loss during rough water.",
+        "source_id": 4,
+        "url": "https://www.niti.gov.in/sites/default/files/2024-08/Strategy%20for%20the%20Development_04062024_compressed.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Good management practices (GMPs) for these techniques have been codified by ICAR-CMFRI and CSIR-CSMCRI and are disseminated through training programmes, including a master-trainer development programme held in Gujarat in early 2024.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Good management practices (GMPs) for these techniques have been codified by ICAR-CMFRI and CSIR-CSMCRI and are disseminated through training programmes, including a master-trainer development programme held in Gujarat in early 2024.",
+        "source_id": 4,
+        "url": "https://www.niti.gov.in/sites/default/files/2024-08/Strategy%20for%20the%20Development_04062024_compressed.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Site selection for farms follows criteria such as proximity to shoreline, intertidal and sub-tidal zones, favourable water quality, minimal silt deposition and adequate tidal exchange, as identified by research institutes.",
+        "source_id": 4,
+        "url": "https://www.niti.gov.in/sites/default/files/2024-08/Strategy%20for%20the%20Development_04062024_compressed.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "The State Government of Gujarat supports these innovations through a scheme launched in 2018 that funds seaweed banks, processing units and the establishment of a Centre of Excellence in Seaweed Research at Kamdhenu University, while also collaborating with ICAR-CMFRI on GIS-driven spatial zonation and sea-space governance frameworks.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Financial assistance under the scheme covers installation of rafts and monolines/tube-nets, seed-bank creation and capacity-building activities for local fishermen and coastal communities.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Training events such as the 05 June 2023 seaweed culture programme in Lakki Village and the 27 January 2024 national conference in Kori Creek have engaged hundreds of villagers and farmers, reinforcing the adoption of the described cultivation methods.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Coastal communities in India are currently grappling with the adverse impacts of climate change, including extreme temperatures, changing precipitation patterns, rising sea-levels, coastal flooding, erosion, and heightened risks of drought, which have significantly affected the productivity of fisheries, coastal agriculture and aquaculture.",
+        "source_id": 4,
+        "url": "https://www.niti.gov.in/sites/default/files/2024-08/Strategy%20for%20the%20Development_04062024_compressed.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "A major challenge for seaweed farming is the lack of quality seeds, as hurdles in importing germplasm and wet seed materials, together with long-term vegetative propagation of Kappaphycus alvarezii, have led to loss of vigor, making seedlings prone to stress, disease and epiphyses and reducing the yield ratio from 1:7 in previous years to 1:4 at present.",
+        "source_id": 4,
+        "url": "https://www.niti.gov.in/sites/default/files/2024-08/Strategy%20for%20the%20Development_04062024_compressed.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "The development of India’s seaweed sector faces a complex interplay of biological, ecological, institutional and socio-economic constraints that have prevented meaningful scale despite favorable natural endowments and substantial policy support.",
+        "source_id": 5,
+        "url": "https://www.frontiersin.org/journals/aquaculture/articles/10.3389/faquc.2026.1833554/full",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that despite favorable natural endowments and substantial policy support, the sector has failed to achieve meaningful scale due to a complex interplay of biological, ecological, institutional, and socio-economic constraints."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "These constraints, including market and extension gaps, limited access to good-quality germplasm and uncertainties in regulatory coverage, create significant risks and uncertainties for the success of seaweed farms in Gujarat.",
+        "source_id": 5,
+        "url": "https://www.frontiersin.org/journals/aquaculture/articles/10.3389/faquc.2026.1833554/full",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The provided text discusses seaweed farming constraints in India generally, but it does not mention Gujarat or specific risks and uncertainties for seaweed farms in that state."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Recent government initiatives, including financial assistance for rafts, monolines, seedbanks and training, have helped raise national seaweed production from 18,890 tonnes in 2015 to 74,083 tonnes in 2024, indicating strong policy momentum for scaling up Gujarat’s sector.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Gujarat’s own scheme, active since 2018, approved a seaweed bank and processing unit for FY 2025-26 and partnered with ICAR-CMFRI on GIS-driven spatial zonation to improve mariculture governance under the Viksit Gujarat Fund.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "The state also designated Kamdhenu University as a Center of Excellence in Seaweed Research and Utilization, providing a focal point for applied research and technology transfer.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Under the Pradhan Mantri Matsya Sampada Yojana, projects worth ₹195 crore have been approved in the last five years, including a ₹127 crore Seaweed Park in Tamil Nadu, demonstrating the scale of central funding available for similar infrastructure in Gujarat.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Training programmes such as the 2023 Lakki Village workshop for 250 villagers and the 2024 Kori Creek national conference for 450 participants have built local capacity and created a pool of master trainers to disseminate good management practices.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "A recent CSIR trial of Gracilaria dura in tube-nets projected an annual seaweed value of US $5,577 with a profit of $3,780, equating to $354.37 per person per month—substantially higher than earnings from other species cultivated by raft methods.",
+        "source_id": 6,
+        "url": "https://thefishsite.com/articles/study-makes-strong-commercial-case-for-seaweed-farming",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The page confirms all the figures, the specific seaweed species, the method (tube-nets), the research organization (CSIR), and the comparison to other species cultivated by raft methods."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "These earnings were described as a “significant amount in the coastal communities of Gujarat”, suggesting that commercial scaling could diversify fishermen’s livelihoods and reduce dependence on imported agarose.",
+        "source_id": 6,
+        "url": "https://thefishsite.com/articles/study-makes-strong-commercial-case-for-seaweed-farming",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms the earnings are considered a \"significant amount in the coastal communities of Gujarat\" and supports the conclusion that commercial farming would diversify livelihoods and reduce dependence on imported agarose."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Given the projected profitability, expanding tube-net and tissue-culture techniques, which have already yielded higher growth rates and better carrageenan quality in pilot farms, should be prioritized.",
+        "source_id": 7,
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202543532401.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that tissue culture techniques for Kappaphycus alvarezii resulted in a 20-30% higher growth rate and better-quality carrageenan, supporting the claim that these techniques should be prioritized."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "To sustain this trajectory, it is recommended that Gujarat formalize additional funding streams comparable to the central ₹195 crore allocation, target the establishment of at least one dedicated Seaweed Park in the state, and extend the existing training network to cover advanced tissue-culture and processing technologies.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "To sustain this trajectory, it is recommended that Gujarat formalize additional funding streams comparable to the central ₹195 crore allocation, target the establishment of at least one dedicated Seaweed Park in the state, and extend the existing training network to cover advanced tissue-culture and processing technologies.",
+        "source_id": 6,
+        "url": "https://thefishsite.com/articles/study-makes-strong-commercial-case-for-seaweed-farming",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The provided text discusses the feasibility and economic potential of seaweed farming, but it does not mention the recommended ₹195 crore allocation, the establishment of a Seaweed Park, or the extension of training networks."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "To sustain this trajectory, it is recommended that Gujarat formalize additional funding streams comparable to the central ₹195 crore allocation, target the establishment of at least one dedicated Seaweed Park in the state, and extend the existing training network to cover advanced tissue-culture and processing technologies.",
+        "source_id": 7,
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202543532401.pdf",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text mentions a ₹194.09 crore allocation for seaweed projects (including a park in Tamil Nadu), but it does not contain a recommendation for Gujarat to formalize specific funding, establish a Seaweed Park, or extend training networks as stated in the sentence."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Strengthening market linkages through the approved processing unit and leveraging the Center of Excellence at Kamdhenu University will help address supply-chain constraints identified as barriers to large-scale growth.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Finally, continuous monitoring of the Inter-Ministerial Committee and Technical Advisory Committee recommendations will ensure coordinated policy support and enable adaptive management as the sector expands.",
+        "source_id": 1,
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      }
+    ],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "citation-support-v1",
+    "errors": []
+  },
+  "grounding": {
+    "rate": 0.3333,
+    "counts": {
+      "claims": 37,
+      "supported": 5,
+      "partly": 1,
+      "unsupported": 3,
+      "no_page": 28,
+      "error": 0,
+      "uncited": 0,
+      "sentences": 37
+    },
+    "unsupported": [
+      {
+        "section_id": "s2",
+        "claim": "A network of research and technical institutions shapes the sector, notably CSIR-CSMCRI and ICAR-CMFRI, which collaborate with the State Fisheries Department and the Border Security Force on feasibility studies and training in Kutch and Kori Creeks (source_ids: [\"P13\",\"P18\"], \"is_claim\": true).",
+        "source_ids": [
+          1,
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text mentions CSIR-CSMCRI and ICAR-CMFRI in the context of seaweed cultivation in Gujarat, but it does not mention the Border Security Force or any collaboration regarding feasibility studies and training in Kutch and Kori Creeks. (no page text for [1])"
+      },
+      {
+        "section_id": "s4",
+        "claim": "These constraints, including market and extension gaps, limited access to good-quality germplasm and uncertainties in regulatory coverage, create significant risks and uncertainties for the success of seaweed farms in Gujarat.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text discusses seaweed farming constraints in India generally, but it does not mention Gujarat or specific risks and uncertainties for seaweed farms in that state."
+      },
+      {
+        "section_id": "s5",
+        "claim": "To sustain this trajectory, it is recommended that Gujarat formalize additional funding streams comparable to the central ₹195 crore allocation, target the establishment of at least one dedicated Seaweed Park in the state, and extend the existing training network to cover advanced tissue-culture and processing technologies.",
+        "source_ids": [
+          1,
+          6,
+          7
+        ],
+        "pages_used": [
+          6,
+          7
+        ],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text does not mention a ₹195 crore allocation for Gujarat, nor does it contain recommendations for establishing a Seaweed Park in Gujarat or extending a training network to cover advanced tissue-culture and processing technologies in that state. (no page text for [1])"
+      }
+    ],
+    "claims": [
+      {
+        "section_id": "s1",
+        "claim": "India’s 11,099 km coastline offers favourable conditions for seaweed cultivation, with research institutions identifying 384 sites covering 24,707 hectares as suitable across the nation (source_ids: [\"P2\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "National policy support is provided through the Department of Fisheries, which has established an Inter-Ministerial Committee and a Technical Advisory Committee to coordinate sector development (source_ids: [\"P1\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "Financial assistance schemes cover installation of rafts, monolines, tubenets, seedbanks, pre-feasibility studies, awareness creation, training and capacity building (source_ids: [\"P1\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "As a result, seaweed production in India rose from 18,890 tonnes in 2015 to 74,083 tonnes in 2024 (source_ids: [\"P1\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "The Pradhan Mantri Matsya Sampada Yojana (PMMSY) designates seaweed cultivation as a priority activity to generate employment and additional income for fishermen and coastal communities (source_ids: [\"P2\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "In Gujarat, the DoF approved fisheries development projects totaling ₹897.54 crore, which include installation of monoline/tubenets for seaweed cultivation (source_ids: [\"P3\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "Capacity-building activities have been undertaken locally, such as a training programme on seaweed culture for 250 villagers from ten Gulf of Kutch villages on 5 June 2023 (source_ids: [\"P4\"])) and a national conference on seaweed that attracted nearly 450 participants on 27 January 2024 (source_ids: [\"P4\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "These initiatives reflect a coordinated effort to develop seaweed farming in Gujarat’s coastal and creek areas, linking government funding, research institutions and local communities (source_ids: [\"P3\", \"P4\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Government financing is a primary driver, with the Ministry of Fisheries approving ₹897.54 crore for Gujarat projects over the last five years, including monoline and tubenet installations for seaweed farms (source_ids: [\"P13\"], \"is_claim\": true).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Additional central support comes from the Pradhan Mantri Matsya Sampada Yojana, which has allocated ₹195 crore to seaweed initiatives nationwide during 2020-25, and Gujarat is the second-largest beneficiary of these funds (source_ids: [\"P15\",\"P18\"], \"is_claim\": true).",
+        "source_ids": [
+          1,
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "partly",
+        "status": "partly",
+        "reason": "While the text confirms Gujarat is the second-largest beneficiary of PMMSY funds, it does not mention the ₹195 crore allocation for seaweed initiatives nationwide during 2020-25. (no page text for [1])"
+      },
+      {
+        "section_id": "s2",
+        "claim": "State-level schemes complement the central effort; Gujarat has run a seaweed cultivation program since 2018 and approved a seaweed bank and processing unit for FY 2025-26 to strengthen market linkages (source_ids: [\"P16\"], \"is_claim\": true).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "A network of research and technical institutions shapes the sector, notably CSIR-CSMCRI and ICAR-CMFRI, which collaborate with the State Fisheries Department and the Border Security Force on feasibility studies and training in Kutch and Kori Creeks (source_ids: [\"P13\",\"P18\"], \"is_claim\": true).",
+        "source_ids": [
+          1,
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text mentions CSIR-CSMCRI and ICAR-CMFRI in the context of seaweed cultivation in Gujarat, but it does not mention the Border Security Force or any collaboration regarding feasibility studies and training in Kutch and Kori Creeks. (no page text for [1])"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Gujarat has also designated Kamdhenu University as a Center of Excellence in Seaweed Research and Utilization, and the state works with ICAR-CMFRI on GIS-driven spatial zonation and sea-space governance under the Viksit Gujarat Fund (source_ids: [\"P16\"], \"is_claim\": true).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Key private sector participants identified for collaboration include Aquagri Processing, Sea6 Energy, Tata Chemicals, and several bio-packaging firms, reflecting interest from food, packaging, and biotechnology industries (source_ids: [\"P20\"], \"is_claim\": true).",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly lists Aquagri Processing, Sea6 Energy, and Tata Chemicals under 'Key Players' and mentions 'Collaboration with various food packaging firms' under 'Potential Collaboration Opportunities'."
+      },
+      {
+        "section_id": "s2",
+        "claim": "Institutional coordination is provided by the Inter-Ministerial Committee and the Technical Advisory Committee on Seaweed Development, established by the Department of Fisheries to align policies across ministries (source_ids: [\"P14\"], \"is_claim\": true).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s2",
+        "claim": "Stakeholder groups extend beyond government and industry to include local fishermen, coastal communities, universities, aspiring youths, and entrepreneurs, all targeted by awareness, training, and capacity-building programs (source_ids: [\"P13\",\"P21\"], \"is_claim\": true).",
+        "source_ids": [
+          1,
+          3
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1,
+          3
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Seaweed cultivation in Gujarat primarily employs floating bamboo rafts, line (rope) culture and tube-net systems, with tube nets preferred in moderate wave conditions because they provide multiple support points and reduce biomass loss during rough water.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Good management practices (GMPs) for these techniques have been codified by ICAR-CMFRI and CSIR-CSMCRI and are disseminated through training programmes, including a master-trainer development programme held in Gujarat in early 2024.",
+        "source_ids": [
+          1,
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1,
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Site selection for farms follows criteria such as proximity to shoreline, intertidal and sub-tidal zones, favourable water quality, minimal silt deposition and adequate tidal exchange, as identified by research institutes.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "The State Government of Gujarat supports these innovations through a scheme launched in 2018 that funds seaweed banks, processing units and the establishment of a Centre of Excellence in Seaweed Research at Kamdhenu University, while also collaborating with ICAR-CMFRI on GIS-driven spatial zonation and sea-space governance frameworks.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Financial assistance under the scheme covers installation of rafts and monolines/tube-nets, seed-bank creation and capacity-building activities for local fishermen and coastal communities.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s3",
+        "claim": "Training events such as the 05 June 2023 seaweed culture programme in Lakki Village and the 27 January 2024 national conference in Kori Creek have engaged hundreds of villagers and farmers, reinforcing the adoption of the described cultivation methods.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Coastal communities in India are currently grappling with the adverse impacts of climate change, including extreme temperatures, changing precipitation patterns, rising sea-levels, coastal flooding, erosion, and heightened risks of drought, which have significantly affected the productivity of fisheries, coastal agriculture and aquaculture.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "A major challenge for seaweed farming is the lack of quality seeds, as hurdles in importing germplasm and wet seed materials, together with long-term vegetative propagation of Kappaphycus alvarezii, have led to loss of vigor, making seedlings prone to stress, disease and epiphyses and reducing the yield ratio from 1:7 in previous years to 1:4 at present.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          4
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "The development of India’s seaweed sector faces a complex interplay of biological, ecological, institutional and socio-economic constraints that have prevented meaningful scale despite favorable natural endowments and substantial policy support.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that despite favorable natural endowments and substantial policy support, the sector has failed to achieve meaningful scale due to a complex interplay of biological, ecological, institutional, and socio-economic constraints."
+      },
+      {
+        "section_id": "s4",
+        "claim": "These constraints, including market and extension gaps, limited access to good-quality germplasm and uncertainties in regulatory coverage, create significant risks and uncertainties for the success of seaweed farms in Gujarat.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text discusses seaweed farming constraints in India generally, but it does not mention Gujarat or specific risks and uncertainties for seaweed farms in that state."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Recent government initiatives, including financial assistance for rafts, monolines, seedbanks and training, have helped raise national seaweed production from 18,890 tonnes in 2015 to 74,083 tonnes in 2024, indicating strong policy momentum for scaling up Gujarat’s sector.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Gujarat’s own scheme, active since 2018, approved a seaweed bank and processing unit for FY 2025-26 and partnered with ICAR-CMFRI on GIS-driven spatial zonation to improve mariculture governance under the Viksit Gujarat Fund.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "The state also designated Kamdhenu University as a Center of Excellence in Seaweed Research and Utilization, providing a focal point for applied research and technology transfer.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Under the Pradhan Mantri Matsya Sampada Yojana, projects worth ₹195 crore have been approved in the last five years, including a ₹127 crore Seaweed Park in Tamil Nadu, demonstrating the scale of central funding available for similar infrastructure in Gujarat.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Training programmes such as the 2023 Lakki Village workshop for 250 villagers and the 2024 Kori Creek national conference for 450 participants have built local capacity and created a pool of master trainers to disseminate good management practices.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "A recent CSIR trial of Gracilaria dura in tube-nets projected an annual seaweed value of US $5,577 with a profit of $3,780, equating to $354.37 per person per month—substantially higher than earnings from other species cultivated by raft methods.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The page confirms all the figures, the specific seaweed species, the method (tube-nets), the research organization (CSIR), and the comparison to other species cultivated by raft methods."
+      },
+      {
+        "section_id": "s5",
+        "claim": "These earnings were described as a “significant amount in the coastal communities of Gujarat”, suggesting that commercial scaling could diversify fishermen’s livelihoods and reduce dependence on imported agarose.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms the earnings are considered a \"significant amount in the coastal communities of Gujarat\" and supports the conclusion that commercial farming would diversify livelihoods and reduce dependence on imported agarose."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Given the projected profitability, expanding tube-net and tissue-culture techniques, which have already yielded higher growth rates and better carrageenan quality in pilot farms, should be prioritized.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [
+          7
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that tissue culture techniques for Kappaphycus alvarezii resulted in a 20-30% higher growth rate and better-quality carrageenan, supporting the claim that these techniques should be prioritized."
+      },
+      {
+        "section_id": "s5",
+        "claim": "To sustain this trajectory, it is recommended that Gujarat formalize additional funding streams comparable to the central ₹195 crore allocation, target the establishment of at least one dedicated Seaweed Park in the state, and extend the existing training network to cover advanced tissue-culture and processing technologies.",
+        "source_ids": [
+          1,
+          6,
+          7
+        ],
+        "pages_used": [
+          6,
+          7
+        ],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text does not mention a ₹195 crore allocation for Gujarat, nor does it contain recommendations for establishing a Seaweed Park in Gujarat or extending a training network to cover advanced tissue-culture and processing technologies in that state. (no page text for [1])"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Strengthening market linkages through the approved processing unit and leveraging the Center of Excellence at Kamdhenu University will help address supply-chain constraints identified as barriers to large-scale growth.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Finally, continuous monitoring of the Inter-Ministerial Committee and Technical Advisory Committee recommendations will ensure coordinated policy support and enable adaptive management as the sector expands.",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      }
+    ],
+    "uncited": [],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "citation_support": "citation-support-v1",
+      "claim_grounding": "claim-grounding-v1"
+    },
+    "errors": []
+  },
+  "structure": {
+    "scores": {
+      "logical_order": 5,
+      "clarity": 5,
+      "no_repetition": 2,
+      "section_focus": 3
+    },
+    "reasons": {
+      "logical_order": "The report follows a standard, logical progression from background to drivers, technical details, risks, and future outlook.",
+      "clarity": "The writing is professional, specific, and avoids unnecessary jargon while clearly explaining the sector's development.",
+      "no_repetition": "Significant overlap exists; the 2018 scheme, Kamdhenu University, and specific training events are repeated across almost every section.",
+      "section_focus": "The 'Technology' and 'Outlook' sections frequently drift into repeating government funding and training details that belong in the 'Drivers' section."
+    },
+    "mean": 3.75,
+    "counts": {
+      "repeated_sentences": 0,
+      "cut_off_sentences": 0,
+      "words_per_section": {
+        "s1": 214,
+        "s2": 272,
+        "s3": 205,
+        "s4": 159,
+        "s5": 366
+      }
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "structure-v1",
+    "error": null
+  },
+  "coverage": {
+    "score": 1.0,
+    "covered": [
+      "where and how seaweed is farmed",
+      "species grown and their uses",
+      "income for coastal communities",
+      "government schemes and support",
+      "challenges: climate, markets and processing"
+    ],
+    "missing": [],
+    "evidence": {
+      "where and how seaweed is farmed": "floating bamboo rafts, line (rope) culture and tube-net systems... in Kutch and Kori Creeks",
+      "species grown and their uses": "Kappaphycus alvarezii... Gracilaria dura... food, packaging, and biotechnology industries",
+      "income for coastal communities": "projected an annual seaweed value of US $5,577 with a profit of $3,780, equating to $354.37 per person per month",
+      "government schemes and support": "Pradhan Mantri Matsya Sampada Yojana... allocated ₹195 crore to seaweed initiatives nationwide",
+      "challenges: climate, markets and processing": "extreme temperatures... rising sea-levels... lack of quality seeds... market and extension gaps"
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "coverage-v1",
+    "error": null
+  },
+  "chat_outcomes": [
+    {
+      "id": "q70",
+      "type": "answerable",
+      "question": "For which seaweed has ICAR-CMFRI developed Integrated Multi-Trophic Aquaculture technology?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": false,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 1671.6873000841588,
+      "must_refuse": false,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    },
+    {
+      "id": "q71",
+      "type": "answerable",
+      "question": "What government support exists for seaweed farmers?",
+      "answer": "Government support for seaweed farmers in India comes from several levels of government and is focused on financing, infrastructure, training and research.  \n\n- The Ministry of Fisheries has approved ₹897.54 crore for Gujarat seaweed projects over the last five years, covering monoline and tube‑net installations for seaweed farms. [E1]  \n- The central Pradhan Mantri Matsya Sampada Yojana has allocated ₹195 crore to seaweed initiatives nationwide during 2020‑25, with Gujarat receiving the second‑largest share of those funds. [E1]  \n- State‑level schemes in Gujarat, launched in 2018, provide financial assistance for the installation of rafts, monolines and tube‑nets, creation of seed banks, and capacity‑building activities for local fishermen and coastal communities. The scheme also funds seaweed banks, processing units and the establishment of a Centre of Excellence in Seaweed Research at Kamdhenu University. [E1][E2]  \n- The scheme collaborates with ICAR‑CMFRI on GIS‑driven spatial zonation and sea‑space governance frameworks, and supports training events such as the 05 June 2023 seaweed culture programme in Lakki Village and the 27 January 2024 national conference in Kori Creek, which have engaged hundreds of villagers and farmers. [E2]  \n- National policy support is provided through the Department of Fisheries, which has set up an Inter‑Ministerial Committee and a Technical Advisory Committee to coordinate sector development, and offers financial assistance schemes covering installation of rafts, monolines, tube‑nets, seedbanks, pre‑feasibility studies, awareness creation, training and capacity building. [E3]",
+      "refused": false,
+      "source_sections": [
+        "s2",
+        "s3",
+        "s1"
+      ],
+      "contexts": [
+        "Government financing is a primary driver, with the Ministry of Fisheries approving ₹897.54 crore for Gujarat projects over the last five years, including monoline and tubenet installations for seaweed farms (source_ids: [\"P13\"], \"is_claim\": true) [1]. Additional central support comes from the Pradhan Mantri Matsya Sampada Yojana, which has allocated ₹195 crore to seaweed initiatives nationwide during 2020-25, and Gujarat is the second-largest beneficiary of these funds (source_ids: [\"P15\",\"P18\"], \"is_claim\": true) [1][2]. State-level schemes complement the central effort; Gujarat has run a seaweed cultivation program since 2018 and approved a seaweed bank and processing unit for FY 2025-26 to strengthen market linkages (source_ids: [\"P16\"], \"is_claim\": true) [1].",
+        "The State Government of Gujarat supports these innovations through a scheme launched in 2018 that funds seaweed banks, processing units and the establishment of a Centre of Excellence in Seaweed Research at Kamdhenu University, while also collaborating with ICAR-CMFRI on GIS-driven spatial zonation and sea-space governance frameworks [1]. Financial assistance under the scheme covers installation of rafts and monolines/tube-nets, seed-bank creation and capacity-building activities for local fishermen and coastal communities [1]. Training events such as the 05 June 2023 seaweed culture programme in Lakki Village and the 27 January 2024 national conference in Kori Creek have engaged hundreds of villagers and farmers, reinforcing the adoption of the described cultivation methods [1].",
+        "India’s 11,099 km coastline offers favourable conditions for seaweed cultivation, with research institutions identifying 384 sites covering 24,707 hectares as suitable across the nation (source_ids: [\"P2\"]) [1]. National policy support is provided through the Department of Fisheries, which has established an Inter-Ministerial Committee and a Technical Advisory Committee to coordinate sector development (source_ids: [\"P1\"]) [1]. Financial assistance schemes cover installation of rafts, monolines, tubenets, seedbanks, pre-feasibility studies, awareness creation, training and capacity building (source_ids: [\"P1\"]) [1]. As a result, seaweed production in India rose from 18,890 tonnes in 2015 to 74,083 tonnes in 2024 (source_ids: [\"P1\"]) [1]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8964.541000081226,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 2: Key Drivers and Stakeholders",
+          "urls": [
+            "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3",
+            "https://gaic.gujarat.gov.in/ViewFile?fileName=8VQmvd25XYWTZt88REXgQm6vV7RnzALSjkJXf3tYZ1HYpqka2FUpFvYBqOBqGIEmKttbalTK4QHC3yuIaCNvCTGCthu7meeVtAYGTu7AGuLC3D8Qo6Koo0vR%E2%9C%A4pvyI6oVVw9r%E2%9C%BFEpawB99%E2%9C%A4CJILsQxHQ%E2%99%AC%E2%99%AC"
+          ],
+          "chunk_id": "c6d589b94fe1:s2:0"
+        },
+        {
+          "number": 2,
+          "section": "Section 3: Technology and Production Practices",
+          "urls": [
+            "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3"
+          ],
+          "chunk_id": "c6d589b94fe1:s3:1"
+        },
+        {
+          "number": 3,
+          "section": "Section 1: Context and Background",
+          "urls": [
+            "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2146840&lang=2&reg=3"
+          ],
+          "chunk_id": "c6d589b94fe1:s1:0"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q72",
+      "type": "must_refuse",
+      "question": "What is the name of the largest seaweed farmer in Okha?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": null,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8068.857500096783,
+      "must_refuse": true,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    }
+  ],
+  "chat_quality": {
+    "backend": "ragas",
+    "version": "0.4.4",
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "questions": [
+      {
+        "id": "q71",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9455,
+          "context_precision": 0.5,
+          "context_recall": 1.0
+        },
+        "error": null
+      }
+    ],
+    "averages": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9455,
+      "context_precision": 0.5,
+      "context_recall": 1.0
+    },
+    "per_type": {
+      "answerable": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9455,
+        "context_precision": 0.5,
+        "context_recall": 1.0
+      }
+    },
+    "counts": {
+      "scored": 1,
+      "must_refuse": 1,
+      "refused": 1,
+      "no_reference": 0,
+      "run_failed": 0
+    },
+    "errors": []
+  }
+}

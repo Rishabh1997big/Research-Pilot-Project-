@@ -113,6 +113,101 @@ CLAIM_GROUNDING = register(
 )
 
 
+STRUCTURE_RUBRIC = """Score the report on four criteria, each from 1 to 5, using this rubric exactly.
+
+logical_order (the order of the sections):
+  5 = sections build on each other (context, then drivers, details, risks, outlook); no section is out of place
+  4 = a sensible order with one section that would fit better elsewhere
+  3 = partly ordered; two or more sections are out of place, but the report can still be followed
+  2 = little visible order; the reader has to jump back and forth
+  1 = no order at all; sections look shuffled
+
+clarity (the writing inside the sections):
+  5 = every sentence is clear and specific; terms are explained; no filler
+  4 = clear, with a few vague or overlong sentences
+  3 = understandable, but often vague, wordy or full of jargon
+  2 = often hard to follow; many sentences say little
+  1 = mostly unclear or incoherent
+
+no_repetition (between sections):
+  5 = no fact or point is repeated in another section
+  4 = one fact or point repeated once
+  3 = several facts repeated across sections
+  2 = sections overlap heavily
+  1 = large parts are repeated nearly word for word
+
+section_focus (each section stays on its own title):
+  5 = every section is entirely about its title
+  4 = one section drifts briefly off its title
+  3 = several sections contain material that belongs to another title or topic
+  2 = many sections drift; titles are a poor guide to their content
+  1 = section content has little to do with the titles"""
+
+STRUCTURE = register(
+    JudgePrompt(
+        kind="structure",
+        version="structure-v1",
+        template=(
+            "You grade the structure and readability of a research report.\n"
+            + INJECTION_GUARD
+            + "\n\n"
+            + STRUCTURE_RUBRIC.replace("{", "{{").replace("}", "}}")
+            + "\n\nReport title:\n{title}\n\nSection titles in order:\n{titles}\n\n"
+            "Sections (title and text, citations removed; long sections are cut):\n{sections}\n\n"
+            "Answer with JSON only, each score an integer from 1 to 5 and each reason one short line naming the "
+            "section(s) it refers to:\n"
+            "{{\"logical_order\": {{\"score\": 1-5, \"reason\": \"...\"}}, \"clarity\": {{...}}, "
+            "\"no_repetition\": {{...}}, \"section_focus\": {{...}}}}"
+        ),
+    )
+)
+
+COVERAGE = register(
+    JudgePrompt(
+        kind="coverage",
+        version="coverage-v1",
+        template=(
+            # the wording of eval/metrics/report_metrics.py COVERAGE_PROMPT, with the data quoted and guarded
+            "You check whether a research report covers the aspects a good report on its topic must cover.\n"
+            "An aspect is COVERED only if the report states at least one concrete fact about it (a number, name, "
+            "date, finding or specific claim). A vague mention is not coverage. Use only the report text below.\n"
+            + INJECTION_GUARD
+            + "\n\nAspects:\n{aspects}\n\n"
+            "Reply with JSON only:\n"
+            "{{\"aspects\": [{{\"aspect\": \"<aspect exactly as given>\", \"covered\": true, "
+            "\"evidence\": \"<a short quote, or empty>\"}}]}}\n\n"
+            "Report:\n{report}"
+        ),
+    )
+)
+
+
+CHAT_QUALITY = register(
+    JudgePrompt(
+        kind="chat_quality",
+        version="chat-quality-v1",
+        template=(
+            "You grade one answer from a chatbot that answers questions from a research report.\n"
+            + INJECTION_GUARD
+            + "\n\nQuestion:\n{question}\n\nAnswer:\n{answer}\n\n"
+            "Excerpts the chatbot was given, numbered in the order it got them:\n{excerpts}\n\n"
+            "Reference answer (what a correct answer from this report says):\n{reference}\n\n"
+            "Answer with JSON only:\n"
+            "{{\"answer_statements\": [{{\"statement\": \"...\", \"supported\": true}}], "
+            "\"excerpt_relevant\": [true, false], "
+            "\"reference_statements\": [{{\"statement\": \"...\", \"in_excerpts\": true}}], "
+            "\"relevancy\": 1-5, \"reason\": \"...\"}}\n"
+            "- answer_statements: each factual statement in the answer; supported = the excerpts state it.\n"
+            "- excerpt_relevant: one value per excerpt, in order; true = it helps to give the reference answer.\n"
+            "- reference_statements: each statement in the reference answer; in_excerpts = an excerpt states it.\n"
+            "- relevancy: 5 = answers exactly what was asked, 3 = partly or with much off-topic text, "
+            "1 = does not answer the question.\n"
+            "- reason: one short line about the weakest point."
+        ),
+    )
+)
+
+
 def prompt_versions() -> dict[str, str]:
     """kind -> version of every registered prompt (saved in RunResult.prompt_versions)."""
     return {kind: prompt.version for kind, prompt in sorted(PROMPTS.items())}
