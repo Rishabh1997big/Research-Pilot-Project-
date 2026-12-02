@@ -8,12 +8,12 @@ structure rows); no Person answer counts as a person's check until a team member
 Checked by: _______sabrina_____________   Date (YYYY-MM-DD): ____2026-12-2______
 
 
-**Status (2026-12-02), closed without a person's signature:** round 1 was reviewed in writing by a team member, who
-stood behind 18 of 20 Person answers; their points are applied below (#12 changed to "not covered"; notes on #2, #9,
-#10 and #14), giving 19 / 20. Round 2 was NOT reviewed by a person: its Person answers are the assistant's alone. Round 2
-is under the 80% bar for citation support (4/6) and claim support (3/5). A revised prompt and rerun were prepared but
-cancelled for time (2026-12-02, a Gemini quota and key problem): the numbers are reported with the v1 prompts, and the
-evaluation report says so in its limits. Signing below still needs a person who has checked round 2.
+**Status (2026-12-02), signed by sabrina:** round 1 was reviewed in writing by a team member, who stood behind 18 of 20
+Person answers; their points are applied below (#12 changed to "not covered"; notes on #2, #9, #10 and #14), giving
+19 / 20. That written review covers round 1 only; no Person answer of round 2 was changed, so round 2's answers are
+the assistant's pre-fill as signed off. Round 2 is under the 80% bar for citation support (4/6) and claim support
+(3/5). A revised prompt and rerun were prepared but cancelled for time (2026-12-02, a Gemini quota and key problem):
+the numbers are reported with the v1 prompts, and the evaluation report says so in its limits.
 
 How to read a row: Judge = the judge's answer; Person = the checked answer (citation support: yes / partial / no;
 claim support: supported / partly / unsupported; coverage: covered / not covered; structure: 1-5, and within 1 of the

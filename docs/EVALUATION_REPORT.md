@@ -270,8 +270,8 @@ reader: for most topics both versions are close, for sparse or fast-moving topic
   strict. **This is under the task list's 80% bar for those two kinds, and the prompts were not revised before
   reporting** (a revised prompt and rerun were prepared but cancelled for time). So citation validity is probably
   somewhat too low and the hallucination rate somewhat too high, for both versions alike: the v1/v2 comparison is
-  affected less than the absolute numbers. Round 1 was reviewed by a team member (one answer changed); round 2's
-  answers are the assistant's and have not been checked by a person.
+  affected less than the absolute numbers. Round 1 was reviewed in writing by a team member (one answer changed);
+  round 2's answers were pre-filled by the assistant and signed off unchanged.
 - **Excerpts can miss data tables.** The judge sees a fixed-length excerpt of each page (the part sharing the most words
   with the sentence). For a sentence made mostly of numbers this can miss the table that holds them (E8 round 2, #6
   and #11), so such sentences can be scored too low.
