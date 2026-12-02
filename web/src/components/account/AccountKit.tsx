@@ -102,7 +102,8 @@ export function nextPath(fallback = "/app"): string {
   return next.startsWith("/") && !next.startsWith("//") ? next : fallback;
 }
 
-/** The signed-in person's name with links, for headers. Nothing when accounts are off. */
+/** The signed-in person's name with links, for headers. With accounts off: only a "History" link (every report and
+ * its chats, /library), so earlier research can be found again. */
 export function AccountMenu() {
   const router = useRouter();
   const [state, setState] = useState<{ required: boolean; user: User | null } | null>(null);
@@ -120,7 +121,16 @@ export function AccountMenu() {
     };
   }, []);
 
-  if (!state?.required) return null;
+  if (!state) return null;
+  if (!state.required) {
+    return (
+      <nav className="flex items-center text-sm" aria-label="History">
+        <Link href="/library" className="link-line">
+          History
+        </Link>
+      </nav>
+    );
+  }
   if (!state.user) {
     return (
       <nav className="flex items-center gap-6 text-sm" aria-label="Account">

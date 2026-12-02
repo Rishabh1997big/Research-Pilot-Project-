@@ -16,10 +16,11 @@ import {
   ask,
   cancelResearch,
   downloadReport,
+  createChat,
   getChat,
   getProgress,
   getReport,
-  openChat,
+  prepareChat,
   outlineProblems,
   getRun,
   resumeResearch,
@@ -67,6 +68,13 @@ export default function ResearchApp() {
     setTopic(clean);
     setError(null);
     setSuggestions([]);
+    // nothing of an earlier run may leak into the new one (its live desk, report, chat or progress)
+    setRunId("");
+    setSections([]);
+    setReport(null);
+    setChatId(null);
+    setProgress(null);
+    setProblems([]);
     setStage("planning");
     try {
       const planned = await startResearch(clean, setRunId);
@@ -81,15 +89,39 @@ export default function ResearchApp() {
     }
   }, []);
 
+  const restart = useCallback(() => {
+    window.history.replaceState(null, "", "/app");
+    setChatId(null);
+    setStage("topic");
+    setRunId("");
+    setSections([]);
+    setReport(null);
+    setProgress(null);
+    setError(null);
+    setProblems([]);
+  }, []);
+
+  // the stage when this page is shown again, read by the effect below without making it re-run on every stage change
+  const stageRef = useRef<Stage>(stage);
+  useEffect(() => {
+    stageRef.current = stage;
+  }, [stage]);
+
   // /app?topic=... (from the landing page) starts at once; /app?run=<id> reopens a finished report, or the writing
   // screen of a report that is still being written (or was interrupted by a server restart: Resume is shown there).
   // Scheduled after the first paint and cancelled on clean-up, so it runs exactly once even when React mounts the
   // component twice (development's strict mode); the URL is tidied only when it actually runs.
+  // Next keeps this page's state between visits (cacheComponents), and this effect runs again each time the page is
+  // shown: so a plain /app after a finished report starts on the topic page, like a fresh load, instead of showing
+  // the old report again. A run still being planned or reviewed is kept.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const finished = params.get("run");
     const fromLanding = params.get("topic");
-    if (!finished && !fromLanding) return;
+    if (!finished && !fromLanding) {
+      if (stageRef.current === "report") restart();
+      return;
+    }
     const timer = setTimeout(async () => {
       if (fromLanding) {
         window.history.replaceState(null, "", "/app");
@@ -117,7 +149,7 @@ export default function ResearchApp() {
       }
     }, 0);
     return () => clearTimeout(timer);
-  }, [begin]);
+  }, [begin, restart]);
 
   const approve = async () => {
     setBusy(true);
@@ -163,18 +195,6 @@ export default function ResearchApp() {
     };
   }, [stage, runId, pollRound]);
 
-  const restart = () => {
-    window.history.replaceState(null, "", "/app");
-    setChatId(null);
-    setStage("topic");
-    setRunId("");
-    setSections([]);
-    setReport(null);
-    setProgress(null);
-    setError(null);
-    setProblems([]);
-  };
-
   const resume = async () => {
     try {
       await resumeResearch(runId);
@@ -186,9 +206,13 @@ export default function ResearchApp() {
     }
   };
 
-  // while writing and on the report, the address is /app?run=<id>: a page reload (or a server restart) finds the run again
+  // while writing (and so on the report that follows), the address is /app?run=<id>: a page reload (or a server
+  // restart) finds the run again. A report always arrives with that address already (from the writing step or from
+  // /app?run=...), so the report step is left alone here: when this page is shown again at a plain /app or with a new
+  // ?topic=, the old report must not put its address back (that reopened the old report instead of the new topic).
   useEffect(() => {
-    if (!runId || (stage !== "writing" && stage !== "report")) return;
+    if (!runId || stage !== "writing") return;
+    if (new URLSearchParams(window.location.search).has("topic")) return; // a new topic is about to start
     const address = `/app?run=${encodeURIComponent(runId)}`;
     if (window.location.pathname + window.location.search !== address) window.history.replaceState(null, "", address);
   }, [stage, runId]);
@@ -648,7 +672,8 @@ function ReportStep({
       </article>
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-8">
-          <Chat report={report} runId={runId} chatId={chatId} />
+          {/* keyed: another report (or another earlier chat) gets a fresh chat, never the previous one's */}
+          <Chat key={`${report.report_id}:${chatId ?? ""}`} report={report} runId={runId} chatId={chatId} />
         </div>
       </div>
     </section>
@@ -657,6 +682,7 @@ function ReportStep({
 
 function Chat({ report, runId, chatId }: { report: Report; runId: string; chatId: string | null }) {
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [ready, setReady] = useState(false); // the chatbot has the report: questions can be asked
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
@@ -666,7 +692,7 @@ function Chat({ report, runId, chatId }: { report: Report; runId: string; chatId
   useEffect(() => {
     let alive = true;
     // an earlier chat from "My reports & chats" carries on with its messages; otherwise (or if it cannot be opened)
-    // a new chat starts, as before
+    // a new chat starts with the first question (not here: every opening of a report used to leave an empty chat)
     const earlier = chatId
       ? getChat(chatId)
           .then((chat) => (chat.report_id === report.report_id ? chat : null))
@@ -678,10 +704,11 @@ function Chat({ report, runId, chatId }: { report: Report; runId: string; chatId
         if (chat) {
           setMessages(chat.messages);
           setSessionId(chat.id);
+          setReady(true);
           return;
         }
-        const id = await openChat(runId, report);
-        if (alive) setSessionId(id);
+        await prepareChat(runId, report);
+        if (alive) setReady(true);
       })
       .catch((e) => alive && setError(e instanceof Error ? e.message : String(e)));
     return () => {
@@ -698,13 +725,18 @@ function Chat({ report, runId, chatId }: { report: Report; runId: string; chatId
   const send = async (event: React.FormEvent) => {
     event.preventDefault();
     const question = text.trim();
-    if (!question || !sessionId || sending) return;
+    if (!question || !ready || sending) return;
     setText("");
     setError(null);
     setMessages((m) => [...m, { role: "user", content: question }]);
     setSending(true);
     try {
-      const reply = await ask(sessionId, question);
+      let id = sessionId;
+      if (!id) {
+        id = await createChat(report); // the first question of a new chat
+        setSessionId(id);
+      }
+      const reply = await ask(id, question);
       setMessages((m) => [...m, { role: "assistant", content: reply.answer, sources: reply.sources, citations: reply.citations }]);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -792,15 +824,15 @@ function Chat({ report, runId, chatId }: { report: Report; runId: string; chatId
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
-            disabled={!sessionId}
-            placeholder={sessionId ? "Ask about the report" : "Opening the chat…"}
+            disabled={!ready}
+            placeholder={ready ? "Ask about the report" : "Opening the chat…"}
             maxLength={2000}
             className="w-full border-0 border-b border-paper/25 bg-transparent pb-2 transition-colors placeholder:text-paper/60 hover:border-paper/60 focus:border-ember"
           />
         </label>
         <button
           type="submit"
-          disabled={!sessionId || sending || !text.trim()}
+          disabled={!ready || sending || !text.trim()}
           className="min-h-[44px] border border-paper/40 px-4 transition-colors hover:border-ember hover:bg-ember hover:text-ink disabled:opacity-40"
         >
           Ask
