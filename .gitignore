@@ -33,3 +33,4 @@ eval/results/*
 # Evaluation caches (judge answers, link checks, saved pages); run files in eval/results/runs/ are kept
 eval/cache/
 !eval/results/runs/
+!eval/results/sentiment/

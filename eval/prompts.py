@@ -65,3 +65,18 @@ CHAT_QUALITY_PROMPT = (
     "Reference answer: <<<{reference}>>>\n"
     "Excerpts:\n{excerpts}"
 )
+
+# E11: is one recommendation of the analysis agent supported by the report sections it names? ONE call per item.
+RECOMMENDATION_VERSION = "recommendation-v1"
+RECOMMENDATION_PROMPT = (
+    "You check one recommendation that an AI wrote about a research report. It is a {kind} (takeaway = a main "
+    "conclusion, opportunity = something favourable to act on, risk = something that could go wrong, next_step = a "
+    "sensible action for the reader).\n"
+    'Answer "yes" if the report sections below clearly support it (its facts are in them and the conclusion follows '
+    'from them), "partial" if only part is supported or the conclusion goes further than the sections, and "no" if '
+    "the sections do not support it or say otherwise. A next_step is supported when it follows sensibly from the "
+    "sections.\n"
+    'Reply with JSON only: {{"verdict": "yes", "reason": "<=150 characters"}}\n'
+    "Recommendation: <<<{text}>>>\n"
+    "Report sections:\n{sections}"
+)

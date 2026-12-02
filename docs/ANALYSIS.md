@@ -43,6 +43,9 @@ source and overall, plus recommendations. This page describes that JSON. The web
 | `mixed` | clearly both favourable and unfavourable |
 | `insufficient` | not enough text to judge (an empty section, a very short one, or a failed step); confidence is 0 |
 
+How often these labels agree with careful people, how stable they are between runs, and whether the
+recommendations are supported is measured by the evaluation (E11): `docs/EVALUATION_REPORT.md` section 8.
+
 ## Fields
 
 ### `Analysis` (the whole file)

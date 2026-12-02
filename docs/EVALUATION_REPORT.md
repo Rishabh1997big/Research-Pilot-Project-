@@ -92,3 +92,20 @@ in this report are trusted only at 80% or more overall and for every kind, confi
 - The judge is an AI model of the same family as the writer; its reliability is measured (section 6), not assumed.
 - Pages are saved once; a page that changed after the freeze is judged as it was then.
 - Free tiers: rate limits can degrade a report; such topics are re-run, never mixed into a comparison.
+
+## 8. The analysis agent: sentiment and recommendations (E11)
+
+The measures above score the reports and the chat. E11 scores the analysis agent against careful people
+(`eval/sentiment_eval.py`, `scripts/sentiment_check.py`, results in `eval/sentiment_check.md`):
+
+- **Test set:** the 30 frozen topic reports: every section with text, every report as a whole, and 2 sources per
+  report picked with a fixed seed (`eval/sentiment_labels.json`; texts to read in `eval/sentiment_booklet.md`).
+- **Gold labels:** two people label every item on their own with the agent's five labels and its own definitions;
+  their agreement is Cohen's kappa; where they differ they settle one label. Sections with a fixed "no information"
+  text are left out (the agent labels them by rule).
+- **Accuracy:** the agent's labels against the gold ones: accuracy, macro-F1 (every label counts equally) and a
+  confusion table per kind, next to the "always the most common label" baseline the agent has to beat.
+- **Stability:** the same reports analysed twice; the share of labels that change.
+- **Recommendations:** the cached judge answers "is this item supported by the sections it names?" (prompt
+  `recommendation-v1`); a person checks 20 of its decisions, as in section 6.
+- Not done: a comparison with an off-the-shelf sentiment model (it would add a large dependency).
