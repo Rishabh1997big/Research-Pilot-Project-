@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -36,6 +37,34 @@ def test_append_messages_sets_title_from_first_question(tmp_path: Path) -> None:
     loaded = store.get(session.id)
     assert loaded.title == "How many leave days?"
     assert loaded.messages[0].content == "How many leave days?"
+
+
+def test_reading_while_another_thread_writes_the_same_chat_never_fails(tmp_path: Path) -> None:
+    # On Windows a file open for reading cannot be replaced (PermissionError); reads and writes must not overlap
+    store = SessionStore(tmp_path)
+    session = store.create("Busy chat")
+    problems: list[str] = []
+
+    def writer() -> None:
+        for n in range(150):
+            try:
+                store.append_messages(session.id, Message(role="user", content=f"Question {n}"))
+            except Exception as exc:  # noqa: BLE001
+                problems.append(f"write: {type(exc).__name__}: {exc}")
+
+    def reader() -> None:
+        for _ in range(150):
+            try:
+                store.get(session.id)
+                store.list()
+            except Exception as exc:  # noqa: BLE001
+                problems.append(f"read: {type(exc).__name__}: {exc}")
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for future in [pool.submit(writer), pool.submit(writer)] + [pool.submit(reader) for _ in range(4)]:
+            future.result()
+    assert problems == []
+    assert len(store.get(session.id).messages) == 300
 
 
 @pytest.mark.parametrize("bad_id", ["../etc/passwd", "abc", "Z" * 32])

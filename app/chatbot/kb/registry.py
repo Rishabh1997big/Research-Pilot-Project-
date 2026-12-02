@@ -5,6 +5,10 @@ ids checked against a strict pattern so a crafted id can never escape the folder
 
 Each file holds a ReportRecord: the report itself plus its knowledge-base status (when it was last ingested and how
 many chunks that produced). Saving a report keeps the earlier status unless a new one is given.
+
+Other parts of the app can ask to hear about deletions (on_delete): deleting a report, by itself or with its account,
+then also removes what they keep about it (the analysis, D7). A listener that fails is logged and never blocks the
+delete.
 """
 
 from __future__ import annotations
@@ -14,6 +18,7 @@ import logging
 import os
 import tempfile
 import threading
+from collections.abc import Callable
 from pathlib import Path
 
 from pydantic import BaseModel, ValidationError
@@ -47,6 +52,11 @@ class ReportRegistry:
         self.directory = directory
         self.directory.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
+        self._delete_listeners: list[Callable[[str], object]] = []
+
+    def on_delete(self, listener: Callable[[str], object]) -> None:
+        """Call `listener(report_id)` after every delete (also when the report file was already gone)."""
+        self._delete_listeners.append(listener)
 
     def _path(self, report_id: str) -> Path:
         if not isinstance(report_id, str) or not ID_PATTERN.match(report_id):
@@ -129,10 +139,15 @@ class ReportRegistry:
         return sorted(summaries, key=lambda s: s.updated_at, reverse=True)
 
     def delete(self, report_id: str) -> bool:
-        """Remove the report. Returns False (no error) if it was not stored."""
+        """Remove the report. Returns False (no error) if it was not stored. Delete listeners run either way."""
         with self._lock:
             path = self._path(report_id)
-            if not path.exists():
-                return False
-            path.unlink()
-            return True
+            removed = path.exists()
+            if removed:
+                path.unlink()
+        for listener in list(self._delete_listeners):
+            try:
+                listener(report_id)
+            except Exception:
+                logger.exception("A listener failed after deleting report %s", report_id)
+        return removed
