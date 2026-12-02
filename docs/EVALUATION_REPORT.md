@@ -56,6 +56,12 @@ never answered from an old cache.
 
 Means over the 8 topics finished in both versions. v1 = without the self-check, v2 = with it.
 
+> **Not a clean comparison yet (PR #30 review, 2026-12-02).** These runs (`v1-final`, `v2-final`) were made before
+> the runner was fixed: a page or search missing from the saved cache was fetched live, and a failing AI call could
+> switch from Gemini to Groq without the run file saying which model answered. The runner now uses the "frozen" cache
+> (no live pages or searches) and no spare provider (one model, named in the run file); see section 7. Until both
+> versions are run again with it, the differences below cannot be pinned on the self-check.
+
 | Measure | v1 | v2 | Difference |
 | --- | --- | --- | --- |
 | Hallucination rate (claims no cited page supports) | 2.63% | 2.55% | -0.08 points |
@@ -131,12 +137,23 @@ citations 80%, coverage 100%, structure 100%. **This is provisional:** a team me
 `eval/judge_check.json`, and round 1 used the old citation input. Round 2 is picked from the final runs. The numbers
 in this report are trusted only at 80% or more overall and for every kind, confirmed by a person.
 
+**Status (2026-12-02): E8 is not done.** No team member has confirmed or signed the Person answers; round 2 has no
+result; and round 1 judged citations with prompt citation-v1, which has since been replaced (citation-v2), so its
+citation agreement says nothing about the judge used now. Still to do: re-judge round 1's citations with citation-v2,
+run round 2 on the new final runs, and have a team member confirm every Person answer and sign `eval/judge_check.md`.
+
 ## 7. Limits
 
 - 8 comparison topics (10 planned) and 2 to 3 chat questions per topic: enough to see large differences (cost,
   time, coverage), not small ones (hallucination, citations).
 - "Read only" cache is not "offline": a search or page missing from the saved cache is fetched live, so v1 and v2
   saw nearly, not exactly, the same web (they ran minutes apart on each topic; most topics made some live searches).
+  Fixed in the runner (PR #30 review): v1 and v2 now use the "frozen" cache, where a missing page or search is a miss
+  (counted as `frozen_misses`), and the judge no longer fetches pages live. The runs in section 3 predate this.
+- The models could switch mid-run: with both providers set up, a failing call went to the other one (Gemini to
+  Groq) and the run file did not record which answered. Fixed in the runner: the spare provider is off (LLM_SPARE),
+  so one model answers every call, and the run file names every research role's model. The runs in section 3
+  predate this.
 - One version of each topic was run: the research agent is not fully repeatable even at temperature 0, so a single
   topic's difference can be chance.
 - The judge is an AI model of the same family as the writer; its reliability is measured (section 6), not assumed.

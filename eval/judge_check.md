@@ -1,5 +1,10 @@
 # Judge check (E8)
 
+> **Status (2026-12-02): not done.** Not signed by a team member (every `person` answer is still empty); round 2
+> has no result; round 1 judged citations with prompt citation-v1, since replaced by citation-v2, so round 1's
+> citation agreement does not describe the judge used now. To finish: re-judge round 1's citations with citation-v2,
+> run round 2 on the new final runs, then a team member confirms every line and signs below.
+
 **A team member must read every line and confirm or change the answer in the `person` field of
 `eval/judge_check.json`, then run `uv run python scripts/judge_sample.py report`.** Until then the agreement
 below uses Claude's first reading and is provisional. The numbers in docs/EVALUATION_REPORT.md are trusted
