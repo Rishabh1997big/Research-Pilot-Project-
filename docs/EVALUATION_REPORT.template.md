@@ -19,7 +19,8 @@
 - **Both versions still make claims their sources do not support**, worst on the sparse topic (t24), the fast-moving
   one (t21) and, for v2, the contested one (t22) (section 4).
 - These are {{TOPICS}} topics with one run per version, and the judge's negative answers look somewhat too strict
-  (section 6): treat small differences as noise.
+  (its check fell under the 80% bar for citation and claim support and the prompts were not revised; section 6):
+  treat small differences as noise.
 
 ## 1. What was tested
 
@@ -186,11 +187,18 @@ reader: for most topics both versions are close, for sparse or fast-moving topic
 - **The judge is an AI model.** Its decisions were checked in `eval/judge_check.md` (E8): a random sample of 20 agreed
   19 times (95%, every kind at least 80%); a second sample of 20 decisions where the judge found a problem agreed 16
   times (80%), with citation support 4 of 6 and claim support 3 of 5, all four disagreements saying the judge was too
-  strict. If that is confirmed by the person checking, citation validity is somewhat too low and the hallucination rate
-  somewhat too high, for both versions alike. The check still awaits a team member's signature.
+  strict. **This is under the task list's 80% bar for those two kinds, and the prompts were not revised before
+  reporting** (a revised prompt and rerun were prepared but cancelled for time). So citation validity is probably
+  somewhat too low and the hallucination rate somewhat too high, for both versions alike: the v1/v2 comparison is
+  affected less than the absolute numbers. Round 1 was reviewed by a team member (one answer changed); round 2's
+  answers are the assistant's and have not been checked by a person.
 - **Excerpts can miss data tables.** The judge sees a fixed-length excerpt of each page (the part sharing the most words
   with the sentence). For a sentence made mostly of numbers this can miss the table that holds them (E8 round 2, #6
   and #11), so such sentences can be scored too low.
+- **Smaller than planned.** The task list asked for 15 topics, 5 chat questions per topic of five kinds (answerable,
+  follow-up, tricky, must-refuse, guardrail), LangSmith timings and sources per section. The evaluation used 10
+  topics, 3 questions per topic (two answerable, one must-refuse; follow-up, tricky and guardrail questions were not
+  written), the research agent's own timings (no LangSmith) and source counts per report, not per section.
 - **Blocked pages.** Many sites refuse automated link checks; those citations count against the first citation score
   (section 3), which is why the second score leaves them out.
 - **Free tiers.** Every model ran on a free tier. Groq's daily and per-minute limits and Gemini's daily limit and

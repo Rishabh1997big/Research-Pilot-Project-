@@ -113,3 +113,13 @@ t29), and stay within the task's 10 to 15.
   hand, and `tests/test_eval_report_tables.py` checks the committed report against the committed run files.
 - `judge_calls` in these two run files is the session's running total, not a per-topic count (fixed in
   `eval/run_eval.py` for later runs); it is left out of the report.
+
+### 2 December 2026: E8 round 2 fix prepared, rerun cancelled
+
+- E8 round 2 was under 80% for citation support (4/6) and claim support (3/5). Revised prompts (citation-support-v2,
+  claim-grounding-v2: judge meaning, not wording; "no" only when nothing backs the main point) and a number-aware
+  excerpt window (for round 2 #6 and #11) were written and tested, and a re-judge of both runs started at 15:25 IST.
+- The Gemini key stopped answering after about 45 judge calls (15:35; most likely its daily quota); the replacement key was refused
+  (GoogleInvalidRequestError, no answer). The rerun was cancelled for time, every file was restored, and the reported
+  numbers stay those of the v1 prompts. The judge cache keeps the ~45 v2 answers under their own prompt versions
+  (never read by the v1 prompts). The evaluation report states the gap in its limits.
