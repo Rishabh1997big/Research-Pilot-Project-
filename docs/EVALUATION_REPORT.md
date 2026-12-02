@@ -56,8 +56,8 @@ Means over the 8 topics finished in both versions. v1 = without the self-check, 
 
 | Measure | v1 | v2 | Difference |
 | --- | --- | --- | --- |
-| Hallucination rate (claims no cited page supports) | 2.6% | 2.6% | -0.1 points |
-| Citation validity (all citations) | 61.5% | 63.1% | +1.7 points |
+| Hallucination rate (claims no cited page supports) | 2.63% | 2.55% | -0.08 points |
+| Citation validity (all citations) | 61.47% | 63.12% | +1.65 points |
 | Citation validity (checkable citations only) | 78.6% | 77.9% | -0.8 points |
 | Repeated sentences per report | 0.25 | 0 | -0.25 |
 | Coverage of the expected aspects | 92.9% | 79.2% | -13.7 points |
