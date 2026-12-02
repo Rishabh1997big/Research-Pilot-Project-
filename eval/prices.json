@@ -1,0 +1,23 @@
+{
+  "note": "Paid list prices in US dollars per 1 million tokens, used only to ESTIMATE what a run would cost on a paid plan. The project ran on the free tiers, so the real cost was 0. Check the providers' pages before budgeting: prices change.",
+  "checked_on": "2026-12-02",
+  "models": {
+    "gemini/gemini-3.1-flash-lite": {
+      "input_per_million": 0.25,
+      "output_per_million": 1.5,
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-lite/",
+        "https://www.neowin.net/news/google-announces-gemini-31-flash-lite-model-for-high-volume-developer-workloads/"
+      ]
+    },
+    "groq/openai/gpt-oss-120b": {
+      "input_per_million": 0.15,
+      "output_per_million": 0.6,
+      "sources": [
+        "https://flexprice.io/pricing-index/groq",
+        "https://www.morphllm.com/groq-pricing"
+      ],
+      "caveat": "Groq's launch post listed $0.75 per million output tokens: https://groq.com/blog/day-zero-support-for-openai-open-models"
+    }
+  }
+}

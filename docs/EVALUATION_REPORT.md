@@ -44,8 +44,10 @@ committed run files `eval/results/runs/v1-final.json` and `v2-final.json` (`scri
 
 **System**
 
-Research time, AI calls, tokens, searches and page fetches per topic, chat answer latency (p50, p95). Cost only from
-a price table passed in; otherwise "price unknown", never guessed.
+Research time, AI calls, tokens, searches and page fetches per topic, chat answer latency (p50, p95). Cost is
+estimated from the tokens and the paid list prices in `eval/prices.json` (with their sources) by
+`scripts/estimate_cost.py` (`docs/eval_cost.md`); as the runs do not record which provider answered each call, it is
+a range from the cheaper to the dearer model. Never guessed: no price table, no cost.
 
 Every judge answer is cached by prompt, prompt version and model, so a re-run costs nothing and a changed prompt is
 never answered from an old cache.
@@ -70,6 +72,7 @@ Means over the 8 topics finished in both versions. v1 = without the self-check, 
 | AI calls per report | 12.0 | 17.3 | +44% |
 | Research time per report | 35.5 s | 78.3 s | x 2.2 |
 | Input / output tokens per report | 11,506 / 3,448 | 20,412 / 5,704 | +77% / +65% |
+| Estimated research cost per report (paid list prices; the project paid 0 on free tiers) | $0.0038 to $0.0080 | $0.0065 to $0.0137 | +71% |
 
 Per topic, v2 had the lower hallucination rate on 3 topics (t01, t04, t12) and the higher one on 5; the better
 citation validity on 6 and the worse on 2 (t04, t10); lower coverage on 4 (t05, t09, t12, t16), equal on 3.
