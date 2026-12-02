@@ -13,11 +13,12 @@ refusals, retrieval hit rate) and chat quality (E6); (4) system metrics: time, A
 chat latency; cost only from a price table you pass (--prices), otherwise null ("price unknown"), never guessed.
 The run file (eval/results/runs/<run-name>.json) is saved after EVERY topic.
 
---resume skips finished topics and retries errors. A free-limit stop (the judge's cap or the AI being down, or the
-research budget --max-llm-calls) saves and exits with code 2 and a message saying how to resume. One failing metric
-never stops a topic (null with a reason); one failing topic never stops the run. A topic whose research finds no saved
-pages is "skipped", never researched live by one version only. --fake replaces the research with the topic's frozen
-report and every AI with a stand-in: it checks the whole pipeline in seconds; its numbers mean nothing.
+--resume skips finished topics and retries errors. A free-limit stop (the judge's cap or its AI being down, the
+research agent's AI being down, or the research budget --max-llm-calls) saves and exits with code 2 and a message
+saying how to resume. One failing metric never stops a topic (null with a reason); one failing topic never stops the
+run. A topic whose research finds no saved pages is "skipped", never researched live by one version only. --fake
+replaces the research with the topic's frozen report and every AI with a stand-in: it checks the whole pipeline in
+seconds; its numbers mean nothing.
 """
 
 from __future__ import annotations
@@ -66,6 +67,11 @@ class BudgetReached(RuntimeError):
     pass
 
 
+class ResearchFailed(RuntimeError):
+    """The research run ended as "failed": on the free tiers almost always a rate limit, so the run stops and the topic
+    is done again on resume (for both versions alike), instead of becoming an error for one version only."""
+
+
 def evaluate_topic(topic_id: str, topic: str, version: str, tools: Tools) -> TopicResult:
     from eval.chatbot_runner import Outcome, summarize
     from eval.metrics.chatbot_metrics import chat_quality, samples_from
@@ -78,6 +84,8 @@ def evaluate_topic(topic_id: str, topic: str, version: str, tools: Tools) -> Top
     research = tools.research(topic_id, topic, version)
     tools.research_calls += int(research.metrics.get("llm_calls", 0))
     report = research.report
+    if research.status == "failed":  # on the free tiers this is nearly always "no AI right now": retry, never one-sided
+        raise ResearchFailed(f"the research run failed (often a rate limit; {research.warnings[:2]})")
     if report is None or research.status not in ("completed", "completed_with_warnings"):
         return TopicResult(topic_id=topic_id, topic=topic, status="error",
                            errors=[f"research: the run ended as {research.status}"])  # fmt: skip
@@ -184,6 +192,7 @@ def run(
     on_topic: Callable[[TopicResult], None] | None = None,
 ) -> tuple[RunResult, str | None]:
     """Evaluate the topics not finished yet. Returns the run and why it stopped early (None when it finished)."""
+    from app.agents.research.errors import LLMUnavailable
     from eval.judge import JudgeStop
 
     result = load_or_new(run_name, version_tag=version, config=config, models=models, directory=directory)
@@ -199,6 +208,12 @@ def run(
         except JudgeStop as stop:
             save_run(result, directory)
             return result, str(stop)
+        except LLMUnavailable:  # no AI for the research right now: stop and resume, never a one-sided error
+            save_run(result, directory)
+            return result, "the research agent's AI model is down or rate limited; resume the run later"
+        except ResearchFailed as failed:
+            save_run(result, directory)
+            return result, str(failed)
         except Exception as exc:  # one failing topic never stops the run
             outcome = TopicResult(topic_id=topic_id, topic=topic, status="error",
                                   errors=[f"topic: failed ({type(exc).__name__})"])  # fmt: skip

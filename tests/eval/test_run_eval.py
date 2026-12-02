@@ -78,7 +78,7 @@ def test_resume_does_not_redo_finished_topics(tmp_path):
     def research(topic_id, topic, version):
         calls.append(topic_id)
         if topic_id == "t02" and calls.count("t02") == 1:
-            return Research(None, "failed")
+            return Research(None, "needs_clarification")  # an error that is not a limit: recorded, run goes on
         return tools(tmp_path).research(topic_id, topic, version)
 
     first, _ = run("r", "v1", TOPICS, tools(tmp_path, research=research), directory=tmp_path)
@@ -150,3 +150,22 @@ def test_compare_runs_uses_only_topics_finished_in_both(tmp_path):
     assert rows["structure"]["first"] == rows["structure"]["second"] == 4.0 and rows["structure"]["difference"] == 0.0
     text = module.markdown(result)
     assert "| structure | 4 | 4 | +0 |" in text and "Compared on 2 topics" in text
+
+
+def test_no_ai_for_the_research_stops_the_run_instead_of_a_one_sided_error(tmp_path):
+    from app.agents.research.errors import LLMUnavailable
+
+    def down(topic_id, topic, version):
+        raise LLMUnavailable()
+
+    result, stopped = run("r", "v1", TOPICS, tools(tmp_path, research=down), directory=tmp_path)
+    assert stopped == "the research agent's AI model is down or rate limited; resume the run later"
+    assert result.topics == []  # nothing recorded: the topic is simply done again on resume
+
+
+def test_a_failed_research_run_stops_the_run_too(tmp_path):
+    def failed(topic_id, topic, version):
+        return Research(None, "failed", {"llm_calls": 1}, ["writer_failed"])
+
+    result, stopped = run("r", "v2", TOPICS, tools(tmp_path, research=failed), directory=tmp_path)
+    assert stopped.startswith("the research run failed") and result.topics == []
