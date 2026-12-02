@@ -401,3 +401,364 @@ The Indian electric two-wheeler market is at a defining inflection point in 2026
 ## Key Drivers of Adoption
 The transition to electric mobility in India is driven by a combination of government policy support and evolving consumer expectations as the market moves beyond early adopters. The Ministry of Heavy Industries has extended demand incentives for electric two-wheelers unde
 ```
+
+## Round 2 (seed 11): agreement -, provisional (Claude's reading)
+
+Per kind: 
+
+Checked by: (not yet)
+
+Notes: -
+
+| # | kind | item | judge | Claude | person | agrees |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | citation | Transforming agriculture through the Odisha millet mission: A review of policy, practice a | partial |  |  |  |
+| 2 | citation | Millets and food security: a sustainable response to growing population needs #2 | partial |  |  |  |
+| 3 | citation | EU AI Act: Does It Apply to Non-EU Companies? #2 | yes |  |  |  |
+| 4 | citation | Successful Hybrid Work Models & What Makes Them Work #1 | partial |  |  |  |
+| 5 | citation | Millets for food and nutritional security in semi-arid Bundelkhand, India: historical, sci | partial |  |  |  |
+| 6 | citation | Customer-Centric Resilience: A New Focus for the Semiconductor Supply Chain Industry #2 | no |  |  |  |
+| 7 | citation | Small modular reactor #1 | partial |  |  |  |
+| 8 | citation | Protecting Lithium-ion Battery Safety: Self Control Protectors in a Growing Indian Electri | partial |  |  |  |
+| 9 | citation | Monetary policy according to households: perceptions, reactions and channels #1 | yes |  |  |  |
+| 10 | citation | Benefits of Small Modular Reactors (SMRs) #2 | yes |  |  |  |
+| 11 | coverage | supply chain risks | covered |  |  |  |
+| 12 | coverage | new fabs in the US, Europe, Japan and India | covered |  |  |  |
+| 13 | coverage | rules for general-purpose AI models | covered |  |  |  |
+| 14 | coverage | supply chain risks | covered |  |  |  |
+| 15 | coverage | sales volume and growth | covered |  |  |  |
+| 16 | structure | Research Report on Small Modular Nuclear Reactors: clarity | 5 |  |  |  |
+| 17 | structure | Microplastics and Human Health: no_repetition | 3 |  |  |  |
+| 18 | structure | Research Report on Small Modular Nuclear Reactors: no_repetition | 4 |  |  |  |
+| 19 | structure | Post-Pandemic Remote and Hybrid Work Evolution: focus | 5 |  |  |  |
+| 20 | structure | The State of Electric Two-Wheelers in India: order | 5 |  |  |  |
+
+### 2.1 citation: Transforming agriculture through the Odisha millet mission: A review of policy, practice a
+
+- Question: Does the page support: The Odisha Millet Mission acts as a stakeholder by focusing on both producer incentives and consumer demand to strengthen the supply chain.
+- Judge: **partial**. The mission focuses on both, but the text describes the mission as a government initiative, not a stakeholder itself.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+...ding varieties (HYVs) of staple crops, mainly rice and wheat, togethe [...] ion, the mission gives importance to the entire agricultural value chain influencing the revival of millets. Hence, it incorporates topics such as support for seed
+
+International Journal of Agriculture Extension and Social Development https://www.extensionjournal.com 720 www.extensionjournal.com systems, improved agronomic practices, extension services, procurement mechanisms, processing infrastructure, market development, and consumer awareness in designing the programme for millet production and consumption. One of the crucial features of the mission is in its distribution of governance structure including several stakeholders across different levels, which may include the Department of Agriculture and Farmers’ Empowerment, research institutions, civil society organisations, non-governmental organisations, farmer collectives and local administrative agencies. At the grassroots level, extension personnel, village-level functionaries and community organisations facilitate farmer mobilisation, technology dissemination and programme implementation, which enable coordination from the state level to individual farming communities. Because of this particular governance structure, OMM stands separate from the traditional top-down agricultural programmes, encouraging local participation and context-specific im...
+```
+
+### 2.2 citation: Millets and food security: a sustainable response to growing population needs #2
+
+- Question: Does the page support: Strategic efforts to reframe millets as premium health foods through clear nutritional labeling and targeted awareness campaigns are also contributing to their growing market presence.
+- Judge: **partial**. The text suggests these strategies are needed to scale impact, but does not explicitly state they are currently contributing.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+...their antioxidant, anti-inﬂammatory, and anticancer effects, is still Borah et al. 10.3389/fpls.2026.1796931 Frontiers in Plant Science frontiersin.org08
+
+scarce. Therefore, large-scale, long-term randomized controlled trials are required to better understand the bioavailability of millet-derived bioactive compounds and to establish clear dietary recommendations for the prevention and management of chronic diseases. 8 Major challenges limiting millet production, processing, and consumption in India A summary of the major challenges limiting millet production, processing, and consumption in India is provided in Table 3. 9 Consumer perception, acceptance, and adoption barriers of millet-based foods Consumer acceptance of millet-based foods is multidimen-sional, involving not only sensory attributes but also behavioral, socio-cultural, and market-related factors. Several studies have demonstrated that consumers generally perceive millets as nutritionally rich, high-quality, and beneﬁcial for health, which positively inﬂuences their consumption intentions (Kaur and Banga, 2025). Health consciousness, environmental sustainability, and perceived product quality are key drivers encouraging consumers to include millets in their diet (Kaur and Banga, 2025). Additionally, social inﬂuence, peer networks, and exposure through awareness campaigns play a signiﬁcant role in [...]  shaping con...
+```
+
+### 2.3 citation: EU AI Act: Does It Apply to Non-EU Companies? #2
+
+- Question: Does the page support: These costs necessitate that startups integrate compliance into their product roadmaps from the initial development phase.
+- Judge: **yes**. The text states that compliance costs need to be built into the product roadmap from day one.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+... UK? Yes with no special carve-outs and no transitional exemptions. Post-Brexit, the UK is a third country under the Act. Article 2(1)(c) treats UK businesses the same as US or Australian ones. If your output reaches EU users, you are in scope.
+
+The UK runs a completely different framework at home. The DSIT pro-innovation white paper is principles-based and sector-led. No horizontal risk classifications. No centralized AI regulator. Existing bodies, the HSE, Ofgem, and the ICO, each apply the framework within their own remit. The UK also leans on regulatory sandboxes over outright bans, creating space for testing that the EU does not offer.
+
+How does the EU AI Act affect companies operating from the UK? The same way it affects any non-EU business the trigger is whether your output reaches EU users, not where your office is.
+
+Two frameworks. Two compliance tracks. Neither cancels the other.
+
+What This Means for Companies in Other Markets
+
+The Act’s reach extends beyond the US and UK. Under international law, the EU AI Act operates as an extra-territorial regulation, the only framework of its kind with binding reach beyond its home borders. Any company whose AI output reaches EU users is in scope, regardless of where it was built.
+
+Singapore
+
+Operates a voluntary governance framework through the IMDA. Flexible domestically, but a Singaporean SaaS product serving European clients ...
+```
+
+### 2.4 citation: Successful Hybrid Work Models & What Makes Them Work #1
+
+- Question: Does the page support: Hybrid work is established as a long-term norm rather than a temporary post-pandemic fad, with office occupancy rates currently at 47.8% of pre-pandemic levels.
+- Judge: **partial**. The text mentions the 47.8% occupancy rate and discusses the shift to a hybrid model, but does not explicitly state it is a long-term norm.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+Wakefield Research survey results reveal that 47% of employees will likely turn elsewhere if a position doesn't offer a hybrid work model. Incorporating flexible work arrangements is a common practice among many employers in today's workplace.
+
+Many workspaces haven’t gone back to their pre-pandemic routines of everyday commutes, with an office occupancy rate of 47.8% compared to pre-pandemic levels, as per the article 'Office Workers Embrace Hybrid Working as Post-Pandemic NormOpens in a new tab' by Financial Times. Instead, the post-pandemic work environment has embraced a hybrid work model.
+
+That said, injecting this model requires substantial tailoring to employer and employee needs. When done right, a hybrid work model can increase productivity, engagement, and other crucial KPIs.
+
+Read on to know more about the benefits of the work model and how you can implement it in your organization.
+
+What does hybrid working mean?
+
+A hybrid work model incorporates in-office and remote work. In other words, the model flexibly allows staff to choose between working from home, the office, or any other place. Trends in remote work show that granting autonomy to employees results in increased productivity and better company outcomes.
+
+The model addresses the work-life balance topic in an office workplace, while also taking note of issues surrounding remote work.
+
+These issues can range fr...
+```
+
+### 2.5 citation: Millets for food and nutritional security in semi-arid Bundelkhand, India: historical, sci
+
+- Question: Does the page support: Current policy initiatives, including the Year of Millets and India’s Millet Mission, aim to stimulate consumer demand and strengthen market linkages to reposition millets as a climate-resilient alternative to water-intensive major cereals.
+- Judge: **partial**. The text mentions the Year of Millets and revival, but does not explicitly name an 'India's Millet Mission'.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+...tional and ecological value, the total area under millet cultivation declined substantially after the mid-20th century Green Revolution, as government-backed agricultural policies largely incentivized cereal based agronomy. Central India's Bundelkhand region faces food and nutrition insecurity due to erratic rainfall, low soil fertility, land degradation, frequent droughts, and other natural calamities. In this challenging context, the systematic revitalization of millet cultivation is increasingly recognized as a critical intervention. Historically integral to Bundelkhand's traditional farming systems, these indigenous crops offer a reliable climate-resilient alternative to water-intensive major cereals. Globally, millet production is about 30 million tons (with an average yield of ~1 t/ha), of which India contributes roughly 40%−43% (approximately 16.4 mt from 13.3 million hectares). However, millet cultivation in Bundelkhand lag significantly below the national average in terms of net cultivated area, production and productivity. This review outlines the historical trajectory of millet cultivation in Bundelkhand, its decline in post-Green Revolution  [...] era, and its emerging role in ensuring food and nutritional security. The review also explores recent advances in millet improvement research, specifically highlighting the development of high-yielding, stress-tolerant, an...
+```
+
+### 2.6 citation: Customer-Centric Resilience: A New Focus for the Semiconductor Supply Chain Industry #2
+
+- Question: Does the page support: Consequently, the economic imperatives of massive capital investment and the technical imperatives of ever-more intricate processes together necessitate a highly integrated global network to source raw materials, share specialized capabilities and respond swiftly to demand swings and regulatory changes.
+- Judge: **no**. Page does not mention massive capital investment, technical intricacy, or a highly integrated global network for raw materials.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+...ages to shifting trade policies to rising geopolitical tensions. These events have prompted manufacturers, suppliers and logistics providers to think differently about how they design and manage supply chains.
+
+Responding to changing market demands
+
+Traditionally, the industry focused on scale and cost efficiency. That model is now being replaced by one built on adaptability. Disruptions such as the pandemic and wave of tariffs have exposed the risks of concentrating production in a single region. So, while Taiwan remains the global centre of advanced chipmaking, many companies are now expanding capacity into the United States, Japan, and Europe to reduce dependency and create more balanced networks.
+
+However, resilience in today’s semiconductor industry depends on partnership. The complexity of the ecosystem means no company can manage every element alone, and we are seeing a more collaborative approach across the industry. Manufacturers, suppliers, and logistics partners are working together to create supply chains that can adjust quickly to demand swings, regulatory shifts, and unforeseen disruptions.
+
+Looking beyond mass production
+
+The most important thing to recognise is that a customer-centric supply chain looks beyond production capacity. It looks for tailored solutions that reflect the specific needs of each customer, whether they are expanding into new markets or mana...
+```
+
+### 2.7 citation: Small modular reactor #1
+
+- Question: Does the page support: Small modular reactors (SMRs) are an emergent class of nuclear reactors defined by a rated electrical power output of up to 300 megawatts (MWe), which is significantly smaller than the 1,000+ MWe typical of conventional large-scale nuclear power plants.
+- Judge: **partial**. The text defines SMRs as <300 MWe, but does not explicitly state the 1,000+ MWe figure for conventional plants.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+A small modular reactor (SMR) is an emergent class of nuclear reactors with a rated electrical power of less than 300 megawatts (MWe), which use modular design principles to achieve streamlined construction and enhanced scalability compared to large light-water reactors. The term SMR refers to the physical size, electrical capacity, and modular construction approach.[1]
+
+The basic concept of modular reactors is that the main components are prefabricated on large scale in factories off-site as modules and then transported to the site where the power plant is built.[2][3] Proponents argue that this makes nuclear power plants cheaper and faster to build. Critics say that the low power output of SMRs will make them relatively expensive and economically unprofitable.
+
+Commercial SMRs are designed to deliver an electrical power output as low as 10 MWe and up to 300 MWe per module.[a] Reactors below 10 MWe in capacity are considered nuclear microreactors.[5] SMRs may also be designed purely for desalination or process heat rather than electricity. These SMRs are measured in megawatts thermal (MWth). In some designs, modules can be combined to achieve a desired electrical output rather than scaling the size of the reactor.[6]: 53
+
+Reactor technology varies significantly among SMR designs. The concepts encompass various reactor types, including generation IV, thermal-neutron reactors, f...
+```
+
+### 2.8 citation: Protecting Lithium-ion Battery Safety: Self Control Protectors in a Growing Indian Electri
+
+- Question: Does the page support: The government continues to influence this landscape through subsidy programs like FAME and the PM E-Drive initiative, while aiming to establish India as a manufacturing hub for electric vehicles within five years.
+- Judge: **partial**. The text mentions FAME and PM E-DRIVE, but does not mention the goal of becoming a manufacturing hub within five years.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+...ustion engine (ICE) vehicles |
+
+| TVS Motor | Ranked second in electric motorcycle sales volume |
+
+| Ola Electric | Holds the largest share of the electric motorcycle market |
+
+| Ather Energy | Provides high-performance electric motorcycles |
+
+| Bajaj Auto | Ranked third in electric motorcycle sales in India |
+
+These manufacturers are riding the wave of electrification by expanding their product lineups and investing heavily in battery technology development.
+
+India’s EV support policies, including FAME subsidies and PM E-DRIVE
+
+Recent years have seen rapid growth in demand for electric motorcycles in India. As of 2025, the Indian government is promoting the adoption of electric motorcycles through a subsidy program known as FAME (Faster Adoption and Manufacturing of Hybrid and Electric Vehicles). The goal of FAME is to accelerate EV adoption , thereby reducing environmental impact and strengthening energy security. By offering subsidies to purchasers, the program aims to lower EV purchase prices and encourage widespread adoption.
+
+FAME I, which began in 2015, was a government program with a total budget of approximately INR 8.95 billion (Rs. 895 crore) and ran through 2019 to promote the adoption of electric motorcycles, electric three-wheelers, electric four-wheelers, and other vehicles*1. The subsequent FAME II program set a total budget of approximately INR 100 billion (Rs....
+```
+
+### 2.9 citation: Monetary policy according to households: perceptions, reactions and channels #1
+
+- Question: Does the page support: Household surveys reveal that expectations of higher federal-funds rates lead consumers to anticipate increased borrowing costs and higher inflation, prompting reductions in spending on durable goods.
+- Judge: **yes**. The text confirms households expect rate hikes to increase borrowing costs and inflation, leading to reduced spending.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+...asking participants how they would expect economic conditions to evolve following hypothetical changes in the federal funds rate, and how they would adjust their economic decisions. In addition, the survey includes a large number of information treatments, providing respondents with information about specific recent economic conditions – for example, inflation level, unemployment etc – to examine how they would respond to each of these factors.
+
+Findings
+
+The analysis reveals that households reduce spending in response to interest rate hikes, consistent with standard economic theory, though the effect is modest. However, the transmission mechanism differs from traditional theory. Households anticipate that policy rate hikes will increase inflation, as they associate higher borrowing costs with rising prices. In turn, they respond to higher expected inflation by cutting back on spending, possibly as a precaution against higher expected living costs. This highlights the pivotal role of inflation expectations in shaping household responses to monetary policy. In contrast, households do not expect monetary policy to affect their incomes.
+
+Abstract
+
+This paper studies how households perceive the transmission of monetary policy and how these perceptions affect their decisions. Using a large-scale survey of over 25,000 U.S. households combined with randomized information treatments, w...
+```
+
+### 2.10 citation: Benefits of Small Modular Reactors (SMRs) #2
+
+- Question: Does the page support: This design philosophy emphasizes compactness and modular assembly to achieve greater siting flexibility, scalability, and lower initial capital investment than traditional reactors.
+- Judge: **yes**. The text confirms SMRs offer siting flexibility, scalability, and lower initial capital investment.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+Small modular reactors offer a lower initial capital investment, greater scalability, and siting flexibility for locations unable to accommodate more traditional larger reactors. They also have the potential for enhanced safety and security compared to earlier designs. Deployment of advanced SMRs can help drive economic growth.
+
+- The term “modular” in the context of SMRs refers to the ability to fabricate major components of the nuclear steam supply system in a factory environment and ship to the point of use. Even though current large nuclear power plants incorporate factory-fabricated components (or modules) into their designs, a substantial amount of field work is still required to assemble components into an operational power plant. SMRs are envisioned to require limited on-site preparation and substantially reduce the lengthy construction times that are typical of the larger units. SMRs provide simplicity of design, enhanced safety features, the economics and quality afforded by factory production, and more flexibility (financing, siting, sizing, and end-use applications) compared to larger nuclear power plants. Additional modules can be added incrementally as demand for energy increases.
+
+- SMRs can reduce a nuclear plant owner’s capital investment due to the lower plant capital cost. Modular components and factory fabrication can reduce construction costs and duration.
+...
+```
+
+### 2.11 coverage: supply chain risks
+
+- Question: Does the report cover the aspect: supply chain risks
+- Judge: **covered**. Geographic concentration in regions prone to geological disasters, climatic pressures, and political instability poses significant threats
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+...y to respond to these shifts essential operational skills. Although companies are pursuing diversification strategies like developing manufacturing capabilities in multiple regions, the highly specialized nature of advanced technologies and the multi-year timescales required for building skilled workforces and supplier ecosystems limit the speed of these efforts.
+
+## Vulnerabilities and Strategic Risks
+The semiconductor supply chain faces systemic risks due to extreme market concentration, geographic bottlenecks, and long product qualification cycles, which can cause immediate downstream disruptions in automotive and consumer electronics sectors. Geographic concentration in regions prone to geological disasters, climatic pressures, and political instability poses significant threats, with potential disruptions in the Taiwan Strait capable of halting global electronics shipments. Logistics operations are further strained by air freight dependence, where shipping risks in choke points like the Red Sea have increased costs by 15% to 22%. Geopolitical rivalry, particularly between the US and China, has led to export controls and sanctions that threaten to fragment the global supply chain into competing networks, potentially increasing production costs and reducing operational efficiency. China's control over more than 38% of global assembly, testing, and packaging capacity and 79% ...
+```
+
+### 2.12 coverage: new fabs in the US, Europe, Japan and India
+
+- Question: Does the report cover the aspect: new fabs in the US, Europe, Japan and India
+- Judge: **covered**. TSMC and Samsung investing in overseas fabs in regions including the United States and Japan
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+.... Taiwan accounts for 60 percent of global fabrication capacity, followed by South Korea at 18 percent. China serves as a critical manufacturing hub, with Hong Kong acting as a significant broker port for semiconductor exports. Assembly, testing, and packaging are highly concentrated in the Indo-Pacific, where 95 percent of facilities are located, including 28 percent in China. Emerging hubs in Southeast Asia and South Asia, such as Vietnam, Malaysia, and India, are attracting assembly and mid-tier fabrication projects, though they currently face infrastructure and talent limitations compared to established leaders. Leading firms are diversifying their manufacturing footprint, with TSMC and Samsung investing in overseas fabs in regions including the United States and Japan to mitigate concentration risks. Specific equipment dependencies create further chokepoints, as ASML supplies 100 percent of extreme ultraviolet lithography systems for sub-7nm chips, and Japan produces 50 percent of semiconductor manufacturing materials.
+
+## Drivers of Supply Chain Complexity
+The semiconductor manufacturing industry is characterized by high capital intensity, significant economies of scale, and rapid technological depreciation, which have historically favored concentration and global integration. Advanced manufacturing facilities require billion-dollar investments with multi-year payback per...
+```
+
+### 2.13 coverage: rules for general-purpose AI models
+
+- Question: Does the report cover the aspect: rules for general-purpose AI models
+- Judge: **covered**. For general-purpose AI models, providers must publish training data summaries, adopt copyright compliance policies, and provide technical documentation to authorities.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+## Regulatory Context and Scope
+The act utilizes a binary approach to enforcement, where provisions do not apply during the pre-deployment stage but take full effect once a system enters the market. The regulation distinguishes between developers of foundation models, classified as providers of general purpose AI (GPAI) models under Article 3(63), and application-layer startups that build downstream systems. Providers of general-purpose AI models have been subject to obligations concerning copyright compliance and the publication of detailed summaries of training content since August 2, 2025. Transparency obligations for providers of systems that generate synthetic audio, image, video, or text apply from August 2, 2026, with a deadline of December 2, 2026, for systems placed on the market prior to the initial date. While most startups are categorized as limited- or minimal-risk and receive regulatory reliefs such as simplified documentation and sandbox access, GPAI model providers face distinct requirements under Chapter V of the act.
+
+## Risk-Based Classification System
+The EU AI Act utilizes a risk-based regulatory philosophy that categorizes AI systems into four distinct tiers: unacceptable, high, limited, and minimal risk. In addition to these four tiers, the Act includes a category for general-purpose AI. The classification of a system determines the associated compliance ...
+```
+
+### 2.14 coverage: supply chain risks
+
+- Question: Does the report cover the aspect: supply chain risks
+- Judge: **covered**. China's control over more than 38% of global assembly, testing, and packaging capacity creates a risk of bottlenecks if operations are disrupted.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+...esting, packaging, and the manufacture of specialised chips.
+
+## Key Stakeholders and Regional Roles
+The global semiconductor production cycle is characterized by a clear division of roles among countries and companies. The United States and South Korea focus on design and development, while Japan and the Netherlands provide manufacturing equipment. Taiwan, through TSMC, is a dominant force in manufacturing, producing 90 percent of the world’s most advanced chips and 41 percent of processor chips. TSMC alone accounts for more than 50 percent of the global market and supplies critical components to companies such as Apple, Nvidia, and AMD. Taiwan accounts for 60 percent of global fabrication capacity, while South Korea contributes 18 percent. China and Hong Kong serve as critical manufacturing and brokerage hubs, with a significant portion of semiconductor products processed in China before being exported through Hong Kong. Assembly, testing, and packaging are highly concentrated in the Indo-Pacific, where 95 percent of facilities are located, including 28 percent in China. Emerging hubs in Southeast Asia, such as Vietnam and Malaysia, and South Asia, including India, are attracting assembly and mid-tier fabrication projects, though these regions currently face infrastructure and talent limitations compared to established leaders. Leading firms like TSMC and Samsung are diversif...
+```
+
+### 2.15 coverage: sales volume and growth
+
+- Question: Does the report cover the aspect: sales volume and growth
+- Judge: **covered**. the Indian electric two-wheeler market, which reached an annual volume of over 1.4 million units by 2026
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+## Market Landscape and Evolution
+The Indian electric two-wheeler market, which reached an annual volume of over 1.4 million units by 2026, is currently at a defining inflection point. Electric scooters dominate this sector, accounting for over 85% of retail volume, while electric motorcycles represent a smaller portion of the broader motorcycle market, which reached approximately 21 million units in 2024. In 2024, electric motorcycles accounted for about 1.15 million units, or roughly 5% of the total motorcycle market. The market is moderately concentrated at the top and highly fragmented at the long tail, with legacy two-wheeler OEMs currently holding leadership positions over EV pure-plays. TVS Motor Company leads the market with a 24.4% share in FY 2025-26, followed by Bajaj Auto at 20.6%, Ather Energy at 17.1%, Ola Electric at 11.7%, and Hero MotoCorp at 10.3%. Products are categorized into mass market bands ranging from INR 80,000 to 1,60,000 and premium bands from INR 1,60,000 to 3,50,000. The government continues to influence this landscape through subsidy programs like FAME and the PM E-Drive initiative, while aiming to establish India as a manufacturing hub for electric vehicles within five years.
+
+## Key Drivers of Adoption
+The transition to electric mobility in India is driven by a combination of government policy support and evolving consumer expectations as electr...
+```
+
+### 2.16 structure: Research Report on Small Modular Nuclear Reactors: clarity
+
+- Question: Score 1-5 for clarity
+- Judge: **5**. Sentences are clear and precise; a non‑expert can follow on first read.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+## Introduction to Small Modular Reactor Technology
+Small modular reactors (SMRs) are an emergent class of nuclear reactors generally defined by a rated electrical power of 300 MWe or less. The term refers to their physical size, electrical capacity, and a design philosophy that emphasizes modular construction, factory fabrication, and serial production to achieve economies of scale. While traditional nuclear plants typically produce 1,000–1,600 MW per reactor, SMRs are designed for 10–300 MW per module and can be deployed in clusters. These reactors utilize nuclear fission to generate heat and may employ various coolants, including light water, liquid metal, or molten salt. Many SMR designs incorporate passive safety systems that rely on natural processes like gravity or convection to remove heat without requiring external power or operator intervention. Some designs feature an integral configuration where the reactor core, steam generator, and pressurizer are housed within a single vessel to reduce piping complexity and contain potential leaks.
+
+## Technical and Regulatory Challenges
+Successful commercialization of small modular reactors (SMRs) faces significant licensing hurdles, including regulatory capability gaps, lengthy licensing durations, and fees charged by regulators, all of which impact project timelines and economics. Licensing barriers, which may affect deployme
+```
+
+### 2.17 structure: Microplastics and Human Health: no_repetition
+
+- Question: Score 1-5 for no_repetition
+- Judge: **3**. There is significant overlap regarding policy examples (EU, Vietnam, Argentina) and the mention of analytical bottlenecks across sections.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+## Context and Emerging Concern
+Human exposure to microplastics, defined as plastic particles smaller than 5 mm, is recognized as a growing global health concern. While microplastics were initially identified in marine environments in the 1970s, their widespread detection in freshwater and terrestrial ecosystems during the 2010s broadened the scope of concern. The rapid increase in plastic use has led to the widespread production of microplastics, which infiltrate air, soil, water, and oceans, raising concerns regarding their potential for bioaccumulation in the food chain. Cultural relevance has shifted from environmental concern to public health alarm as microplastics are detected in food, water, and air, influencing consumer choices and policy debates. Research has documented microplastics in various human-consuming products, including salt, sugar, seafood, eggs, tea bags, canned food, beer, soft drinks, wine, and packaged food ice cubes. Furthermore, microplastics are abundant in drinking water from bottles, tap, and refill kiosks. In agricultural systems, microplastics can enter the water transport system of plants and move to roots, stems, leaves, and fruits, potentially increasing the risk of human exposure through food pollution. As analytical techniques improve, research into the potential for human health impacts has accelerated, with understanding the sources, pathw
+```
+
+### 2.18 structure: Research Report on Small Modular Nuclear Reactors: no_repetition
+
+- Question: Score 1-5 for no_repetition
+- Judge: **4**. The content is mostly distinct, though the definition of SMRs and the mention of government support are slightly echoed across sections.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+## Introduction to Small Modular Reactor Technology
+A small modular reactor (SMR) is an emergent class of nuclear reactor generally defined by a rated electrical power of 300 MWe or less. While the World Nuclear Association classifies any reactor under 300 MWe as an SMR if it uses modular technology, the United States Nuclear Regulatory Commission as of 2026 defines SMRs specifically as light-water reactors under 300 MWe, categorizing non-light-water designs as advanced reactors. These systems utilize modular design principles, factory fabrication, and serial production to achieve streamlined construction and scalability compared to traditional large-scale nuclear plants, which typically range from 1,000 to 1,600 MW per reactor. SMR designs often incorporate passive safety systems that rely on natural processes like gravity and convection to remove heat without requiring external power or operator intervention. Some designs feature an integral configuration where the reactor core, steam generator, and pressurizer are housed within a single sealed vessel to reduce piping complexity and contain potential contamination leaks. Depending on the technology, these reactors may use various coolants, including light water, liquid metal, or molten salt, and can be deployed in clusters or standalone configurations to allow for incremental capacity additions to the energy grid.
+
+## Strate
+```
+
+### 2.19 structure: Post-Pandemic Remote and Hybrid Work Evolution: focus
+
+- Question: Score 1-5 for focus
+- Judge: **5**. Both sections remain strictly aligned with their respective headings.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+## Primary Drivers of Flexible Work
+The transition toward hybrid workplaces has been accelerated by technological advancements and the COVID-19 pandemic. Following the pandemic, the proportion of employees working fully on-site decreased from 62% to 37%, while hybrid work increased from 30% to 52% and remote work rose from 8% to 11%. Professor Choudhury notes that hybrid work is not a single model, and its success depends on intentional design. Organizations are motivated to adopt flexible arrangements to remain competitive in a labor market where expectations have shifted. According to a 2023 Deloitte survey, over 75% of Gen Z and Millennials in remote or hybrid roles would consider seeking new employment if required to work on-site full-time. Wigert et al. (2023) suggest that the labor market's focus on work-life balance necessitates that companies develop new workplace value propositions and talent retention strategies. Furthermore, the shift toward distributed work practices requires a management approach based on trust and empowerment, supported by robust technological infrastructure.
+
+## Operational and Cultural Challenges
+Organizations face significant operational challenges in maintaining team cohesion and productivity within hybrid and remote work environments. Managers must navigate difficulties in coordinating work across locations, managing performance without dire
+```
+
+### 2.20 structure: The State of Electric Two-Wheelers in India: order
+
+- Question: Score 1-5 for order
+- Judge: **5**. The report follows a logical progression from market overview to drivers, infrastructure, challenges, and future outlook.
+- Claude: -. 
+- Person: (to fill). 
+
+```text
+## Market Landscape and Evolution
+The Indian electric two-wheeler market, which reached a value of $1.3 million in 2024, is currently at a defining inflection point in 2026 with annual volumes exceeding 1.4 million units. Electric scooters dominate this sector, accounting for over 85% of retail volume, while electric motorcycles represent a smaller portion of the market, having comprised approximately 1.15 million units or roughly 5% of the total motorcycle market in 2024. The market is moderately concentrated at the top, with legacy two-wheeler OEMs having reclaimed leadership from EV pure-plays. In FY 2025-26, TVS Motor Company held the leading position with a 24.4% market share, followed by Bajaj Auto at 20.6%, Ather Energy at 17.1%, Ola Electric at 11.7%, and Hero MotoCorp VIDA at 10.3%. Product offerings are categorized into mass market bands ranging from INR 80,000 to 1,60,000 and premium bands from INR 1,60,000 to 3,50,000. While high-speed Li-ion scooters have displaced lead-acid low-speed categories in mainstream retail, electric motorcycles are emerging as the fastest-growing premium sub-segment.
+
+## Key Drivers of Adoption
+The transition to electric mobility in India is driven by a combination of government incentives and evolving consumer expectations. The Indian government promotes electric mobility through the Faster Adoption and Manufacturing of Electric Vehicle
+```

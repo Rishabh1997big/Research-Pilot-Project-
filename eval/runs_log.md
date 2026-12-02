@@ -57,3 +57,19 @@ Both versions start fresh, with the fixed judge, under new run names:
 
 About 40 AI calls per topic and version (research 17, judge about 18, chat about 5): 10 topics x 2 versions is about
 800 calls, so two days on the free tiers.
+
+## The final comparison (E9), 1 to 2 Dec 2026
+
+- **How it ran.** Topic by topic, version 2 then version 1, one topic per command with `--max-llm-calls 40
+  --max-judge-calls 80 --resume` and `GEMINI_RPM=12`; a limit stop (exit code 2) waited and retried the same topic.
+  A research run that ended as failed or an AI that was down stopped the run (no one-sided error entries).
+- **What stopped it.** Gemini was overloaded (503 and 504 answers) for most of both days and its daily limit ran out;
+  Groq, the spare, reached its 200,000 tokens a day. Every failed attempt also redid that topic's research, so the
+  waits were lengthened to 10 minutes and a quota check was added before resuming.
+- **Closed at 8 topics** finished in both versions: t01, t04, t05, t09, t10, t12, t16, t20. v2 also finished t21;
+  v1 t21 and both t22 runs did not finish. Only topics finished in both are compared.
+- **Outputs:** `eval/results/runs/v1-final.json`, `v2-final.json`, `docs/eval_comparison.md`, `docs/eval_charts/`,
+  judge-check round 2 in `eval/judge_check.json` (seed 11, waiting for a person), results in
+  `docs/EVALUATION_REPORT.md` sections 3 and 4.
+- **Found while reading the results:** the chat's retrieval hit rate is not valid on newly written reports (its
+  expected sections come from the frozen reports); see the evaluation report, section 4.
