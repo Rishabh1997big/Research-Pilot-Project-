@@ -354,11 +354,15 @@ LEAKED = [
 ]
 
 
+# the passage and source ids the model was given in those sections
+LEAKED_IDS = {"P24", "P25", "P26", "P8", "P13", "P14", "S15", "S9", "P39", "P40"}
+
+
 @pytest.mark.parametrize(("leaked", "clean"), LEAKED)
 def test_working_notes_are_removed_from_text(leaked, clean):
     from app.agents.research.text import strip_working_notes
 
-    assert strip_working_notes(leaked) == clean
+    assert strip_working_notes(leaked, LEAKED_IDS) == clean
 
 
 @pytest.mark.parametrize(
@@ -368,12 +372,37 @@ def test_working_notes_are_removed_from_text(leaked, clean):
         "The S3 model and the P2 fund are product names, as noted in the filing.",
         "Pages (see the appendix) list prices; the 5:2 diet (two days a week) is common.",
         "According to the IEA, demand grew [sic] in 2024.",
+        # PR #30 review: real text that looks like ids or empty brackets (none of these ids was given to the model)
+        "The Pratt P38 engine (P38) powered the jet.",
+        "Mercedes sold more cars according to S500 owners in 2024.",
+        "The luxury segment, as reported in S500 sales data, grew 4%.",
+        "Call f() before g(x) to reset the state.",
+        "An empty list [] is falsy in Python.",
+        "The ratio is 3 : 1 , not 2 : 1 .",  # a sentence without notes comes back exactly as it was
     ],
 )
 def test_ordinary_text_is_left_alone(text):
     from app.agents.research.text import strip_working_notes
 
-    assert strip_working_notes(text) == text
+    assert strip_working_notes(text, LEAKED_IDS) == text
+
+
+def test_only_ids_the_model_was_given_count_as_notes():
+    from app.agents.research.text import strip_working_notes
+
+    assert strip_working_notes("The P38 engine (P38) is loud.", {"P38"}) == "The P38 engine is loud."
+    assert strip_working_notes("The P38 engine (P38) is loud.", {"P8"}) == "The P38 engine (P38) is loud."
+    assert strip_working_notes("Sales grew [S1, P3] fast.", {"S1"}) == "Sales grew [S1, P3] fast."  # P3 unknown
+    assert strip_working_notes("Sales grew [S1, P3] fast.", {"S1", "P3"}) == "Sales grew fast."
+    # notes no sentence contains are removed whatever the ids
+    assert strip_working_notes('Sales grew (source_ids: ["P99"]) fast【P98】.') == "Sales grew fast."
+
+
+def test_only_brackets_a_note_emptied_are_removed():
+    from app.agents.research.text import strip_working_notes
+
+    assert strip_working_notes("Use f() here [ 【P8】 ] now.") == "Use f() here now."
+    assert strip_working_notes("Use f() and [] here (S15).", {"S15"}) == "Use f() and [] here."
 
 
 def test_leaked_notes_never_reach_the_section_text(make_deps_for):

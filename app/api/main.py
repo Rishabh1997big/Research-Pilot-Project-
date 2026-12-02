@@ -25,6 +25,7 @@ from app.agents.research.errors import (
 )
 from app.api.access import guard
 from app.api.account import router as account_router
+from app.api.analysis import forget_analysis
 from app.api.analysis import router as analysis_router
 from app.api.auth import router as auth_router
 from app.api.research import router as research_router
@@ -42,6 +43,8 @@ app.include_router(auth_router)  # accounts: sign up, sign in, sign out, me
 app.include_router(account_router)  # accounts: my reports & chats, delete the account (G9)
 app.include_router(analysis_router, dependencies=[Depends(guard)])  # D7: sentiment and recommendations, owner-only
 mount_chatbot(app)  # chat sessions, report chat, company documents and /api/reports (the report knowledge base)
+# Deleting a report (by itself, or with its account) also deletes its analysis: it summarises the report's text.
+app.state.report_registry.on_delete(lambda report_id: forget_analysis(app, report_id))
 
 
 @app.get("/health")

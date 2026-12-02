@@ -8,6 +8,7 @@ take it apart again with these helpers, so all three agree on the format.
 from __future__ import annotations
 
 import re
+from collections.abc import Collection
 
 S_MARKERS = re.compile(r"(?:\s*\[S\d+\])+")
 S_ID = re.compile(r"\[(S\d+)\]")
@@ -24,11 +25,19 @@ FOOTNOTE = re.compile(r"\s*\[(?:\d{1,4}|citation needed|note \d{1,4})\]", re.IGN
 # '(source_ids: ["P25","P26"])', '(source_ids: ["P24"], "is_claim": true)', '【P8】', 'according to S15', a dangling
 # "[" that became "[ [3]". They are not citations (the sentence's real sources travel separately) and never reach a
 # report: strip_working_notes removes them. Ids are passage (P#) or source (S#) ids, 1 to 3 digits.
+#
+# Real text looks like ids too: a product "(P38)", a car "S500", code "f()", an empty list "[]". So:
+# - notes no real sentence contains ("source_ids: [...]", "is_claim", "【...】") are always removed;
+# - notes made only of ids ("[P8]", "(S15)", "according to S15") are removed only when every id in them is one the
+#   model was given for this section (`known_ids`); any other P#/S# is ordinary text and stays;
+# - brackets are removed only when a removed note left them empty, so "f()" and "[]" stay.
 _ID = r"[PS]\d{1,3}"
-_NOTE_PATTERNS = (
+_ALWAYS_NOTES = (
     re.compile(r'\s*\(\s*"?(?:source_ids|is_claim)"?\s*:?[^()]*\)\)?', re.IGNORECASE),  # (source_ids: [...], ...)
     re.compile(r'\s*"?(?:source_ids|is_claim)"?\s*:?\s*(?:\[[^\]]*\]|true|false)', re.IGNORECASE),  # without brackets
     re.compile(r"\s*【[^】]{0,40}】"),  # gpt-oss citation marks
+)
+_ID_NOTES = (
     re.compile(rf"\s*\[\s*{_ID}(?:\s*,\s*{_ID})*\s*\]"),  # [P8], [S1, P3]
     re.compile(rf"\s*\(\s*(?:source\s+)?{_ID}(?:\s*,\s*{_ID})*\s*\)", re.IGNORECASE),  # (S15), (source P8)
     re.compile(  # ", according to S15", ", a risk highlighted in S15", ", as reported in S9"
@@ -36,19 +45,36 @@ _NOTE_PATTERNS = (
         rf"highlighted|emphasi[sz]ed|stated|mentioned|shown|cited|explained|observed|outlined)\s+(?:in|by))\s+{_ID}\b",
         re.IGNORECASE,
     ),
-    re.compile(r"\s*[\[(]\s*$"),  # a dangling "[" or "(" at the end
-    re.compile(r"\s*(?:\[\s*\]|\(\s*\))"),  # empty brackets left behind
 )
+_IDS_IN = re.compile(rf"\b{_ID}\b", re.IGNORECASE)
+_REMOVED = "\x00"  # marks where a note was, so only brackets a note emptied are removed
+_LEFTOVER = rf"[\s{_REMOVED},;]*{_REMOVED}[\s{_REMOVED},;]*"  # only removed notes, spaces and separators
+_EMPTIED_BRACKETS = re.compile(rf"\s*(?:\[{_LEFTOVER}\]|\({_LEFTOVER}\))")
+_DANGLING_BRACKET = re.compile(r"\s*[\[(]\s*$")  # a sentence never ends with "[" or "("
 _SPACE_BEFORE_PUNCT = re.compile(r"\s+([.,;:!?])")
 
 
-def strip_working_notes(text: str) -> str:
-    """`text` without the writer model's working notes (see _NOTE_PATTERNS), spaces tidied. Ordinary text, numbers,
-    footnotes and the report's [n] citations are left alone. Used on a sentence's text BEFORE the writer adds its [S#]
-    markers (an internal "[S3]" in the text is a note too)."""
-    for pattern in _NOTE_PATTERNS:
-        text = pattern.sub("", text)
-    return _SPACE_BEFORE_PUNCT.sub(r"\1", " ".join(text.split())).strip()
+def strip_working_notes(text: str, known_ids: Collection[str] = ()) -> str:
+    """`text` without the writer model's working notes (see above). `known_ids` are the passage and source ids the
+    model was given for this section; a P#/S# that is not one of them is ordinary text and stays. Ordinary text,
+    numbers, footnotes and the report's [n] citations are left alone, and a sentence without notes comes back
+    unchanged. Used on a sentence's text BEFORE the writer adds its [S#] markers."""
+    known = {i.upper() for i in known_ids}
+
+    def only_known_ids(match: re.Match[str]) -> str:
+        ids = _IDS_IN.findall(match.group(0))
+        return _REMOVED if ids and all(i.upper() in known for i in ids) else match.group(0)
+
+    cleaned = text
+    for pattern in _ALWAYS_NOTES:
+        cleaned = pattern.sub(_REMOVED, cleaned)
+    for pattern in _ID_NOTES:
+        cleaned = pattern.sub(only_known_ids, cleaned)
+    cleaned = _DANGLING_BRACKET.sub(_REMOVED, cleaned)
+    if cleaned == text:
+        return text
+    cleaned = _EMPTIED_BRACKETS.sub("", cleaned).replace(_REMOVED, " ")
+    return _SPACE_BEFORE_PUNCT.sub(r"\1", " ".join(cleaned.split())).strip()
 
 
 def paragraphs(raw_text: str) -> list[str]:

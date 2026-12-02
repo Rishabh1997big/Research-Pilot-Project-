@@ -22,7 +22,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.agents.analysis.graph import report_hash
 from app.agents.analysis.jobs import AnalysisJobs
-from app.agents.analysis.store import SAFE_ID, AnalysisStore
+from app.agents.analysis.store import SAFE_ID, AnalysisStore, InvalidReportId
 from app.agents.research.errors import E_RUN_NOT_FOUND, ResearchError
 from app.agents.research.runner import WORKING, ResearchRunner
 from app.api.research import get_runner
@@ -47,16 +47,41 @@ router = APIRouter(prefix="/api/analysis", tags=["analysis"])
 _setup_lock = threading.Lock()
 
 
-def error(status: int, code: str) -> HTTPException:
-    return HTTPException(status, detail={"code": code, "message": MESSAGES[code]})
+AWAITING_OUTLINE = "The report has not been written yet: its outline is waiting for approval."
+NO_REPORT = "This research run has no report to analyse."
+
+
+def error(status: int, code: str, message: str | None = None) -> HTTPException:
+    return HTTPException(status, detail={"code": code, "message": message or MESSAGES[code]})
+
+
+def store_of(app: Any) -> AnalysisStore:
+    """The app's one analysis store (created on first use)."""
+    with _setup_lock:
+        store = getattr(app.state, "analysis_store", None)
+        if store is None:
+            store = app.state.analysis_store = AnalysisStore()
+        return store
 
 
 def get_store(request: Request) -> AnalysisStore:
-    with _setup_lock:
-        store = getattr(request.app.state, "analysis_store", None)
-        if store is None:
-            store = request.app.state.analysis_store = AnalysisStore()
-        return store
+    return store_of(request.app)
+
+
+def forget_analysis(app: Any, report_id: str) -> None:
+    """Delete the report's analysis: it summarises the report's text, so it goes with the report. Called when a report
+    is deleted (the report registry's delete listener, set up in app/api/main.py) and when a research run is deleted
+    with its account (its report may never have reached the registry). An analysis still running for it is not saved.
+    Never raises: a failure is logged and the deletion of the report goes on."""
+    try:
+        jobs = getattr(app.state, "analysis_jobs", None)
+        if jobs is not None:
+            jobs.forget(report_id)
+        store_of(app).delete(report_id)
+    except InvalidReportId:
+        pass  # no analysis can be saved under such an id
+    except Exception:
+        logger.exception("Deleting the analysis of report %s failed", report_id)
 
 
 def get_jobs(request: Request, store: AnalysisStore = Depends(get_store)) -> AnalysisJobs:
@@ -72,6 +97,7 @@ def current_report(request: Request, report_id: str, runner: ResearchRunner) -> 
     if not SAFE_ID.fullmatch(report_id):
         raise error(404, E_REPORT_NOT_FOUND)
     data = None
+    status: str | None = None
     try:
         status = runner.status(report_id)["status"]
     except ResearchError as exc:
@@ -91,6 +117,9 @@ def current_report(request: Request, report_id: str, runner: ResearchRunner) -> 
     registry = getattr(request.app.state, "report_registry", None)
     if registry is not None and registry.exists(report_id):
         return registry.get(report_id), None
+    if status is not None:  # the run exists but has no report (yet): never "does not exist" (PR #30 review)
+        waiting = status == "awaiting_outline"
+        raise error(409, E_REPORT_NOT_READY, AWAITING_OUTLINE if waiting else NO_REPORT)
     raise error(404, E_REPORT_NOT_FOUND)
 
 

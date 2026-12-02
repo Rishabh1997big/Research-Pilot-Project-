@@ -1,0 +1,258 @@
+{
+  "report_id": "edge-25-sources",
+  "report_version": null,
+  "report_hash": "6c0fc9352684ad6431aaef27071b58c90a9106c1fa067f40f8a1e2b7fffe9add",
+  "overall": {
+    "section_id": "overall",
+    "label": "insufficient",
+    "confidence": 0.0,
+    "justification": "The overall sentiment could not be judged: the section judgements failed.",
+    "evidence_source_ids": []
+  },
+  "sections": [
+    {
+      "section_id": "s1",
+      "label": "insufficient",
+      "confidence": 0.0,
+      "justification": "The sentiment of this section could not be judged.",
+      "evidence_source_ids": []
+    },
+    {
+      "section_id": "s2",
+      "label": "insufficient",
+      "confidence": 0.0,
+      "justification": "The sentiment of this section could not be judged.",
+      "evidence_source_ids": []
+    },
+    {
+      "section_id": "s3",
+      "label": "insufficient",
+      "confidence": 0.0,
+      "justification": "The sentiment of this section could not be judged.",
+      "evidence_source_ids": []
+    },
+    {
+      "section_id": "s4",
+      "label": "insufficient",
+      "confidence": 0.0,
+      "justification": "The sentiment of this section could not be judged.",
+      "evidence_source_ids": []
+    },
+    {
+      "section_id": "s5",
+      "label": "insufficient",
+      "confidence": 0.0,
+      "justification": "The sentiment of this section could not be judged.",
+      "evidence_source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": 1,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s1"
+      ]
+    },
+    {
+      "source_id": 2,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s1"
+      ]
+    },
+    {
+      "source_id": 3,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s1"
+      ]
+    },
+    {
+      "source_id": 4,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s1"
+      ]
+    },
+    {
+      "source_id": 5,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s1"
+      ]
+    },
+    {
+      "source_id": 6,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s2"
+      ]
+    },
+    {
+      "source_id": 7,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s2"
+      ]
+    },
+    {
+      "source_id": 8,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s2"
+      ]
+    },
+    {
+      "source_id": 9,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s2"
+      ]
+    },
+    {
+      "source_id": 10,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s2"
+      ]
+    },
+    {
+      "source_id": 11,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s3"
+      ]
+    },
+    {
+      "source_id": 12,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s3"
+      ]
+    },
+    {
+      "source_id": 13,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s3"
+      ]
+    },
+    {
+      "source_id": 14,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s3"
+      ]
+    },
+    {
+      "source_id": 15,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s3"
+      ]
+    },
+    {
+      "source_id": 16,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s4"
+      ]
+    },
+    {
+      "source_id": 17,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s4"
+      ]
+    },
+    {
+      "source_id": 18,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s4"
+      ]
+    },
+    {
+      "source_id": 19,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s4"
+      ]
+    },
+    {
+      "source_id": 20,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s4"
+      ]
+    },
+    {
+      "source_id": 21,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s5"
+      ]
+    },
+    {
+      "source_id": 22,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s5"
+      ]
+    },
+    {
+      "source_id": 23,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s5"
+      ]
+    },
+    {
+      "source_id": 24,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s5"
+      ]
+    },
+    {
+      "source_id": 25,
+      "label": "insufficient",
+      "justification": "Could not be judged: the sections citing it could not be judged.",
+      "section_ids": [
+        "s5"
+      ]
+    }
+  ],
+  "recommendations": [],
+  "warnings": [
+    "Sections s1, s2, s3, s4, s5: sentiment not judged (The AI model could not process this text (for example, it is too long).); marked insufficient.",
+    "Recommendations: not written (The AI model could not process this text (for example, it is too long).)."
+  ],
+  "model": "Boom/",
+  "created_at": "2026-12-02T12:33:36+00:00"
+}

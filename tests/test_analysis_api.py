@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.agents.analysis.context import AnalysisContext
-from app.agents.analysis.jobs import AI_UNAVAILABLE, AnalysisJobs
+from app.agents.analysis.jobs import AI_UNAVAILABLE, AI_UNUSABLE, AnalysisJobs
 from app.agents.analysis.store import AnalysisStore
 from app.agents.research import errors
 from app.api import auth
@@ -45,6 +45,10 @@ class FakeRunner:
     def report(self, run_id: str) -> dict | None:
         self.status(run_id)
         return self.reports[run_id]
+
+    def delete(self, run_id: str) -> bool:
+        self.statuses.pop(run_id, None)
+        return self.reports.pop(run_id, None) is not None
 
 
 @pytest.fixture
@@ -205,3 +209,111 @@ def test_an_unreadable_saved_analysis_never_breaks_a_download(client: TestClient
     (folder / f"{run_id}.json").write_text("{not json", encoding="utf-8")
     response = client.get(f"/api/research/{run_id}/report/download", params={"format": "md"})
     assert response.status_code == 200 and response.content == export_report(runner.reports[run_id], "md")
+
+
+# ---- PR #30 review ----
+
+
+def wait_until_done(jobs: AnalysisJobs, run_id: str) -> None:
+    for _ in range(250):
+        if jobs.state(run_id) is None or jobs.state(run_id).status != "running":
+            return
+        threading.Event().wait(0.02)
+
+
+def test_deleting_a_report_deletes_its_analysis(client: TestClient):
+    data = load_json("synthetic-remote-work")
+    app.state.report_registry.save(parse_report(data))
+    try:
+        client.post(f"/api/analysis/{data['report_id']}")
+        assert app.state.analysis_store.load(data["report_id"]) is not None
+    finally:
+        app.state.report_registry.delete(data["report_id"])  # the registry's delete listener
+    assert app.state.analysis_store.load(data["report_id"]) is None
+    assert client.get(f"/api/analysis/{data['report_id']}").status_code == 404
+
+
+def test_deleting_a_run_with_its_account_deletes_its_analysis_even_outside_the_knowledge_base(
+    client: TestClient, runner: FakeRunner
+):
+    from types import SimpleNamespace
+
+    from app.api.account import _delete_run
+
+    run_id = new_report(client)  # analysed from the run's report; it never reached the report registry
+    client.post(f"/api/analysis/{run_id}")
+    assert app.state.analysis_store.load(run_id) is not None
+    assert not app.state.report_registry.exists(run_id)
+    assert _delete_run(SimpleNamespace(app=app), runner, run_id) is True
+    assert app.state.analysis_store.load(run_id) is None
+
+
+def test_a_report_deleted_while_its_analysis_runs_gets_no_analysis_back(client: TestClient, runner: FakeRunner):
+    from app.api.analysis import forget_analysis
+
+    release = threading.Event()
+
+    def slow(prompt: str) -> str:
+        release.wait(timeout=5)
+        return smart_reply(prompt)
+
+    jobs = use_model(slow, background=True)
+    run_id = new_report(client)
+    assert client.post(f"/api/analysis/{run_id}").status_code == 202
+    forget_analysis(app, run_id)  # the report is deleted while the analysis runs
+    release.set()
+    for _ in range(100):  # the background run finishes on its own; give it time to (not) save
+        threading.Event().wait(0.02)
+    assert app.state.analysis_store.load(run_id) is None
+    assert jobs.state(run_id) is None
+
+
+def test_unusable_ai_answers_never_replace_an_earlier_analysis(client: TestClient):
+    run_id = new_report(client)
+    client.post(f"/api/analysis/{run_id}")
+    good = client.get(f"/api/analysis/{run_id}").json()["analysis"]
+    assert good["overall"]["label"] == "positive"
+
+    use_model(lambda prompt: "this is not the JSON the schema asks for")  # the AI answers, but never usably
+    assert client.post(f"/api/analysis/{run_id}").status_code == 202
+    body = client.get(f"/api/analysis/{run_id}").json()
+    assert (body["status"], body["message"]) == ("failed", AI_UNUSABLE)
+    assert body["analysis"] == good  # the earlier analysis is kept, not overwritten by an empty one
+
+
+def test_unusable_ai_answers_on_a_first_analysis_save_nothing(client: TestClient):
+    use_model(lambda prompt: "not JSON")
+    run_id = new_report(client)
+    client.post(f"/api/analysis/{run_id}")
+    body = client.get(f"/api/analysis/{run_id}").json()
+    assert body == {"status": "failed", "analysis": None, "stale": False, "message": AI_UNUSABLE}
+    assert app.state.analysis_store.load(run_id) is None
+
+
+def test_a_run_waiting_for_outline_approval_is_not_called_missing(client: TestClient, runner: FakeRunner):
+    from app.api.analysis import AWAITING_OUTLINE, NO_REPORT
+
+    run_id = new_report(client)
+    runner.statuses[run_id], runner.reports[run_id] = "awaiting_outline", None
+    waiting = client.post(f"/api/analysis/{run_id}")
+    assert waiting.status_code == 409
+    assert waiting.json()["detail"] == {"code": "E_REPORT_NOT_READY", "message": AWAITING_OUTLINE}
+
+    runner.statuses[run_id] = "refused"  # ended without a report
+    refused = client.post(f"/api/analysis/{run_id}")
+    assert refused.status_code == 409 and refused.json()["detail"]["message"] == NO_REPORT
+    assert client.post("/api/analysis/no-such-run").json()["detail"]["code"] == "E_REPORT_NOT_FOUND"  # unchanged
+
+
+def test_an_analysis_saved_by_the_code_on_main_is_still_shown(client: TestClient, runner: FakeRunner):
+    # written by main's analysis code (before this PR) for contracts/samples/edge_25_sources.json
+    saved = Path(__file__).parent / "analysis" / "fixtures" / "saved_on_main_edge-25-sources.json"
+    report = load_json("edge_25_sources")
+    runner.reports[report["report_id"]], runner.statuses[report["report_id"]] = report, "completed"
+    folder = app.state.analysis_store.directory
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "edge-25-sources.json").write_bytes(saved.read_bytes())
+
+    body = client.get("/api/analysis/edge-25-sources").json()
+    assert (body["status"], body["stale"]) == ("done", False)
+    assert body["analysis"]["report_id"] == "edge-25-sources"
