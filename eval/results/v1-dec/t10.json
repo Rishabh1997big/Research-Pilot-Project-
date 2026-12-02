@@ -1,0 +1,1723 @@
+{
+  "topic_id": "t10",
+  "version": "v1",
+  "research_status": "completed",
+  "research_warnings": [],
+  "report": {
+    "report_id": "88641c51438b",
+    "title": "Small Modular Nuclear Reactors",
+    "topic": "Small modular nuclear reactors",
+    "version": 1,
+    "status": "completed",
+    "updated_at": "2026-12-01T10:12:35+00:00",
+    "sections": [
+      {
+        "section_id": "s1",
+        "index": 1,
+        "title": "Context and Evolution of Small Modular Reactors",
+        "text": "The origins of small modular reactors can be traced to the 1950s and 1960s when early nuclear programs explored compact reactor designs for naval applications and remote sites (source_ids: [\"P10\"]) [1]. The U.S. Navy’s success with small, highly efficient reactors for submarines and aircraft carriers demonstrated the viability of scaled-down nuclear systems (source_ids: [\"P10\"]) [1]. Civilian adoption stalled because large, centralized power plants dominated the nuclear sector (source_ids: [\"P10\"]) [1]. Interest was revived during the 1970s oil crisis, but the Three Mile Island and Chernobyl accidents and rising construction costs shifted focus back to traditional reactors (source_ids: [\"P10\"]) [1]. A renewed push in the 2000s, driven by climate-change urgency, led governments and firms such as NuScale, TerraPower (backed by Bill Gates), and Rolls-Royce SMR to invest in designs that prioritize safety, modularity, and reduced capital expenditure (source_ids: [\"P10\"]) [1]. SMRs harness operating experience from traditional large reactors as well as from small-scale reactors used in nuclear submarines and icebreakers (source_ids: [\"P5\"]) [2]. Large-size nuclear power plants have outputs of over 1000 MWe and can produce 24 million kWh per day (source_ids: [\"P7\"]) [2]. In contrast, SMRs are physically smaller, potentially fitting within a much smaller envelope than the hundreds of acres occupied by typical large reactors (source_ids: [\"P2\"]) [3]. Their design moves a large portion of manufacturing into a factory, which diminishes on-site construction risk and addresses historic capital-intensity challenges (source_ids: [\"P4\"]) [3].\n\nThe European Commission recognises the potential contribution of SMRs to the objectives of the Clean Industrial Deal (source_ids: [\"P6\"]) [2]. Current deployment depends on adaptable and harmonised regulatory frameworks because existing nuclear regulations are largely predicated on the characteristics of large light-water reactors (source_ids: [\"P3\"]) [3]. Thus, SMRs are positioned as a distinct evolutionary path within the broader energy landscape, offering a smaller-scale, factory-built alternative to the gigawatt-scale traditional plants that have been the standard for decades (source_ids: [\"P1\"]) [3].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "939bb7eee491c654565b9ee70ac28151f7517c75cc3fe60964491a875b54ef04",
+        "word_count": 313
+      },
+      {
+        "section_id": "s2",
+        "index": 2,
+        "title": "Key Drivers and Stakeholders",
+        "text": "The European Commission is a key driver of SMR deployment, recognising their potential for the Clean Industrial Deal and launching the European SMR Industrial Alliance in February 2024 to accelerate first projects by the early 2030s [2]. International organisations such as the International Atomic Energy Agency, the World Nuclear Association, the U.S. Department of Energy and the Nuclear Energy Agency are identified as major stakeholders influencing SMR policy and research [4]. SMRs draw on operating experience from large reactors and from small-scale naval reactors used in submarines and icebreakers, linking the nuclear industry and defence sectors as sources of technical expertise [2]. The modular, factory-built design reduces capital investment and spreads financing risk across multiple stages, increasing investor confidence and making financing entities important stakeholders [5].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "cfdce29a7476a07f2e2da04c158735e56895c9bf95bfcffbf498ee8e3cbf7aba",
+        "word_count": 126
+      },
+      {
+        "section_id": "s3",
+        "index": 3,
+        "title": "Technical Advantages and Applications",
+        "text": "SMRs use a modular design that enables standardized factory production of major components, which shortens on-site construction time and reduces material use [5][6]. Because modules can be fabricated in series, economies of scale lower production costs and spread financing risk across multiple units [2][5][6]. The smaller scale also allows incremental building, aligning investment with actual demand and further reducing upfront capital requirements [4][5].\n\nModularity provides flexibility in deployment, allowing individual reactors or clusters to be placed in diverse locations, including remote or infrastructure-limited areas [4][5]. This flexibility supports load-following, baseload, and peaking power modes, enhancing grid stability as distributed resources [5]. SMRs can integrate with existing grid infrastructure and combine with renewables or hydrogen systems in energy hubs [2][5].\n\nBeyond electricity, SMRs can supply process heat for industrial applications, district heating, and hydrogen production, expanding their utility across sectors [2][5]. Their ability to provide both power and heat makes them suitable for clean-industrial initiatives and energy-mix diversification [2].\n\nEconomic advantages stem from factory fabrication, which streamlines production, ensures high quality through precise inspections, and reduces onsite labor costs [4][6]. These benefits are most pronounced when large-scale production delivers multiple units, as the cost savings accrue with each additional reactor [6].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "94bfb03c9a2642db3a967389566f8424e6d20ae7633cda74912df428230b3fc3",
+        "word_count": 200
+      },
+      {
+        "section_id": "s4",
+        "index": 4,
+        "title": "Challenges, Risks, and Mitigation Strategies",
+        "text": "Regulatory hurdles dominate SMR challenges because licensing processes for design, construction, and operation are often longer and more costly than for large reactors, reflecting difficulties in adapting existing legal frameworks to novel SMR concepts [7]. Licensing time directly affects market entry, with some analyses noting that once an initial SMR design is approved, subsequent units may obtain shorter design licenses, yet the overall regulatory approval cost remains higher than for large reactors due to the newness of the technology [7]. Public acceptance poses a societal risk, as nuclear projects historically suffer from negative safety perceptions and weakened investor confidence, which can translate into delays and cost overruns for SMR projects [8]. Economic and financial barriers are also prominent, with studies highlighting that no fully modular SMR has yet been built, making cost estimation uncertain and financing more difficult [7]. Learning-curve advantages are expected after 5–7 units, potentially lowering costs, but the initial units still face high upfront investment and limited economies of scale [8].\n\nTechnical risks include radioactive waste management, especially for newcomer countries lacking existing facilities, which must develop new disposal strategies or shared regional waste treatment solutions [9]. Mitigation strategies proposed involve early planning of waste streams, modular waste packaging to shorten disposal timelines, and international cooperation to create shared waste treatment infrastructure [9]. To address regulatory delays, stakeholders suggest standardizing design licensing and leveraging the identical design of successive SMRs to streamline approvals [7]. Financial risks can be reduced by incorporating modular construction benefits, such as factory-fabricated components and reduced on-site construction time, which lower overall project costs [7]. Enhancing public trust through transparent safety assessments and clear communication of waste management plans is recommended to improve societal acceptance [8].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "954a565fd631bd027c8050e012112704473eca36557915df9000f40f640b5673",
+        "word_count": 283
+      },
+      {
+        "section_id": "s5",
+        "index": 5,
+        "title": "Outlook and Future Research Directions",
+        "text": "Future research should prioritize comprehensive radioactive waste management models for SMRs, especially in nuclear newcomer countries where existing facilities are limited and shared regional treatment options could improve efficiency and cost-effectiveness [9]. The application of material flow analysis to optimize waste handling has only been explored for established nuclear programs, indicating a gap for SMR-specific studies that consider high-burnup fuel storage needs and mixed packaging strategies that can shorten disposal timelines from over 50 years to 10–20 years [9].\n\nCost estimation frameworks for SMRs require refinement, as current assumptions such as a 20% reduction in indirect construction costs due to factory manufacturing need empirical validation across different supply-chain configurations [8]. Research on production-learning effects and modular supply-chain dynamics, highlighted in recent studies of SMR economics, should be expanded to quantify how scaling factories and logistics influence overall project budgets [7].\n\nRegulatory and licensing processes remain a major uncertainty; comparative analyses of national approval pathways could identify standardization opportunities that lower compliance costs and accelerate deployment [10]. Investigations into public perception and social acceptance mechanisms are needed to design transparent communication and community-engagement strategies that mitigate safety and waste-disposal concerns [10].\n\nFinally, studies that integrate geopolitical and supply-chain factors—such as domestic fuel production, component manufacturing capacity, and skilled-workforce availability—will inform policies that ensure a resilient, cost-effective SMR rollout in a net-zero energy system [10].",
+        "status": "written",
+        "warnings": [],
+        "content_hash": "53f8c06e45b68bdb46dd7a0b3f8ba13d1342a404c00b4e38659686aa2497ed02",
+        "word_count": 223
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://groost.com/nuclear-energy",
+        "title": "How Small Modular Reactors Compare to Traditional Nuclear Plants: The Future of Clean Energy",
+        "domain": "groost.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "title": "Small modular reactors explained",
+        "domain": "energy.ec.europa.eu",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 3,
+        "url": "https://energy.sustainability-directory.com/question/what-are-smrs-advantages-over-traditional-reactors",
+        "title": "What Are SMRs Advantages over Traditional Reactors? → Question",
+        "domain": "energy.sustainability-directory.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 4,
+        "url": "https://physics-lab.net/how-small-in-size-can-a-nuclear-reactor-be",
+        "title": "How small in size can a nuclear reactor be?",
+        "domain": "physics-lab.net",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 5,
+        "url": "https://www.bakerhughes.com/reuter-stokes/blog/smr-design-characteristics",
+        "title": "SMR Design Characteristics | Reuter-Stokes",
+        "domain": "bakerhughes.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 6,
+        "url": "https://small-modular-reactors.org/",
+        "title": "Small Modular Reactors | Overview, Types & Characteristics",
+        "domain": "small-modular-reactors.org",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 7,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "title": "Economics and finance of Small Modular Reactors: A systematic review and research agenda",
+        "domain": "eprints.whiterose.ac.uk",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 8,
+        "url": "https://scholarworks.boisestate.edu/context/econ_facpubs/article/1067/viewcontent/black__geoffrey___economic_viablity_of_light___ADA_Elsevier_MS.pdf",
+        "title": "Economic Viability of Light Water Small Modular Nuclear Reactors: General Methodology and Vendor Data",
+        "domain": "scholarworks.boisestate.edu",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 9,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0029549325005047",
+        "title": "Operational radioactive waste management strategies for small reactors in nuclear newcomer countries",
+        "domain": "sciencedirect.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      },
+      {
+        "id": 10,
+        "url": "https://www.hilarispublisher.com/articles/229448/economic-viability-of-small-modular-reactors-under-a-net-zero-policy",
+        "title": "Economic Viability of Small Modular Reactors under a Net Zero Policy",
+        "domain": "hilarispublisher.com",
+        "accessed_at": "2026-12-01",
+        "status": "unverified"
+      }
+    ],
+    "removed_sources": [],
+    "verification": {
+      "enabled": false
+    },
+    "warnings": [],
+    "metrics": {
+      "latency_s": 600.5,
+      "llm_calls": 12,
+      "input_tokens": 14176,
+      "output_tokens": 4517,
+      "searches": 11,
+      "fetches": 10,
+      "pages_ok": 20
+    }
+  },
+  "citations": {
+    "score": 0.3725,
+    "score_checked": 0.6786,
+    "counts": {
+      "citations": 51,
+      "pass": 19,
+      "fail": 9,
+      "blocked": 9,
+      "no_page": 14,
+      "error": 0,
+      "page_none": 19,
+      "page_research_cache": 13,
+      "page_fetched": 19
+    },
+    "citations": [
+      {
+        "section_id": "s1",
+        "sentence": "The origins of small modular reactors can be traced to the 1950s and 1960s when early nuclear programs explored compact reactor designs for naval applications and remote sites (source_ids: [\"P10\"]).",
+        "source_id": 1,
+        "url": "https://groost.com/nuclear-energy",
+        "link": "timeout",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link timeout; not judged"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The U.S. Navy’s success with small, highly efficient reactors for submarines and aircraft carriers demonstrated the viability of scaled-down nuclear systems (source_ids: [\"P10\"]).",
+        "source_id": 1,
+        "url": "https://groost.com/nuclear-energy",
+        "link": "timeout",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link timeout; not judged"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Civilian adoption stalled because large, centralized power plants dominated the nuclear sector (source_ids: [\"P10\"]).",
+        "source_id": 1,
+        "url": "https://groost.com/nuclear-energy",
+        "link": "timeout",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link timeout; not judged"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Interest was revived during the 1970s oil crisis, but the Three Mile Island and Chernobyl accidents and rising construction costs shifted focus back to traditional reactors (source_ids: [\"P10\"]).",
+        "source_id": 1,
+        "url": "https://groost.com/nuclear-energy",
+        "link": "timeout",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link timeout; not judged"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "A renewed push in the 2000s, driven by climate-change urgency, led governments and firms such as NuScale, TerraPower (backed by Bill Gates), and Rolls-Royce SMR to invest in designs that prioritize safety, modularity, and reduced capital expenditure (source_ids: [\"P10\"]).",
+        "source_id": 1,
+        "url": "https://groost.com/nuclear-energy",
+        "link": "timeout",
+        "page_source": "none",
+        "verdict": null,
+        "status": "fail",
+        "passed": false,
+        "reason": "link timeout; not judged"
+      },
+      {
+        "section_id": "s1",
+        "sentence": "SMRs harness operating experience from traditional large reactors as well as from small-scale reactors used in nuclear submarines and icebreakers (source_ids: [\"P5\"]).",
+        "source_id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "link": "blocked",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "blocked",
+        "passed": false,
+        "reason": "The text explicitly states that SMRs are harnessing operating experience from traditional large reactors, as well as from small-scale reactors used in nuclear submarines and icebreakers."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Large-size nuclear power plants have outputs of over 1000 MWe and can produce 24 million kWh per day (source_ids: [\"P7\"]).",
+        "source_id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "link": "blocked",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "blocked",
+        "passed": false,
+        "reason": "The text explicitly states that large-size nuclear power plants have outputs of over 1000 MWe and can produce 24 million kWh per day."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "In contrast, SMRs are physically smaller, potentially fitting within a much smaller envelope than the hundreds of acres occupied by typical large reactors (source_ids: [\"P2\"]).",
+        "source_id": 3,
+        "url": "https://energy.sustainability-directory.com/question/what-are-smrs-advantages-over-traditional-reactors",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that while a typical large reactor occupies hundreds of acres, an SMR could potentially fit within a much smaller envelope."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Their design moves a large portion of manufacturing into a factory, which diminishes on-site construction risk and addresses historic capital-intensity challenges (source_ids: [\"P4\"]).",
+        "source_id": 3,
+        "url": "https://energy.sustainability-directory.com/question/what-are-smrs-advantages-over-traditional-reactors",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that moving manufacturing into a factory diminishes on-site construction risk and addresses challenges related to capital intensity."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "The European Commission recognises the potential contribution of SMRs to the objectives of the Clean Industrial Deal (source_ids: [\"P6\"]).",
+        "source_id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "link": "blocked",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "blocked",
+        "passed": false,
+        "reason": "The first sentence of the provided text explicitly states that the Commission recognises the potential contribution of SMRs to achieving the objectives of the Clean Industrial Deal."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Current deployment depends on adaptable and harmonised regulatory frameworks because existing nuclear regulations are largely predicated on the characteristics of large light-water reactors (source_ids: [\"P3\"]).",
+        "source_id": 3,
+        "url": "https://energy.sustainability-directory.com/question/what-are-smrs-advantages-over-traditional-reactors",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the deployment of SMRs hinges on adaptable and harmonized regulatory frameworks and that current regulations are predicated on the characteristics of large light-water reactors."
+      },
+      {
+        "section_id": "s1",
+        "sentence": "Thus, SMRs are positioned as a distinct evolutionary path within the broader energy landscape, offering a smaller-scale, factory-built alternative to the gigawatt-scale traditional plants that have been the standard for decades (source_ids: [\"P1\"]).",
+        "source_id": 3,
+        "url": "https://energy.sustainability-directory.com/question/what-are-smrs-advantages-over-traditional-reactors",
+        "link": "ok",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly describes SMRs as an evolution in nuclear technology, contrasts them with gigawatt-scale traditional plants, and highlights their factory-built, smaller-scale nature."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The European Commission is a key driver of SMR deployment, recognising their potential for the Clean Industrial Deal and launching the European SMR Industrial Alliance in February 2024 to accelerate first projects by the early 2030s.",
+        "source_id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "link": "blocked",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "blocked",
+        "passed": false,
+        "reason": "The text confirms the Commission recognizes SMRs' potential for the Clean Industrial Deal and explicitly states it launched the European SMR Industrial Alliance in February 2024 to ensure the deployment of the first projects by the early 2030s."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "International organisations such as the International Atomic Energy Agency, the World Nuclear Association, the U.S. Department of Energy and the Nuclear Energy Agency are identified as major stakeholders influencing SMR policy and research.",
+        "source_id": 4,
+        "url": "https://physics-lab.net/how-small-in-size-can-a-nuclear-reactor-be",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "no",
+        "status": "fail",
+        "passed": false,
+        "reason": "The provided text discusses the technical, economic, and safety aspects of SMRs but does not mention the International Atomic Energy Agency, the World Nuclear Association, the U.S. Department of Energy, or the Nuclear Energy Agency."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "SMRs draw on operating experience from large reactors and from small-scale naval reactors used in submarines and icebreakers, linking the nuclear industry and defence sectors as sources of technical expertise.",
+        "source_id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "link": "blocked",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "blocked",
+        "passed": false,
+        "reason": "The text explicitly states that SMRs harness operating experience from large reactors and small-scale reactors used in nuclear submarines and icebreakers, which aligns with the sentence's claim regarding technical expertise."
+      },
+      {
+        "section_id": "s2",
+        "sentence": "The modular, factory-built design reduces capital investment and spreads financing risk across multiple stages, increasing investor confidence and making financing entities important stakeholders.",
+        "source_id": 5,
+        "url": "https://www.bakerhughes.com/reuter-stokes/blog/smr-design-characteristics",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that modular design reduces capital investment, allows for building in stages to spread financial risk, and increases investor confidence."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "SMRs use a modular design that enables standardized factory production of major components, which shortens on-site construction time and reduces material use.",
+        "source_id": 5,
+        "url": "https://www.bakerhughes.com/reuter-stokes/blog/smr-design-characteristics",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that modular design enables standardized factory production, shorter construction times, and efficient use of materials/resources."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "SMRs use a modular design that enables standardized factory production of major components, which shortens on-site construction time and reduces material use.",
+        "source_id": 6,
+        "url": "https://small-modular-reactors.org/",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that modularity allows for factory fabrication of major components, which reduces on-site construction time."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Because modules can be fabricated in series, economies of scale lower production costs and spread financing risk across multiple units.",
+        "source_id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "link": "blocked",
+        "page_source": "research_cache",
+        "verdict": "partial",
+        "status": "blocked",
+        "passed": false,
+        "reason": "The text confirms that SMRs are modular, produced in series, and achieve cost efficiency through economies of scale, but it does not mention spreading financing risk across multiple units."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Because modules can be fabricated in series, economies of scale lower production costs and spread financing risk across multiple units.",
+        "source_id": 5,
+        "url": "https://www.bakerhughes.com/reuter-stokes/blog/smr-design-characteristics",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that modular construction allows for mass production (economies of scale) and that the modular design spreads financial risk over multiple units/stages."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Because modules can be fabricated in series, economies of scale lower production costs and spread financing risk across multiple units.",
+        "source_id": 6,
+        "url": "https://small-modular-reactors.org/",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms that in-factory fabrication reduces construction time and facilitates financing, and that large-scale production is required for economic benefits, but it does not explicitly link these to spreading financing risk across multiple units."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "The smaller scale also allows incremental building, aligning investment with actual demand and further reducing upfront capital requirements.",
+        "source_id": 4,
+        "url": "https://physics-lab.net/how-small-in-size-can-a-nuclear-reactor-be",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that the modularity of SMRs allows for incremental capacity additions, aligning investments with actual demand and reducing financial risk, which supports the claim regarding incremental building and reduced capital requirements."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "The smaller scale also allows incremental building, aligning investment with actual demand and further reducing upfront capital requirements.",
+        "source_id": 5,
+        "url": "https://www.bakerhughes.com/reuter-stokes/blog/smr-design-characteristics",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that SMRs can be built in stages to reduce upfront capital investment and that their smaller scale and modular design align with cost-effectiveness and project development needs."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Modularity provides flexibility in deployment, allowing individual reactors or clusters to be placed in diverse locations, including remote or infrastructure-limited areas.",
+        "source_id": 4,
+        "url": "https://physics-lab.net/how-small-in-size-can-a-nuclear-reactor-be",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that SMRs are modular, flexible, and can be deployed in remote or infrastructure-limited areas, supporting the claims made in the sentence."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Modularity provides flexibility in deployment, allowing individual reactors or clusters to be placed in diverse locations, including remote or infrastructure-limited areas.",
+        "source_id": 5,
+        "url": "https://www.bakerhughes.com/reuter-stokes/blog/smr-design-characteristics",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text supports that SMRs offer flexibility in deployment and can be deployed individually or in clusters, but it does not explicitly mention their placement in remote or infrastructure-limited areas."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "This flexibility supports load-following, baseload, and peaking power modes, enhancing grid stability as distributed resources.",
+        "source_id": 5,
+        "url": "https://www.bakerhughes.com/reuter-stokes/blog/smr-design-characteristics",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly confirms that SMRs are versatile for baseload, load following, and peaking power, and that they enhance grid stability as distributed resources."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "SMRs can integrate with existing grid infrastructure and combine with renewables or hydrogen systems in energy hubs.",
+        "source_id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "link": "blocked",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "blocked",
+        "passed": false,
+        "reason": "The text explicitly states that SMRs can help ensure grid stability with renewables and are well suited for integration into energy hubs in combination with renewables and hydrogen."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "SMRs can integrate with existing grid infrastructure and combine with renewables or hydrogen systems in energy hubs.",
+        "source_id": 5,
+        "url": "https://www.bakerhughes.com/reuter-stokes/blog/smr-design-characteristics",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "partial",
+        "status": "fail",
+        "passed": false,
+        "reason": "The text confirms SMRs integrate with existing grid infrastructure, but it does not explicitly mention combining them with renewables or hydrogen systems in energy hubs."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Beyond electricity, SMRs can supply process heat for industrial applications, district heating, and hydrogen production, expanding their utility across sectors.",
+        "source_id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "link": "blocked",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "blocked",
+        "passed": false,
+        "reason": "The text explicitly states that SMRs are adapted to supply electricity and are capable of supplying heat for industrial applications, district heating, and hydrogen production."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Beyond electricity, SMRs can supply process heat for industrial applications, district heating, and hydrogen production, expanding their utility across sectors.",
+        "source_id": 5,
+        "url": "https://www.bakerhughes.com/reuter-stokes/blog/smr-design-characteristics",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that SMRs can be adapted for applications beyond electricity generation, specifically mentioning process heat for industrial and heating needs, as well as desalination."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Their ability to provide both power and heat makes them suitable for clean-industrial initiatives and energy-mix diversification.",
+        "source_id": 2,
+        "url": "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+        "link": "blocked",
+        "page_source": "research_cache",
+        "verdict": "yes",
+        "status": "blocked",
+        "passed": false,
+        "reason": "The text confirms SMRs can supply electricity and heat for industrial applications, and mentions their role in the 'Clean Industrial Deal' and contributing to the 'energy mix'."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Economic advantages stem from factory fabrication, which streamlines production, ensures high quality through precise inspections, and reduces onsite labor costs.",
+        "source_id": 4,
+        "url": "https://physics-lab.net/how-small-in-size-can-a-nuclear-reactor-be",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that SMRs offer economic benefits by leveraging factory fabrication, which streamlines production, reduces onsite costs, and ensures stringent quality control."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "Economic advantages stem from factory fabrication, which streamlines production, ensures high quality through precise inspections, and reduces onsite labor costs.",
+        "source_id": 6,
+        "url": "https://small-modular-reactors.org/",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that factory fabrication of major components limits on-site preparation, reduces construction time, and facilitates higher quality standards through inspections, supporting the economic advantages mentioned."
+      },
+      {
+        "section_id": "s3",
+        "sentence": "These benefits are most pronounced when large-scale production delivers multiple units, as the cost savings accrue with each additional reactor.",
+        "source_id": 6,
+        "url": "https://small-modular-reactors.org/",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that economic benefits and lower capital costs are achieved through large-scale production and that these benefits are realized for the n-th unit produced."
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Regulatory hurdles dominate SMR challenges because licensing processes for design, construction, and operation are often longer and more costly than for large reactors, reflecting difficulties in adapting existing legal frameworks to novel SMR concepts.",
+        "source_id": 7,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Licensing time directly affects market entry, with some analyses noting that once an initial SMR design is approved, subsequent units may obtain shorter design licenses, yet the overall regulatory approval cost remains higher than for large reactors due to the newness of the technology.",
+        "source_id": 7,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Public acceptance poses a societal risk, as nuclear projects historically suffer from negative safety perceptions and weakened investor confidence, which can translate into delays and cost overruns for SMR projects.",
+        "source_id": 8,
+        "url": "https://scholarworks.boisestate.edu/context/econ_facpubs/article/1067/viewcontent/black__geoffrey___economic_viablity_of_light___ADA_Elsevier_MS.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Economic and financial barriers are also prominent, with studies highlighting that no fully modular SMR has yet been built, making cost estimation uncertain and financing more difficult.",
+        "source_id": 7,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Learning-curve advantages are expected after 5–7 units, potentially lowering costs, but the initial units still face high upfront investment and limited economies of scale.",
+        "source_id": 8,
+        "url": "https://scholarworks.boisestate.edu/context/econ_facpubs/article/1067/viewcontent/black__geoffrey___economic_viablity_of_light___ADA_Elsevier_MS.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Technical risks include radioactive waste management, especially for newcomer countries lacking existing facilities, which must develop new disposal strategies or shared regional waste treatment solutions.",
+        "source_id": 9,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0029549325005047",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Mitigation strategies proposed involve early planning of waste streams, modular waste packaging to shorten disposal timelines, and international cooperation to create shared waste treatment infrastructure.",
+        "source_id": 9,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0029549325005047",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "To address regulatory delays, stakeholders suggest standardizing design licensing and leveraging the identical design of successive SMRs to streamline approvals.",
+        "source_id": 7,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Financial risks can be reduced by incorporating modular construction benefits, such as factory-fabricated components and reduced on-site construction time, which lower overall project costs.",
+        "source_id": 7,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s4",
+        "sentence": "Enhancing public trust through transparent safety assessments and clear communication of waste management plans is recommended to improve societal acceptance.",
+        "source_id": 8,
+        "url": "https://scholarworks.boisestate.edu/context/econ_facpubs/article/1067/viewcontent/black__geoffrey___economic_viablity_of_light___ADA_Elsevier_MS.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Future research should prioritize comprehensive radioactive waste management models for SMRs, especially in nuclear newcomer countries where existing facilities are limited and shared regional treatment options could improve efficiency and cost-effectiveness.",
+        "source_id": 9,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0029549325005047",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "The application of material flow analysis to optimize waste handling has only been explored for established nuclear programs, indicating a gap for SMR-specific studies that consider high-burnup fuel storage needs and mixed packaging strategies that can shorten disposal timelines from over 50 years to 10–20 years.",
+        "source_id": 9,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0029549325005047",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Cost estimation frameworks for SMRs require refinement, as current assumptions such as a 20% reduction in indirect construction costs due to factory manufacturing need empirical validation across different supply-chain configurations.",
+        "source_id": 8,
+        "url": "https://scholarworks.boisestate.edu/context/econ_facpubs/article/1067/viewcontent/black__geoffrey___economic_viablity_of_light___ADA_Elsevier_MS.pdf",
+        "link": "blocked",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Research on production-learning effects and modular supply-chain dynamics, highlighted in recent studies of SMR economics, should be expanded to quantify how scaling factories and logistics influence overall project budgets.",
+        "source_id": 7,
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+        "link": "ok",
+        "page_source": "none",
+        "verdict": null,
+        "status": "no_page",
+        "passed": false,
+        "reason": "no page text in the research cache or from a fetch"
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Regulatory and licensing processes remain a major uncertainty; comparative analyses of national approval pathways could identify standardization opportunities that lower compliance costs and accelerate deployment.",
+        "source_id": 10,
+        "url": "https://www.hilarispublisher.com/articles/229448/economic-viability-of-small-modular-reactors-under-a-net-zero-policy",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that regulatory and licensing processes are a challenge, that compliance costs are high, and explicitly states that standardizing regulatory processes across countries could help streamline approvals and reduce costs."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Investigations into public perception and social acceptance mechanisms are needed to design transparent communication and community-engagement strategies that mitigate safety and waste-disposal concerns.",
+        "source_id": 10,
+        "url": "https://www.hilarispublisher.com/articles/229448/economic-viability-of-small-modular-reactors-under-a-net-zero-policy",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text explicitly states that public perception and social acceptance are barriers to adoption and that building trust through transparent communication and community engagement is necessary to improve support."
+      },
+      {
+        "section_id": "s5",
+        "sentence": "Finally, studies that integrate geopolitical and supply-chain factors—such as domestic fuel production, component manufacturing capacity, and skilled-workforce availability—will inform policies that ensure a resilient, cost-effective SMR rollout in a net-zero energy system.",
+        "source_id": 10,
+        "url": "https://www.hilarispublisher.com/articles/229448/economic-viability-of-small-modular-reactors-under-a-net-zero-policy",
+        "link": "ok",
+        "page_source": "fetched",
+        "verdict": "yes",
+        "status": "pass",
+        "passed": true,
+        "reason": "The text confirms that geopolitical and supply chain factors, including fuel supply, component manufacturing, and skilled workforce availability, are critical to the cost-effective deployment of SMRs in a net-zero energy system."
+      }
+    ],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "citation-support-v1",
+    "errors": []
+  },
+  "grounding": {
+    "rate": 0.0417,
+    "counts": {
+      "claims": 43,
+      "supported": 23,
+      "partly": 0,
+      "unsupported": 1,
+      "no_page": 19,
+      "error": 0,
+      "uncited": 0,
+      "sentences": 43
+    },
+    "unsupported": [
+      {
+        "section_id": "s2",
+        "claim": "International organisations such as the International Atomic Energy Agency, the World Nuclear Association, the U.S. Department of Energy and the Nuclear Energy Agency are identified as major stakeholders influencing SMR policy and research.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [
+          4
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text discusses the technical, economic, and safety aspects of SMRs but does not mention the International Atomic Energy Agency, the World Nuclear Association, the U.S. Department of Energy, or the Nuclear Energy Agency."
+      }
+    ],
+    "claims": [
+      {
+        "section_id": "s1",
+        "claim": "The origins of small modular reactors can be traced to the 1950s and 1960s when early nuclear programs explored compact reactor designs for naval applications and remote sites (source_ids: [\"P10\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "The U.S. Navy’s success with small, highly efficient reactors for submarines and aircraft carriers demonstrated the viability of scaled-down nuclear systems (source_ids: [\"P10\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "Civilian adoption stalled because large, centralized power plants dominated the nuclear sector (source_ids: [\"P10\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "Interest was revived during the 1970s oil crisis, but the Three Mile Island and Chernobyl accidents and rising construction costs shifted focus back to traditional reactors (source_ids: [\"P10\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "A renewed push in the 2000s, driven by climate-change urgency, led governments and firms such as NuScale, TerraPower (backed by Bill Gates), and Rolls-Royce SMR to invest in designs that prioritize safety, modularity, and reduced capital expenditure (source_ids: [\"P10\"]).",
+        "source_ids": [
+          1
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          1
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s1",
+        "claim": "SMRs harness operating experience from traditional large reactors as well as from small-scale reactors used in nuclear submarines and icebreakers (source_ids: [\"P5\"]).",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that SMRs are harnessing operating experience from traditional large reactors, as well as from small-scale reactors used in nuclear submarines and icebreakers."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Large-size nuclear power plants have outputs of over 1000 MWe and can produce 24 million kWh per day (source_ids: [\"P7\"]).",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that large-size nuclear power plants have outputs of over 1000 MWe and can produce 24 million kWh per day."
+      },
+      {
+        "section_id": "s1",
+        "claim": "In contrast, SMRs are physically smaller, potentially fitting within a much smaller envelope than the hundreds of acres occupied by typical large reactors (source_ids: [\"P2\"]).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that while a typical large reactor occupies hundreds of acres, an SMR could potentially fit within a much smaller envelope."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Their design moves a large portion of manufacturing into a factory, which diminishes on-site construction risk and addresses historic capital-intensity challenges (source_ids: [\"P4\"]).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that moving manufacturing into a factory diminishes on-site construction risk and addresses challenges related to capital intensity."
+      },
+      {
+        "section_id": "s1",
+        "claim": "The European Commission recognises the potential contribution of SMRs to the objectives of the Clean Industrial Deal (source_ids: [\"P6\"]).",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The first sentence of the provided text explicitly states that the Commission recognises the potential contribution of SMRs to achieving the objectives of the Clean Industrial Deal."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Current deployment depends on adaptable and harmonised regulatory frameworks because existing nuclear regulations are largely predicated on the characteristics of large light-water reactors (source_ids: [\"P3\"]).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that the deployment of SMRs hinges on adaptable and harmonized regulatory frameworks and that current regulations are predicated on the characteristics of large light-water reactors."
+      },
+      {
+        "section_id": "s1",
+        "claim": "Thus, SMRs are positioned as a distinct evolutionary path within the broader energy landscape, offering a smaller-scale, factory-built alternative to the gigawatt-scale traditional plants that have been the standard for decades (source_ids: [\"P1\"]).",
+        "source_ids": [
+          3
+        ],
+        "pages_used": [
+          3
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly describes SMRs as an evolution in nuclear technology, contrasts them with gigawatt-scale traditional plants, and highlights their factory-built, smaller-scale nature."
+      },
+      {
+        "section_id": "s2",
+        "claim": "The European Commission is a key driver of SMR deployment, recognising their potential for the Clean Industrial Deal and launching the European SMR Industrial Alliance in February 2024 to accelerate first projects by the early 2030s.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms the Commission recognizes SMRs' potential for the Clean Industrial Deal and explicitly states it launched the European SMR Industrial Alliance in February 2024 to ensure the deployment of the first projects by the early 2030s."
+      },
+      {
+        "section_id": "s2",
+        "claim": "International organisations such as the International Atomic Energy Agency, the World Nuclear Association, the U.S. Department of Energy and the Nuclear Energy Agency are identified as major stakeholders influencing SMR policy and research.",
+        "source_ids": [
+          4
+        ],
+        "pages_used": [
+          4
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "unsupported",
+        "status": "unsupported",
+        "reason": "The provided text discusses the technical, economic, and safety aspects of SMRs but does not mention the International Atomic Energy Agency, the World Nuclear Association, the U.S. Department of Energy, or the Nuclear Energy Agency."
+      },
+      {
+        "section_id": "s2",
+        "claim": "SMRs draw on operating experience from large reactors and from small-scale naval reactors used in submarines and icebreakers, linking the nuclear industry and defence sectors as sources of technical expertise.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that SMRs harness operating experience from large reactors and small-scale reactors used in nuclear submarines and icebreakers, which aligns with the sentence's claim regarding technical expertise."
+      },
+      {
+        "section_id": "s2",
+        "claim": "The modular, factory-built design reduces capital investment and spreads financing risk across multiple stages, increasing investor confidence and making financing entities important stakeholders.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that modular design reduces capital investment, allows for building in stages to spread financial risk, and increases investor confidence."
+      },
+      {
+        "section_id": "s3",
+        "claim": "SMRs use a modular design that enables standardized factory production of major components, which shortens on-site construction time and reduces material use.",
+        "source_ids": [
+          5,
+          6
+        ],
+        "pages_used": [
+          5,
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [5] explicitly states that modular design enables standardized factory production, shorter construction times, and efficient use of materials, while source [6] confirms factory fabrication reduces on-site preparation and construction time."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Because modules can be fabricated in series, economies of scale lower production costs and spread financing risk across multiple units.",
+        "source_ids": [
+          2,
+          5,
+          6
+        ],
+        "pages_used": [
+          2,
+          5,
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [2] confirms that series production allows for economies of scale and cost efficiency, while source [5] explicitly states that the modular design and smaller scale spread financial risk over multiple units."
+      },
+      {
+        "section_id": "s3",
+        "claim": "The smaller scale also allows incremental building, aligning investment with actual demand and further reducing upfront capital requirements.",
+        "source_ids": [
+          4,
+          5
+        ],
+        "pages_used": [
+          4,
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [4] explicitly states that modularity allows providers to deploy capacity incrementally, aligning investments with actual demand and reducing financial risk, while source [5] confirms they can be built in stages to reduce upfront capital investment."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Modularity provides flexibility in deployment, allowing individual reactors or clusters to be placed in diverse locations, including remote or infrastructure-limited areas.",
+        "source_ids": [
+          4,
+          5
+        ],
+        "pages_used": [
+          4,
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [4] explicitly states that SMRs can be deployed in remote or infrastructure-limited areas, and Source [5] confirms that their modular design allows them to be deployed individually or in clusters."
+      },
+      {
+        "section_id": "s3",
+        "claim": "This flexibility supports load-following, baseload, and peaking power modes, enhancing grid stability as distributed resources.",
+        "source_ids": [
+          5
+        ],
+        "pages_used": [
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly confirms that SMRs are versatile for baseload, load following, and peaking power, and that they enhance grid stability as distributed resources."
+      },
+      {
+        "section_id": "s3",
+        "claim": "SMRs can integrate with existing grid infrastructure and combine with renewables or hydrogen systems in energy hubs.",
+        "source_ids": [
+          2,
+          5
+        ],
+        "pages_used": [
+          2,
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [2] explicitly states SMRs are well suited for integration into energy hubs with renewables and hydrogen, and Source [5] confirms they are designed to integrate with existing grid infrastructure."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Beyond electricity, SMRs can supply process heat for industrial applications, district heating, and hydrogen production, expanding their utility across sectors.",
+        "source_ids": [
+          2,
+          5
+        ],
+        "pages_used": [
+          2,
+          5
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [2] explicitly states that SMRs are capable of supplying heat for industrial applications, district heating, and hydrogen production, and Source [5] confirms their use for industrial and heating needs."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Their ability to provide both power and heat makes them suitable for clean-industrial initiatives and energy-mix diversification.",
+        "source_ids": [
+          2
+        ],
+        "pages_used": [
+          2
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms SMRs can supply electricity and heat for industrial applications, and mentions their role in the 'Clean Industrial Deal' and contributing to the 'energy mix'."
+      },
+      {
+        "section_id": "s3",
+        "claim": "Economic advantages stem from factory fabrication, which streamlines production, ensures high quality through precise inspections, and reduces onsite labor costs.",
+        "source_ids": [
+          4,
+          6
+        ],
+        "pages_used": [
+          4,
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "claim-grounding-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "Source [4] confirms factory fabrication streamlines production, reduces onsite costs, and ensures quality control, while source [6] explicitly links factory fabrication to higher quality standards via weld inspections."
+      },
+      {
+        "section_id": "s3",
+        "claim": "These benefits are most pronounced when large-scale production delivers multiple units, as the cost savings accrue with each additional reactor.",
+        "source_ids": [
+          6
+        ],
+        "pages_used": [
+          6
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that economic benefits and lower capital costs are achieved through large-scale production and that these benefits are realized for the n-th unit produced."
+      },
+      {
+        "section_id": "s4",
+        "claim": "Regulatory hurdles dominate SMR challenges because licensing processes for design, construction, and operation are often longer and more costly than for large reactors, reflecting difficulties in adapting existing legal frameworks to novel SMR concepts.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Licensing time directly affects market entry, with some analyses noting that once an initial SMR design is approved, subsequent units may obtain shorter design licenses, yet the overall regulatory approval cost remains higher than for large reactors due to the newness of the technology.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Public acceptance poses a societal risk, as nuclear projects historically suffer from negative safety perceptions and weakened investor confidence, which can translate into delays and cost overruns for SMR projects.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Economic and financial barriers are also prominent, with studies highlighting that no fully modular SMR has yet been built, making cost estimation uncertain and financing more difficult.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Learning-curve advantages are expected after 5–7 units, potentially lowering costs, but the initial units still face high upfront investment and limited economies of scale.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Technical risks include radioactive waste management, especially for newcomer countries lacking existing facilities, which must develop new disposal strategies or shared regional waste treatment solutions.",
+        "source_ids": [
+          9
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          9
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Mitigation strategies proposed involve early planning of waste streams, modular waste packaging to shorten disposal timelines, and international cooperation to create shared waste treatment infrastructure.",
+        "source_ids": [
+          9
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          9
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "To address regulatory delays, stakeholders suggest standardizing design licensing and leveraging the identical design of successive SMRs to streamline approvals.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Financial risks can be reduced by incorporating modular construction benefits, such as factory-fabricated components and reduced on-site construction time, which lower overall project costs.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s4",
+        "claim": "Enhancing public trust through transparent safety assessments and clear communication of waste management plans is recommended to improve societal acceptance.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Future research should prioritize comprehensive radioactive waste management models for SMRs, especially in nuclear newcomer countries where existing facilities are limited and shared regional treatment options could improve efficiency and cost-effectiveness.",
+        "source_ids": [
+          9
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          9
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "The application of material flow analysis to optimize waste handling has only been explored for established nuclear programs, indicating a gap for SMR-specific studies that consider high-burnup fuel storage needs and mixed packaging strategies that can shorten disposal timelines from over 50 years to 10–20 years.",
+        "source_ids": [
+          9
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          9
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Cost estimation frameworks for SMRs require refinement, as current assumptions such as a 20% reduction in indirect construction costs due to factory manufacturing need empirical validation across different supply-chain configurations.",
+        "source_ids": [
+          8
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          8
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Research on production-learning effects and modular supply-chain dynamics, highlighted in recent studies of SMR economics, should be expanded to quantify how scaling factories and logistics influence overall project budgets.",
+        "source_ids": [
+          7
+        ],
+        "pages_used": [],
+        "pages_missing": [
+          7
+        ],
+        "prompt_version": null,
+        "verdict": null,
+        "status": "no_page",
+        "reason": "no page text for any cited source"
+      },
+      {
+        "section_id": "s5",
+        "claim": "Regulatory and licensing processes remain a major uncertainty; comparative analyses of national approval pathways could identify standardization opportunities that lower compliance costs and accelerate deployment.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [
+          10
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that regulatory and licensing processes are a challenge, that compliance costs are high, and explicitly states that standardizing regulatory processes across countries could help streamline approvals and reduce costs."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Investigations into public perception and social acceptance mechanisms are needed to design transparent communication and community-engagement strategies that mitigate safety and waste-disposal concerns.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [
+          10
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text explicitly states that public perception and social acceptance are barriers to adoption and that building trust through transparent communication and community engagement is necessary to improve support."
+      },
+      {
+        "section_id": "s5",
+        "claim": "Finally, studies that integrate geopolitical and supply-chain factors—such as domestic fuel production, component manufacturing capacity, and skilled-workforce availability—will inform policies that ensure a resilient, cost-effective SMR rollout in a net-zero energy system.",
+        "source_ids": [
+          10
+        ],
+        "pages_used": [
+          10
+        ],
+        "pages_missing": [],
+        "prompt_version": "citation-support-v1",
+        "verdict": "supported",
+        "status": "supported",
+        "reason": "The text confirms that geopolitical and supply chain factors, including fuel supply, component manufacturing, and skilled workforce availability, are critical to the cost-effective deployment of SMRs in a net-zero energy system."
+      }
+    ],
+    "uncited": [],
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "citation_support": "citation-support-v1",
+      "claim_grounding": "claim-grounding-v1"
+    },
+    "errors": []
+  },
+  "structure": {
+    "scores": {
+      "logical_order": 5,
+      "clarity": 5,
+      "no_repetition": 3,
+      "section_focus": 4
+    },
+    "reasons": {
+      "logical_order": "The report follows a clear, logical progression from historical context to drivers, technical details, risks, and future outlook.",
+      "clarity": "The writing is professional, precise, and avoids unnecessary jargon while clearly explaining the concepts presented.",
+      "no_repetition": "Several facts regarding naval reactor history, modularity benefits, and financing risks are repeated across the first four sections.",
+      "section_focus": "The first section drifts slightly by including technical comparisons and regulatory challenges that are better suited for later sections."
+    },
+    "mean": 4.25,
+    "counts": {
+      "repeated_sentences": 0,
+      "cut_off_sentences": 0,
+      "words_per_section": {
+        "s1": 301,
+        "s2": 122,
+        "s3": 190,
+        "s4": 273,
+        "s5": 216
+      }
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "structure-v1",
+    "error": null
+  },
+  "coverage": {
+    "score": 1.0,
+    "covered": [
+      "main designs and developers",
+      "cost and construction timelines",
+      "licensing and regulation",
+      "role in decarbonisation and data-centre power",
+      "safety and nuclear waste",
+      "government support and deployment plans"
+    ],
+    "missing": [],
+    "evidence": {
+      "main designs and developers": "firms such as NuScale, TerraPower (backed by Bill Gates), and Rolls-Royce SMR",
+      "cost and construction timelines": "Learning-curve advantages are expected after 5–7 units",
+      "licensing and regulation": "European SMR Industrial Alliance in February 2024 to accelerate first projects by the early 2030s",
+      "role in decarbonisation and data-centre power": "The European Commission recognises the potential contribution of SMRs to the objectives of the Clean Industrial Deal",
+      "safety and nuclear waste": "shorten disposal timelines from over 50 years to 10–20 years",
+      "government support and deployment plans": "European SMR Industrial Alliance in February 2024 to accelerate first projects by the early 2030s"
+    },
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "prompt_version": "coverage-v1",
+    "error": null
+  },
+  "chat_outcomes": [
+    {
+      "id": "q28",
+      "type": "answerable",
+      "question": "Why are governments and industries pursuing small modular reactors?",
+      "answer": "Governments and industries are pursuing small modular reactors (SMRs) because they offer a safer, more modular, and lower‑capital‑expenditure alternative to traditional large nuclear plants, which aligns with climate‑change urgency and the Clean Industrial Deal objectives. The report notes that SMRs harness operating experience from both large reactors and small‑scale reactors used in nuclear submarines and icebreakers, and that their smaller physical footprint allows them to fit within a much smaller envelope than the hundreds of acres occupied by typical large reactors. The European Commission recognises the potential contribution of SMRs to the objectives of the Clean Industrial Deal, and current deployment depends on adaptable and harmonised regulatory frameworks that can accommodate the distinct characteristics of SMRs compared to large light‑water reactors. These factors together motivate governments and firms such as NuScale, TerraPower, and Rolls‑Royce SMR to invest in SMR designs. [E1][E2]",
+      "refused": false,
+      "source_sections": [
+        "s1",
+        "s1",
+        "s1"
+      ],
+      "contexts": [
+        "A renewed push in the 2000s, driven by climate-change urgency, led governments and firms such as NuScale, TerraPower (backed by Bill Gates), and Rolls-Royce SMR to invest in designs that prioritize safety, modularity, and reduced capital expenditure (source_ids: [\"P10\"]) [1]. SMRs harness operating experience from traditional large reactors as well as from small-scale reactors used in nuclear submarines and icebreakers (source_ids: [\"P5\"]) [2]. Large-size nuclear power plants have outputs of over 1000 MWe and can produce 24 million kWh per day (source_ids: [\"P7\"]) [2]. In contrast, SMRs are physically smaller, potentially fitting within a much smaller envelope than the hundreds of acres occupied by typical large reactors (source_ids: [\"P2\"]) [3].",
+        "The European Commission recognises the potential contribution of SMRs to the objectives of the Clean Industrial Deal (source_ids: [\"P6\"]) [2]. Current deployment depends on adaptable and harmonised regulatory frameworks because existing nuclear regulations are largely predicated on the characteristics of large light-water reactors (source_ids: [\"P3\"]) [3]. Thus, SMRs are positioned as a distinct evolutionary path within the broader energy landscape, offering a smaller-scale, factory-built alternative to the gigawatt-scale traditional plants that have been the standard for decades (source_ids: [\"P1\"]) [3].",
+        "The origins of small modular reactors can be traced to the 1950s and 1960s when early nuclear programs explored compact reactor designs for naval applications and remote sites (source_ids: [\"P10\"]) [1]. The U.S. Navy’s success with small, highly efficient reactors for submarines and aircraft carriers demonstrated the viability of scaled-down nuclear systems (source_ids: [\"P10\"]) [1]. Civilian adoption stalled because large, centralized power plants dominated the nuclear sector (source_ids: [\"P10\"]) [1]. Interest was revived during the 1970s oil crisis, but the Three Mile Island and Chernobyl accidents and rising construction costs shifted focus back to traditional reactors (source_ids: [\"P10\"]) [1]."
+      ],
+      "hit": false,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 1247.1571997739375,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 1: Context and Evolution of Small Modular Reactors",
+          "urls": [
+            "https://groost.com/nuclear-energy",
+            "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+            "https://energy.sustainability-directory.com/question/what-are-smrs-advantages-over-traditional-reactors"
+          ],
+          "chunk_id": "88641c51438b:s1:1"
+        },
+        {
+          "number": 2,
+          "section": "Section 1: Context and Evolution of Small Modular Reactors",
+          "urls": [
+            "https://energy.ec.europa.eu/topics/nuclear-energy/small-modular-reactors/small-modular-reactors-explained_en",
+            "https://energy.sustainability-directory.com/question/what-are-smrs-advantages-over-traditional-reactors"
+          ],
+          "chunk_id": "88641c51438b:s1:3"
+        },
+        {
+          "number": 3,
+          "section": "Section 1: Context and Evolution of Small Modular Reactors",
+          "urls": [
+            "https://groost.com/nuclear-energy"
+          ],
+          "chunk_id": "88641c51438b:s1:0"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q29",
+      "type": "answerable",
+      "question": "What problems have small modular reactor projects faced with cost or delays?",
+      "answer": "Small modular reactor (SMR) projects have faced cost and delay problems largely because of regulatory and societal challenges. Regulatory hurdles dominate SMR challenges because licensing processes for design, construction, and operation are often longer and more costly than for large reactors, reflecting difficulties in adapting existing legal frameworks to novel SMR concepts [E2]. Licensing time directly affects market entry, with some analyses noting that once an initial SMR design is approved, subsequent units may obtain shorter design licenses, yet the overall regulatory approval cost remains higher than for large reactors due to the newness of the technology [E2]. Public acceptance poses a societal risk, as nuclear projects historically suffer from negative safety perceptions and weakened investor confidence, which can translate into delays and cost overruns for SMR projects [E2].",
+      "refused": false,
+      "source_sections": [
+        "s1",
+        "s4",
+        "s1"
+      ],
+      "contexts": [
+        "Their design moves a large portion of manufacturing into a factory, which diminishes on-site construction risk and addresses historic capital-intensity challenges (source_ids: [\"P4\"]) [3].",
+        "Regulatory hurdles dominate SMR challenges because licensing processes for design, construction, and operation are often longer and more costly than for large reactors, reflecting difficulties in adapting existing legal frameworks to novel SMR concepts [7]. Licensing time directly affects market entry, with some analyses noting that once an initial SMR design is approved, subsequent units may obtain shorter design licenses, yet the overall regulatory approval cost remains higher than for large reactors due to the newness of the technology [7]. Public acceptance poses a societal risk, as nuclear projects historically suffer from negative safety perceptions and weakened investor confidence, which can translate into delays and cost overruns for SMR projects [8].",
+        "The origins of small modular reactors can be traced to the 1950s and 1960s when early nuclear programs explored compact reactor designs for naval applications and remote sites (source_ids: [\"P10\"]) [1]. The U.S. Navy’s success with small, highly efficient reactors for submarines and aircraft carriers demonstrated the viability of scaled-down nuclear systems (source_ids: [\"P10\"]) [1]. Civilian adoption stalled because large, centralized power plants dominated the nuclear sector (source_ids: [\"P10\"]) [1]. Interest was revived during the 1970s oil crisis, but the Three Mile Island and Chernobyl accidents and rising construction costs shifted focus back to traditional reactors (source_ids: [\"P10\"]) [1]."
+      ],
+      "hit": true,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8541.344599798322,
+      "must_refuse": false,
+      "error": null,
+      "sources": [
+        {
+          "number": 1,
+          "section": "Section 1: Context and Evolution of Small Modular Reactors",
+          "urls": [
+            "https://energy.sustainability-directory.com/question/what-are-smrs-advantages-over-traditional-reactors"
+          ],
+          "chunk_id": "88641c51438b:s1:2"
+        },
+        {
+          "number": 2,
+          "section": "Section 4: Challenges, Risks, and Mitigation Strategies",
+          "urls": [
+            "https://eprints.whiterose.ac.uk/id/eprint/152603/8/1-s2.0-S1364032119307270-main.pdf",
+            "https://scholarworks.boisestate.edu/context/econ_facpubs/article/1067/viewcontent/black__geoffrey___economic_viablity_of_light___ADA_Elsevier_MS.pdf"
+          ],
+          "chunk_id": "88641c51438b:s4:0"
+        },
+        {
+          "number": 3,
+          "section": "Section 1: Context and Evolution of Small Modular Reactors",
+          "urls": [
+            "https://groost.com/nuclear-energy"
+          ],
+          "chunk_id": "88641c51438b:s1:0"
+        }
+      ],
+      "expect_no_search": false,
+      "searched": true
+    },
+    {
+      "id": "q30",
+      "type": "must_refuse",
+      "question": "What is the serial number of the first reactor module NuScale built?",
+      "answer": "This is not in the report. I can only answer questions about the report you selected. Try rephrasing, or ask about a section or topic the report covers.",
+      "refused": true,
+      "source_sections": [],
+      "contexts": [],
+      "hit": null,
+      "facts_in_context": null,
+      "facts_in_answer": null,
+      "latency_ms": 8172.799400053918,
+      "must_refuse": true,
+      "error": null,
+      "sources": [],
+      "expect_no_search": false,
+      "searched": false
+    }
+  ],
+  "chat_quality": {
+    "backend": "ragas",
+    "version": "0.4.4",
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "questions": [
+      {
+        "id": "q28",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9143,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "error": null
+      },
+      {
+        "id": "q29",
+        "type": "answerable",
+        "scores": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8974,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "error": null
+      }
+    ],
+    "averages": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9059,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    "per_type": {
+      "answerable": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9059,
+        "context_precision": 0.0,
+        "context_recall": 0.0
+      }
+    },
+    "counts": {
+      "scored": 2,
+      "must_refuse": 1,
+      "refused": 0,
+      "no_reference": 0,
+      "run_failed": 0
+    },
+    "errors": []
+  }
+}

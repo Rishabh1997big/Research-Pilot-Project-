@@ -234,6 +234,27 @@ def test_register_and_prompt_versions(monkeypatch):
         register(JudgePrompt(kind="coverage", version="coverage-v2", template=INJECTION_GUARD + " {report}"))
 
 
+class GoogleRateLimitError(Exception):
+    """Stands in for the provider's rate-limit exception (the judge only sees its class name)."""
+
+
+def test_three_rate_limits_in_a_row_stop_the_run(tmp_path):
+    judge = make_judge(tmp_path, ScriptedModel(*[GoogleRateLimitError()] * 3))
+
+    assert judge.ask("coverage", "v1", "one", Covered) is None  # one rate limit: that question fails soft
+    assert judge.ask("coverage", "v1", "two", Covered) is None
+    with pytest.raises(JudgeLimitReached, match="rate-limited 3 judge calls in a row"):
+        judge.ask("coverage", "v1", "three", Covered)
+
+
+def test_a_success_resets_the_rate_limit_count(tmp_path):
+    judge = make_judge(tmp_path, ScriptedModel(GoogleRateLimitError(), GoogleRateLimitError(), GOOD,
+                                               GoogleRateLimitError(), GoogleRateLimitError()))  # fmt: skip
+    for prompt in ("a", "b", "c", "d", "e"):
+        judge.ask("coverage", "v1", prompt, Covered)  # never three in a row: no stop
+    assert judge.stats.failures == 4
+
+
 # ---- review fixes (PR #23) ----
 
 
