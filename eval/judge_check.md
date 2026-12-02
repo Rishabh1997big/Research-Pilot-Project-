@@ -5,11 +5,15 @@ each Person answer.** The Person columns are first PRE-FILLED by the assistant (
 shown here and the full report texts (eval/results/<run>/<topic>.json, which the assistant read for the coverage and
 structure rows); no Person answer counts as a person's check until a team member has confirmed it and signed below.
 
-Checked by: ____________________   Date (YYYY-MM-DD): __________
-Person check: ___ of the decisions confirmed unchanged; changed: ______________________ (row numbers and why)
+Checked by: _______sabrina_____________   Date (YYYY-MM-DD): ____2026-12-2______
 
-**Status (2026-12-01):** pre-filled by the assistant; reviewed in writing by a team member (their comments are
-applied below, e.g. round 1 #12); not yet signed.
+
+**Status (2026-12-02), signed by sabrina:** round 1 was reviewed in writing by a team member, who stood behind 18 of 20
+Person answers; their points are applied below (#12 changed to "not covered"; notes on #2, #9, #10 and #14), giving
+19 / 20. That written review covers round 1 only; no Person answer of round 2 was changed, so round 2's answers are
+the assistant's pre-fill as signed off. Round 2 is under the 80% bar for citation support (4/6) and claim support
+(3/5). A revised prompt and rerun were prepared but cancelled for time (2026-12-02, a Gemini quota and key problem):
+the numbers are reported with the v1 prompts, and the evaluation report says so in its limits.
 
 How to read a row: Judge = the judge's answer; Person = the checked answer (citation support: yes / partial / no;
 claim support: supported / partly / unsupported; coverage: covered / not covered; structure: 1-5, and within 1 of the
