@@ -219,16 +219,27 @@ export const resumeResearch = (runId: string) => request("POST", `/research/${ru
 export const cancelResearch = (runId: string) => request("POST", `/research/${runId}/cancel`);
 export const getReport = (runId: string): Promise<Report> => request("GET", `/research/${runId}/report`);
 
-/** Start a chat about this report; makes sure the chatbot has the report first. Returns the session id. */
-export async function openChat(runId: string, report: Report): Promise<string> {
+/** Makes sure the chatbot has this report, so questions about it can be answered. Creates no chat. */
+export async function prepareChat(runId: string, report: Report): Promise<void> {
   try {
     await request("GET", `/reports/${report.report_id}`);
   } catch (error) {
     if (!(error instanceof ApiError) || error.code !== "E_REPORT_NOT_FOUND") throw error;
     await request("POST", `/research/${runId}/kb`); // never delivered (or delivery failed): do it now
   }
+}
+
+/** Creates a chat about this report and returns its session id. Called with the first question, so opening a report
+ * without asking anything leaves no empty chat behind. */
+export async function createChat(report: Report): Promise<string> {
   const session = await request("POST", "/sessions", { title: String(report.title ?? "Report chat").slice(0, 80), report_id: report.report_id });
   return String(session.id);
+}
+
+/** Start a chat about this report; makes sure the chatbot has the report first. Returns the session id. */
+export async function openChat(runId: string, report: Report): Promise<string> {
+  await prepareChat(runId, report);
+  return createChat(report);
 }
 
 export async function ask(sessionId: string, question: string): Promise<ChatAnswer> {
