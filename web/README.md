@@ -29,6 +29,8 @@ Settings (optional, in `web/.env.local`):
 | --- | --- |
 | `src/app/page.tsx` | landing: load curtain, split-text hero, scroll-world (6 chapters), pinned horizontal report gallery, counters, a real chat exchange, topic input |
 | `src/app/app/page.tsx` + `src/components/app/ResearchApp.tsx` | the app: topic, outline review (edit, add, remove, approve), writing with drafts as sections finish and Resume after a restart, report with citations and sources, report chat. `/app?topic=...` starts a run; `/app?run=<id>` reopens a finished report |
+| `src/components/app/AnalysisPanel.tsx` | the analysis under the report: run it, sentiment by section and source, recommendations, "out of date" after a change |
+| `src/components/app/ChangeRequest.tsx` | "Ask for a change" under the report: the server plans the change, the person applies or drops it, only the affected sections are rewritten and the report shows the new version (a waiting plan or a running change is picked up again after a reload) |
 | `src/lib/api.ts` | the API calls and outline rules (a copy of `ui/api_client.py`'s behaviour) |
 | `src/lib/content.ts` | landing copy, the six real reports, measured numbers, the Unsplash photos (each checked to load) |
 | `src/app/globals.css` | design tokens: paper `#F2EDE4`, ink `#14181F`, slate `#5B6672`, ember `#E4572E` (small text on paper uses `#A93B1A` for contrast), z-index scale |

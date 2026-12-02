@@ -15,7 +15,14 @@ export type Progress = {
 };
 export type ReportSource = { id: number; url: string; title?: string; domain?: string };
 export type ReportSection = { section_id: string; index: number; title: string; text: string; status?: string };
-export type Report = { report_id: string; title: string; sections: ReportSection[]; sources: ReportSource[]; warnings?: string[] };
+export type Report = {
+  report_id: string;
+  title: string;
+  sections: ReportSection[];
+  sources: ReportSource[];
+  warnings?: string[];
+  version?: number; // 1 for the first report; each applied change request adds one
+};
 export type ChatSource = { number: number | null; section: string; urls: string[] };
 export type ChatCitation = { number: number; title: string; url: string };
 export type ChatAnswer = { answer: string; sources: ChatSource[]; citations: ChatCitation[] };
@@ -260,8 +267,76 @@ export const resumeResearch = (runId: string) => request("POST", `/research/${ru
 export const cancelResearch = (runId: string) => request("POST", `/research/${runId}/cancel`);
 export const getReport = (runId: string): Promise<Report> => request("GET", `/research/${runId}/report`);
 
+/* ---- change requests on a finished report (RA13: only the affected sections are redone) ---- */
+
+export type ChangeAction = {
+  type: string; // add_section, expand_section, shorten_section, replace_sources, remove_section, reorder_sections
+  section_id: string | null;
+  title: string;
+  instructions: string;
+  position: number | null;
+};
+export type ChangePlan = { request_text: string; actions: ChangeAction[]; affected_section_ids: string[] };
+/** What the server made of a change request: a plan to confirm, a question or refusal to show, or already applied
+ * (when the server is set not to ask for confirmation). */
+export type ChangeOutcome = { kind: "plan"; plan: ChangePlan } | { kind: "message"; message: string } | { kind: "applied" };
+
+const CHANGE_WORKING = new Set(["applying_changes", "researching", "verifying", "queued"]);
+
+/** Wait until the server has finished its part of a change (planning it, or applying it). */
+async function settleChange(runId: string, onProgress?: (done: number, total: number) => void): Promise<ChangeOutcome> {
+  const deadline = Date.now() + PLAN_TIMEOUT_MS;
+  while (Date.now() < deadline) {
+    const status = await request("GET", `/research/${runId}`);
+    if (status.status === "awaiting_change_confirmation" && status.pending?.plan) {
+      return { kind: "plan", plan: status.pending.plan as ChangePlan };
+    }
+    if (FINISHED.has(status.status)) {
+      const pending = status.pending;
+      if (pending && (pending.type === "clarify" || pending.type === "unsupported") && pending.message) {
+        return { kind: "message", message: String(pending.message) };
+      }
+      if (status.error?.message) return { kind: "message", message: String(status.error.message) };
+      return { kind: "applied" };
+    }
+    if (status.status === INTERRUPTED) throw new ApiError(INTERRUPTED_MESSAGE, "E_INTERRUPTED");
+    if (!CHANGE_WORKING.has(status.status)) throw new ApiError(problemWith(status), status.error?.code ?? null);
+    onProgress?.(status.progress?.sections_done ?? 0, status.progress?.sections_total ?? 0);
+    await sleep(POLL_MS);
+  }
+  throw new ApiError("The change is taking longer than expected. Reload the page in a minute to see the result.");
+}
+
+/** A change already under way when the report is opened (after a page reload): a plan waiting for the person, or
+ * sections being rewritten. Null when there is none. */
+export async function changeUnderWay(runId: string): Promise<{ kind: "plan"; plan: ChangePlan } | { kind: "applying" } | null> {
+  const status = await request("GET", `/research/${runId}`);
+  if (status.status === "awaiting_change_confirmation" && status.pending?.plan) return { kind: "plan", plan: status.pending.plan as ChangePlan };
+  if (status.status === "applying_changes") return { kind: "applying" };
+  return null;
+}
+
+/** Wait for a change that is already being applied (after a page reload). */
+export const followChange = (runId: string, onProgress?: (done: number, total: number) => void) => settleChange(runId, onProgress);
+
+/** Ask for a change ("make section 3 more detailed"). Resolves once the server has planned it. */
+export async function requestChange(runId: string, text: string): Promise<ChangeOutcome> {
+  await request("POST", `/research/${runId}/changes`, { text });
+  return settleChange(runId);
+}
+
+/** Confirm (apply) or drop the planned change. Applying resolves once the affected sections are rewritten. */
+export async function confirmChange(
+  runId: string,
+  confirm: boolean,
+  onProgress?: (done: number, total: number) => void,
+): Promise<ChangeOutcome> {
+  await request("POST", `/research/${runId}/changes/confirm`, { confirm });
+  return settleChange(runId, onProgress);
+}
+
 /** Start a chat about this report; makes sure the chatbot has the report first. Returns the session id. */
-export async function openChat(runId: string, report: Report): Promise<string> {
+export async function openChat(runId: string, report: Pick<Report, "report_id" | "title">): Promise<string> {
   try {
     await request("GET", `/reports/${report.report_id}`);
   } catch (error) {

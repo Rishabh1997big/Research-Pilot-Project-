@@ -47,7 +47,7 @@ later: change text -> change -> change_confirm (pause) -> change_apply -> dispat
 - **Outline approval** (`POST /api/research/{run_id}/outline` with `approve`, `revise` plus a note, an edited
   `outline`, or `cancel`).
 - **Change confirmation** (`POST .../changes`, then `POST .../changes/confirm` with `{"confirm": true}`), on by
-  default (`RA_CONFIRM_CHANGES`). Vague requests ("make it better") get a question back instead of a plan.
+  default (`RA_CONFIRM_CHANGES`). In the web app this is the "Ask for a change" box under the report. Vague requests ("make it better") get a question back instead of a plan.
 - **Clarification** (`POST .../clarify` with a better topic) after triage said the topic was too vague.
 - LangGraph saves the state after every step in SQLite (`checkpoint.py`, `data/research_checkpoints.sqlite`,
   thread id = run id), so a run waiting for a person survives a restart of the server. `POST .../resume` continues

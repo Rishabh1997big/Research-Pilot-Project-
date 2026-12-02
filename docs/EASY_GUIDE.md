@@ -248,7 +248,7 @@ Checks you can run any time: `uv run pytest` (the checklist), `uv run ruff check
   `uv run python scripts/eval_report_chat.py --real-llm --max-calls 60`. This unlocks the final tuning (T17) and tells us how
   good the real answers are.
 - **More real reports** (at least 5) to choose the final smoke-alarm sensitivity with confidence.
-- **UI extra**: a screen for asking changes to a finished report ("shorten section 2"); today it works through the API (`docs/API.md`). The analysis panel is built.
+- **Done since**: the web app has the analysis panel and an "Ask for a change" box under the report ("shorten section 2"): you see the plan, confirm it, and only those sections are rewritten.
 - **Writer quality** (Rishabh): sometimes the same fact appears in two sections.
 - **Two libraries exist**: Deepanshu's older knowledge base (`app/kb/`) is untouched and unused by chat; decide whether to retire it.
 

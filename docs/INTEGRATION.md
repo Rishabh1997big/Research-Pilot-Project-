@@ -67,5 +67,5 @@ How the two halves were combined (27 Nov 2026), what was decided, what was fixed
    cause of the failed section 1 once `drop_reasons` is visible.
 6. **First-question latency:** fixed by the start-up warm-up (2281 ms cold to 77 ms warmed).
 7. **Streamlit UI** now talks to the real API: topic, outline (with goals and checks the API also enforces), progress, report, and a chat screen with sources
-   (`ui/api_client.py`; `UI_USE_MOCK=1` for fake data). The Streamlit UI is replaced by the web app in `web/`, which has the analysis panel; change requests work through the API (`docs/API.md`) but have no screen yet.
+   (`ui/api_client.py`; `UI_USE_MOCK=1` for fake data). The Streamlit UI is replaced by the web app in `web/`, which has the analysis panel and the "Ask for a change" box (plan, confirm, only the affected sections rewritten).
 8. **Analysis agent** (`app/agents/analysis/`) is built (D1 to D9: sentiment, recommendations, API, web panel, downloads); see `docs/ANALYSIS.md`.
