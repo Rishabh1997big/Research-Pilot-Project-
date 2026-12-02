@@ -20,7 +20,7 @@ from eval.config import CACHE_DIR, RESEARCH_CACHE
 
 FOREVER = 24 * 365 * 10
 
-__all__ = ["PageTexts", "page_key"]
+__all__ = ["PageTexts", "live_fetch", "page_key"]
 
 
 def page_key(url: str) -> str:
@@ -38,6 +38,9 @@ def _live_fetch(url: str) -> str | None:
     config = ResearchConfig.from_env()
     result = fetch_page(url, config, cache=DiskCache(CACHE_DIR / "pages", ttl_hours=FOREVER, mode="readwrite"))
     return result.text if result.status == "ok" and result.text else None
+
+
+live_fetch = _live_fetch  # the evaluation runner passes it only with --live-pages (never in a v1/v2 comparison)
 
 
 class PageTexts:

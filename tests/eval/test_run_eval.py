@@ -126,9 +126,25 @@ def test_a_topic_without_saved_pages_is_skipped_never_researched_live(tmp_path):
     assert result.topics[0].status == "skipped" and "no saved pages" in result.topics[0].errors[0]
 
 
-def test_v1_and_v2_read_the_same_saved_pages():
+def test_v1_and_v2_read_the_same_saved_pages_and_nothing_live():
     v1, v2 = version_config("v1"), version_config("v2")
-    assert v1["cache_mode"] == v2["cache_mode"] == "readonly" and v1["cache_dir"] == v2["cache_dir"]
+    # "frozen": a page or search that is not saved is a miss, never read live (PR #30 review; "readonly" went live)
+    assert v1["cache_mode"] == v2["cache_mode"] == "frozen" and v1["cache_dir"] == v2["cache_dir"]
+
+
+def test_the_run_file_names_every_research_model(monkeypatch):
+    from types import SimpleNamespace
+
+    import app.agents.research.config as research_config
+    from app.llm import provider
+    from eval.run_eval import research_models
+
+    roles = SimpleNamespace(llm_default="", llm_planner="", llm_writer="groq/openai/gpt-oss-120b", llm_verifier="",
+                            llm_cheap="")  # fmt: skip
+    monkeypatch.setattr(research_config.ResearchConfig, "from_env", classmethod(lambda cls: roles))
+    monkeypatch.setattr(provider, "active_provider", lambda cfg=None: "gemini")
+    monkeypatch.setattr(provider, "model_key_for", lambda name, cfg=None: f"{name}/flash")
+    assert research_models() == {"research": "gemini/flash", "research.writer": "groq/openai/gpt-oss-120b"}
 
 
 def test_compare_runs_uses_only_topics_finished_in_both(tmp_path):

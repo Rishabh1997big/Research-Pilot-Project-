@@ -6,11 +6,15 @@
     uv run python scripts/compare_runs.py v1-2026-11-30 v2-2026-11-30
 
 For each topic, in order: (1) research with run_research_sync and the version's settings: both versions read ONLY the
-pages and searches saved in eval/cache/research (readonly; filled by E2's freeze), with the same models and
-temperature; (2) report metrics: the free counts, citation validity (E3), hallucination rate (E4), structure and
-coverage (E5); (3) chat metrics: the topic's questions through the real report chat (refusal recall, wrong
-refusals, retrieval hit rate) and chat quality (E6); (4) system metrics: time, AI calls, tokens, searches, fetches,
-chat latency; cost only from a price table you pass (--prices), otherwise null ("price unknown"), never guessed.
+pages and searches saved in eval/cache/research (cache mode "frozen", filled by E2's freeze: a page or search that is
+not saved is a miss, never read live), with the same models and temperature, and with no switch to a spare AI
+provider (LLM_SPARE off): one model answers every call, and the run file's "models" names it. A failing AI call then
+stops the run for a resume instead of being answered by another model. --allow-spare and --live-pages bring back the
+switch and live page fetches for the judge (not for comparisons); (2) report metrics: the free counts, citation
+validity (E3), hallucination rate (E4), structure and coverage (E5); (3) chat metrics: the topic's questions
+through the real report chat (refusal recall, wrong refusals, retrieval hit rate) and chat quality (E6); (4) system
+metrics: time, AI calls, tokens, searches, fetches, chat latency; cost only from a price table you pass (--prices),
+otherwise null ("price unknown"), never guessed.
 The run file (eval/results/runs/<run-name>.json) is saved after EVERY topic.
 
 --resume skips finished topics and retries errors. A free-limit stop (the judge's cap or its AI being down, the
@@ -39,7 +43,7 @@ from eval.results import RunResult, TopicResult, done_topics, load_or_new, save_
 
 RESEARCH_CALL_ESTIMATE = 20  # AI calls one research run takes (measured: 17-18)
 
-__all__ = ["Research", "Tools", "evaluate_topic", "main", "run"]
+__all__ = ["Research", "Tools", "evaluate_topic", "main", "research_models", "run"]
 
 
 @dataclass
@@ -236,6 +240,22 @@ def _real_research(topic_id: str, topic: str, version: str) -> Research:
     return Research(result.report_json, result.status, dict(result.state_metrics), list(result.warnings))
 
 
+def research_models() -> dict[str, str]:
+    """The model of the research: "research" is the default model; a role with its own model (RA_LLM_*) is listed
+    as "research.<role>". With the spare provider off these are the only models that answered."""
+    from app.agents.research.config import ResearchConfig
+    from app.agents.research.llm import ROLES, role_spec
+    from app.llm import provider
+
+    config = ResearchConfig.from_env()
+    models = {"research": provider.model_key_for(provider.active_provider())}
+    for role in ROLES:
+        spec = role_spec(role, config)
+        if spec is not None:
+            models[f"research.{role}"] = f"{spec[0]}/{spec[1]}"
+    return models
+
+
 def _frozen_research(topic_id: str, topic: str, version: str) -> Research:
     from eval.datasets import frozen_report
 
@@ -259,6 +279,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--resume", action="store_true", help="carry on a saved run (otherwise the name must be new)")
     parser.add_argument("--fake", action="store_true", help="frozen reports and stand-in AIs: checks the plumbing")
     parser.add_argument("--prices", type=Path, help='JSON {"research": USD per 1,000 tokens}')
+    parser.add_argument("--allow-spare", action="store_true",
+                        help="let a failing AI call switch to the other provider (off: one model for every call)")
+    parser.add_argument("--live-pages", action="store_true",
+                        help="let the judge fetch a cited page that no cache has (off: such a citation is unchecked)")
     args = parser.parse_args(argv)
 
     os.environ["CHATBOT_DATA_DIR"] = tempfile.mkdtemp(prefix="researchpilot-eval-")
@@ -272,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     from eval.fake_models import PlumbingJudge
     from eval.judge import Judge
     from eval.metrics.citations import link_checker
-    from eval.pages import PageTexts
+    from eval.pages import PageTexts, live_fetch
 
     if (RUNS_DIR / f"{args.run_name}.json").exists() and not args.resume:
         print(f"Run {args.run_name!r} exists: pass --resume to carry it on, or choose a new name.")
@@ -288,16 +312,23 @@ def main(argv: list[str] | None = None) -> int:
                       ask=_asker(chat_components(ExtractiveFakeLLM())))  # fmt: skip
         models = {"research": "frozen report", "judge": "stand-in", "chat": "extractive stand-in"}
     else:
-        tools = Tools(research=_real_research, judge=Judge(max_calls=args.max_judge_calls), pages=PageTexts(),
+        from app.config import settings
+
+        # before any model is built: no switch to the other provider, so the model named below answered every call
+        settings.llm_spare = args.allow_spare
+        tools = Tools(research=_real_research, judge=Judge(max_calls=args.max_judge_calls),
+                      pages=PageTexts(fetch=live_fetch if args.live_pages else None),
                       check=link_checker(), questions=topic_questions, aspects={},
                       ask=_asker(chat_components(CallCap(inner=provider.get_llm(temperature=0.0), limit=200,
                                                          min_interval=3.0))))  # fmt: skip
-        models = {"research": provider.model_key_for(provider.active_provider()), "judge": tools.judge.model_name,
+        models = {**research_models(), "judge": tools.judge.model_name,
                   "chat": provider.model_key_for(provider.active_provider())}  # fmt: skip
     tools.aspects = {t.id: list(t.expected_aspects) for t in catalogue.values()}
     if args.prices:
         tools.prices = json.loads(args.prices.read_text(encoding="utf-8"))
-    config = {"research": version_config(args.version), "fake": args.fake}
+    config = {"research": version_config(args.version), "fake": args.fake,
+              "spare_provider": bool(args.allow_spare and not args.fake),
+              "live_pages": bool(args.live_pages and not args.fake)}  # fmt: skip
 
     def report(t: TopicResult) -> None:
         rm, cm = t.report_metrics, t.chatbot_metrics

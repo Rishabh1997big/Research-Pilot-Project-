@@ -21,12 +21,15 @@ MAX_JUDGE_CALLS = 300
 JUDGE_RPM = 20
 
 # The two versions the evaluation compares (RA17): v1 writes without the self-check, v2 with it. Both read the
-# pages saved in RESEARCH_CACHE only (readonly), so they see the same web.
+# pages and searches saved in RESEARCH_CACHE and nothing else: "frozen" turns a page or search that is not saved into
+# a miss instead of a live fetch or search ("readonly" still went to the web on a miss, so the two versions could see
+# different pages; PR #30 review). The runner also turns off the switch to a spare AI provider (LLM_SPARE), so one
+# model answers every call of both versions.
 VERSIONS: dict[str, dict] = {
     "v1": {"verify_enabled": False, "version_tag": "v1"},
     "v2": {"verify_enabled": True, "version_tag": "v2"},
 }
-SHARED_RESEARCH_SETTINGS = {"kb_mode": "off", "cache_dir": str(RESEARCH_CACHE), "cache_mode": "readonly"}
+SHARED_RESEARCH_SETTINGS = {"kb_mode": "off", "cache_dir": str(RESEARCH_CACHE), "cache_mode": "frozen"}
 
 
 def version_config(version: str) -> dict:

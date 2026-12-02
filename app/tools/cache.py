@@ -4,9 +4,11 @@
     cache.put(key, value)          # value must be JSON-serialisable
     cache.get(key)                 # the value, or None (missing, expired, corrupt, or mode "off")
 
-Modes: readwrite (default), readonly (never writes; the v1/v2 evaluation reads a frozen cache, so entries never
-expire there), off. Files are named by the sha256 of the key and written atomically (a temporary file in the same
-folder, then os.replace), so a reader never sees half a file. A corrupt file is ignored, never raised.
+Modes: readwrite (default), readonly (never writes, entries never expire), frozen (readonly, and the reader and the
+search treat a missing entry as a miss instead of going to the web: the v1/v2 evaluation, so both versions see exactly
+the same pages and searches; `cache.frozen`), off. Files are named by the sha256 of the key and written atomically
+(a temporary file in the same folder, then os.replace), so a reader never sees half a file. A corrupt file is
+ignored, never raised.
 """
 
 from __future__ import annotations
@@ -31,6 +33,11 @@ class DiskCache:
         self.ttl_seconds = ttl_hours * 3600
         self.mode = mode
         self._now = now
+
+    @property
+    def frozen(self) -> bool:
+        """True in mode "frozen": a missing entry must be treated as a miss, never fetched or searched live."""
+        return self.mode == "frozen"
 
     def path(self, key: str) -> Path:
         return self.directory / f"{hashlib.sha256(key.encode('utf-8')).hexdigest()}.json"

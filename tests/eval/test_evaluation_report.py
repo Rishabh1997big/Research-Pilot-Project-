@@ -25,7 +25,7 @@ def test_the_leaked_id_count_matches_the_frozen_reports():
     new = [
         t.id
         for t in load_topics()
-        if not json.loads((ROOT / "eval" / "fixtures" / "topic_reports" / f"{t.id}.json").read_text())[
+        if not json.loads((ROOT / "eval" / "fixtures" / "topic_reports" / f"{t.id}.json").read_text(encoding="utf-8"))[
             "source"
         ].startswith("saved report")
     ]

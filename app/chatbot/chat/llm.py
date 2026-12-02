@@ -49,8 +49,10 @@ def get_llm() -> BaseChatModel:
 
 def get_fallback_llm() -> BaseChatModel | None:
     """The other provider's chat model when both providers are configured in .env, else None. Never raises: a broken
-    fallback must not stop the chat from starting."""
+    fallback must not stop the chat from starting. None with LLM_SPARE=false (no switching provider)."""
     try:
+        if not getattr(team_settings, "llm_spare", True):
+            return None
         if _chat_spec():
             primary, _ = parse_model_spec(_chat_spec(), "CHAT_LLM")
         else:

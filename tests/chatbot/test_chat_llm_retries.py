@@ -84,3 +84,9 @@ def test_a_malformed_chat_llm_is_reported_by_name(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(chat_llm.team_settings, "chat_llm", "gpt-oss")
     with pytest.raises(ValueError, match="CHAT_LLM"):
         chat_llm.get_llm()
+
+
+def test_llm_spare_off_gives_the_chat_no_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(chat_llm, "is_configured", lambda p: True)
+    monkeypatch.setattr(chat_llm.team_settings, "llm_spare", False)
+    assert chat_llm.get_fallback_llm() is None

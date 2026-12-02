@@ -7,7 +7,8 @@ run_research_sync() runs one topic end to end without a person and without the A
 in-memory checkpointer, approves the outline (or applies `outline_edit`), applies each change request without asking
 for confirmation, and returns the final report JSON and metrics. Config overrides choose the version: v1 is
 {"verify_enabled": False, "version_tag": "v1"}, v2 {"verify_enabled": True, "version_tag": "v2"}; use
-{"cache_mode": "readonly"} so both read the same frozen search results and pages.
+{"cache_mode": "frozen"} so both read the same saved search results and pages and nothing else ("readonly" still
+searches and fetches live on a cache miss).
 
 Counters collected in the run's metrics (summed over nodes and phases): llm_calls, input_tokens, output_tokens,
 searches, fetches, pages_ok, pages_failed, passages, sources, claims_total, claims_dropped, latency_s, and

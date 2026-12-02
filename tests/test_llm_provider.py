@@ -146,3 +146,14 @@ def test_model_specs_are_parsed_and_checked():
     assert parse_model_spec("groq/openai/gpt-oss-20b", "CHAT_LLM") == ("groq", "openai/gpt-oss-20b")
     with pytest.raises(ValueError, match="CHAT_LLM"):
         parse_model_spec("openai-only", "CHAT_LLM")
+
+
+def test_llm_spare_off_means_no_switch_to_the_other_provider():
+    # PR #30 review: the evaluation turns the spare off so one model answers every call
+    from app.llm.provider import _primary_and_fallback, spare_provider
+
+    both = {"groq_api_key": "g", "groq_model": "m", "gemini_api_key": "k", "gemini_model": "n", "llm_provider": "groq"}
+    assert spare_provider("groq", make_settings(**both)) == "gemini"  # the default: as before
+    off = make_settings(**both, llm_spare=False)
+    assert spare_provider("groq", off) is None
+    assert _primary_and_fallback(off) == ("groq", None)

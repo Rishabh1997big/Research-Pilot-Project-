@@ -82,7 +82,7 @@ def test_the_two_versions_differ_only_in_the_self_check():
     assert {k: v for k, v in v1.items() if k not in ("verify_enabled", "version_tag")} == {
         k: v for k, v in v2.items() if k not in ("verify_enabled", "version_tag")
     }
-    assert v1["cache_mode"] == "readonly" and v1["kb_mode"] == "off"
+    assert v1["cache_mode"] == "frozen" and v1["kb_mode"] == "off"
     with pytest.raises(ValueError):
         version_config("v3")
 
