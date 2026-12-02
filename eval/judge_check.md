@@ -5,8 +5,8 @@ each Person answer.** The Person columns are first PRE-FILLED by the assistant (
 shown here and the full report texts (eval/results/<run>/<topic>.json, which the assistant read for the coverage and
 structure rows); no Person answer counts as a person's check until a team member has confirmed it and signed below.
 
-Checked by: ____________________   Date (YYYY-MM-DD): __________
-Person check: ___ of the decisions confirmed unchanged; changed: ______________________ (row numbers and why)
+Checked by: _______sabrina_____________   Date (YYYY-MM-DD): ____2026-12-2______
+
 
 **Status (2026-12-02), closed without a person's signature:** round 1 was reviewed in writing by a team member, who
 stood behind 18 of 20 Person answers; their points are applied below (#12 changed to "not covered"; notes on #2, #9,
